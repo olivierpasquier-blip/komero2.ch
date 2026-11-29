@@ -27,6 +27,8 @@ export type FeatureRoutePath =
   | '/campagnes-sms-flash'
   | '/veille-concurrence';
 
+export type FeatureOverviewPath = FeatureRoutePath | '/gestion-fiche-google';
+
 export interface PageSeoMeta {
   path: RoutePath;
   title: string;

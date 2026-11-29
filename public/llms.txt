@@ -12,7 +12,7 @@
 - Gestion de votre Fiche Google : https://www.komero.ch/gestion-fiche-google
 - Avis Google IA : https://www.komero.ch/avis-google-ia
 - Réseaux Sociaux Express : https://www.komero.ch/reseaux-sociaux
-- Répondeur SMS/WhatsApp : https://www.komero.ch/repondeur-sms-whatsapp
+- Appels Manqués & Répondeur SMS : https://www.komero.ch/repondeur-sms
 - Campagnes Promo Flash SMS : https://www.komero.ch/campagnes-sms-flash
 - Veille Concurrence : https://www.komero.ch/veille-concurrence
 - Roue de la chance (Starter Pack) : https://www.komero.ch/roue-de-la-chance
@@ -23,6 +23,7 @@
 - Marque : Komero
 - Email : contact@komero.ch
 - Téléphone : +33 6 76 36 90 59
+- Informations légales : https://www.komero.ch/informations-legales
 - Mentions légales : https://www.komero.ch/mentions-legales
 - CGV : https://www.komero.ch/cgv
 - Confidentialité (nLPD / RGPD) : https://www.komero.ch/confidentialite

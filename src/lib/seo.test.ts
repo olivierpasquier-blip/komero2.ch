@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import {
   SUPPORTED_LANGUAGES,
   buildSiteConfig,
@@ -216,16 +218,33 @@ test('LocalBusiness JSON-LD, siteConfig overrides, Swiss nLPD/revDSG/FADP legal 
   assert.ok(portalDefault.notice.includes('contact@komero.ch'));
 });
 
-test('getAdjacentFeatures cycles cleanly through the 5 feature pages in all languages', () => {
+test('getAdjacentFeatures cycles cleanly through all 6 feature pages (including /gestion-fiche-google) in all languages', () => {
   for (const lang of SUPPORTED_LANGUAGES) {
     const first = getAdjacentFeatures('/avis-google-ia', lang);
     assert.equal(first.previous.path, '/veille-concurrence');
-    assert.equal(first.next.path, '/reseaux-sociaux');
+    assert.equal(first.next.path, '/gestion-fiche-google');
+
+    const gbp = getAdjacentFeatures('/gestion-fiche-google', lang);
+    assert.equal(gbp.previous.path, '/avis-google-ia');
+    assert.equal(gbp.next.path, '/reseaux-sociaux');
 
     const last = getAdjacentFeatures('/veille-concurrence', lang);
     assert.equal(last.previous.path, '/campagnes-sms-flash');
     assert.equal(last.next.path, '/avis-google-ia');
   }
+
+  assert.equal(
+    TRANSLATIONS.fr.googleProfile.h1,
+    'Votre fiche Google toujours à jour en 1 clic, sans jamais vous perdre dans les réglages Google.'
+  );
+  assert.equal(
+    TRANSLATIONS.de.googleProfile.h1,
+    'Ihr Google-Unternehmensprofil mit 1 Klick aktuell – ganz ohne komplizierte Google-Einstellungen.'
+  );
+  assert.equal(
+    TRANSLATIONS.en.googleProfile.h1,
+    'Keep your Google Business Profile up to date in 1 click, without getting lost in Google settings.'
+  );
 });
 
 test('FAQPage and BreadcrumbList JSON-LD build valid structured items with https://www.komero.ch', () => {
@@ -357,4 +376,53 @@ test('all FR/DE/EN translations and mockups exclude beta/pilot mentions and Jean
     );
     assert.ok(scenarios.every((s) => s.rating === 5));
   }
+});
+
+test('public/sitemap.xml, public/llms.txt, and vercel.json cover all 14 canonical URLs and serve static SEO files directly', () => {
+  const rootDir = process.cwd();
+  const sitemapXml = fs.readFileSync(path.join(rootDir, 'public/sitemap.xml'), 'utf8');
+  const llmsTxt = fs.readFileSync(path.join(rootDir, 'public/llms.txt'), 'utf8');
+  const vercelJson = JSON.parse(fs.readFileSync(path.join(rootDir, 'vercel.json'), 'utf8')) as {
+    headers: Array<{ source: string; headers: Array<{ key: string; value: string }> }>;
+    rewrites: Array<{ source: string; destination: string }>;
+  };
+
+  assert.ok(sitemapXml.startsWith('<?xml version="1.0" encoding="UTF-8"?>'));
+  assert.ok(sitemapXml.includes('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'));
+  assert.ok(sitemapXml.includes('</urlset>'));
+
+  const locMatches = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  const expectedUrls = (Object.keys(PAGE_SEO) as RoutePath[]).map((route) =>
+    buildCanonicalUrl(route, SITE_ORIGIN)
+  );
+  assert.equal(locMatches.length, expectedUrls.length);
+  for (const url of expectedUrls) {
+    assert.ok(locMatches.includes(url), `Missing URL in public/sitemap.xml: ${url}`);
+    assert.ok(llmsTxt.includes(url), `Missing URL in public/llms.txt: ${url}`);
+  }
+
+  // Feature pages use weekly / 0.9 and legal pages use yearly / 0.3
+  const gbpBlock = sitemapXml.match(
+    /<url>\s*<loc>https:\/\/www\.komero\.ch\/gestion-fiche-google<\/loc>[\s\S]*?<\/url>/
+  );
+  assert.ok(gbpBlock && gbpBlock[0].includes('<changefreq>weekly</changefreq>'));
+  assert.ok(gbpBlock && gbpBlock[0].includes('<priority>0.9</priority>'));
+
+  const cgvBlock = sitemapXml.match(
+    /<url>\s*<loc>https:\/\/www\.komero\.ch\/cgv<\/loc>[\s\S]*?<\/url>/
+  );
+  assert.ok(cgvBlock && cgvBlock[0].includes('<changefreq>yearly</changefreq>'));
+  assert.ok(cgvBlock && cgvBlock[0].includes('<priority>0.3</priority>'));
+
+  // vercel.json serves sitemap.xml, robots.txt, and llms.txt directly without rewriting to /index.html
+  const headerSources = vercelJson.headers.map((h) => h.source);
+  assert.ok(headerSources.includes('/sitemap.xml'));
+  assert.ok(headerSources.includes('/robots.txt'));
+  assert.ok(headerSources.includes('/llms.txt'));
+
+  const spaRewrite = vercelJson.rewrites.find((r) => r.destination === '/index.html');
+  assert.ok(spaRewrite, 'Expected SPA fallback rewrite in vercel.json');
+  assert.ok(spaRewrite.source.includes('sitemap\\.xml'));
+  assert.ok(spaRewrite.source.includes('robots\\.txt'));
+  assert.ok(spaRewrite.source.includes('llms\\.txt'));
 });

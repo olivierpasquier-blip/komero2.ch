@@ -465,7 +465,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               </div>
             </div>
 
-            {/* 5 Features */}
+            {/* 6 Features */}
             <div className="lg:col-span-3 space-y-3 lg:pt-3">
               <h2 className="text-sm font-semibold text-white">{t.footer.featuresHeading}</h2>
               <ul className="space-y-2.5 text-sm">

@@ -1,5 +1,5 @@
 import { SITE_CONFIG, type Language } from '../config/siteConfig';
-import type { FaqEntry, FeatureRoutePath, RoutePath } from '../lib/seo';
+import type { FaqEntry, FeatureOverviewPath, RoutePath } from '../lib/seo';
 
 export const ASSETS = {
   logoHeader: '/assets/komero-logo-header.png',
@@ -100,7 +100,7 @@ export interface FeatureOverviewItem {
   number: string;
   tierId: 'essentiel' | 'premium';
   tierLabel: string;
-  path: FeatureRoutePath;
+  path: FeatureOverviewPath;
   shortTitle: string;
   title: string;
   subtitle: string;
@@ -133,6 +133,22 @@ const FEATURES_OVERVIEW_BY_LANG: Record<Language, FeatureOverviewItem[]> = {
       number: '02',
       tierId: 'essentiel',
       tierLabel: 'Essentiel',
+      path: '/gestion-fiche-google',
+      shortTitle: 'Gestion Fiche Google',
+      title: 'Gestion de votre Fiche Google',
+      subtitle: 'Horaires, jours fériés & description IA en 1 clic',
+      hook: 'Gardez votre fiche Google Business toujours à jour sans vous perdre dans les réglages Google.',
+      description:
+        'Horaires réguliers et fermetures exceptionnelles en 1 clic, description optimisée par l’IA jusqu’à 750 caractères et actualités synchronisées sur Google Maps.',
+      proofLabel: 'Fiche complète & à jour',
+      image: ASSETS.bakeryCounter,
+      imageAlt:
+        'Commerçant suisse mettant à jour les horaires et la description de sa fiche Google Business avec Komero',
+    },
+    {
+      number: '03',
+      tierId: 'essentiel',
+      tierLabel: 'Essentiel',
       path: '/reseaux-sociaux',
       shortTitle: 'Réseaux Sociaux Express',
       title: 'Réseaux Sociaux Express',
@@ -146,7 +162,7 @@ const FEATURES_OVERVIEW_BY_LANG: Record<Language, FeatureOverviewItem[]> = {
         'Commerçante de proximité souriante accueillant une cliente au comptoir de sa boutique artisanale pour illustrer les publications locales Komero',
     },
     {
-      number: '03',
+      number: '04',
       tierId: 'premium',
       tierLabel: 'Premium',
       path: '/repondeur-sms',
@@ -162,7 +178,7 @@ const FEATURES_OVERVIEW_BY_LANG: Record<Language, FeatureOverviewItem[]> = {
         'Coiffeur indépendant en salon vérifiant sur smartphone les SMS clients récupérés après un appel manqué via Komero',
     },
     {
-      number: '04',
+      number: '05',
       tierId: 'premium',
       tierLabel: 'Premium',
       path: '/campagnes-sms-flash',
@@ -178,7 +194,7 @@ const FEATURES_OVERVIEW_BY_LANG: Record<Language, FeatureOverviewItem[]> = {
         'Caviste indépendant préparant une offre par SMS sur smartphone avec un client fidèle en boutique',
     },
     {
-      number: '05',
+      number: '06',
       tierId: 'premium',
       tierLabel: 'Premium',
       path: '/veille-concurrence',
@@ -215,6 +231,22 @@ const FEATURES_OVERVIEW_BY_LANG: Record<Language, FeatureOverviewItem[]> = {
       number: '02',
       tierId: 'essentiel',
       tierLabel: 'Basis',
+      path: '/gestion-fiche-google',
+      shortTitle: 'Google-Profil pflegen',
+      title: 'Pflege Ihres Google-Unternehmensprofils',
+      subtitle: 'Sonderzeiten, Feiertage & KI-Beschreibung mit 1 Klick',
+      hook: 'Halten Sie Ihr Google-Unternehmensprofil mit 1 Klick aktuell – ganz ohne komplizierte Einstellungen.',
+      description:
+        'Reguläre Öffnungszeiten & Feiertage mit 1 Klick, KI-optimierte Beschreibung bis 750 Zeichen und aktuelle Beiträge auf Google Maps.',
+      proofLabel: 'Profil stets aktuell',
+      image: ASSETS.bakeryCounter,
+      imageAlt:
+        'Schweizer Ladeninhaber aktualisiert Öffnungszeiten und Beschreibung seines Google-Profils mit Komero',
+    },
+    {
+      number: '03',
+      tierId: 'essentiel',
+      tierLabel: 'Basis',
       path: '/reseaux-sociaux',
       shortTitle: 'Social Media Express',
       title: 'Social Media Express',
@@ -228,7 +260,7 @@ const FEATURES_OVERVIEW_BY_LANG: Record<Language, FeatureOverviewItem[]> = {
         'Lächelnde Ladeninhaberin begrüsst eine Kundin an der Theke für lokale Social-Media-Beiträge mit Komero',
     },
     {
-      number: '03',
+      number: '04',
       tierId: 'premium',
       tierLabel: 'Premium',
       path: '/repondeur-sms',
@@ -244,7 +276,7 @@ const FEATURES_OVERVIEW_BY_LANG: Record<Language, FeatureOverviewItem[]> = {
         'Coiffeur prüft im Salon auf dem Smartphone gerettete SMS-Anfragen nach einem verpassten Anruf',
     },
     {
-      number: '04',
+      number: '05',
       tierId: 'premium',
       tierLabel: 'Premium',
       path: '/campagnes-sms-flash',
@@ -260,7 +292,7 @@ const FEATURES_OVERVIEW_BY_LANG: Record<Language, FeatureOverviewItem[]> = {
         'Weinhändler zeigt einem Stammkunden im Geschäft eine SMS-Flash-Aktion auf dem Smartphone',
     },
     {
-      number: '05',
+      number: '06',
       tierId: 'premium',
       tierLabel: 'Premium',
       path: '/veille-concurrence',
@@ -297,6 +329,22 @@ const FEATURES_OVERVIEW_BY_LANG: Record<Language, FeatureOverviewItem[]> = {
       number: '02',
       tierId: 'essentiel',
       tierLabel: 'Essential',
+      path: '/gestion-fiche-google',
+      shortTitle: 'Google Business Profile',
+      title: 'Google Business Profile Management',
+      subtitle: 'Special hours, holidays & AI description in 1 click',
+      hook: 'Keep your Google Business Profile up to date in 1 click without getting lost in Google settings.',
+      description:
+        'Regular hours & holiday closures in 1 click, AI-optimized description up to 750 characters, and news synced directly to Google Maps.',
+      proofLabel: 'Always-accurate profile',
+      image: ASSETS.bakeryCounter,
+      imageAlt:
+        'Swiss shopkeeper updating opening hours and Google Business Profile description with Komero',
+    },
+    {
+      number: '03',
+      tierId: 'essentiel',
+      tierLabel: 'Essential',
       path: '/reseaux-sociaux',
       shortTitle: 'Express Social Media',
       title: 'Express Social Media',
@@ -310,7 +358,7 @@ const FEATURES_OVERVIEW_BY_LANG: Record<Language, FeatureOverviewItem[]> = {
         'Smiling local shop owner handing a bag to a customer at the counter illustrating Komero social posts',
     },
     {
-      number: '03',
+      number: '04',
       tierId: 'premium',
       tierLabel: 'Premium',
       path: '/repondeur-sms',
@@ -326,7 +374,7 @@ const FEATURES_OVERVIEW_BY_LANG: Record<Language, FeatureOverviewItem[]> = {
         'Independent hairdresser checking recovered customer SMS messages on a smartphone after a missed call',
     },
     {
-      number: '04',
+      number: '05',
       tierId: 'premium',
       tierLabel: 'Premium',
       path: '/campagnes-sms-flash',
@@ -342,7 +390,7 @@ const FEATURES_OVERVIEW_BY_LANG: Record<Language, FeatureOverviewItem[]> = {
         'Independent wine shop owner sharing a Flash SMS offer on a smartphone with a regular customer',
     },
     {
-      number: '05',
+      number: '06',
       tierId: 'premium',
       tierLabel: 'Premium',
       path: '/veille-concurrence',
@@ -367,7 +415,7 @@ export function getFeaturesOverview(lang: Language = 'fr'): FeatureOverviewItem[
 export const FEATURES_OVERVIEW: FeatureOverviewItem[] = FEATURES_OVERVIEW_BY_LANG.fr;
 
 export function getAdjacentFeatures(
-  currentPath: FeatureRoutePath,
+  currentPath: FeatureOverviewPath,
   lang: Language = 'fr'
 ): {
   previous: FeatureOverviewItem;

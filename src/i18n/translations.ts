@@ -320,6 +320,51 @@ export interface SiteTranslations {
     pcLabel: string;
     pcCaptionTag: string;
   };
+  googleProfile: {
+    badge: string;
+    h1: string;
+    subtitle: string;
+    primaryCta: string;
+    secondaryCta: string;
+    trustLine: string;
+    heroCard: {
+      browserUrl: string;
+      previewLabel: string;
+      shopName: string;
+      shopSub: string;
+      scoreLabel: string;
+      scoreSub: string;
+      hoursHeading: string;
+      holiday1Label: string;
+      holiday1Open: string;
+      holiday1Closed: string;
+      holiday2Label: string;
+      holiday2Closed: string;
+      descLabel: string;
+      descChars: string;
+      descSample: string;
+      syncBtn: string;
+      syncedBtn: string;
+      mapsBadge: string;
+    };
+    pillarsKicker: string;
+    pillarsH2: string;
+    pillars: readonly {
+      badge: string;
+      title: string;
+      body: string;
+    }[];
+    whyKicker: string;
+    whyTitle: string;
+    whyBody: string;
+    whyBullets: readonly string[];
+    offerKicker: string;
+    offerTitle: string;
+    offerBody: string;
+    offerEssentielLine: string;
+    offerPremiumLine: string;
+    offerFoot: string;
+  };
 }
 
 export const TRANSLATIONS: Record<Language, SiteTranslations> = {
@@ -329,7 +374,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       mainNavAria: 'Navigation principale',
       home: 'Accueil',
       features: 'Fonctionnalités',
-      featuresDropdownAria: 'Les 5 fonctionnalités Komero et le Starter Pack offert',
+      featuresDropdownAria: 'Les 6 fonctionnalités Komero et le Starter Pack offert',
       bonusTitle: 'Offert : Starter Pack Contacts & Avis Google',
       bonusSubtitle: 'Chevalet QR code comptoir & fichier client inclus',
       pricing: 'Tarifs',
@@ -339,7 +384,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       openMenu: 'Ouvrir le menu',
       closeMenu: 'Fermer le menu',
       mobileMenuAria: 'Menu mobile',
-      mobileFeaturesHeading: 'Les 5 fonctionnalités & bonus',
+      mobileFeaturesHeading: 'Les 6 fonctionnalités & bonus',
       mobileBonusLink: 'Bonus : Roue de la chance au comptoir',
       mobileLanguageLabel: 'Langue du site',
       breadcrumbAria: "Fil d'Ariane",
@@ -1042,6 +1087,74 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       pcLabel: 'PC',
       pcCaptionTag: 'Aperçu de l’interface',
     },
+    googleProfile: {
+      badge: 'Incluse dès la formule Essentiel (19,90 CHF / mois) · Suisse',
+      h1: 'Votre fiche Google toujours à jour en 1 clic, sans jamais vous perdre dans les réglages Google.',
+      subtitle:
+        'Synchronisez vos horaires exceptionnels suisses, optimisez votre description locale par l’IA et publiez vos actualités boutique sur Google Maps en 2 minutes par semaine.',
+      primaryCta: 'Démarrer (7 jours gratuits)',
+      secondaryCta: 'Demander une démo de 5 min',
+      trustLine:
+        'Essentiel 19,90 CHF/mois ou Premium 49,90 CHF/mois · 7 jours d’essai gratuit · Conforme nLPD & RGPD',
+      heroCard: {
+        browserUrl: 'app.komero.ch/fiche-google',
+        previewLabel: 'Aperçu de l’interface',
+        shopName: 'Boulangerie du Lac · Lausanne',
+        shopSub: 'Google Business Profile connecté',
+        scoreLabel: 'Score complétude',
+        scoreSub: 'Optimisée SEO local',
+        hoursHeading: 'Fermetures & horaires exceptionnels',
+        holiday1Label: 'Lundi de Pentecôte (Férié)',
+        holiday1Open: 'Ouvert · 07:00–13:00',
+        holiday1Closed: 'Fermé',
+        holiday2Label: '1er Août (Fête nationale)',
+        holiday2Closed: 'Fermé · Synchronisé',
+        descLabel: 'Description IA locale',
+        descChars: '680 / 750 car.',
+        descSample:
+          'Boulangerie artisanale au cœur de Lausanne : tresse au beurre maison, pains au levain naturel et pâtisseries de saison…',
+        syncBtn: 'Publier sur Google Maps',
+        syncedBtn: 'Synchronisé sur Google Maps',
+        mapsBadge: 'Google Maps à jour',
+      },
+      pillarsKicker: '3 actions concrètes pour dominer la recherche locale',
+      pillarsH2: 'Tout ce que Google Maps attend d’un commerce actif, géré en 1 clic',
+      pillars: [
+        {
+          badge: 'Essentiel · 19,90 CHF',
+          title: 'Horaires réguliers & fermetures exceptionnelles en 1 clic',
+          body: 'Jours fériés suisses (Ascension, Pentecôte, 1er Août), congés ou fermetures imprévues : mettez à jour vos horaires en 1 clic pour éviter qu’un client ne trouve porte close.',
+        },
+        {
+          badge: 'Essentiel + Audit Premium',
+          title: 'Description & infos clés optimisées par l’IA',
+          body: 'Texte calibré jusqu’à 750 caractères avec vos spécialités, votre quartier et votre commune, accompagné d’un score de complétude pour renforcer durablement votre référencement local.',
+        },
+        {
+          badge: 'Synchronisation réseaux',
+          title: 'Actualités & photos publiées en même temps que vos réseaux',
+          body: 'Partagez une nouveauté, une offre ou une photo de votre boutique sur votre fiche Google en parallèle d’Instagram et Facebook, sans double saisie.',
+        },
+      ],
+      whyKicker: 'Pourquoi votre fiche Google fait la différence en Suisse',
+      whyTitle: 'Une fiche complète et vivante attire jusqu’à 2× plus d’appels et d’itinéraires',
+      whyBody:
+        'Avant de se déplacer chez un commerçant ou un artisan indépendant, 4 clients sur 5 vérifient les horaires, les avis et les photos récentes sur Google Maps. Komero maintient votre fiche irréprochable depuis PC ou mobile.',
+      whyBullets: [
+        'Interface claire sur PC & Mobile PWA, sans jamais ouvrir les menus complexes de Google',
+        'Rappels automatiques avant les jours fériés cantonaux et fédéraux en Suisse',
+        'Starter Pack Contacts & Avis Google offert + anonymisation conforme nLPD & RGPD',
+      ],
+      offerKicker: 'Inclus dès la formule Essentiel · Sans engagement',
+      offerTitle: 'Gestion de votre Fiche Google incluse dès 19,90 CHF / mois',
+      offerBody:
+        'Démarrez avec 7 jours d’essai gratuit (0 CHF débité pendant 7 jours), sans engagement et conforme à la nLPD suisse.',
+      offerEssentielLine:
+        'Essentiel (19,90 CHF / mois) : horaires exceptionnels, jours fériés, description IA 750 car., Avis Google IA, Réseaux Sociaux & Starter Pack offert.',
+      offerPremiumLine:
+        'Premium (49,90 CHF / mois) : tout Essentiel + audit de complétude avancé, actualités Google Posts avec vos réseaux, SMS appels manqués, Promos Flash & Veille.',
+      offerFoot: 'Résiliable en 1 clic · Hébergement Europe · Conforme nLPD & RGPD',
+    },
   },
 
   de: {
@@ -1050,7 +1163,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       mainNavAria: 'Hauptnavigation',
       home: 'Startseite',
       features: 'Funktionen',
-      featuresDropdownAria: 'Die 5 Komero-Funktionen und das gratis Starter Pack',
+      featuresDropdownAria: 'Die 6 Komero-Funktionen und das gratis Starter Pack',
       bonusTitle: 'Gratis: Starter Pack Kontakte & Google-Bewertungen',
       bonusSubtitle: 'QR-Code-Aufsteller für die Theke & Kundenliste inklusive',
       pricing: 'Preise',
@@ -1060,7 +1173,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       openMenu: 'Menü öffnen',
       closeMenu: 'Menü schliessen',
       mobileMenuAria: 'Mobiles Menü',
-      mobileFeaturesHeading: 'Die 5 Funktionen & Bonus',
+      mobileFeaturesHeading: 'Die 6 Funktionen & Bonus',
       mobileBonusLink: 'Gratis-Bonus: Glücksrad für die Theke',
       mobileLanguageLabel: 'Sprache wählen',
       breadcrumbAria: 'Navigationspfad',
@@ -1762,6 +1875,74 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       pcLabel: 'PC',
       pcCaptionTag: 'Vorschau',
     },
+    googleProfile: {
+      badge: 'Bereits im Paket Basis (19,90 CHF / Monat) enthalten · Schweiz',
+      h1: 'Ihr Google-Unternehmensprofil mit 1 Klick aktuell – ganz ohne komplizierte Google-Einstellungen.',
+      subtitle:
+        'Pflegen Sie Schweizer Feiertage und Sonderöffnungszeiten, optimieren Sie Ihre lokale Beschreibung mit KI und veröffentlichen Sie Laden-Neuigkeiten in 2 Minuten pro Woche auf Google Maps.',
+      primaryCta: 'Jetzt starten (7 Tage gratis)',
+      secondaryCta: '5-Min.-Demo anfragen',
+      trustLine:
+        'Basis 19,90 CHF/Monat oder Premium 49,90 CHF/Monat · 7 Tage gratis testen · revDSG- & DSGVO-konform',
+      heroCard: {
+        browserUrl: 'app.komero.ch/google-profil',
+        previewLabel: 'Vorschau',
+        shopName: 'Bäckerei Sonnenschein · Zürich',
+        shopSub: 'Google-Unternehmensprofil verbunden',
+        scoreLabel: 'Vollständigkeit',
+        scoreSub: 'Lokal SEO-optimiert',
+        hoursHeading: 'Feiertage & Sonderöffnungszeiten',
+        holiday1Label: 'Pfingstmontag (Feiertag)',
+        holiday1Open: 'Geöffnet · 07:00–13:00',
+        holiday1Closed: 'Geschlossen',
+        holiday2Label: '1. August (Bundesfeier)',
+        holiday2Closed: 'Geschlossen · Synchronisiert',
+        descLabel: 'Lokale KI-Beschreibung',
+        descChars: '680 / 750 Zeichen',
+        descSample:
+          'Handwerksbäckerei im Herzen von Zürich: hausgemachter Butterzopf, frisches Sauerteigbrot und saisonale Patisserie…',
+        syncBtn: 'Auf Google Maps veröffentlichen',
+        syncedBtn: 'Auf Google Maps synchronisiert',
+        mapsBadge: 'Google Maps aktuell',
+      },
+      pillarsKicker: '3 konkrete Hebel für maximale lokale Sichtbarkeit',
+      pillarsH2: 'Alles, was Google Maps von einem aktiven Geschäft erwartet – mit 1 Klick',
+      pillars: [
+        {
+          badge: 'Basis · 19,90 CHF',
+          title: 'Reguläre Öffnungszeiten & Sonderzeiten mit 1 Klick',
+          body: 'Schweizer Feiertage (Auffahrt, Pfingsten, 1. August), Betriebsferien oder kurzfristige Schliessungen: Mit 1 Klick aktuell, damit kein Kunde vor verschlossener Tür steht.',
+        },
+        {
+          badge: 'Basis + Premium-Audit',
+          title: 'Beschreibung & Kerninfos von der KI optimiert',
+          body: 'Massgeschneiderter Text bis 750 Zeichen mit Ihren Spezialitäten, Ihrem Quartier und Ihrer Stadt – plus Vollständigkeits-Score für besseres lokales Google-Ranking.',
+        },
+        {
+          badge: 'Social-Media-Sync',
+          title: 'Neuigkeiten & Fotos gleichzeitig mit Social Media teilen',
+          body: 'Veröffentlichen Sie Angebote, Neuheiten oder Ladenfotos parallel auf Instagram, Facebook und Ihrem Google-Profil – ganz ohne doppelte Arbeit.',
+        },
+      ],
+      whyKicker: 'Warum Ihr Google-Profil in der Schweiz den Unterschied macht',
+      whyTitle: 'Ein aktuelles Profil bringt bis zu 2× mehr Anrufe und Routen-Klicks',
+      whyBody:
+        'Vor dem Besuch eines lokalen Geschäfts prüfen 4 von 5 Kunden zuerst Öffnungszeiten, Bewertungen und aktuelle Fotos auf Google Maps. Komero hält Ihr Profil am PC oder Handy stets aktuell.',
+      whyBullets: [
+        'Übersichtliche Bedienung auf PC & Mobile PWA ohne verschachtelte Google-Menüs',
+        'Rechtzeitige Hinweise vor kantonalen und eidgenössischen Feiertagen in der Schweiz',
+        'Gratis Starter Pack Kontakte & Google-Bewertungen + revDSG- & DSGVO-konform',
+      ],
+      offerKicker: 'Ab Paket Basis inklusive · Ohne Vertragsbindung',
+      offerTitle: 'Google-Profilpflege bereits ab 19,90 CHF / Monat enthalten',
+      offerBody:
+        'Starten Sie 7 Tage gratis (0 CHF während 7 Tagen), ohne Vertragsbindung und konform mit dem Schweizer revDSG.',
+      offerEssentielLine:
+        'Basis (19,90 CHF / Monat): Sonderöffnungszeiten, Feiertage, KI-Beschreibung (750 Zeichen), Google-Bewertungen KI, Social Media & gratis Starter Pack.',
+      offerPremiumLine:
+        'Premium (49,90 CHF / Monat): alles aus Basis + Vollständigkeits-Audit, Google-Beiträge parallel zu Social Media, Auto-SMS, SMS-Flash & Marktbeobachtung.',
+      offerFoot: 'Mit 1 Klick kündbar · Hosting in Europa · revDSG- & DSGVO-konform',
+    },
   },
 
   en: {
@@ -1770,7 +1951,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       mainNavAria: 'Main navigation',
       home: 'Home',
       features: 'Features',
-      featuresDropdownAria: 'The 5 Komero features and free Starter Pack',
+      featuresDropdownAria: 'The 6 Komero features and free Starter Pack',
       bonusTitle: 'Free bonus: Contacts & Google Reviews Starter Pack',
       bonusSubtitle: 'Countertop QR stand & SMS customer list included',
       pricing: 'Pricing',
@@ -1780,7 +1961,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       openMenu: 'Open menu',
       closeMenu: 'Close menu',
       mobileMenuAria: 'Mobile menu',
-      mobileFeaturesHeading: 'The 5 features & free bonus',
+      mobileFeaturesHeading: 'The 6 features & free bonus',
       mobileBonusLink: 'Free bonus: Countertop Lucky Wheel',
       mobileLanguageLabel: 'Website language',
       breadcrumbAria: 'Breadcrumb',
@@ -2479,6 +2660,74 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
     deviceFrames: {
       pcLabel: 'PC',
       pcCaptionTag: 'Interface preview',
+    },
+    googleProfile: {
+      badge: 'Included starting with Essential (19.90 CHF / month) · Switzerland',
+      h1: 'Keep your Google Business Profile up to date in 1 click, without getting lost in Google settings.',
+      subtitle:
+        'Sync Swiss public holidays and special hours, optimize your local description with AI, and publish fresh shop updates to Google Maps in 2 minutes a week.',
+      primaryCta: 'Start now (7 days free)',
+      secondaryCta: 'Request a 5-min demo',
+      trustLine:
+        'Essential 19.90 CHF/month or Premium 49.90 CHF/month · 7-day free trial · Swiss FADP & GDPR compliant',
+      heroCard: {
+        browserUrl: 'app.komero.ch/google-profile',
+        previewLabel: 'Interface preview',
+        shopName: 'Lakeview Bakery · Geneva',
+        shopSub: 'Google Business Profile connected',
+        scoreLabel: 'Completeness',
+        scoreSub: 'Local SEO optimized',
+        hoursHeading: 'Holiday & special hours',
+        holiday1Label: 'Whit Monday (Holiday)',
+        holiday1Open: 'Open · 07:00–13:00',
+        holiday1Closed: 'Closed',
+        holiday2Label: 'August 1 (National Day)',
+        holiday2Closed: 'Closed · Synced',
+        descLabel: 'Local AI description',
+        descChars: '680 / 750 chars',
+        descSample:
+          'Artisan bakery in the heart of Geneva: homemade butter brioche, natural sourdough loaves, and seasonal pastries…',
+        syncBtn: 'Publish to Google Maps',
+        syncedBtn: 'Synced to Google Maps',
+        mapsBadge: 'Google Maps live',
+      },
+      pillarsKicker: '3 concrete levers to win local search',
+      pillarsH2: 'Everything Google Maps rewards in an active local shop, handled in 1 click',
+      pillars: [
+        {
+          badge: 'Essential · 19.90 CHF',
+          title: 'Regular hours & special closures in 1 click',
+          body: 'Swiss public holidays (Ascension, Whit Monday, August 1), vacations, or unexpected closures: update hours in 1 click so no customer ever arrives to a locked door.',
+        },
+        {
+          badge: 'Essential + Premium Audit',
+          title: 'AI-optimized description & key profile details',
+          body: 'Tailored copy up to 750 characters featuring your specialties, neighborhood, and city, paired with a completeness score to steadily lift local Google rankings.',
+        },
+        {
+          badge: 'Social Sync',
+          title: 'Updates & photos published alongside your social media',
+          body: 'Share a new arrival, seasonal offer, or shop photo on your Google profile at the same time as Instagram and Facebook, with zero double entry.',
+        },
+      ],
+      whyKicker: 'Why your Google Business Profile wins local customers in Switzerland',
+      whyTitle: 'A complete, active profile generates up to 2× more calls and directions',
+      whyBody:
+        'Before visiting an independent shop or artisan, 4 out of 5 customers check hours, reviews, and fresh photos on Google Maps. Komero keeps your listing spotless from desktop or mobile.',
+      whyBullets: [
+        'Clean Desktop & Mobile PWA workspace without navigating complex Google menus',
+        'Timely alerts ahead of Swiss cantonal and federal public holidays',
+        'Free Contacts & Google Reviews Starter Pack + Swiss FADP & GDPR compliance',
+      ],
+      offerKicker: 'Included from Essential · No commitment',
+      offerTitle: 'Google Business Profile management included from 19.90 CHF / month',
+      offerBody:
+        'Start with a 7-day free trial (0 CHF charged for 7 days), no commitment, fully compliant with the Swiss FADP.',
+      offerEssentielLine:
+        'Essential (19.90 CHF / month): special hours, holidays, 750-char AI description, AI Google Reviews, Express Social Media & free Starter Pack.',
+      offerPremiumLine:
+        'Premium (49.90 CHF / month): everything in Essential + completeness audit, Google Posts synced with social media, missed-call SMS, Flash SMS & Market Watch.',
+      offerFoot: 'Cancel in 1 click · Hosted in Europe · Swiss FADP & GDPR compliant',
     },
   },
 };
