@@ -56,7 +56,7 @@ export function buildLegalContent(
           id: 'article-1',
           heading: 'Artikel 1 — Gegenstand und Geltungsbereich (B2B)',
           paragraphs: [
-            `Diese Allgemeinen Geschäftsbedingungen (AGB) regeln die Geschäftsbeziehung zwischen ${config.legalEntityName} (${config.legalSiret}, ${config.legalAddress}, Kontakt: ${config.contactPhoneDisplay} / ${config.contactEmail}), nachfolgend «Anbieter», und gewerblichen Kunden (Läden, Handwerksbetriebe, Gastronomie, Dienstleister) auf ${config.siteUrl}, nachfolgend «Kunde».`,
+            `Diese Allgemeinen Geschäftsbedingungen (AGB) regeln die Geschäftsbeziehung zwischen ${config.brandName} (${config.legalSiret}, ${config.legalAddress}, Kontakt: ${config.contactPhoneDisplay} / ${config.contactEmail}), nachfolgend «Anbieter», und gewerblichen Kunden (Läden, Handwerksbetriebe, Gastronomie, Dienstleister) auf ${config.siteUrl}, nachfolgend «Kunde».`,
             'Die Komero-Dienste richten sich ausschliesslich an Gewerbetreibende und Unternehmen (B2B).',
           ],
         },
@@ -67,8 +67,8 @@ export function buildLegalContent(
             'Komero stellt dem Kunden eine Online-Plattform für PC/Mac und Smartphone bereit, verfügbar in zwei Paketen:',
           ],
           bullets: [
-            'Paket Basis: Pflege Ihres Google-Unternehmensprofils (Sonderöffnungszeiten, Feiertage & KI-Beschreibung mit 1 Klick), Google-Bewertungen mit KI (bis 100 Antworten/Monat + SMS-Alarm), Social Media Express (bis 30 Beiträge/Monat auf Instagram & Facebook) sowie das gratis Starter Pack Kontakte & Google-Bewertungen.',
-            'Paket Premium: Gesamtes Basis-Paket inklusive Starter Pack + Vollständigkeits-Audit & Google-Beiträge parallel zu Social Media + Geschäftsnummer mit automatischer SMS bei verpasstem Anruf + SMS-Flash-Aktionen + lokale Markt- und Trendbeobachtung.',
+            'Paket Basis: Google-Bewertungen mit KI (bis 100 Antworten/Monat + SMS-Alarm), Pflege Ihres Google-Unternehmensprofils (Sonderöffnungszeiten, Feiertage & KI-Beschreibung mit 1 Klick), Social Media Express (bis 30 Beiträge/Monat auf Instagram & Facebook) sowie das gratis Starter Pack Kontakte & Express-Bewertungen.',
+            'Paket Premium: Gesamtes Basis-Paket inklusive Starter Pack + Vollständigkeits-Audit & Google-Beiträge + automatische SMS bei verpasstem Anruf in 12 Sek. + SMS-Flash-Aktionen (150 SMS/Monat inklusive, STOP) + Empfehlungs-Tracking auf ChatGPT & Gemini + monatlicher Kassen-Report in CHF.',
           ],
         },
         {
@@ -127,7 +127,7 @@ export function buildLegalContent(
           id: 'responsable',
           heading: '1. Verantwortliche Stelle (revDSG & DSGVO)',
           paragraphs: [
-            `Verantwortlich für die Datenbearbeitung auf ${config.siteUrl} gemäss dem Schweizer Bundesgesetz über den Datenschutz (revDSG) und der europäischen DSGVO ist ${config.legalEntityName}, ${config.legalAddress} (${config.legalSiret}).`,
+            `Verantwortlich für die Datenbearbeitung auf ${config.siteUrl} gemäss dem Schweizer Bundesgesetz über den Datenschutz (revDSG) und der europäischen DSGVO ist ${config.brandName}, ${config.legalAddress} (${config.legalSiret}).`,
             `Bei Fragen zum Datenschutz erreichen Sie uns direkt per E-Mail an ${config.contactEmail} oder telefonisch unter ${config.contactPhoneDisplay}.`,
           ],
         },
@@ -220,7 +220,7 @@ export function buildLegalContent(
           id: 'article-1',
           heading: 'Article 1 — Scope (B2B)',
           paragraphs: [
-            `These Terms of Sale govern the contractual relationship between ${config.legalEntityName} (${config.legalSiret}, ${config.legalAddress}, contact: ${config.contactPhoneDisplay} / ${config.contactEmail}), the "Provider", and any business customer subscribing on ${config.siteUrl}, the "Client".`,
+            `These Terms of Sale govern the contractual relationship between ${config.brandName} (${config.legalSiret}, ${config.legalAddress}, contact: ${config.contactPhoneDisplay} / ${config.contactEmail}), the "Provider", and any business customer subscribing on ${config.siteUrl}, the "Client".`,
             'Komero services are intended exclusively for business professionals (B2B).',
           ],
         },
@@ -231,8 +231,8 @@ export function buildLegalContent(
             'Komero provides an online software platform accessible on desktop and mobile in two plans:',
           ],
           bullets: [
-            'Essential Plan: Google Business Profile management (special hours, holidays & 1-click AI description), AI Google Reviews (up to 100 replies/month + SMS alerts), Express Social Media (up to 30 Instagram & Facebook posts/month), and the free Contacts & Google Reviews Starter Pack.',
-            'Premium Plan: Full Essential Plan including the free Starter Pack + Completeness audit & Google Posts published alongside social media + Dedicated shop number with automatic missed-call SMS + Flash SMS Campaigns + Local Market & Trend Watch.',
+            'Essential Plan: AI Google Reviews (up to 100 replies/month + SMS alerts), Google Business Profile management (special hours, holidays & 1-click AI description), Express Social Media (up to 30 Instagram & Facebook posts/month), and the free Contacts & Express Reviews Starter Pack.',
+            'Premium Plan: Full Essential Plan including the free Starter Pack + Completeness audit & Google Posts + automatic missed-call SMS in 12 seconds + Flash SMS Campaigns (150 SMS/month included, STOP) + ChatGPT & Gemini recommendation tracking + monthly CHF revenue report.',
           ],
         },
         {
@@ -291,7 +291,7 @@ export function buildLegalContent(
           id: 'responsable',
           heading: '1. Data Controller (Swiss FADP & GDPR)',
           paragraphs: [
-            `The Data Controller for personal data collected on ${config.siteUrl} under the revised Swiss Federal Act on Data Protection (FADP) and European GDPR is ${config.legalEntityName}, ${config.legalAddress} (${config.legalSiret}).`,
+            `The Data Controller for personal data collected on ${config.siteUrl} under the revised Swiss Federal Act on Data Protection (FADP) and European GDPR is ${config.brandName}, ${config.legalAddress} (${config.legalSiret}).`,
             `For any privacy question or request, contact us at ${config.contactEmail} or ${config.contactPhoneDisplay}.`,
           ],
         },
@@ -383,21 +383,21 @@ export function buildLegalContent(
     {
       id: 'article-1',
       heading: 'Article 1 — Objet et champ d’application (B2B)',
-      paragraphs: [
-        `Les présentes Conditions Générales de Vente (CGV) régissent exclusivement les relations contractuelles entre ${config.legalEntityName} (${config.legalSiret}, domiciliée au ${config.legalAddress}, contact : ${config.contactPhoneDisplay} / ${config.contactEmail}), ci-après dénommée le « Prestataire », et tout professionnel (commerçant, artisan, restaurateur ou société) souscrivant sur ${config.siteUrl}, ci-après dénommé le « Client ».`,
-        'Les services Komero étant destinés exclusivement aux professionnels agissant dans le cadre de leur activité commerciale, les dispositions applicables aux consommateurs ne sont pas applicables.',
-      ],
-    },
-    {
-      id: 'article-2',
-      heading: 'Article 2 — Description des services (Logiciel SaaS)',
-      paragraphs: [
-        'Komero met à disposition du Client une plateforme logicielle en ligne (SaaS) accessible sur ordinateur (PC/Mac) et sur smartphone, déclinée en deux formules :',
-      ],
-      bullets: [
-        'Formule Essentiel : Gestion de votre Fiche Google (horaires exceptionnels, jours fériés et description IA en 1 clic), Avis Google IA (jusqu’à 100 réponses personnalisées par mois et alertes SMS), Réseaux Sociaux Express (jusqu’à 30 publications Instagram & Facebook par mois) et Starter Pack Contacts & Avis Google inclus gratuitement pendant toute la durée de l’abonnement.',
-        'Formule Premium : intégralité de la Formule Essentiel (incluant la Gestion de votre Fiche Google et le Starter Pack offert) + Audit de complétude & actualités Google Posts publiés avec vos réseaux + Téléphonie & Répondeur SMS automatique sur appel manqué + Campagnes Promo Flash SMS + Veille Concurrence & Tendances Locales.',
-      ],
+          paragraphs: [
+            `Les présentes Conditions Générales de Vente (CGV) régissent exclusivement les relations contractuelles entre ${config.brandName} (${config.legalSiret}, domiciliée au ${config.legalAddress}, contact : ${config.contactPhoneDisplay} / ${config.contactEmail}), ci-après dénommée le « Prestataire », et tout professionnel (commerçant, artisan, restaurateur ou société) souscrivant sur ${config.siteUrl}, ci-après dénommé le « Client ».`,
+            'Les services Komero étant destinés exclusivement aux professionnels agissant dans le cadre de leur activité commerciale, les dispositions applicables aux consommateurs ne sont pas applicables.',
+          ],
+        },
+        {
+          id: 'article-2',
+          heading: 'Article 2 — Description des services (Logiciel SaaS)',
+          paragraphs: [
+            'Komero met à disposition du Client une plateforme logicielle en ligne (SaaS) accessible sur ordinateur (PC/Mac) et sur smartphone, déclinée en deux formules :',
+          ],
+          bullets: [
+            'Formule Essentiel : Réponses IA aux Avis Google (jusqu’à 100 réponses personnalisées par mois et alertes SMS), Gestion de votre Fiche Google (horaires exceptionnels, jours fériés et description IA en 1 clic), Réseaux Sociaux Express (jusqu’à 30 publications Instagram & Facebook par mois) et Starter Pack Contacts & Avis Express offert pendant toute la durée de l’abonnement.',
+            'Formule Premium : intégralité de la Formule Essentiel (incluant Avis Google IA, Gestion de votre Fiche Google et Starter Pack offert) + Audit de complétude & actualités Google Posts + Répondeur SMS automatique sur appel manqué en 12 s + Campagnes Promo Flash SMS (150 SMS/mois inclus, mention STOP) + Suivi de recommandation ChatGPT & Gemini + Bilan de caisse mensuel en CHF.',
+          ],
     },
     {
       id: 'article-3',
@@ -456,7 +456,7 @@ export function buildLegalContent(
       id: 'responsable',
       heading: '1. Responsable du traitement (nLPD Suisse & RGPD)',
       paragraphs: [
-        `Le responsable du traitement des données personnelles collectées sur ${config.siteUrl} au sens de la nouvelle Loi fédérale sur la protection des données (nLPD — Suisse) et du RGPD européen est ${config.legalEntityName}, domiciliée au ${config.legalAddress} (${config.legalSiret}).`,
+        `Le responsable du traitement des données personnelles collectées sur ${config.siteUrl} au sens de la nouvelle Loi fédérale sur la protection des données (nLPD — Suisse) et du RGPD européen est ${config.brandName}, domiciliée au ${config.legalAddress} (${config.legalSiret}).`,
         `Pour toute question relative à vos données personnelles, vous pouvez contacter directement Komero à l’adresse : ${config.contactEmail} ou par téléphone au ${config.contactPhoneDisplay}.`,
       ],
     },

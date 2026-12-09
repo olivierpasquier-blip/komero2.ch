@@ -37,8 +37,8 @@ function createMemoryStorage(): StorageLike & { store: Map<string, string> } {
 }
 
 test('Swiss and French phone and NPA/PLZ/city validation work across standard formats', () => {
-  assert.equal(normalizeFrenchPhone('06 76 36 90 59'), '0676369059');
-  assert.equal(normalizeFrenchPhone('+33 6 76 36 90 59'), '0676369059');
+  assert.equal(normalizeFrenchPhone('07 68 49 66 26'), '0768496626');
+  assert.equal(normalizeFrenchPhone('+33 7 68 49 66 26'), '0768496626');
   assert.equal(isValidSwissOrEuropeanPhone('+41 79 123 45 67'), true);
   assert.equal(isValidSwissOrEuropeanPhone('079 123 45 67'), true);
   assert.equal(isValidSwissOrEuropeanPhone('022 710 00 00'), true);
@@ -47,7 +47,7 @@ test('Swiss and French phone and NPA/PLZ/city validation work across standard fo
   assert.equal(isValidFrenchPhone('12345'), false);
 
   assert.equal(formatFrenchPhone('+41791234567'), '+41 79 123 45 67');
-  assert.equal(formatFrenchPhone('0676369059'), '06 76 36 90 59');
+  assert.equal(formatFrenchPhone('0768496626'), '07 68 49 66 26');
 
   assert.equal(isValidSwissPostalCode('1204'), true);
   assert.equal(isValidSwissPostalCode('8001'), true);
@@ -147,7 +147,7 @@ test('buildProspectPayload and submitProspectLead send timestamped komero.ch JSO
   assert.ok(payload.message.includes('[Demande de démo 5 min]'));
 
   const mailto = buildProspectMailtoUrl(payload);
-  assert.ok(mailto.startsWith('mailto:contact@komero.ch?subject='));
+  assert.ok(mailto.startsWith('mailto:info@komero.ch?subject='));
   assert.ok(decodeURIComponent(mailto).includes('Boulangerie du Lac'));
 
   // 1. Successful webhook POST
@@ -185,7 +185,7 @@ test('buildProspectPayload and submitProspectLead send timestamped komero.ch JSO
   assert.equal(fallbackOnError.status, 'fallback');
   assert.equal(fallbackOnError.ok, false);
   assert.equal(fallbackOnError.savedLocally, true);
-  assert.ok(fallbackOnError.mailtoUrl.startsWith('mailto:contact@komero.ch'));
+  assert.ok(fallbackOnError.mailtoUrl.startsWith('mailto:info@komero.ch'));
   const savedLeads = JSON.parse(storage.store.get(LOCAL_LEADS_STORAGE_KEY) || '[]');
   assert.equal(savedLeads.length, 1);
   assert.equal(savedLeads[0].commerce, 'Boulangerie du Lac');

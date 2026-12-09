@@ -47,9 +47,9 @@ export const OFFICIAL_BRAND_HEADLINE =
   'Plus visible dans votre quartier. Plus de clients en boutique.';
 export const OFFICIAL_BRAND_BASELINE =
   'L’assistant IA qui gère vos avis Google, anime vos réseaux sociaux et fait revenir vos clients en 2 minutes par jour.';
-export const SUBSCRIPTION_MANAGEMENT_EMAIL = 'contact@komero.ch';
+export const SUBSCRIPTION_MANAGEMENT_EMAIL = 'info@komero.ch';
 export const SUBSCRIPTION_MANAGEMENT_NOTICE =
-  'Pour gérer, modifier ou résilier votre abonnement sans engagement, utilisez le portail client ou écrivez à contact@komero.ch';
+  'Pour gérer, modifier ou résilier votre abonnement sans engagement, utilisez le portail client ou écrivez à info@komero.ch';
 
 export type ViteEnvLike = Record<string, string | undefined>;
 
@@ -98,7 +98,7 @@ export const DEFAULT_PROSPECT_WEBHOOK_URL =
   'https://hook.eu1.make.com/2qqcqy4tjhpbjlx3nge5ms3vh3rwyk1t';
 
 export const DEFAULT_LEGAL_ENTITY_NAME =
-  'Entreprise individuelle — Olivier Pasquier (Komero)';
+  'Olivier PASQUIER — Komero';
 export const DEFAULT_LEGAL_SIRET = "SIRET en cours d'attribution";
 export const DEFAULT_LEGAL_ADDRESS =
   '34 chemin des Balmes, 69110 Sainte-Foy-lès-Lyon, France';
@@ -120,9 +120,9 @@ export function buildSiteConfig(env: ViteEnvLike = {}): SiteConfig {
     priceEssentielValue: '19.90',
     pricePremiumDisplay: '49,90 CHF',
     pricePremiumValue: '49.90',
-    contactPhoneDisplay: '+33 6 76 36 90 59',
-    contactPhoneE164: '+33676369059',
-    contactEmail: 'contact@komero.ch',
+    contactPhoneDisplay: '+33 7 68 49 66 26',
+    contactPhoneE164: '+33768496626',
+    contactEmail: 'info@komero.ch',
     subscriptionEmail: SUBSCRIPTION_MANAGEMENT_EMAIL,
     stripeLinkEssentiel: resolveStripeLink(
       env,
@@ -140,7 +140,7 @@ export function buildSiteConfig(env: ViteEnvLike = {}): SiteConfig {
     prospectWebhookUrl:
       webhookFromNewVar || webhookFromLegacyVar || DEFAULT_PROSPECT_WEBHOOK_URL,
     legalEntityName: readEnv(env, 'VITE_LEGAL_ENTITY_NAME', DEFAULT_LEGAL_ENTITY_NAME),
-    legalDirector: 'Olivier Pasquier',
+    legalDirector: 'Olivier PASQUIER',
     legalSiret: readEnv(env, 'VITE_LEGAL_SIRET', DEFAULT_LEGAL_SIRET),
     legalAddress: readEnv(env, 'VITE_LEGAL_ADDRESS', DEFAULT_LEGAL_ADDRESS),
     legalCity: 'Sainte-Foy-lès-Lyon',
@@ -169,14 +169,14 @@ const PORTAL_MAIL_BODIES: Record<Language, string> = {
 };
 
 const PORTAL_NOTICES: Record<Language, string> = {
-  fr: 'Pour gérer, modifier ou résilier votre abonnement sans engagement en 1 clic, accédez à votre portail client ou écrivez à contact@komero.ch',
-  de: 'Um Ihr Abo ohne Vertragsbindung mit 1 Klick zu verwalten oder zu kündigen, nutzen Sie das Kundenportal oder schreiben Sie an contact@komero.ch',
-  en: 'To manage, update, or cancel your no-commitment subscription in 1 click, use the customer portal or email contact@komero.ch',
+  fr: 'Pour gérer, modifier ou résilier votre abonnement sans engagement en 1 clic, accédez à votre portail client ou écrivez à info@komero.ch',
+  de: 'Um Ihr Abo ohne Vertragsbindung mit 1 Klick zu verwalten oder zu kündigen, nutzen Sie das Kundenportal oder schreiben Sie an info@komero.ch',
+  en: 'To manage, update, or cancel your no-commitment subscription in 1 click, use the customer portal or email info@komero.ch',
 };
 
 /**
  * Returns the Stripe Customer Portal link when VITE_STRIPE_PORTAL_URL is configured,
- * or falls back gracefully to a localized pre-filled mailto:contact@komero.ch link.
+ * or falls back gracefully to a localized pre-filled mailto:info@komero.ch link.
  */
 export function getSubscriptionPortalAction(
   config: SiteConfig = SITE_CONFIG,

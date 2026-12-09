@@ -1,10 +1,11 @@
+import { CheckCircle2, ShieldCheck, Star } from 'lucide-react';
 import { ASSETS } from '../data/komeroContent';
 import { useLanguage } from '../i18n/LanguageContext';
 import { TRANSLATIONS } from '../i18n/translations';
 
 /**
- * Crisp product visual combining a boutique countertop QR code stand (chevalet)
- * and a smartphone showing the interactive wheel game + 5-star Google review prompt.
+ * Sober, clean product visual combining a countertop QR code stand (chevalet)
+ * and a smartphone showing the 5-star Google review & voluntary contact opt-in flow (nLPD/revDSG/FADP).
  */
 export function StarterPackVisual() {
   const { language } = useLanguage();
@@ -25,26 +26,21 @@ export function StarterPackVisual() {
 
         {/* LEFT: Countertop QR Code Stand */}
         <div className="relative z-10 flex flex-col items-center -rotate-2 shrink-0">
-          <div className="w-[144px] sm:w-[162px] rounded-t-2xl rounded-b-md border-2 border-[#1E293B] bg-white shadow-[0_14px_30px_-14px_rgba(30,41,59,0.32)] overflow-hidden">
-            <div className="relative h-[68px] sm:h-[74px] bg-gradient-to-br from-[#10B981] to-[#059669] flex flex-col items-center justify-end overflow-hidden pt-2">
-              <span className="relative z-10 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-white/95 mb-1">
+          <div className="w-[148px] sm:w-[166px] rounded-t-2xl rounded-b-md border-2 border-[#1E293B] bg-white shadow-[0_14px_30px_-14px_rgba(30,41,59,0.32)] overflow-hidden">
+            <div className="bg-gradient-to-br from-[#1E293B] to-[#0F172A] px-3 py-3 text-center space-y-1">
+              <span className="block text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">
                 {copy.starterVisualScan}
               </span>
-              <svg
-                viewBox="0 0 120 60"
-                className="w-[96px] sm:w-[106px] h-auto -mb-1"
+              <div
+                className="flex items-center justify-center gap-0.5 text-[#F59E0B] text-xs leading-none"
                 aria-hidden="true"
               >
-                <g transform="translate(60,60)">
-                  <path d="M0,0 L-52,0 A52,52 0 0,1 -36.8,-36.8 Z" fill="#F59E0B" />
-                  <path d="M0,0 L-36.8,-36.8 A52,52 0 0,1 0,-52 Z" fill="#EF4444" />
-                  <path d="M0,0 L0,-52 A52,52 0 0,1 36.8,-36.8 Z" fill="#2563EB" />
-                  <path d="M0,0 L36.8,-36.8 A52,52 0 0,1 52,0 Z" fill="#34D399" />
-                  <circle cx="0" cy="0" r="52" fill="none" stroke="#1E293B" strokeWidth="3.5" />
-                  <circle cx="0" cy="0" r="10" fill="#FFFFFF" stroke="#1E293B" strokeWidth="2.5" />
-                </g>
-                <polygon points="60,12 54,2 66,2" fill="#FBBF24" stroke="#1E293B" strokeWidth="1.5" />
-              </svg>
+                <span>★</span>
+                <span>★</span>
+                <span>★</span>
+                <span>★</span>
+                <span>★</span>
+              </div>
             </div>
 
             <div className="p-3 sm:p-3.5 bg-white flex flex-col items-center gap-2">
@@ -108,19 +104,19 @@ export function StarterPackVisual() {
                   </div>
                 </div>
               </div>
-              <p className="text-[10px] font-bold text-[#1E293B] tracking-tight">
+              <p className="text-[10px] font-bold text-[#1E293B] tracking-tight text-center">
                 {copy.starterVisualGift}
               </p>
             </div>
           </div>
 
-          <div className="w-[156px] sm:w-[176px] h-6 rounded-b-lg rounded-t-xs bg-gradient-to-b from-slate-100 to-slate-200 border-2 border-[#1E293B] -mt-0.5 shadow-sm flex items-center justify-center">
+          <div className="w-[160px] sm:w-[178px] h-6 rounded-b-lg rounded-t-xs bg-gradient-to-b from-slate-100 to-slate-200 border-2 border-[#1E293B] -mt-0.5 shadow-sm flex items-center justify-center">
             <span className="w-16 h-1 rounded-full bg-slate-300" aria-hidden="true" />
           </div>
         </div>
 
-        {/* RIGHT: Smartphone with Interactive Wheel + Google 5★ Card */}
-        <div className="relative z-20 w-[166px] sm:w-[186px] rounded-[2rem] bg-[#0F172A] p-2 shadow-[0_24px_48px_-16px_rgba(15,23,42,0.48)] ring-1 ring-slate-700 shrink-0">
+        {/* RIGHT: Smartphone with Sober 5★ Google Review + Voluntary Contact Card */}
+        <div className="relative z-20 w-[168px] sm:w-[188px] rounded-[2rem] bg-[#0F172A] p-2 shadow-[0_24px_48px_-16px_rgba(15,23,42,0.48)] ring-1 ring-slate-700 shrink-0">
           <div className="w-14 h-3 bg-[#0F172A] rounded-b-lg mx-auto -mb-1.5 relative z-20 flex items-center justify-center">
             <span className="w-7 h-1 rounded-full bg-slate-700" aria-hidden="true" />
           </div>
@@ -135,35 +131,7 @@ export function StarterPackVisual() {
               </p>
             </div>
 
-            <div className="relative flex items-center justify-center">
-              <svg
-                viewBox="0 0 120 120"
-                className="w-[104px] h-[104px] sm:w-[116px] sm:h-[116px] drop-shadow-md"
-                aria-hidden="true"
-              >
-                <g transform="translate(60,60)">
-                  <path d="M0,0 L0,-50 A50,50 0 0,1 35.35,-35.35 Z" fill="#FACC15" />
-                  <path d="M0,0 L35.35,-35.35 A50,50 0 0,1 50,0 Z" fill="#10B981" />
-                  <path d="M0,0 L50,0 A50,50 0 0,1 35.35,35.35 Z" fill="#EF4444" />
-                  <path d="M0,0 L35.35,35.35 A50,50 0 0,1 0,50 Z" fill="#2563EB" />
-                  <path d="M0,0 L0,50 A50,50 0 0,1 -35.35,35.35 Z" fill="#FACC15" />
-                  <path d="M0,0 L-35.35,35.35 A50,50 0 0,1 -50,0 Z" fill="#10B981" />
-                  <path d="M0,0 L-50,0 A50,50 0 0,1 -35.35,-35.35 Z" fill="#EF4444" />
-                  <path d="M0,0 L-35.35,-35.35 A50,50 0 0,1 0,-50 Z" fill="#3B82F6" />
-                  <circle cx="0" cy="0" r="50" fill="none" stroke="#FFFFFF" strokeWidth="4" />
-                  <circle cx="0" cy="0" r="11" fill="#FFFFFF" />
-                  <circle cx="0" cy="0" r="5" fill="#10B981" />
-                </g>
-                <polygon
-                  points="60,18 53,5 67,5"
-                  fill="#EF4444"
-                  stroke="#FFFFFF"
-                  strokeWidth="1.5"
-                />
-              </svg>
-            </div>
-
-            <div className="w-full rounded-xl bg-white px-3 py-2.5 shadow-sm text-center space-y-1">
+            <div className="w-full rounded-xl bg-white px-3 py-3 shadow-sm text-center space-y-1.5">
               <p className="text-sm font-extrabold tracking-tight leading-none">
                 <span className="text-[#4285F4]">G</span>
                 <span className="text-[#EA4335]">o</span>
@@ -173,18 +141,29 @@ export function StarterPackVisual() {
                 <span className="text-[#EA4335]">e</span>
               </p>
               <div
-                className="flex items-center justify-center gap-0.5 text-[#F59E0B] text-sm leading-none"
+                className="flex items-center justify-center gap-0.5 text-[#F59E0B]"
                 aria-hidden="true"
               >
-                <span>★</span>
-                <span>★</span>
-                <span>★</span>
-                <span>★</span>
-                <span>★</span>
+                <Star className="w-3.5 h-3.5 fill-current" />
+                <Star className="w-3.5 h-3.5 fill-current" />
+                <Star className="w-3.5 h-3.5 fill-current" />
+                <Star className="w-3.5 h-3.5 fill-current" />
+                <Star className="w-3.5 h-3.5 fill-current" />
               </div>
-              <p className="text-[9px] font-semibold text-slate-600">
+              <p className="text-[9px] font-semibold text-slate-600 leading-snug">
                 {copy.starterVisualGoogleSub}
               </p>
+            </div>
+
+            <div className="w-full rounded-xl bg-emerald-500/20 border border-emerald-300/40 px-2.5 py-2 space-y-1">
+              <div className="flex items-center gap-1.5 text-[9px] font-bold text-emerald-200">
+                <CheckCircle2 className="w-3 h-3 shrink-0 text-[#10B981]" aria-hidden="true" />
+                <span>+1 contact SMS</span>
+              </div>
+              <div className="flex items-center gap-1.5 text-[8.5px] font-medium text-blue-100">
+                <ShieldCheck className="w-3 h-3 shrink-0 text-emerald-300" aria-hidden="true" />
+                <span>nLPD · revDSG · FADP</span>
+              </div>
             </div>
           </div>
         </div>

@@ -1,5 +1,9 @@
 import type { Language } from '../config/siteConfig';
 import type { FeatureRoutePath } from '../lib/seo';
+import {
+  INDUSTRY_TRANSLATIONS,
+  type IndustryTranslationsBundle,
+} from './industryTranslations';
 
 export interface FeaturePageCopy {
   moduleNumber: string;
@@ -28,6 +32,8 @@ export interface SiteTranslations {
     home: string;
     features: string;
     featuresDropdownAria: string;
+    industries: string;
+    industriesDropdownAria: string;
     bonusTitle: string;
     bonusSubtitle: string;
     pricing: string;
@@ -38,6 +44,7 @@ export interface SiteTranslations {
     closeMenu: string;
     mobileMenuAria: string;
     mobileFeaturesHeading: string;
+    mobileIndustriesHeading: string;
     mobileBonusLink: string;
     mobileLanguageLabel: string;
     breadcrumbAria: string;
@@ -51,6 +58,7 @@ export interface SiteTranslations {
     locationLine: string;
     privacyBadge: string;
     featuresHeading: string;
+    industriesHeading: string;
     navigationHeading: string;
     legalHeading: string;
     luckyWheelLink: string;
@@ -92,6 +100,7 @@ export interface SiteTranslations {
         | '/avis-google-ia'
         | '/reseaux-sociaux'
         | '/repondeur-sms'
+        | '/repondeur-sms-whatsapp'
         | '/campagnes-sms-flash'
         | '/veille-concurrence';
     }[];
@@ -365,6 +374,7 @@ export interface SiteTranslations {
     offerPremiumLine: string;
     offerFoot: string;
   };
+  industries: IndustryTranslationsBundle;
 }
 
 export const TRANSLATIONS: Record<Language, SiteTranslations> = {
@@ -375,8 +385,10 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       home: 'Accueil',
       features: 'Fonctionnalités',
       featuresDropdownAria: 'Les 6 fonctionnalités Komero et le Starter Pack offert',
-      bonusTitle: 'Offert : Starter Pack Contacts & Avis Google',
-      bonusSubtitle: 'Chevalet QR code comptoir & fichier client inclus',
+      industries: 'Votre métier',
+      industriesDropdownAria: 'Les 5 pages métiers Komero Suisse',
+      bonusTitle: 'Offert : Starter Pack Contacts & Avis Express',
+      bonusSubtitle: 'Chevalet QR code comptoir & fichier client volontaire inclus',
       pricing: 'Tarifs',
       contact: 'Contact',
       demoLink: 'Démo 5 min',
@@ -385,7 +397,8 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       closeMenu: 'Fermer le menu',
       mobileMenuAria: 'Menu mobile',
       mobileFeaturesHeading: 'Les 6 fonctionnalités & bonus',
-      mobileBonusLink: 'Bonus : Roue de la chance au comptoir',
+      mobileIndustriesHeading: 'Votre métier en Suisse',
+      mobileBonusLink: 'Offert : Starter Pack Contacts & Avis Express',
       mobileLanguageLabel: 'Langue du site',
       breadcrumbAria: "Fil d'Ariane",
       breadcrumbHome: 'Accueil',
@@ -399,9 +412,10 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       locationLine: 'Au service des commerçants et artisans indépendants en Suisse (romande & alémanique)',
       privacyBadge: 'Conforme nLPD (Suisse) & RGPD · Anonymisation active · Hébergement Europe',
       featuresHeading: 'Fonctionnalités',
+      industriesHeading: 'Votre métier',
       navigationHeading: 'Navigation',
       legalHeading: 'Informations légales',
-      luckyWheelLink: 'Roue de la chance',
+      luckyWheelLink: 'Starter Pack Contacts & Avis Express',
       mentionsLink: 'Mentions légales',
       cgvLink: 'Conditions Générales de Vente (CGV)',
       cgvShort: 'CGV',
@@ -412,17 +426,13 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       copyrightSuffix: 'Tous droits réservés.',
     },
     home: {
-      heroBadge: '✨ Assistant IA clé en main pour commerçants & artisans',
-      h1: 'Grimpez en tête sur Google dans votre quartier. Attirez plus de clients en boutique.',
+      heroBadge: "✨ L'assistant IA clé en main des commerces de proximité",
+      h1: 'Vos avis Google. Vos réseaux. Vos appels manqués. Gérés en 2 minutes par jour.',
       baseline:
-        "L'assistant IA clé en main qui pilote votre référencement local : avis Google, mise à jour de votre fiche Google, posts réseaux sociaux, SMS promos et appels manqués en 2 minutes par jour.",
-      heroHighlights: [
-        'Référencement Google Maps boosté',
-        'Clé en main en 10 min',
-        'Starter Pack Contacts & Avis offert',
-      ],
-      primaryCta: 'Démarrer (7 jours gratuits)',
-      secondaryCta: 'Demander une démo de 5 min',
+        "L'assistant IA clé en main des commerçants et artisans indépendants : répondez à vos avis Google en 1 clic, mettez à jour votre fiche, rattrapez vos appels manqués par SMS en 12 secondes et soyez recommandé sur Google Maps et ChatGPT — avec votre validation avant chaque envoi.",
+      heroHighlights: ['7 jours gratuits', 'Sans engagement', 'Conforme nLPD & RGPD'],
+      primaryCta: 'Recevoir mon Radar Quartier gratuit',
+      secondaryCta: 'Démarrer (7 jours gratuits)',
       sectorsLine:
         'Boulangers · Coiffeurs · Restaurateurs · Cavistes · Boutiques · Artisans de quartier en Suisse',
       reassuranceAria: 'Engagements Komero Suisse',
@@ -432,10 +442,10 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
         'PC & Mobile PWA inclus',
         'Conforme nLPD & RGPD',
       ],
-      leversKicker: '6 leviers IA · Référencement local Google & fidélisation',
-      leversH2: '6 outils concrets pour remonter sur Google et remplir votre boutique',
+      leversKicker: '6 leviers IA · Google Maps, ChatGPT & fidélisation',
+      leversH2: 'Tout ce que Komero gère pour votre boutique en 2 minutes par jour',
       leversSubtitle:
-        'Chaque action renforce votre fiche Google Maps et fait revenir vos clients du quartier, sans aucune compétence technique.',
+        'Chaque action renforce votre fiche Google Maps, améliore votre recommandation sur ChatGPT et fait revenir vos clients du quartier — sans jargon technique.',
       leversPricingLink: 'Comparer les formules en CHF',
       leversDiscoverPrefix: 'Découvrir',
       levers: [
@@ -447,7 +457,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
           tierLabel: 'Essentiel · 19,90 CHF',
           title: 'Réponses aux Avis Google',
           description:
-            'Répondez à 100 % de vos avis Google en 1 clic avec des mots-clés locaux et recevez une alerte SMS immédiate sur chaque avis critique.',
+            'Réponses personnalisées préparées automatiquement pour chaque avis (positif ou négatif), à valider en 1 clic pour rassurer vos clients et grimper sur Google Maps.',
           proof: 'Top 3 Google Maps & note 4,8★ préservée',
           path: '/avis-google-ia',
         },
@@ -459,33 +469,33 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
           tierLabel: 'Essentiel · 19,90 CHF',
           title: 'Gestion de votre Fiche Google',
           description:
-            'Gardez votre fiche Google Business vivante : horaires exceptionnels, jours fériés, description optimisée par l’IA et actualités locales.',
+            'Horaires exceptionnels, jours fériés, description optimisée et actus mis à jour en 1 clic pour garder une vitrine impeccable.',
           proof: 'Signal fort pour l’algorithme Google Maps',
           path: '/gestion-fiche-google',
         },
         {
-          id: 'social',
+          id: 'missed-calls',
           number: '03',
+          icon: 'missedCalls',
+          tierId: 'premium',
+          tierLabel: 'Premium · 49,90 CHF',
+          title: 'Rattrapage d’appels manqués en 12 s',
+          description:
+            'Mains occupées en boutique ou au salon ? Un SMS chaleureux part automatiquement dès qu’un appel est manqué. Un seul client récupéré rembourse l’abonnement.',
+          proof: 'SMS envoyé automatiquement en 12 s',
+          path: '/repondeur-sms-whatsapp',
+        },
+        {
+          id: 'social',
+          number: '04',
           icon: 'social',
           tierId: 'essentiel',
           tierLabel: 'Essentiel · 19,90 CHF',
           title: 'Réseaux Sociaux Express',
           description:
-            'Prenez une photo au comptoir sur votre mobile : Komero rédige la légende, ajoute les hashtags du quartier et publie sur Instagram & Facebook.',
+            'Prenez une photo en boutique : Komero rédige le texte et les hashtags locaux et publie sur Instagram et Facebook.',
           proof: 'Du cliché au post prêt en 15 secondes',
           path: '/reseaux-sociaux',
-        },
-        {
-          id: 'missed-calls',
-          number: '04',
-          icon: 'missedCalls',
-          tierId: 'premium',
-          tierLabel: 'Premium · 49,90 CHF',
-          title: 'Appels Manqués rattrapés par SMS',
-          description:
-            'Un appel manqué en plein rush ? Votre client reçoit aussitôt un SMS chaleureux avec vos horaires ou un lien de réservation.',
-          proof: 'SMS envoyé automatiquement en 12 s',
-          path: '/repondeur-sms',
         },
         {
           id: 'sms-flash',
@@ -495,7 +505,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
           tierLabel: 'Premium · 49,90 CHF',
           title: 'Campagnes Promo Flash SMS',
           description:
-            'Remplissez un après-midi calme ou écoulez vos invendus en envoyant un SMS court conforme STOP à votre fichier client fidèle.',
+            'Écoulez vos invendus ou remplissez un créneau calme en 3 minutes grâce à des SMS ciblés envoyés à vos clients.',
           proof: '95 % de SMS lus en moins de 3 min',
           path: '/campagnes-sms-flash',
         },
@@ -505,29 +515,29 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
           icon: 'marketWatch',
           tierId: 'premium',
           tierLabel: 'Premium · 49,90 CHF',
-          title: 'Idées & Veille du Quartier',
+          title: 'Recommandation Google Maps, ChatGPT & Bilan mensuel',
           description:
-            'Suivez la visibilité des commerces voisins et recevez chaque semaine des idées de posts prêtes calées sur la vie de votre quartier.',
-          proof: 'Rapport local & idées chaque semaine',
+            'Soyez recommandé quand un client cherche votre métier sur Google ou ChatGPT, et recevez chaque 1er du mois votre Bilan de caisse en CHF estimant le chiffre d’affaires sauvegardé.',
+          proof: 'Visibilité Google + ChatGPT & Bilan CHF',
           path: '/veille-concurrence',
         },
       ],
       starterBadge: 'Offert à votre inscription',
-      starterTitle: 'Starter Pack Contacts & Avis Google',
+      starterTitle: 'Starter Pack Contacts & Avis Express',
       starterSubtitle:
-        'Un chevalet QR code prêt à poser au comptoir pour récolter automatiquement des avis Google 5★ et bâtir votre fichier client SMS, sans aucun jargon technique.',
+        'Un chevalet QR code sobre prêt à poser en caisse pour récolter davantage d’avis Google 5★ et enregistrer les contacts de vos clients volontaires (conforme nLPD / revDSG / FADP).',
       starterBanner:
         'Inclus gratuitement dans Essentiel (19,90 CHF/mois) et Premium (49,90 CHF/mois) • 7 jours gratuits',
-      starterLinkWheel: 'Découvrir la Roue de la chance au comptoir',
+      starterLinkWheel: 'Découvrir le Starter Pack Contacts & Avis Express',
       starterLinkPricing: 'Voir les formules en CHF',
       starterVisualAria:
-        'Chevalet QR code Komero prêt à poser sur le comptoir à côté d’un smartphone affichant La Roue de la Chance et l’invitation à laisser un avis Google 5 étoiles',
-      starterVisualScan: 'Scannez & jouez !',
-      starterVisualGift: '1 cadeau à gagner',
-      starterVisualWheelTitle: 'La Roue de la Chance',
-      starterVisualWheelSub: 'Tournez en 15 secondes',
-      starterVisualGoogleSub: 'Avis client + contact enregistrés',
-      starterVisualCaption: 'Prêt à poser sur votre comptoir dès le 1er jour',
+        'Chevalet QR code Komero prêt à poser sur le comptoir à côté d’un smartphone affichant une invitation d’avis Google 5 étoiles et l’inscription volontaire conforme nLPD',
+      starterVisualScan: 'Scannez au comptoir',
+      starterVisualGift: 'Avis 5★ & Contact SMS',
+      starterVisualWheelTitle: 'Avis Express & Fidélité',
+      starterVisualWheelSub: 'En 15 secondes sans app',
+      starterVisualGoogleSub: 'Avis Google 5★ + contact volontaire',
+      starterVisualCaption: 'Chevalet QR code prêt à poser sur votre comptoir dès le 1er jour',
       fieldCasesKicker: 'Exemples d’usage en boutique · Suisse',
       fieldCasesH2: 'Une solution clé en main pensée pour les commerçants de proximité',
       fieldCasesSubtitle:
@@ -572,18 +582,18 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       featureCardTierPrefix: 'Formule',
       featureCardDiscoverPrefix: 'Découvrir',
       bottomAria: 'Passer à l’action',
-      bottomKicker: 'Prêt à remonter en tête sur Google dans votre quartier ?',
-      bottomH2: 'Démarrez vos 7 jours gratuits ou réservez une démo de 5 min',
+      bottomKicker: 'Radar Quartier gratuit · Google Maps & ChatGPT',
+      bottomH2: 'Recevez votre Radar Quartier gratuit ou démarrez vos 7 jours offerts',
       buyTagline: '7 jours gratuits • 19,90 ou 49,90 CHF/mois • Sans engagement',
       buyTitle: 'Activer Komero en autonomie dès aujourd’hui',
       buyBody:
-        'Choisissez Essentiel (19,90 CHF/mois — Fiche Google, Avis IA & Réseaux Sociaux) ou Premium (49,90 CHF/mois — tout Essentiel + Audit & Google Posts, Appels manqués SMS, Promos Flash & Veille), avec Starter Pack offert et démarrage en 10 minutes.',
+        'Choisissez Essentiel (19,90 CHF/mois — Avis Google IA en 1 clic, Fiche Google & Réseaux Sociaux) ou Premium (49,90 CHF/mois, ou 39,90 CHF/mois en annuel avec 2 mois offerts + plaque NFC & chevalet QR inclus), avec Starter Pack offert et démarrage en 10 minutes.',
       buyCta: 'Démarrer (7 jours gratuits)',
-      demoTagline: 'Visio partout en Suisse · Diagnostic gratuit de votre fiche Google',
-      demoTitle: 'Vous préférez une démo personnalisée de 5 min ?',
+      demoTagline: 'Diagnostic gratuit Google Maps & ChatGPT · Réalisé par L’équipe Komero',
+      demoTitle: 'Recevez votre Radar Quartier gratuit',
       demoBody:
-        'Nous regardons ensemble votre fiche Google actuelle et vous montrons en 5 minutes comment Komero s’adapte à votre métier et à votre quartier.',
-      demoCta: 'Demander une démo de 5 min',
+        'L’équipe Komero analyse votre fiche Google, vos avis récents et votre visibilité sur ChatGPT dans votre quartier, puis vous présente le résultat en 5 minutes sans engagement.',
+      demoCta: 'Recevoir mon Radar Quartier gratuit',
     },
     featureTemplate: {
       modulePrefix: 'Fonction',
@@ -597,12 +607,12 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       comparePlansLink: 'Comparer les formules en CHF',
       moduleLabel: 'Module',
       discoverPrefix: 'Découvrir',
-      wheelBonusBadge: 'Bonus inclus gratuitement',
-      wheelBonusTitle: 'La Roue de la chance au comptoir',
+      wheelBonusBadge: 'Inclus gratuitement',
+      wheelBonusTitle: 'Starter Pack Contacts & Avis Express',
       wheelBonusDesc:
-        'Chevalet QR code prêt à poser pour collecter des avis Google 5★ et enrichir votre fichier client SMS.',
-      wheelBonusCta: 'Découvrir la Roue de la chance au comptoir',
-      finalCtaKicker: 'Starter Pack Contacts & Avis Google offert · 7 jours gratuits',
+        'Chevalet QR code sobre prêt à poser en caisse pour collecter plus d’avis Google 5★ et enregistrer vos contacts clients volontaires.',
+      wheelBonusCta: 'Découvrir le Starter Pack Contacts & Avis Express',
+      finalCtaKicker: 'Starter Pack Contacts & Avis Express offert · 7 jours gratuits',
       finalCtaH2: 'Prêt à activer cette fonctionnalité dans votre boutique ?',
       finalCtaBody:
         'Souscrivez en autonomie en 2 minutes sans engagement (tarifs en CHF) ou demandez une démo rapide sur votre propre commerce.',
@@ -613,7 +623,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       '/avis-google-ia': {
         moduleNumber: '01',
         tierLabel: 'Essentiel',
-        tierNote: 'Visibilité locale Google Maps & synergie Roue QR Code',
+        tierNote: 'Visibilité locale Google Maps & synergie Starter Pack QR Code',
         headline: 'Avis Google IA : grimpez dans le Top 3 Google Maps de votre quartier',
         subtitle:
           'Répondez à 100 % de vos avis Google en 1 clic sur PC ou mobile avec anonymisation nLPD & RGPD, mots-clés locaux et gestion apaisée des avis négatifs.',
@@ -867,35 +877,35 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
     socialCalendarBody:
       'Komero vous rappelle chaque date clé à l’avance et prépare vos publications pour déclencher les pré-commandes en boutique.',
     luckyWheel: {
-      kicker: 'Bonus offert à l’inscription · Inclus dans Essentiel et Premium',
-      h1: 'La Roue de la chance au comptoir : plus d’avis Google et votre base client SMS',
+      kicker: 'Inclus gratuitement à l’inscription · Formules Essentiel et Premium',
+      h1: 'Starter Pack Contacts & Avis Express : plus d’avis Google 5★ et votre fichier client volontaire',
       subtitle:
-        'Posez votre chevalet QR code en caisse : chaque client tourne la Roue de la chance sur son téléphone, laisse un avis Google et rejoint votre fichier client SMS en quelques secondes, sans application à télécharger.',
+        'Posez votre chevalet QR code sobre en caisse : vos clients scannent en 15 secondes sans application, laissent un avis Google 5★ et enregistrent volontairement leur contact SMS (conforme nLPD / revDSG / FADP).',
       primaryCta: 'Démarrer (7 jours gratuits)',
       secondaryCta: 'Demander une démo de 5 min',
       imageAlt:
-        'Visuel de la Roue de la chance Komero sur smartphone avec chevalet QR code comptoir pour collecter des avis Google et créer votre fichier client SMS',
-      howKicker: 'Comment fonctionne votre Starter Pack Contacts & Avis Google',
-      howH2: 'Un jeu simple au comptoir qui remplit votre boutique toute l’année',
+        'Chevalet QR code comptoir Komero et smartphone affichant l’invitation d’avis Google 5 étoiles et l’inscription volontaire au fichier client SMS conforme nLPD',
+      howKicker: 'Comment fonctionne votre Starter Pack Contacts & Avis Express',
+      howH2: 'Un dispositif sobre au comptoir qui fait grandir votre réputation toute l’année',
       howBody:
-        'Dès votre inscription, nous préparons votre Roue de la chance aux couleurs de votre enseigne avec vos lots (café offert, remise sur le prochain passage, produit découverte) et votre chevalet QR code prêt à poser.',
+        'Dès votre inscription, nous préparons votre chevalet QR code aux couleurs de votre enseigne pour recueillir en caisse des avis Google 5★ et enregistrer les contacts de vos clients volontaires en toute conformité.',
       smsBanner:
-        'Collecte des lots, notifications et fichier client 100 % par SMS — conforme nLPD (Suisse) & RGPD.',
+        'Invitation d’avis Google et enregistrement volontaire de contact 100 % conformes nLPD (Suisse) & RGPD.',
       benefits: [
         {
-          title: 'Boost d’avis Google 5 étoiles',
-          body: 'Vos clients ravis sont invités au meilleur moment — juste au comptoir — à publier leur avis Google, ce qui propulse votre fiche dans le Top 3 de votre quartier.',
+          title: 'Plus d’avis Google 5 étoiles',
+          body: 'Vos clients satisfaits sont invités au meilleur moment — juste en caisse — à partager leur avis Google, ce qui propulse votre fiche dans le Top 3 de votre quartier.',
         },
         {
-          title: 'Fichier client SMS qualifié',
-          body: 'Chaque participant reçoit son cadeau par SMS et enrichit automatiquement votre base client pour vos futures offres SMS lors des jours calmes.',
+          title: 'Fichier client SMS volontaire',
+          body: 'Chaque client volontaire s’inscrit en un geste et enrichit votre base fidélité pour vos offres SMS Flash lors des créneaux calmes.',
         },
         {
           title: 'Offert & conforme nLPD / RGPD',
           body: 'Inclus gratuitement dans les formules Essentiel et Premium, avec consentement explicite, mention STOP et données qui vous appartiennent à 100 %.',
         },
       ],
-      complementaryAria: 'Outils complémentaires reliés à la Roue de la chance',
+      complementaryAria: 'Outils complémentaires reliés au Starter Pack Contacts & Avis Express',
       complementaryKicker: 'Synergie complète avec votre assistant Komero',
       complementaryH2: 'Exploitez aussitôt vos nouveaux avis et contacts clients',
       complementaryCards: [
@@ -907,22 +917,22 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
           to: '/avis-google-ia',
         },
         {
-          meta: 'Module 04 · Formule Premium',
+          meta: 'Module 05 · Formule Premium',
           title: 'Promos par SMS en 1 clic',
-          body: 'Relancez par SMS les clients inscrits via votre Roue de la chance pour remplir un jour calme ou écouler vos invendus.',
+          body: 'Relancez par SMS les clients volontaires enregistrés au comptoir pour remplir un jour calme ou écouler vos invendus.',
           cta: 'Découvrir Promos par SMS en 1 clic',
           to: '/campagnes-sms-flash',
         },
         {
-          meta: 'Module 02 · Formule Essentiel',
+          meta: 'Module 04 · Formule Essentiel',
           title: 'Réseaux Sociaux Express',
-          body: 'Partagez en 15 secondes vos gagnants et nouveautés en vitrine sur Instagram et Facebook depuis votre smartphone.',
+          body: 'Partagez en 15 secondes vos nouveautés en vitrine sur Instagram et Facebook depuis votre smartphone.',
           cta: 'Découvrir Réseaux Sociaux Express',
           to: '/reseaux-sociaux',
         },
       ],
-      finalKicker: 'Starter Pack Contacts & Avis Google offert · 7 jours gratuits',
-      finalH2: 'Activez votre Roue de la chance en boutique sous 24h',
+      finalKicker: 'Starter Pack Contacts & Avis Express offert · 7 jours gratuits',
+      finalH2: 'Activez votre Starter Pack au comptoir sous 24h',
       finalBody:
         'Choisissez votre formule Komero en CHF sans engagement ou demandez une démonstration rapide de 5 minutes sur votre commerce.',
       finalPricingCta: 'Voir les tarifs en CHF',
@@ -932,7 +942,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       kicker: 'Tarifs Suisse en CHF · Paiement sécurisé Stripe',
       h1: 'Des tarifs simples en CHF, transparents et sans engagement',
       subtitle:
-        'Choisissez la formule adaptée à votre commerce. Le Starter Pack Contacts & Avis Google est inclus gratuitement dans les deux offres.',
+        'Avis Google IA en 1 clic dès 19,90 CHF/mois, ou visibilité complète Google Maps, ChatGPT & appels manqués SMS en Premium. Starter Pack Contacts & Avis Express offert dans les deux formules.',
       launchBanner:
         'Offre de lancement Suisse : 7 jours d’essai gratuit sur toutes les formules — sans engagement',
       cgvPrefix: 'J’atteste agir en tant que professionnel et j’accepte les ',
@@ -957,7 +967,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       faqH2: 'Essai 7 jours gratuits, facturation en CHF, résiliation et sécurité',
       helpTitle: 'Vous hésitez entre les deux formules ?',
       helpBody:
-        'Échangez 5 minutes avec un conseiller Komero pour choisir l’offre adaptée à votre commerce en Suisse.',
+        'Échangez 5 minutes avec L’équipe Komero pour choisir l’offre adaptée à votre commerce en Suisse.',
       helpCta: 'Demander un conseil',
     },
     contact: {
@@ -1155,6 +1165,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
         'Premium (49,90 CHF / mois) : tout Essentiel + audit de complétude avancé, actualités Google Posts avec vos réseaux, SMS appels manqués, Promos Flash & Veille.',
       offerFoot: 'Résiliable en 1 clic · Hébergement Europe · Conforme nLPD & RGPD',
     },
+    industries: INDUSTRY_TRANSLATIONS.fr,
   },
 
   de: {
@@ -1164,8 +1175,10 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       home: 'Startseite',
       features: 'Funktionen',
       featuresDropdownAria: 'Die 6 Komero-Funktionen und das gratis Starter Pack',
-      bonusTitle: 'Gratis: Starter Pack Kontakte & Google-Bewertungen',
-      bonusSubtitle: 'QR-Code-Aufsteller für die Theke & Kundenliste inklusive',
+      industries: 'Ihre Branche',
+      industriesDropdownAria: 'Die 5 Branchenseiten von Komero Schweiz',
+      bonusTitle: 'Gratis: Starter Pack Kontakte & Express-Bewertungen',
+      bonusSubtitle: 'QR-Code-Aufsteller für die Theke & freiwillige Kundenliste inklusive',
       pricing: 'Preise',
       contact: 'Kontakt',
       demoLink: '5-Min.-Demo',
@@ -1174,7 +1187,8 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       closeMenu: 'Menü schliessen',
       mobileMenuAria: 'Mobiles Menü',
       mobileFeaturesHeading: 'Die 6 Funktionen & Bonus',
-      mobileBonusLink: 'Gratis-Bonus: Glücksrad für die Theke',
+      mobileIndustriesHeading: 'Ihre Branche in der Schweiz',
+      mobileBonusLink: 'Gratis: Starter Pack Kontakte & Express-Bewertungen',
       mobileLanguageLabel: 'Sprache wählen',
       breadcrumbAria: 'Navigationspfad',
       breadcrumbHome: 'Startseite',
@@ -1188,9 +1202,10 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       locationLine: 'Für unabhängige Läden, Gastronomie & Gewerbe in der ganzen Schweiz',
       privacyBadge: 'revDSG- (Schweiz) & DSGVO-konform · Anonymisierung aktiv · Hosting Europa',
       featuresHeading: 'Funktionen',
+      industriesHeading: 'Ihre Branche',
       navigationHeading: 'Navigation',
       legalHeading: 'Rechtliches',
-      luckyWheelLink: 'Glücksrad an der Theke',
+      luckyWheelLink: 'Starter Pack Kontakte & Express-Bewertungen',
       mentionsLink: 'Impressum',
       cgvLink: 'Allgemeine Geschäftsbedingungen (AGB)',
       cgvShort: 'AGB',
@@ -1202,17 +1217,13 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       copyrightSuffix: 'Alle Rechte vorbehalten.',
     },
     home: {
-      heroBadge: '✨ Schlüsselfertiger KI-Assistent für Geschäfte & Handwerker',
-      h1: 'Ganz oben bei Google in Ihrem Quartier. Mehr Kunden in Ihrem Geschäft.',
+      heroBadge: '✨ Der schlüsselfertige KI-Assistent für lokale Geschäfte',
+      h1: 'Ihre Google-Bewertungen. Ihre sozialen Medien. Ihre verpassten Anrufe. Gemanagt in 2 Minuten pro Tag.',
       baseline:
-        'Der schlüsselfertige KI-Assistent für Ihre lokale Sichtbarkeit: Google-Bewertungen, Pflege Ihres Google-Unternehmensprofils, Social-Media-Posts, Promo-SMS und verpasste Anrufe in 2 Minuten pro Tag.',
-      heroHighlights: [
-        'Google Maps Ranking gestärkt',
-        'Startklar in 10 Min.',
-        'Starter Pack Kontakte & Bewertungen gratis',
-      ],
-      primaryCta: 'Jetzt starten (7 Tage gratis)',
-      secondaryCta: '5-Min.-Demo anfragen',
+        'Der schlüsselfertige KI-Assistent für unabhängige Geschäfte und Handwerker: Beantworten Sie Google-Bewertungen mit 1 Klick, halten Sie Ihr Unternehmensprofil aktuell, fangen Sie verpasste Anrufe in 12 Sekunden per SMS auf und werden Sie auf Google Maps und ChatGPT empfohlen – mit Ihrer Freigabe vor jedem Versand.',
+      heroHighlights: ['7 Tage gratis', 'Ohne Mindestlaufzeit', 'revDSG- & DSGVO-konform'],
+      primaryCta: 'Kostenlosen Quartier-Radar erhalten',
+      secondaryCta: 'Jetzt starten (7 Tage gratis)',
       sectorsLine:
         'Bäckereien · Coiffeursalons · Restaurants · Weinhandlungen · Boutiquen · Quartierläden in der Schweiz',
       reassuranceAria: 'Komero Schweiz Versprechen',
@@ -1222,10 +1233,10 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
         'PC & Smartphone PWA inklusive',
         'revDSG- & DSGVO-konform',
       ],
-      leversKicker: '6 KI-Hebel · Lokales Google-Ranking & Stammkunden',
-      leversH2: '6 konkrete Werkzeuge für mehr Google-Sichtbarkeit und Kundschaft im Laden',
+      leversKicker: '6 KI-Hebel · Google Maps, ChatGPT & Stammkunden',
+      leversH2: 'Alles, was Komero für Ihr Geschäft in 2 Minuten pro Tag erledigt',
       leversSubtitle:
-        'Jeder Baustein stärkt Ihr Google-Profil und holt Nachbarn aus Ihrem Quartier zurück — ganz ohne Fachjargon.',
+        'Jeder Baustein stärkt Ihr Google-Profil, fördert Empfehlungen auf ChatGPT und holt Nachbarn aus Ihrem Quartier zurück — ganz ohne Fachjargon.',
       leversPricingLink: 'Pakete in CHF vergleichen',
       leversDiscoverPrefix: 'Entdecken:',
       levers: [
@@ -1237,7 +1248,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
           tierLabel: 'Basis · 19,90 CHF',
           title: 'Antworten auf Google-Bewertungen',
           description:
-            'Beantworten Sie 100 % Ihrer Google-Bewertungen mit 1 Klick inklusive lokaler Suchbegriffe und sofortigem SMS-Alarm bei Kritik.',
+            'Personalisierte Antworten für jede Bewertung (positiv oder kritisch), per 1-Klick freigegeben, um Kunden zu überzeugen und auf Google Maps zu steigen.',
           proof: 'Top 3 auf Google Maps & 4,8★ sichern',
           path: '/avis-google-ia',
         },
@@ -1249,33 +1260,33 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
           tierLabel: 'Basis · 19,90 CHF',
           title: 'Pflege Ihres Google-Unternehmensprofils',
           description:
-            'Halten Sie Ihr Google-Profil laufend aktuell: Sonderöffnungszeiten, Feiertage, KI-optimierte Beschreibung und Neuigkeiten im Quartier.',
+            'Sonderöffnungszeiten, Feiertage, optimierte Beschreibung und Neuigkeiten mit 1 Klick aktualisiert.',
           proof: 'Starkes Signal für Google Maps',
           path: '/gestion-fiche-google',
         },
         {
-          id: 'social',
+          id: 'missed-calls',
           number: '03',
+          icon: 'missedCalls',
+          tierId: 'premium',
+          tierLabel: 'Premium · 49,90 CHF',
+          title: 'Verpasste Anrufe in 12 Sek. auffangen',
+          description:
+            'Hände voll im Geschäft oder Salon? Bei verpassten Anrufen geht sofort eine freundliche SMS raus. Ein einziger geretteter Kunde bezahlt das Abo.',
+          proof: 'Automatische SMS innert 12 Sek.',
+          path: '/repondeur-sms-whatsapp',
+        },
+        {
+          id: 'social',
+          number: '04',
           icon: 'social',
           tierId: 'essentiel',
           tierLabel: 'Basis · 19,90 CHF',
           title: 'Social Media Express',
           description:
-            'Machen Sie ein Foto an der Theke: Komero schreibt den Text, ergänzt Quartier-Hashtags und postet auf Instagram & Facebook.',
+            'Foto im Geschäft aufnehmen: Komero schreibt Text und lokale Hashtags und veröffentlicht auf Instagram & Facebook.',
           proof: 'Vom Foto zum Post in 15 Sekunden',
           path: '/reseaux-sociaux',
-        },
-        {
-          id: 'missed-calls',
-          number: '04',
-          icon: 'missedCalls',
-          tierId: 'premium',
-          tierLabel: 'Premium · 49,90 CHF',
-          title: 'Verpasste Anrufe per SMS auffangen',
-          description:
-            'Anruf im Ladenstress verpasst? Ihr Kunde erhält sofort eine herzliche SMS mit Öffnungszeiten oder Reservationsmöglichkeit.',
-          proof: 'Automatische SMS innert 12 Sek.',
-          path: '/repondeur-sms',
         },
         {
           id: 'sms-flash',
@@ -1285,7 +1296,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
           tierLabel: 'Premium · 49,90 CHF',
           title: 'Flash-SMS-Aktionen',
           description:
-            'Füllen Sie ruhige Nachmittage oder bieten Sie Restbestände mit 1 Klick per STOP-konformer SMS an Ihre Stammkunden an.',
+            'Unverkaufte Ware abbauen oder ruhige Zeiten in 3 Minuten füllen mit gezielten Flash-SMS an Ihre Stammkunden.',
           proof: '95 % gelesen innert 3 Minuten',
           path: '/campagnes-sms-flash',
         },
@@ -1295,28 +1306,28 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
           icon: 'marketWatch',
           tierId: 'premium',
           tierLabel: 'Premium · 49,90 CHF',
-          title: 'Ideen & Quartier-Beobachtung',
+          title: 'Google Maps-, ChatGPT-Empfehlung & Monats-Report',
           description:
-            'Behalten Sie die Sichtbarkeit umliegender Geschäfte im Blick und erhalten Sie jede Woche passende Post-Ideen für Ihr Quartier.',
-          proof: 'Wöchentlicher Quartier-Impuls',
+            'Werden Sie empfohlen, wenn Kunden auf Google oder ChatGPT nach Ihrem Angebot suchen, und erhalten Sie am 1. jedes Monats Ihren monatlichen Kassen-Report in CHF.',
+          proof: 'Google + ChatGPT & Monats-Report CHF',
           path: '/veille-concurrence',
         },
       ],
       starterBadge: 'Gratis bei Ihrer Anmeldung',
-      starterTitle: 'Starter Pack Kontakte & Google-Bewertungen',
+      starterTitle: 'Starter Pack Kontakte & Express-Bewertungen',
       starterSubtitle:
-        'Ihr QR-Code-Aufsteller für die Ladentheke sammelt automatisch 5★-Google-Bewertungen und füllt Ihre SMS-Kundenliste — in 3 einfachen Schritten ohne Fachchinesisch.',
+        'Ein schlichter QR-Code-Aufsteller für die Kasse, mit dem Sie mehr 5★-Google-Bewertungen sammeln und freiwillige Kundenkontakte erfassen (revDSG / nLPD / FADP-konform).',
       starterBanner:
         'Gratis enthalten in Basis (19,90 CHF/Monat) & Premium (49,90 CHF/Monat) • 7 Tage gratis testen',
-      starterLinkWheel: 'Das Glücksrad an der Theke entdecken',
+      starterLinkWheel: 'Starter Pack Kontakte & Express-Bewertungen entdecken',
       starterLinkPricing: 'Preise in CHF ansehen',
       starterVisualAria:
-        'Komero QR-Code-Aufsteller für die Theke neben einem Smartphone mit dem Glücksrad und der Einladung zur 5-Sterne-Google-Bewertung',
-      starterVisualScan: 'Scannen & spielen!',
-      starterVisualGift: '1 Geschenk gewinnen',
-      starterVisualWheelTitle: 'Das Glücksrad',
-      starterVisualWheelSub: 'In 15 Sekunden drehen',
-      starterVisualGoogleSub: 'Bewertung + Kontakt gespeichert',
+        'Komero QR-Code-Aufsteller für die Theke neben einem Smartphone mit der 5-Sterne-Google-Bewertung und freiwilliger revDSG-konformer SMS-Anmeldung',
+      starterVisualScan: 'An der Kasse scannen',
+      starterVisualGift: '5★-Bewertung & SMS-Kontakt',
+      starterVisualWheelTitle: 'Express-Bewertung & Kontakt',
+      starterVisualWheelSub: 'In 15 Sekunden ohne App',
+      starterVisualGoogleSub: '5★-Bewertung + freiwilliger Kontakt',
       starterVisualCaption: 'Ab dem 1. Tag bereit für Ihre Ladentheke',
       fieldCasesKicker: 'Beispiele aus dem Alltag · Schweiz',
       fieldCasesH2: 'Eine schlüsselfertige Lösung für lokale Geschäfte',
@@ -1362,18 +1373,18 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       featureCardTierPrefix: 'Paket',
       featureCardDiscoverPrefix: 'Entdecken:',
       bottomAria: 'Nächster Schritt',
-      bottomKicker: 'Bereit für Platz 1 bei Google in Ihrem Quartier?',
-      bottomH2: 'Starten Sie 7 Tage gratis oder buchen Sie Ihre 5-Min.-Demo',
+      bottomKicker: 'Kostenloser Quartier-Radar · Google Maps & ChatGPT',
+      bottomH2: 'Erhalten Sie Ihren kostenlosen Quartier-Radar oder starten Sie 7 Tage gratis',
       buyTagline: '7 Tage gratis • 19,90 oder 49,90 CHF/Monat • Ohne Vertragsbindung',
       buyTitle: 'Komero heute selbstständig starten',
       buyBody:
-        'Wählen Sie Basis (19,90 CHF/Monat — Google-Profil, Bewertungen KI & Social Media) oder Premium (49,90 CHF/Monat — alles aus Basis + Audit & Google-Beiträge, Auto-SMS, SMS-Flash & Marktbeobachtung), inkl. gratis Starter Pack in 10 Minuten.',
+        'Wählen Sie Basis (19,90 CHF/Monat — Google-Bewertungen KI mit 1 Klick, Google-Profil & Social Media) oder Premium (49,90 CHF/Monat, oder 39,90 CHF/Monat im Jahresabo mit 2 Gratismonaten + physischer NFC-Plakette & QR-Aufsteller), inkl. gratis Starter Pack in 10 Minuten.',
       buyCta: 'Jetzt starten (7 Tage gratis)',
-      demoTagline: 'Video-Demo in der ganzen Schweiz · Kostenloser Google-Profil-Check',
-      demoTitle: 'Lieber zuerst eine persönliche 5-Min.-Demo?',
+      demoTagline: 'Kostenlose Analyse Google Maps & ChatGPT · Durch Das Komero-Team',
+      demoTitle: 'Kostenlosen Quartier-Radar erhalten',
       demoBody:
-        'Wir schauen gemeinsam Ihr aktuelles Google-Profil an und zeigen Ihnen in 5 Minuten, wie Komero zu Ihrem Geschäft und Quartier passt.',
-      demoCta: '5-Min.-Demo anfragen',
+        'Das Komero-Team prüft Ihr Google-Profil, Ihre aktuellen Bewertungen und Ihre Sichtbarkeit auf ChatGPT im Quartier und zeigt Ihnen das Ergebnis in 5 Minuten — unverbindlich.',
+      demoCta: 'Kostenlosen Quartier-Radar erhalten',
     },
     featureTemplate: {
       modulePrefix: 'Funktion',
@@ -1388,11 +1399,11 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       moduleLabel: 'Modul',
       discoverPrefix: 'Entdecken:',
       wheelBonusBadge: 'Gratis inklusive',
-      wheelBonusTitle: 'Das Glücksrad an der Theke',
+      wheelBonusTitle: 'Starter Pack Kontakte & Express-Bewertungen',
       wheelBonusDesc:
-        'Sofort einsatzbereiter QR-Code-Aufsteller für mehr 5★-Google-Bewertungen und eine eigene SMS-Kundenliste.',
-      wheelBonusCta: 'Das Glücksrad an der Theke entdecken',
-      finalCtaKicker: 'Starter Pack Kontakte & Google-Bewertungen gratis · 7 Tage gratis',
+        'Schlichter QR-Code-Aufsteller für die Kasse für mehr 5★-Google-Bewertungen und freiwillige SMS-Kundenkontakte.',
+      wheelBonusCta: 'Starter Pack Kontakte & Express-Bewertungen entdecken',
+      finalCtaKicker: 'Starter Pack Kontakte & Express-Bewertungen gratis · 7 Tage gratis',
       finalCtaH2: 'Möchten Sie diese Funktion in Ihrem Geschäft aktivieren?',
       finalCtaBody:
         'Starten Sie selbstständig in 2 Minuten ohne Vertragsbindung (Preise in CHF) oder fragen Sie eine kurze Demo für Ihren Laden an.',
@@ -1403,7 +1414,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       '/avis-google-ia': {
         moduleNumber: '01',
         tierLabel: 'Basis',
-        tierNote: 'Lokale Sichtbarkeit auf Google Maps & QR-Code-Glücksrad',
+        tierNote: 'Lokale Sichtbarkeit auf Google Maps & QR-Starter-Pack',
         headline: 'Google-Bewertungen mit KI: Ab in die Top 3 auf Google Maps in Ihrem Quartier',
         subtitle:
           'Beantworten Sie 100 % Ihrer Google-Bewertungen mit 1 Klick auf PC oder Smartphone — revDSG- & DSGVO-konform, mit lokalen Stichwörtern und ruhigem Ton bei Kritik.',
@@ -1657,34 +1668,34 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       'Komero erinnert Sie rechtzeitig an jedes wichtige Datum und bereitet passende Beiträge für Vorbestellungen im Geschäft vor.',
     luckyWheel: {
       kicker: 'Gratis bei Ihrer Anmeldung · In Basis und Premium enthalten',
-      h1: 'Das Glücksrad an der Theke: Mehr Google-Bewertungen & Ihre SMS-Kundenliste',
+      h1: 'Starter Pack Kontakte & Express-Bewertungen: mehr 5★-Google-Bewertungen und freiwillige Kontakte',
       subtitle:
-        'Stellen Sie Ihren QR-Code-Aufsteller an die Kasse: Kunden drehen in 15 Sekunden am Smartphone am Glücksrad, hinterlassen eine Google-Bewertung und tragen sich in Ihre SMS-Kundenliste ein — ganz ohne App.',
+        'Stellen Sie Ihren schlichten QR-Code-Aufsteller an die Kasse: Kunden scannen in 15 Sekunden ohne App, hinterlassen eine 5★-Google-Bewertung und tragen sich freiwillig in Ihre SMS-Kundenliste ein (revDSG / nLPD / FADP-konform).',
       primaryCta: 'Jetzt starten (7 Tage gratis)',
       secondaryCta: '5-Min.-Demo anfragen',
       imageAlt:
-        'Komero Glücksrad auf dem Smartphone mit QR-Code-Aufsteller für die Ladentheke zur Sammlung von Google-Bewertungen und SMS-Kundenkontakten',
-      howKicker: 'So funktioniert Ihr Starter Pack Kontakte & Google-Bewertungen',
-      howH2: 'Ein einfaches Spiel an der Kasse, das Ihr Geschäft das ganze Jahr füllt',
+        'Komero QR-Code-Aufsteller für die Theke mit Smartphone-Ansicht für 5-Sterne-Google-Bewertung und freiwillige revDSG-konforme SMS-Anmeldung',
+      howKicker: 'So funktioniert Ihr Starter Pack Kontakte & Express-Bewertungen',
+      howH2: 'Ein schlichter Aufsteller an der Kasse für dauerhaft mehr Bewertungen',
       howBody:
-        'Direkt nach Ihrer Anmeldung gestalten wir Ihr persönliches Glücksrad in den Farben Ihres Geschäfts mit Ihren Gewinnen (Gratis-Kaffee, Rabatt beim nächsten Besuch, Probierprodukt) und Ihrem fertigen QR-Code-Aufsteller.',
+        'Direkt nach Ihrer Anmeldung gestalten wir Ihren QR-Code-Aufsteller in den Farben Ihres Geschäfts, damit zufriedene Kunden an der Kasse innert Sekunden eine Google-Bewertung abgeben und freiwillig ihren Kontakt hinterlassen.',
       smsBanner:
-        'Gewinnzustellung, Benachrichtigungen und Kundenliste zu 100 % per SMS — revDSG- (Schweiz) & DSGVO-konform.',
+        'Google-Bewertungseinladung und freiwillige Kontaktliste zu 100 % revDSG- (Schweiz) & DSGVO-konform.',
       benefits: [
         {
           title: 'Mehr 5-Sterne-Google-Bewertungen',
           body: 'Zufriedene Kunden werden im idealen Moment — direkt an der Theke — eingeladen, eine Bewertung abzugeben und Ihr Geschäft in die Top 3 im Quartier zu bringen.',
         },
         {
-          title: 'Eigene SMS-Kundenliste aufbauen',
-          body: 'Jeder Teilnehmer erhält seinen Gewinn per SMS und erweitert automatisch Ihre Kundenliste für künftige SMS-Flash-Aktionen an ruhigen Tagen.',
+          title: 'Freiwillige SMS-Kundenliste aufbauen',
+          body: 'Interessierte Kunden tragen sich in einem Schritt freiwillig ein und stärken Ihre Stammkundenliste für künftige SMS-Flash-Aktionen an ruhigen Tagen.',
         },
         {
           title: 'Gratis & revDSG- / DSGVO-konform',
           body: 'In den Paketen Basis und Premium kostenlos enthalten — mit klarer Einwilligung, STOP-Abmeldung und 100 % Dateneigentum bei Ihrem Geschäft.',
         },
       ],
-      complementaryAria: 'Ergänzende Werkzeuge zum Glücksrad',
+      complementaryAria: 'Ergänzende Werkzeuge zum Starter Pack Kontakte & Express-Bewertungen',
       complementaryKicker: 'Perfektes Zusammenspiel mit Ihrem Komero-Assistenten',
       complementaryH2: 'Nutzen Sie Ihre neuen Bewertungen und Kontakte sofort weiter',
       complementaryCards: [
@@ -1696,22 +1707,22 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
           to: '/avis-google-ia',
         },
         {
-          meta: 'Modul 04 · Paket Premium',
+          meta: 'Modul 05 · Paket Premium',
           title: 'SMS-Flash-Aktionen',
-          body: 'Holen Sie registrierte Kunden per SMS-Aktion an ruhigen Tagen oder bei Restbeständen sofort ins Geschäft zurück.',
+          body: 'Holen Sie freiwillig registrierte Kunden per SMS-Aktion an ruhigen Tagen oder bei Restbeständen sofort ins Geschäft zurück.',
           cta: 'Entdecken: SMS-Flash-Aktionen',
           to: '/campagnes-sms-flash',
         },
         {
-          meta: 'Modul 02 · Paket Basis',
+          meta: 'Modul 04 · Paket Basis',
           title: 'Social Media Express',
-          body: 'Teilen Sie Gewinner und Neuheiten im Schaufenster innert 15 Sekunden auf Instagram und Facebook.',
+          body: 'Teilen Sie Neuheiten im Schaufenster innert 15 Sekunden auf Instagram und Facebook.',
           cta: 'Entdecken: Social Media Express',
           to: '/reseaux-sociaux',
         },
       ],
-      finalKicker: 'Starter Pack Kontakte & Google-Bewertungen gratis · 7 Tage gratis',
-      finalH2: 'Starten Sie Ihr Glücksrad im Geschäft innert 24 Stunden',
+      finalKicker: 'Starter Pack Kontakte & Express-Bewertungen gratis · 7 Tage gratis',
+      finalH2: 'Starten Sie Ihr Starter Pack an der Theke innert 24 Stunden',
       finalBody:
         'Wählen Sie Ihr Komero-Paket in CHF ohne Vertragsbindung oder vereinbaren Sie eine kurze 5-Min.-Demo für Ihren Laden.',
       finalPricingCta: 'Preise in CHF ansehen',
@@ -1721,7 +1732,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       kicker: 'Preise Schweiz in CHF · Sichere Zahlung via Stripe',
       h1: 'Klare Preise in CHF — transparent und ohne Vertragsbindung',
       subtitle:
-        'Wählen Sie das passende Paket für Ihr Geschäft. Das Starter Pack Kontakte & Google-Bewertungen ist in beiden Paketen gratis enthalten.',
+        'KI-Google-Bewertungen mit 1 Klick ab 19,90 CHF/Monat oder volle Sichtbarkeit auf Google Maps, ChatGPT & verpasste Anrufe per SMS in Premium. Starter Pack Kontakte & Express-Bewertungen in beiden Paketen gratis enthalten.',
       launchBanner:
         'Schweizer Startangebot: 7 Tage gratis testen bei allen Paketen — ohne Vertragsbindung',
       cgvPrefix: 'Ich bestätige, als Gewerbetreibende/r zu handeln und akzeptiere die ',
@@ -1746,7 +1757,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       faqH2: '7 Tage gratis testen, Abrechnung in CHF, Kündigung & Sicherheit',
       helpTitle: 'Unsicher, welches Paket am besten passt?',
       helpBody:
-        'Sprechen Sie 5 Minuten mit einem Komero-Berater, um die ideale Lösung für Ihr Geschäft in der Schweiz zu wählen.',
+        'Sprechen Sie 5 Minuten mit Das Komero-Team, um die ideale Lösung für Ihr Geschäft in der Schweiz zu wählen.',
       helpCta: 'Beratung anfragen',
     },
     contact: {
@@ -1943,6 +1954,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
         'Premium (49,90 CHF / Monat): alles aus Basis + Vollständigkeits-Audit, Google-Beiträge parallel zu Social Media, Auto-SMS, SMS-Flash & Marktbeobachtung.',
       offerFoot: 'Mit 1 Klick kündbar · Hosting in Europa · revDSG- & DSGVO-konform',
     },
+    industries: INDUSTRY_TRANSLATIONS.de,
   },
 
   en: {
@@ -1952,8 +1964,10 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       home: 'Home',
       features: 'Features',
       featuresDropdownAria: 'The 6 Komero features and free Starter Pack',
-      bonusTitle: 'Free bonus: Contacts & Google Reviews Starter Pack',
-      bonusSubtitle: 'Countertop QR stand & SMS customer list included',
+      industries: 'Your Industry',
+      industriesDropdownAria: 'The 5 Komero Switzerland industry pages',
+      bonusTitle: 'Free bonus: Contacts & Express Reviews Starter Pack',
+      bonusSubtitle: 'Countertop QR stand & voluntary SMS contact list included',
       pricing: 'Pricing',
       contact: 'Contact',
       demoLink: '5-min demo',
@@ -1962,7 +1976,8 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       closeMenu: 'Close menu',
       mobileMenuAria: 'Mobile menu',
       mobileFeaturesHeading: 'The 6 features & free bonus',
-      mobileBonusLink: 'Free bonus: Countertop Lucky Wheel',
+      mobileIndustriesHeading: 'Your industry in Switzerland',
+      mobileBonusLink: 'Free bonus: Contacts & Express Reviews Starter Pack',
       mobileLanguageLabel: 'Website language',
       breadcrumbAria: 'Breadcrumb',
       breadcrumbHome: 'Home',
@@ -1976,9 +1991,10 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       locationLine: 'Built for independent local shops, cafés & artisans across Switzerland',
       privacyBadge: 'Swiss FADP & GDPR compliant · Active anonymization · Hosted in Europe',
       featuresHeading: 'Features',
+      industriesHeading: 'Your Industry',
       navigationHeading: 'Navigation',
       legalHeading: 'Legal information',
-      luckyWheelLink: 'Countertop Lucky Wheel',
+      luckyWheelLink: 'Contacts & Express Reviews Starter Pack',
       mentionsLink: 'Legal notice',
       cgvLink: 'Terms of Sale (B2B)',
       cgvShort: 'Terms',
@@ -1990,17 +2006,13 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       copyrightSuffix: 'All rights reserved.',
     },
     home: {
-      heroBadge: '✨ Turnkey AI Assistant for Local Shops & Artisans',
-      h1: 'Rank #1 on Google in your neighborhood. Bring more customers into your shop.',
+      heroBadge: '✨ The turnkey AI assistant for local independent shops',
+      h1: 'Your Google reviews. Your social media. Your missed calls. Managed in 2 minutes a day.',
       baseline:
-        'The turnkey AI assistant that powers your local visibility: Google reviews, Google Business profile updates, social media posts, promo SMS, and missed calls in 2 minutes a day.',
-      heroHighlights: [
-        'Boosted Google Maps ranking',
-        'Ready in 10 min',
-        'Free Contacts & Reviews Starter Pack',
-      ],
-      primaryCta: 'Start now (7 days free)',
-      secondaryCta: 'Request a 5-min demo',
+        'The turnkey AI assistant for independent local shops and artisans: reply to Google reviews in 1 click, keep your profile updated, catch missed calls by SMS in 12 seconds, and get recommended on Google Maps and ChatGPT—with your approval before anything goes out.',
+      heroHighlights: ['7 days free', 'No lock-in', 'FADP & GDPR compliant'],
+      primaryCta: 'Get my free Neighborhood Radar',
+      secondaryCta: 'Start now (7 days free)',
       sectorsLine:
         'Bakeries · Hair Salons · Restaurants · Wine Shops · Boutiques · Local Artisans in Switzerland',
       reassuranceAria: 'Komero Switzerland commitments',
@@ -2010,10 +2022,10 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
         'Desktop & Mobile PWA included',
         'Swiss FADP & GDPR compliant',
       ],
-      leversKicker: '6 AI levers · Local Google SEO & customer retention',
-      leversH2: '6 practical tools to climb on Google and bring shoppers back',
+      leversKicker: '6 AI levers · Google Maps, ChatGPT & customer retention',
+      leversH2: 'Everything Komero manages for your shop in 2 minutes a day',
       leversSubtitle:
-        'Every tool boosts your Google Maps profile and drives repeat neighborhood visits — zero technical jargon required.',
+        'Every tool boosts your Google Maps profile, improves your recommendations on ChatGPT, and drives repeat neighborhood visits — zero technical jargon.',
       leversPricingLink: 'Compare CHF plans',
       leversDiscoverPrefix: 'Explore',
       levers: [
@@ -2025,7 +2037,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
           tierLabel: 'Essential · 19.90 CHF',
           title: 'AI Google Review Replies',
           description:
-            'Reply to 100% of your Google reviews in 1 click with local keywords and get instant SMS alerts on low-star feedback.',
+            'Personalized replies prepared automatically for every review (positive or negative), approved in 1 click to build trust and rank higher on Google Maps.',
           proof: 'Top 3 Google Maps & 4.8★ protected',
           path: '/avis-google-ia',
         },
@@ -2037,33 +2049,33 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
           tierLabel: 'Essential · 19.90 CHF',
           title: 'Google Business Profile Management',
           description:
-            'Keep your Google listing fresh year-round: special opening hours, public holidays, AI-optimized shop description, and local updates.',
+            'Special hours, public holidays, optimized description, and updates published in 1 click.',
           proof: 'Strong freshness signal for Google Maps',
           path: '/gestion-fiche-google',
         },
         {
-          id: 'social',
+          id: 'missed-calls',
           number: '03',
+          icon: 'missedCalls',
+          tierId: 'premium',
+          tierLabel: 'Premium · 49.90 CHF',
+          title: '12-Second Missed-Call Recovery',
+          description:
+            'Hands busy in the shop or salon? A warm SMS goes out automatically when a call is missed. Just one saved customer pays for your subscription.',
+          proof: 'Auto SMS sent within 12 seconds',
+          path: '/repondeur-sms-whatsapp',
+        },
+        {
+          id: 'social',
+          number: '04',
           icon: 'social',
           tierId: 'essentiel',
           tierLabel: 'Essential · 19.90 CHF',
           title: 'Express Social Media',
           description:
-            'Snap a quick photo at your counter: Komero writes the caption, adds neighborhood hashtags, and publishes to Instagram & Facebook.',
+            'Snap a photo in your shop: Komero writes the caption and local hashtags and posts to Instagram and Facebook.',
           proof: 'From photo to live post in 15 seconds',
           path: '/reseaux-sociaux',
-        },
-        {
-          id: 'missed-calls',
-          number: '04',
-          icon: 'missedCalls',
-          tierId: 'premium',
-          tierLabel: 'Premium · 49.90 CHF',
-          title: 'Missed Calls Caught by SMS',
-          description:
-            'Missed a phone call during the rush? Your caller immediately receives a warm SMS with your hours or booking info.',
-          proof: 'Auto SMS sent within 12 seconds',
-          path: '/repondeur-sms',
         },
         {
           id: 'sms-flash',
@@ -2073,7 +2085,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
           tierLabel: 'Premium · 49.90 CHF',
           title: 'Flash SMS Promo Campaigns',
           description:
-            'Fill a quiet weekday or clear end-of-day stock by sending a short STOP-compliant text to your loyal local customer list.',
+            'Clear daily surplus or fill a quiet slot in 3 minutes with targeted Flash SMS sent to your regulars.',
           proof: '95% read in under 3 minutes',
           path: '/campagnes-sms-flash',
         },
@@ -2083,28 +2095,28 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
           icon: 'marketWatch',
           tierId: 'premium',
           tierLabel: 'Premium · 49.90 CHF',
-          title: 'Neighborhood Watch & Ideas',
+          title: 'Google Maps & ChatGPT Visibility + Monthly Report',
           description:
-            'Monitor nearby shops and receive ready-to-publish weekly post ideas tailored to your street and seasonal calendar.',
-          proof: 'Weekly local briefing & post ideas',
+            'Get recommended when customers search for your business on Google or ChatGPT, and receive your monthly revenue report in CHF on the 1st of every month.',
+          proof: 'Google + ChatGPT & monthly CHF report',
           path: '/veille-concurrence',
         },
       ],
       starterBadge: 'Free when you sign up',
-      starterTitle: 'Contacts & Google Reviews Starter Pack',
+      starterTitle: 'Contacts & Express Reviews Starter Pack',
       starterSubtitle:
-        'A ready-to-place countertop QR stand that turns checkout visits into 5★ Google reviews and an automatic SMS customer list — in 3 jargon-free steps.',
+        'A clean countertop QR code stand to collect more 5★ Google reviews and register voluntary customer contacts (Swiss FADP / nLPD / revDSG compliant).',
       starterBanner:
         'Included free in Essential (19.90 CHF/mo) and Premium (49.90 CHF/mo) • 7-day free trial',
-      starterLinkWheel: 'Discover the countertop Lucky Wheel',
+      starterLinkWheel: 'Discover the Contacts & Express Reviews Starter Pack',
       starterLinkPricing: 'View CHF plans',
       starterVisualAria:
-        'Komero countertop QR code stand next to a smartphone displaying the Lucky Wheel game and a 5-star Google review invitation',
-      starterVisualScan: 'Scan & play!',
-      starterVisualGift: 'Win a shop gift',
-      starterVisualWheelTitle: 'The Lucky Wheel',
-      starterVisualWheelSub: 'Spin in 15 seconds',
-      starterVisualGoogleSub: 'Review + contact saved',
+        'Komero countertop QR code stand next to a smartphone displaying a 5-star Google review prompt and voluntary FADP-compliant SMS contact opt-in',
+      starterVisualScan: 'Scan at checkout',
+      starterVisualGift: '5★ Review & SMS Contact',
+      starterVisualWheelTitle: 'Express Review & Loyalty',
+      starterVisualWheelSub: '15 seconds, no app needed',
+      starterVisualGoogleSub: '5★ Google review + voluntary contact',
       starterVisualCaption: 'Ready for your shop counter from day one',
       fieldCasesKicker: 'Real-world shop examples · Switzerland',
       fieldCasesH2: 'A turnkey solution built for local shopkeepers',
@@ -2150,18 +2162,18 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       featureCardTierPrefix: 'Plan',
       featureCardDiscoverPrefix: 'Explore',
       bottomAria: 'Take action',
-      bottomKicker: 'Ready to rank #1 on Google in your neighborhood?',
-      bottomH2: 'Start your 7-day free trial or book a 5-minute demo',
+      bottomKicker: 'Free Neighborhood Radar · Google Maps & ChatGPT',
+      bottomH2: 'Get your free Neighborhood Radar or start your 7-day free trial',
       buyTagline: '7 days free • 19.90 or 49.90 CHF/month • No commitment',
       buyTitle: 'Launch Komero in your shop today',
       buyBody:
-        'Pick Essential (19.90 CHF/month — Google Profile, AI Reviews & Social Media) or Premium (49.90 CHF/month — everything in Essential + Audit & Google Posts, Missed-Call SMS, Flash SMS & Market Watch), with your free Starter Pack live in 10 minutes.',
+        'Pick Essential (19.90 CHF/month — 1-click AI Google Reviews, Google Profile & Social Media) or Premium (49.90 CHF/month, or 39.90 CHF/month billed annually with 2 months free + physical NFC plaque & QR stand included), with your free Starter Pack live in 10 minutes.',
       buyCta: 'Start now (7 days free)',
-      demoTagline: 'Video demo across Switzerland · Free Google profile check',
-      demoTitle: 'Prefer a quick 5-minute live demo first?',
+      demoTagline: 'Free Google Maps & ChatGPT check · Prepared by The Komero team',
+      demoTitle: 'Get your free Neighborhood Radar',
       demoBody:
-        'We review your current Google listing together and show you in 5 minutes how Komero fits your shop and neighborhood.',
-      demoCta: 'Request a 5-min demo',
+        'The Komero team reviews your Google profile, recent reviews, and visibility on ChatGPT in your neighborhood, then walks you through it in 5 minutes with no obligation.',
+      demoCta: 'Get my free Neighborhood Radar',
     },
     featureTemplate: {
       modulePrefix: 'Feature',
@@ -2176,11 +2188,11 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       moduleLabel: 'Module',
       discoverPrefix: 'Explore',
       wheelBonusBadge: 'Included free',
-      wheelBonusTitle: 'Countertop Lucky Wheel',
+      wheelBonusTitle: 'Contacts & Express Reviews Starter Pack',
       wheelBonusDesc:
-        'Ready-to-place QR code stand that collects 5★ Google reviews and grows your SMS customer list.',
-      wheelBonusCta: 'Discover the countertop Lucky Wheel',
-      finalCtaKicker: 'Contacts & Google Reviews Starter Pack included · 7 days free',
+        'Clean ready-to-place QR code stand that collects more 5★ Google reviews and grows your voluntary SMS customer list.',
+      wheelBonusCta: 'Discover the Contacts & Express Reviews Starter Pack',
+      finalCtaKicker: 'Contacts & Express Reviews Starter Pack included · 7 days free',
       finalCtaH2: 'Ready to turn on this feature in your shop?',
       finalCtaBody:
         'Subscribe in 2 minutes with no commitment (CHF pricing) or request a quick live demo tailored to your business.',
@@ -2191,7 +2203,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       '/avis-google-ia': {
         moduleNumber: '01',
         tierLabel: 'Essential',
-        tierNote: 'Local Google Maps visibility & QR Lucky Wheel synergy',
+        tierNote: 'Local Google Maps visibility & QR Starter Pack synergy',
         headline: 'AI Google Reviews: climb into the Top 3 on Google Maps in your area',
         subtitle:
           'Reply to 100% of your Google reviews in 1 click on desktop or mobile with FADP & GDPR anonymization, local keywords, and calm negative-review handling.',
@@ -2443,34 +2455,34 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       'Komero reminds you ahead of every key date and prepares ready posts to drive in-shop pre-orders.',
     luckyWheel: {
       kicker: 'Free when you sign up · Included in Essential & Premium',
-      h1: 'Countertop Lucky Wheel: more Google reviews and your own SMS customer list',
+      h1: 'Contacts & Express Reviews Starter Pack: more 5★ Google reviews and your voluntary customer list',
       subtitle:
-        'Place your QR code stand at checkout: customers spin the Lucky Wheel on their phone in 15 seconds, leave a Google review, and join your SMS customer list—no app download needed.',
+        'Place your clean QR code stand at checkout: customers scan on their phone in 15 seconds without an app, leave a 5★ Google review, and voluntarily join your SMS contact list (Swiss FADP / nLPD / revDSG compliant).',
       primaryCta: 'Start now (7 days free)',
       secondaryCta: 'Request a 5-min demo',
       imageAlt:
-        'Komero Lucky Wheel on a smartphone with a countertop QR code stand for collecting Google reviews and building an SMS customer list',
-      howKicker: 'How your Contacts & Google Reviews Starter Pack works',
-      howH2: 'A simple counter game that keeps your shop busy all year',
+        'Komero countertop QR code stand and smartphone displaying a 5-star Google review invitation and voluntary FADP-compliant SMS contact opt-in',
+      howKicker: 'How your Contacts & Express Reviews Starter Pack works',
+      howH2: 'A clean counter stand that builds your local reputation all year',
       howBody:
-        'As soon as you sign up, we customize your Lucky Wheel with your shop colors, your rewards (free coffee, discount on the next visit, tasting item), and your ready-to-display QR code stand.',
+        'As soon as you sign up, we prepare your branded countertop QR code stand so happy customers can leave a 5★ Google review and voluntarily join your SMS list right at checkout.',
       smsBanner:
-        'Reward delivery, notifications, and customer list 100% by SMS — Swiss FADP & GDPR compliant.',
+        'Google review invitation and voluntary SMS customer list 100% Swiss FADP & GDPR compliant.',
       benefits: [
         {
-          title: '5-star Google reviews boost',
+          title: 'More 5-star Google reviews',
           body: 'Happy shoppers are invited at the best possible moment—right at the counter—to post their Google review, pushing your shop into the local Top 3.',
         },
         {
-          title: 'Built-in SMS customer list',
-          body: 'Every participant receives their gift by SMS and automatically joins your customer list for future Flash SMS offers on quiet days.',
+          title: 'Voluntary SMS customer list',
+          body: 'Interested regulars opt in voluntarily in seconds, building your own customer list for future Flash SMS offers on quiet days.',
         },
         {
           title: 'Included free & FADP / GDPR compliant',
           body: 'Included free in both Essential and Premium plans, with clear consent, STOP opt-out, and 100% data ownership for your shop.',
         },
       ],
-      complementaryAria: 'Complementary tools connected to the Lucky Wheel',
+      complementaryAria: 'Complementary tools connected to the Contacts & Express Reviews Starter Pack',
       complementaryKicker: 'Seamless synergy with your Komero assistant',
       complementaryH2: 'Put your new reviews and customer contacts to work right away',
       complementaryCards: [
@@ -2482,22 +2494,22 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
           to: '/avis-google-ia',
         },
         {
-          meta: 'Module 04 · Premium Plan',
+          meta: 'Module 05 · Premium Plan',
           title: '1-Click Flash SMS Offers',
-          body: 'Bring customers who played your Lucky Wheel back into your shop on slow days or to clear end-of-day stock.',
+          body: 'Bring customers who voluntarily joined your list back into your shop on slow days or to clear end-of-day stock.',
           cta: 'Explore 1-Click Flash SMS Offers',
           to: '/campagnes-sms-flash',
         },
         {
-          meta: 'Module 02 · Essential Plan',
+          meta: 'Module 04 · Essential Plan',
           title: 'Express Social Media',
-          body: 'Share winners and daily shop highlights to Instagram and Facebook in 15 seconds from your phone.',
+          body: 'Share daily shop highlights to Instagram and Facebook in 15 seconds from your phone.',
           cta: 'Explore Express Social Media',
           to: '/reseaux-sociaux',
         },
       ],
-      finalKicker: 'Contacts & Google Reviews Starter Pack free · 7 days free',
-      finalH2: 'Activate your countertop Lucky Wheel within 24 hours',
+      finalKicker: 'Contacts & Express Reviews Starter Pack free · 7 days free',
+      finalH2: 'Activate your countertop Starter Pack within 24 hours',
       finalBody:
         'Choose your no-commitment CHF plan or ask for a quick 5-minute demo tailored to your shop.',
       finalPricingCta: 'View CHF pricing',
@@ -2507,7 +2519,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       kicker: 'Switzerland CHF Pricing · Secure Stripe Checkout',
       h1: 'Simple, transparent CHF pricing with no commitment',
       subtitle:
-        'Pick the plan that fits your shop. The Contacts & Google Reviews Starter Pack is included free in both plans.',
+        '1-click AI Google Reviews from 19.90 CHF/month, or full Google Maps, ChatGPT visibility & missed-call SMS in Premium. Contacts & Express Reviews Starter Pack included free in both plans.',
       launchBanner:
         'Switzerland launch offer: 7-day free trial on every plan — cancel anytime',
       cgvPrefix: 'I confirm I am acting as a business professional and accept the ',
@@ -2532,7 +2544,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       faqH2: '7-day free trial, CHF billing, cancellation & security',
       helpTitle: 'Not sure which plan fits your shop best?',
       helpBody:
-        'Chat 5 minutes with a Komero advisor to pick the right setup for your business in Switzerland.',
+        'Chat 5 minutes with The Komero team to pick the right setup for your business in Switzerland.',
       helpCta: 'Ask for advice',
     },
     contact: {
@@ -2729,5 +2741,6 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
         'Premium (49.90 CHF / month): everything in Essential + completeness audit, Google Posts synced with social media, missed-call SMS, Flash SMS & Market Watch.',
       offerFoot: 'Cancel in 1 click · Hosted in Europe · Swiss FADP & GDPR compliant',
     },
+    industries: INDUSTRY_TRANSLATIONS.en,
   },
 };

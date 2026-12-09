@@ -9,6 +9,7 @@ import { ContactPage } from './pages/ContactPage';
 import { GoogleProfilePage } from './pages/GoogleProfilePage';
 import { GoogleReviewsPage } from './pages/GoogleReviewsPage';
 import { HomePage } from './pages/HomePage';
+import { IndustryPage } from './pages/IndustryPage';
 import { LegalPage } from './pages/LegalPage';
 import { LuckyWheelPage } from './pages/LuckyWheelPage';
 import { MarketWatchPage } from './pages/MarketWatchPage';
@@ -36,6 +37,12 @@ function KomeroRoutes() {
         return <MarketWatchPage />;
       case '/roue-de-la-chance':
         return <LuckyWheelPage />;
+      case '/metiers/boulangerie-patisserie':
+      case '/metiers/salon-coiffure-beaute':
+      case '/metiers/restaurant-cafe':
+      case '/metiers/caviste-epicerie-fine':
+      case '/metiers/boutique-independante':
+        return <IndustryPage path={path} />;
       case '/tarifs':
         return <PricingPage />;
       case '/contact':

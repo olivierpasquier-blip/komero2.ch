@@ -1,9 +1,9 @@
 import { ArrowRight, CheckCircle2, Gift, MessageSquare, QrCode, ShieldCheck, Star } from 'lucide-react';
-import { ASSETS, getStarterPackSteps } from '../data/komeroContent';
+import { getStarterPackSteps } from '../data/komeroContent';
 import { useLanguage } from '../i18n/LanguageContext';
 import { TRANSLATIONS } from '../i18n/translations';
-import { ResilientImage } from '../components/DeviceFrames';
 import { Link } from '../components/Router';
+import { StarterPackVisual } from '../components/StarterPackVisual';
 
 const BENEFIT_ICONS = [
   { icon: Star, boxClass: 'bg-blue-50 text-[#2563EB]' },
@@ -18,7 +18,7 @@ export function LuckyWheelPage() {
 
   return (
     <div>
-      {/* 1. HERO ROUE DE LA CHANCE */}
+      {/* 1. HERO STARTER PACK CONTACTS & AVIS EXPRESS */}
       <section className="bg-white pt-10 pb-12 lg:pt-16 lg:pb-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-5">
@@ -40,7 +40,7 @@ export function LuckyWheelPage() {
                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
               </Link>
               <Link
-                to="/contact?motif=roue"
+                to="/contact?motif=starter"
                 className="inline-flex items-center justify-center px-5 py-3.5 rounded-xl border border-[#1E293B] bg-white hover:bg-slate-50 text-sm sm:text-base font-semibold text-[#1E293B] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#1E293B]"
               >
                 {copy.secondaryCta}
@@ -56,12 +56,7 @@ export function LuckyWheelPage() {
           <div className="rounded-2xl border border-emerald-200/90 bg-white overflow-hidden shadow-[0_20px_50px_-28px_rgba(17,34,62,0.16)]">
             <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
               <div className="lg:col-span-5 bg-white p-6 sm:p-8 flex items-center justify-center border-b lg:border-b-0 lg:border-r border-slate-200/80">
-                <ResilientImage
-                  src={ASSETS.roueChance}
-                  alt={copy.imageAlt}
-                  loading="lazy"
-                  className="w-full max-w-[420px] h-auto rounded-xl object-contain"
-                />
+                <StarterPackVisual />
               </div>
 
               <div className="lg:col-span-7 p-7 sm:p-10 space-y-6">
@@ -190,7 +185,7 @@ export function LuckyWheelPage() {
                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
               </Link>
               <Link
-                to="/contact?motif=roue"
+                to="/contact?motif=starter"
                 className="inline-flex items-center justify-center px-5 py-3.5 rounded-xl border border-[#1E293B] bg-white hover:bg-slate-50 text-[#1E293B] text-sm font-semibold transition-colors whitespace-nowrap"
               >
                 {copy.finalDemoCta}

@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { HTML_LANG_BY_LANGUAGE, OG_LOCALE_BY_LANGUAGE } from '../config/siteConfig';
 import { getPricingFaq } from '../data/komeroContent';
+import { getIndustryFaq, isIndustryRoutePath } from '../i18n/industryTranslations';
 import { useLanguage } from '../i18n/LanguageContext';
 import { trackPageView } from '../lib/analytics';
 import {
@@ -82,6 +83,8 @@ export function SeoHead({ path }: { path: RoutePath }) {
 
     if (path === '/tarifs') {
       schemas.push(buildFaqJsonLd(getPricingFaq(language)));
+    } else if (isIndustryRoutePath(path)) {
+      schemas.push(buildFaqJsonLd(getIndustryFaq(path, language)));
     }
 
     schemas.forEach((schema) => {

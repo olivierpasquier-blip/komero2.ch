@@ -37,7 +37,7 @@ function getInitialSubjectIndex(search: string): number {
   if (motif === 'diagnostic' || motif === 'audit') return 1;
   if (motif === 'essentiel') return 2;
   if (motif === 'premium') return 3;
-  if (motif === 'roue') return 4;
+  if (motif === 'roue' || motif === 'starter') return 4;
   return 0;
 }
 

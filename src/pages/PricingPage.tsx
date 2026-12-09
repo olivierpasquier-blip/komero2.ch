@@ -150,16 +150,23 @@ export function PricingPage() {
                     )}
                   </div>
 
-                  <div className="flex flex-wrap items-baseline justify-between gap-2 border-y border-slate-200/80 py-5">
-                    <div className="flex items-baseline gap-2">
-                      <span className="text-4xl font-extrabold text-[#1E293B] tabular-nums">
-                        {plan.price}
+                  <div className="border-y border-slate-200/80 py-5 space-y-2.5">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <div className="flex items-baseline gap-2">
+                        <span className="text-4xl font-extrabold text-[#1E293B] tabular-nums">
+                          {plan.price}
+                        </span>
+                        <span className="text-sm font-medium text-slate-500">{plan.period}</span>
+                      </div>
+                      <span className="text-xs font-bold text-[#047857] bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-md">
+                        {copy.trialBadge}
                       </span>
-                      <span className="text-sm font-medium text-slate-500">{plan.period}</span>
                     </div>
-                    <span className="text-xs font-bold text-[#047857] bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-md">
-                      {copy.trialBadge}
-                    </span>
+                    {plan.annualNote && (
+                      <p className="text-xs sm:text-sm font-semibold text-[#1D4ED8] bg-blue-50/90 border border-blue-200/80 rounded-lg px-3 py-2 leading-snug">
+                        {plan.annualNote}
+                      </p>
+                    )}
                   </div>
 
                   {/* Bonus Starter Pack Highlight */}

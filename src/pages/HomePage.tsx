@@ -75,10 +75,10 @@ export function HomePage() {
                 ))}
               </ul>
 
-              {/* Double CTA : Bleu -> /tarifs | Outline Midnight -> /contact */}
+              {/* Double CTA : Bleu -> #audit-gratuit (Radar Quartier) | Outline Midnight -> /tarifs */}
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link
-                  to="/tarifs"
+                  to="/#audit-gratuit"
                   className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm sm:text-base font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#2563EB]"
                 >
                   {copy.primaryCta}
@@ -86,7 +86,7 @@ export function HomePage() {
                 </Link>
 
                 <Link
-                  to="/contact"
+                  to="/tarifs"
                   className="inline-flex items-center justify-center px-5 py-3.5 rounded-xl border border-[#1E293B] hover:bg-slate-50 bg-white text-[#1E293B] text-sm sm:text-base font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#1E293B]"
                 >
                   {copy.secondaryCta}
@@ -389,8 +389,12 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4. BANDEAU FINAL D'ORIENTATION VERS /tarifs ET /contact */}
-      <section aria-label={copy.bottomAria} className="bg-white py-16 lg:py-22">
+      {/* 4. BANDEAU FINAL D'ORIENTATION VERS /tarifs ET /contact (#audit-gratuit) */}
+      <section
+        id="audit-gratuit"
+        aria-label={copy.bottomAria}
+        className="bg-white py-16 lg:py-22 scroll-mt-20"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mx-auto text-center space-y-2.5 mb-10">
             <p className="text-sm font-semibold text-[#047857]">{copy.bottomKicker}</p>
@@ -439,7 +443,7 @@ export function HomePage() {
               </div>
               <div>
                 <Link
-                  to="/contact"
+                  to="/contact?motif=audit"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-[#1E293B] bg-white hover:bg-slate-50 text-[#1E293B] text-sm sm:text-base font-semibold transition-colors whitespace-nowrap"
                 >
                   {copy.demoCta}

@@ -13,6 +13,7 @@ import {
 import { SITE_CONFIG, getSubscriptionPortalAction } from '../config/siteConfig';
 import { ASSETS, getFeaturesOverview } from '../data/komeroContent';
 import { useLanguage } from '../i18n/LanguageContext';
+import { getIndustryList, isIndustryRoutePath } from '../i18n/industryTranslations';
 import { TRANSLATIONS } from '../i18n/translations';
 import { getPageSeo, type FeatureRoutePath, type RoutePath } from '../lib/seo';
 import { LanguageSwitcher } from './LanguageSwitcher';
@@ -91,11 +92,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const { language } = useLanguage();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [featuresMenuOpen, setFeaturesMenuOpen] = useState(false);
+  const [industriesMenuOpen, setIndustriesMenuOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const industriesDropdownRef = useRef<HTMLDivElement>(null);
 
   const t = TRANSLATIONS[language];
   const featuresOverview = getFeaturesOverview(language);
+  const industriesList = getIndustryList(language);
   const isFeatureRoute = FEATURE_PATHS.has(path as FeatureRoutePath);
+  const isIndustryRoute = isIndustryRoutePath(path);
   const portalAction = getSubscriptionPortalAction(SITE_CONFIG, language);
   const portalExternalProps = portalAction.isExternalPortal
     ? { target: '_blank' as const, rel: 'noopener noreferrer' }
@@ -103,21 +108,34 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     setFeaturesMenuOpen(false);
+    setIndustriesMenuOpen(false);
     setMobileMenuOpen(false);
   }, [path]);
 
   useEffect(() => {
-    if (!featuresMenuOpen) return;
+    if (!featuresMenuOpen && !industriesMenuOpen) return;
 
     const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+      if (
+        featuresMenuOpen &&
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
         setFeaturesMenuOpen(false);
+      }
+      if (
+        industriesMenuOpen &&
+        industriesDropdownRef.current &&
+        !industriesDropdownRef.current.contains(event.target as Node)
+      ) {
+        setIndustriesMenuOpen(false);
       }
     };
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setFeaturesMenuOpen(false);
+        setIndustriesMenuOpen(false);
       }
     };
 
@@ -127,7 +145,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       document.removeEventListener('mousedown', handleClickOutside);
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [featuresMenuOpen]);
+  }, [featuresMenuOpen, industriesMenuOpen]);
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#1E293B]">
@@ -168,7 +186,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 aria-expanded={featuresMenuOpen}
                 aria-haspopup="menu"
                 aria-controls="features-dropdown-menu"
-                onClick={() => setFeaturesMenuOpen((prev) => !prev)}
+                onClick={() => {
+                  setIndustriesMenuOpen(false);
+                  setFeaturesMenuOpen((prev) => !prev);
+                }}
                 className={`inline-flex items-center gap-1 whitespace-nowrap shrink-0 py-1 transition-colors border-b-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-sm ${
                   isFeatureRoute || featuresMenuOpen
                     ? 'text-[#1E293B] font-semibold border-[#2563EB]'
@@ -228,7 +249,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     })}
                   </div>
 
-                  {/* Bonus Starter Pack / Lucky Wheel */}
+                  {/* Bonus Starter Pack Contacts & Avis Express */}
                   <div className="mt-2 pt-2 border-t border-slate-100">
                     <Link
                       role="menuitem"
@@ -249,6 +270,68 @@ export function Layout({ children }: { children: React.ReactNode }) {
                         <p className="text-[11px] text-slate-600 mt-0.5">{t.nav.bonusSubtitle}</p>
                       </div>
                     </Link>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Dropdown: Votre métier / Ihre Branche / Your Industry */}
+            <div ref={industriesDropdownRef} className="relative">
+              <button
+                type="button"
+                aria-expanded={industriesMenuOpen}
+                aria-haspopup="menu"
+                aria-controls="industries-dropdown-menu"
+                onClick={() => {
+                  setFeaturesMenuOpen(false);
+                  setIndustriesMenuOpen((prev) => !prev);
+                }}
+                className={`inline-flex items-center gap-1 whitespace-nowrap shrink-0 py-1 transition-colors border-b-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-sm ${
+                  isIndustryRoute || industriesMenuOpen
+                    ? 'text-[#1E293B] font-semibold border-[#2563EB]'
+                    : 'border-transparent hover:text-[#1E293B] hover:border-slate-300'
+                }`}
+              >
+                <span>{t.nav.industries}</span>
+                <ChevronDown
+                  className={`w-4 h-4 transition-transform duration-150 ${
+                    industriesMenuOpen ? 'rotate-180 text-[#2563EB]' : 'text-slate-400'
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
+
+              {industriesMenuOpen && (
+                <div
+                  id="industries-dropdown-menu"
+                  role="menu"
+                  aria-label={t.nav.industriesDropdownAria}
+                  className="absolute left-1/2 -translate-x-1/2 top-full mt-3 w-[380px] rounded-2xl border border-slate-200 bg-white shadow-[0_24px_48px_-16px_rgba(30,41,59,0.16)] p-3 z-50"
+                >
+                  <div className="space-y-1">
+                    {industriesList.map((industry) => {
+                      const active = path === industry.path;
+                      return (
+                        <Link
+                          key={industry.path}
+                          role="menuitem"
+                          to={industry.path}
+                          onClick={() => setIndustriesMenuOpen(false)}
+                          className={`block rounded-xl px-3.5 py-2.5 transition-colors ${
+                            active
+                              ? 'bg-blue-50/90 text-[#1E293B]'
+                              : 'hover:bg-[#F8FAFC] text-[#1E293B]'
+                          }`}
+                        >
+                          <p className="text-sm font-semibold text-[#1E293B] truncate">
+                            {industry.name}
+                          </p>
+                          <p className="text-xs text-slate-500 mt-0.5 truncate">
+                            {industry.shortSubtitle}
+                          </p>
+                        </Link>
+                      );
+                    })}
                   </div>
                 </div>
               )}
@@ -371,6 +454,27 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
               <div className="my-2 border-t border-slate-100" />
 
+              <p className="px-3 pt-1 pb-1 text-xs font-semibold text-slate-500">
+                {t.nav.mobileIndustriesHeading}
+              </p>
+
+              {industriesList.map((industry) => (
+                <Link
+                  key={industry.path}
+                  to={industry.path}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`px-3 py-2 rounded-lg text-sm font-medium ${
+                    path === industry.path
+                      ? 'bg-blue-50 text-[#2563EB]'
+                      : 'text-slate-700 hover:bg-slate-50'
+                  }`}
+                >
+                  {industry.name}
+                </Link>
+              ))}
+
+              <div className="my-2 border-t border-slate-100" />
+
               <Link
                 to="/tarifs"
                 onClick={() => setMobileMenuOpen(false)}
@@ -409,7 +513,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 onClick={() => setMobileMenuOpen(false)}
                 className="w-full inline-flex items-center justify-center px-4 py-2.5 rounded-lg border border-[#1E293B] text-sm font-semibold text-[#1E293B]"
               >
-                {t.home.secondaryCta}
+                {t.home.readyDemoCta}
               </Link>
             </div>
           </nav>
@@ -425,7 +529,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
             {/* Brand, Localized Baseline & Swiss Coordinates */}
-            <div className="lg:col-span-4 space-y-4">
+            <div className="lg:col-span-3 space-y-4">
               <Link to="/" aria-label={t.nav.logoAria} className="inline-block -ml-2">
                 <KomeroBrandMark inverted />
               </Link>
@@ -466,13 +570,27 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </div>
 
             {/* 6 Features */}
-            <div className="lg:col-span-3 space-y-3 lg:pt-3">
+            <div className="lg:col-span-2 space-y-3 lg:pt-3">
               <h2 className="text-sm font-semibold text-white">{t.footer.featuresHeading}</h2>
               <ul className="space-y-2.5 text-sm">
                 {featuresOverview.map((feature) => (
                   <li key={feature.path}>
                     <Link to={feature.path} className="hover:text-white transition-colors">
                       {feature.shortTitle}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* 5 Industries */}
+            <div className="lg:col-span-2 space-y-3 lg:pt-3">
+              <h2 className="text-sm font-semibold text-white">{t.footer.industriesHeading}</h2>
+              <ul className="space-y-2.5 text-sm">
+                {industriesList.map((industry) => (
+                  <li key={industry.path}>
+                    <Link to={industry.path} className="hover:text-white transition-colors">
+                      {industry.name}
                     </Link>
                   </li>
                 ))}
@@ -549,7 +667,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
           <div className="mt-12 pt-6 border-t border-slate-700/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
             <p>
-              © 2026 {SITE_CONFIG.legalEntityName} — {t.footer.copyrightSuffix}
+              © 2026 {SITE_CONFIG.brandName} — {t.footer.copyrightSuffix}
             </p>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
               <Link to="/mentions-legales" className="hover:text-white transition-colors">

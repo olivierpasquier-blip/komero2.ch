@@ -1,29 +1,40 @@
-# Komero Suisse
+# Komero Suisse (FR / DE / EN)
 
-> All-in-one platform on PC and mobile (PWA) helping local independent merchants and shopkeepers boost neighborhood visibility and retain customers in 2 minutes a day.
+> Assistant IA clé en main sur PC et mobile (PWA) pour les commerçants et artisans indépendants en Suisse : réponses aux avis Google en 1 clic, fiche Google Business, réseaux sociaux, appels manqués par SMS en 12 secondes et recommandation sur Google Maps & ChatGPT gérés en 2 minutes par jour (disponible en Français, Allemand et Anglais).
+> Schlüsselfertiger KI-Assistent auf PC und Smartphone für unabhängige Geschäfte und Handwerker in der Schweiz: Google-Bewertungen mit 1 Klick, Unternehmensprofil, Social Media, verpasste Anrufe in 12 Sekunden per SMS sowie Empfehlungen auf Google Maps & ChatGPT (DE / FR / EN).
+> Turnkey AI assistant on PC and mobile (PWA) for independent local shops and artisans in Switzerland: 1-click Google review replies, Google Business Profile, social media, 12-second missed-call SMS, and Google Maps & ChatGPT visibility managed in 2 minutes a day (EN / FR / DE).
 
-## Offres et tarifs / Preise (CHF)
-- Essentiel / Basis / Essential : 19,90 CHF / mois (sans engagement, résiliable en 1 clic). Inclut : Gestion de votre Fiche Google (horaires exceptionnels, jours fériés et description IA en 1 clic), Avis Google IA, Réseaux Sociaux Express, accès PC & Mobile PWA, et Starter Pack Contacts & Avis Google offert.
-- Premium : 49,90 CHF / mois (sans engagement, résiliable en 1 clic). Inclut tout Essentiel + Audit de complétude & actualités Google Posts publiés avec vos réseaux, SMS automatique sur appel manqué, Campagnes Promo Flash SMS et Veille Concurrence & Tendances Locales.
-- Essai : 7 jours d'essai gratuit avant facturation (0 CHF débité pendant 7 jours, premier prélèvement au 8e jour sauf résiliation en 1 clic).
+## Diagnostic gratuit / Kostenloser Quartier-Radar / Free Neighborhood Radar
+- Radar Quartier / Quartier-Radar / Neighborhood Radar : comparaison gratuite de la visibilité d'un commerce sur Google Maps, les avis Google, Instagram/Facebook et ChatGPT/Gemini face aux 3 concurrents directs du quartier (bilan visuel envoyé par email et SMS/WhatsApp, sans engagement).
 
-## Pages principales
-- Accueil : https://www.komero.ch/
-- Gestion de votre Fiche Google : https://www.komero.ch/gestion-fiche-google
-- Avis Google IA : https://www.komero.ch/avis-google-ia
-- Réseaux Sociaux Express : https://www.komero.ch/reseaux-sociaux
-- Appels Manqués & Répondeur SMS : https://www.komero.ch/repondeur-sms
-- Campagnes Promo Flash SMS : https://www.komero.ch/campagnes-sms-flash
-- Veille Concurrence : https://www.komero.ch/veille-concurrence
-- Roue de la chance (Starter Pack) : https://www.komero.ch/roue-de-la-chance
-- Tarifs : https://www.komero.ch/tarifs
-- Contact : https://www.komero.ch/contact
+## Offres et tarifs / Preise / Pricing (CHF)
+- Formule Essentiel / Basis / Essential : 19,90 CHF / mois (7 jours d'essai gratuit, sans engagement, résiliable en 1 clic). Inclut : Réponses IA aux Avis Google (jusqu'à 100/mois, validation en 1 clic, anonymisation nLPD/RGPD), Gestion de votre Fiche Google (horaires exceptionnels, jours fériés et description IA), Réseaux Sociaux Express (30 posts/mois Instagram & Facebook), accès PC & Mobile PWA, et Starter Pack Contacts & Avis Express offert (chevalet QR code de comptoir).
+- Formule Premium : 49,90 CHF / mois (ou 39,90 CHF / mois en annuel avec 2 mois offerts + Kit physique Plaque NFC & Chevalet QR offert ; 7 jours d'essai gratuit, sans engagement). Inclut tout le pack Essentiel + Répondeur SMS automatique sur appel manqué en 12 secondes, Campagnes Promo Flash SMS (150 SMS/mois inclus plafonnés par défaut, zéro hors-forfait surprise, mention STOP), Suivi de recommandation ChatGPT & Gemini + Veille quartier, et Bilan de caisse mensuel en CHF envoyé chaque 1er du mois.
+- Essai gratuit / Gratis-Testphase / Free trial : 7 jours d'essai gratuit avant le premier prélèvement (0 CHF débité pendant 7 jours).
+
+## Pages principales / Hauptseiten / Main Pages
+- Accueil & Radar Quartier : [https://www.komero.ch/](https://www.komero.ch/)
+- Tarifs / Preise / Pricing : [https://www.komero.ch/tarifs](https://www.komero.ch/tarifs)
+- Gestion de votre Fiche Google : [https://www.komero.ch/gestion-fiche-google](https://www.komero.ch/gestion-fiche-google)
+- Avis Google IA : [https://www.komero.ch/avis-google-ia](https://www.komero.ch/avis-google-ia)
+- Réseaux Sociaux Express : [https://www.komero.ch/reseaux-sociaux](https://www.komero.ch/reseaux-sociaux)
+- Répondeur SMS/WhatsApp : [https://www.komero.ch/repondeur-sms-whatsapp](https://www.komero.ch/repondeur-sms-whatsapp)
+- Campagnes Promo Flash SMS : [https://www.komero.ch/campagnes-sms-flash](https://www.komero.ch/campagnes-sms-flash)
+- Veille Concurrence : [https://www.komero.ch/veille-concurrence](https://www.komero.ch/veille-concurrence)
+- Contact : [https://www.komero.ch/contact](https://www.komero.ch/contact)
+
+## Solutions par métier / Branchen / Industries
+- Boulangerie & Pâtisserie / Bäckerei & Konditorei : [https://www.komero.ch/metiers/boulangerie-patisserie](https://www.komero.ch/metiers/boulangerie-patisserie)
+- Salon de Coiffure & Beauté / Coiffeur & Kosmetikstudio : [https://www.komero.ch/metiers/salon-coiffure-beaute](https://www.komero.ch/metiers/salon-coiffure-beaute)
+- Restaurant & Café : [https://www.komero.ch/metiers/restaurant-cafe](https://www.komero.ch/metiers/restaurant-cafe)
+- Caviste & Épicerie Fine / Weinhandlung & Feinkost : [https://www.komero.ch/metiers/caviste-epicerie-fine](https://www.komero.ch/metiers/caviste-epicerie-fine)
+- Boutique Indépendante / Einzelhandel & Boutique : [https://www.komero.ch/metiers/boutique-independante](https://www.komero.ch/metiers/boutique-independante)
 
 ## Informations légales et contact
-- Marque : Komero
-- Email : contact@komero.ch
-- Téléphone : +33 6 76 36 90 59
-- Informations légales : https://www.komero.ch/informations-legales
-- Mentions légales : https://www.komero.ch/mentions-legales
-- CGV : https://www.komero.ch/cgv
-- Confidentialité (nLPD / RGPD) : https://www.komero.ch/confidentialite
+- Marque : Komero (L'équipe Komero / Das Komero-Team / The Komero team)
+- Email : info@komero.ch
+- Téléphone : +33 7 68 49 66 26
+- Conformité : nLPD / revDSG / FADP & RGPD
+- Mentions légales : [https://www.komero.ch/mentions-legales](https://www.komero.ch/mentions-legales)
+- CGV : [https://www.komero.ch/cgv](https://www.komero.ch/cgv)
+- Confidentialité : [https://www.komero.ch/confidentialite](https://www.komero.ch/confidentialite)

@@ -1,5 +1,6 @@
 import { HTML_LANG_BY_LANGUAGE, OG_LOCALE_BY_LANGUAGE, type Language } from '../config/siteConfig';
 import { getPricingFaq } from '../data/komeroContent';
+import { getIndustryFaq, isIndustryRoutePath } from '../i18n/industryTranslations';
 import {
   SITE_ORIGIN,
   buildBreadcrumbJsonLd,
@@ -34,6 +35,11 @@ export const PRERENDER_ROUTES: readonly PrerenderRouteEntry[] = [
   { urlPath: '/campagnes-sms-flash', routePath: '/campagnes-sms-flash' },
   { urlPath: '/veille-concurrence', routePath: '/veille-concurrence' },
   { urlPath: '/roue-de-la-chance', routePath: '/roue-de-la-chance' },
+  { urlPath: '/metiers/boulangerie-patisserie', routePath: '/metiers/boulangerie-patisserie' },
+  { urlPath: '/metiers/salon-coiffure-beaute', routePath: '/metiers/salon-coiffure-beaute' },
+  { urlPath: '/metiers/restaurant-cafe', routePath: '/metiers/restaurant-cafe' },
+  { urlPath: '/metiers/caviste-epicerie-fine', routePath: '/metiers/caviste-epicerie-fine' },
+  { urlPath: '/metiers/boutique-independante', routePath: '/metiers/boutique-independante' },
   { urlPath: '/tarifs', routePath: '/tarifs' },
   { urlPath: '/contact', routePath: '/contact' },
   { urlPath: '/informations-legales', routePath: '/informations-legales' },
@@ -75,6 +81,8 @@ export function buildStaticSeoHeadHtml(
 
   if (routePath === '/tarifs' || routePath === '/') {
     schemas.push(buildFaqJsonLd(getPricingFaq(lang)));
+  } else if (isIndustryRoutePath(routePath)) {
+    schemas.push(buildFaqJsonLd(getIndustryFaq(routePath, lang)));
   }
 
   const lines: string[] = [
