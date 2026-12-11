@@ -348,7 +348,7 @@ export function buildProspectMailtoUrl(
   const lines = [
     'Bonjour Komero Suisse,',
     '',
-    'Voici ma demande envoyée depuis www.komero.ch :',
+    'Voici ma demande envoyée depuis komero.ch :',
     `- Commerce : ${payload.commerce}`,
     `- Secteur : ${payload.metier}`,
     `- NPA / PLZ / Ville : ${payload.code_postal}`,

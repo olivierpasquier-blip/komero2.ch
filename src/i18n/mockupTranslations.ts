@@ -235,7 +235,7 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
       kpiGoogleLabel: 'Note Google',
       kpiGoogleSub: '+14 avis / mois',
       kpiCallsLabel: 'Appels rattrapés',
-      kpiCallsSub: 'SMS en 12 s',
+      kpiCallsSub: 'SMS automatique',
       kpiBaseLabel: 'Base client',
       kpiBaseSub: 'Fichier client SMS',
       prioritiesHeading: 'Priorités prêtes à valider',
@@ -363,7 +363,7 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
       btnSimulated: 'Appel manqué rattrapé par SMS (réponse IA prête)',
       btnSimulate: 'Simuler un appel manqué maintenant',
       mobileSlot: 'Smartphone client — SMS chaleureux reçu instantanément après appel manqué',
-      mobileCaption: 'SMS d’accueil reçu en 12 s sur le téléphone du client',
+      mobileCaption: 'SMS d’accueil reçu rapidement sur le téléphone du client',
       proNumberHeader: 'Numéro pro · Boulangerie du Lac',
       missedCallSub: 'Appel manqué → SMS envoyé automatiquement',
       todayPrefix: 'Aujourd’hui ·',
@@ -386,7 +386,7 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
         time: 'À l’instant',
         customer: 'Nicolas Favre',
         phoneMasked: '079 58• •• 91',
-        trigger: 'Appel manqué → SMS auto (12 s)',
+        trigger: 'Appel manqué → SMS auto',
         customerMessage:
           'Bonjour, vous reste-t-il une tarte aux fraises pour ce soir 18h ? Je peux passer la récupérer.',
         aiDraftReply:
@@ -443,7 +443,7 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
       charsUnit: 'car.',
       oneSmsLabel: '1 SMS optimisé',
       segmentsLabel: (n) => `${n} segments`,
-      opensLabel: 'Lectures estimées (95 % en 3 min)',
+      opensLabel: 'Lectures estimées',
       opensUnit: 'lecteurs',
       visitsLabel: 'Passages estimés en boutique',
       visitsUnit: 'clients',
@@ -457,7 +457,7 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
       previewNote: 'Aperçu en direct (145 car. max)',
       impactTitle: 'Impact immédiat en caisse',
       impactBody:
-        '95 % de lecture en 3 minutes — parfait pour écouler vos invendus du soir ou remplir un après-midi calme.',
+        'Un SMS direct et lu rapidement — pratique pour écouler vos invendus du soir ou remplir un après-midi calme.',
       presets: [
         {
           id: 'paniers',
@@ -567,7 +567,7 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
       kpiGoogleLabel: 'Google-Note',
       kpiGoogleSub: '+14 Bewert. / Mt.',
       kpiCallsLabel: 'Anrufe gerettet',
-      kpiCallsSub: 'SMS in 12 Sek.',
+      kpiCallsSub: 'Automatische SMS',
       kpiBaseLabel: 'Kundenliste',
       kpiBaseSub: 'SMS-Kontakte',
       prioritiesHeading: 'Heute bereit zur Freigabe',
@@ -695,7 +695,7 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
       btnSimulated: 'Verpasster Anruf per SMS gerettet (KI-Antwort bereit)',
       btnSimulate: 'Verpassten Anruf jetzt simulieren',
       mobileSlot: 'Kunden-Smartphone — Freundliche SMS sofort nach verpasstem Anruf',
-      mobileCaption: 'Begrüssungs-SMS innert 12 Sek. auf dem Handy des Kunden',
+      mobileCaption: 'Begrüssungs-SMS rasch auf dem Handy des Kunden',
       proNumberHeader: 'Geschäftsnummer · Bäckerei Sonnenschein',
       missedCallSub: 'Verpasster Anruf → Automatische SMS gesendet',
       todayPrefix: 'Heute ·',
@@ -718,7 +718,7 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
         time: 'Gerade eben',
         customer: 'Nicolas Weber',
         phoneMasked: '079 58• •• 91',
-        trigger: 'Verpasster Anruf → Auto-SMS (12 s)',
+        trigger: 'Verpasster Anruf → Auto-SMS',
         customerMessage:
           'Grüezi, haben Sie für heute Abend 18 Uhr noch eine Erdbeertorte? Ich könnte sie abholen.',
         aiDraftReply:
@@ -775,7 +775,7 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
       charsUnit: 'Zeichen',
       oneSmsLabel: '1 optimierte SMS',
       segmentsLabel: (n) => `${n} Segmente`,
-      opensLabel: 'Geschätzte Leser (95 % in 3 Min.)',
+      opensLabel: 'Geschätzte Leser',
       opensUnit: 'Leser',
       visitsLabel: 'Geschätzte Ladenbesuche',
       visitsUnit: 'Kunden',
@@ -789,7 +789,7 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
       previewNote: 'Live-Vorschau (max. 145 Zeichen)',
       impactTitle: 'Sofort mehr Umsatz an der Kasse',
       impactBody:
-        '95 % werden innert 3 Minuten gelesen — ideal für frische Restbestände am Abend oder ruhige Nachmittage.',
+        'Eine direkte, rasch gelesene SMS — praktisch für frische Restbestände am Abend oder ruhige Nachmittage.',
       presets: [
         {
           id: 'paniers',
@@ -899,7 +899,7 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
       kpiGoogleLabel: 'Google Rating',
       kpiGoogleSub: '+14 reviews / mo',
       kpiCallsLabel: 'Missed calls saved',
-      kpiCallsSub: 'SMS in 12 sec',
+      kpiCallsSub: 'Automatic SMS',
       kpiBaseLabel: 'Customer list',
       kpiBaseSub: 'SMS contacts',
       prioritiesHeading: 'Ready to approve today',
@@ -1027,7 +1027,7 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
       btnSimulated: 'Missed call saved by SMS (AI reply ready)',
       btnSimulate: 'Simulate a missed call now',
       mobileSlot: 'Customer smartphone — Instant warm SMS after a missed call',
-      mobileCaption: 'Welcome SMS delivered in 12 sec to the caller’s phone',
+      mobileCaption: 'Welcome SMS delivered promptly to the caller’s phone',
       proNumberHeader: 'Shop number · Lakeview Bakery',
       missedCallSub: 'Missed call → Automatic SMS sent',
       todayPrefix: 'Today ·',
@@ -1050,7 +1050,7 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
         time: 'Just now',
         customer: 'Nicolas Favre',
         phoneMasked: '079 58• •• 91',
-        trigger: 'Missed call → Auto SMS (12 s)',
+        trigger: 'Missed call → Auto SMS',
         customerMessage:
           'Hi, do you still have a strawberry tart left for 6 pm tonight? I can come pick it up.',
         aiDraftReply:
@@ -1107,7 +1107,7 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
       charsUnit: 'chars',
       oneSmsLabel: '1 optimized SMS',
       segmentsLabel: (n) => `${n} segments`,
-      opensLabel: 'Estimated reads (95% in 3 min)',
+      opensLabel: 'Estimated reads',
       opensUnit: 'readers',
       visitsLabel: 'Estimated in-shop visits',
       visitsUnit: 'customers',
@@ -1121,7 +1121,7 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
       previewNote: 'Live preview (145 chars max)',
       impactTitle: 'Immediate counter sales impact',
       impactBody:
-        '95% read within 3 minutes—ideal for clearing end-of-day fresh stock or filling a slow afternoon.',
+        'A direct, quickly read SMS—practical for clearing end-of-day fresh stock or filling a slow afternoon.',
       presets: [
         {
           id: 'paniers',

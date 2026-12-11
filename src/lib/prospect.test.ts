@@ -147,7 +147,7 @@ test('buildProspectPayload and submitProspectLead send timestamped komero.ch JSO
   assert.ok(payload.message.includes('[Demande de démo 5 min]'));
 
   const mailto = buildProspectMailtoUrl(payload);
-  assert.ok(mailto.startsWith('mailto:info@komero.ch?subject='));
+  assert.ok(mailto.startsWith('mailto:contact@komero.fr?subject='));
   assert.ok(decodeURIComponent(mailto).includes('Boulangerie du Lac'));
 
   // 1. Successful webhook POST
@@ -185,7 +185,7 @@ test('buildProspectPayload and submitProspectLead send timestamped komero.ch JSO
   assert.equal(fallbackOnError.status, 'fallback');
   assert.equal(fallbackOnError.ok, false);
   assert.equal(fallbackOnError.savedLocally, true);
-  assert.ok(fallbackOnError.mailtoUrl.startsWith('mailto:info@komero.ch'));
+  assert.ok(fallbackOnError.mailtoUrl.startsWith('mailto:contact@komero.fr'));
   const savedLeads = JSON.parse(storage.store.get(LOCAL_LEADS_STORAGE_KEY) || '[]');
   assert.equal(savedLeads.length, 1);
   assert.equal(savedLeads[0].commerce, 'Boulangerie du Lac');

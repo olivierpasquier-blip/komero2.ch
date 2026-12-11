@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   ChevronDown,
   ChevronRight,
-  Gift,
   Mail,
   MapPin,
   Menu,
@@ -24,9 +23,9 @@ const FEATURE_PATHS = new Set<RoutePath>([
   '/avis-google-ia',
   '/reseaux-sociaux',
   '/repondeur-sms',
+  '/repondeur-sms-whatsapp',
   '/campagnes-sms-flash',
   '/veille-concurrence',
-  '/roue-de-la-chance',
 ]);
 
 export function KomeroBrandMark({ inverted = false }: { inverted?: boolean }) {
@@ -248,29 +247,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
                       );
                     })}
                   </div>
-
-                  {/* Bonus Starter Pack Contacts & Avis Express */}
-                  <div className="mt-2 pt-2 border-t border-slate-100">
-                    <Link
-                      role="menuitem"
-                      to="/roue-de-la-chance"
-                      onClick={() => setFeaturesMenuOpen(false)}
-                      className={`flex items-start gap-3 rounded-xl border px-3.5 py-2.5 transition-colors ${
-                        path === '/roue-de-la-chance'
-                          ? 'bg-emerald-100/80 border-emerald-300'
-                          : 'bg-emerald-50/80 hover:bg-emerald-50 border-emerald-200/80'
-                      }`}
-                    >
-                      <Gift
-                        className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5"
-                        aria-hidden="true"
-                      />
-                      <div className="min-w-0">
-                        <p className="text-xs font-bold text-[#047857]">{t.nav.bonusTitle}</p>
-                        <p className="text-[11px] text-slate-600 mt-0.5">{t.nav.bonusSubtitle}</p>
-                      </div>
-                    </Link>
-                  </div>
                 </div>
               )}
             </div>
@@ -439,19 +415,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 </Link>
               ))}
 
-              <Link
-                to="/roue-de-la-chance"
-                onClick={() => setMobileMenuOpen(false)}
-                className={`px-3 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 ${
-                  path === '/roue-de-la-chance'
-                    ? 'bg-emerald-100 text-[#047857]'
-                    : 'text-[#047857] hover:bg-emerald-50'
-                }`}
-              >
-                <Gift className="w-4 h-4 text-[#10B981] shrink-0" aria-hidden="true" />
-                {t.nav.mobileBonusLink}
-              </Link>
-
               <div className="my-2 border-t border-slate-100" />
 
               <p className="px-3 pt-1 pb-1 text-xs font-semibold text-slate-500">
@@ -607,8 +570,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   </Link>
                 </li>
                 <li>
-                  <Link to="/roue-de-la-chance" className="hover:text-white transition-colors">
-                    {t.footer.luckyWheelLink}
+                  <Link to="/a-propos" className="hover:text-white transition-colors">
+                    {language === 'de' ? 'Über uns' : language === 'en' ? 'About' : 'À propos'}
                   </Link>
                 </li>
                 <li>
@@ -665,31 +628,40 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </div>
           </div>
 
-          <div className="mt-12 pt-6 border-t border-slate-700/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
-            <p>
-              © 2026 {SITE_CONFIG.brandName} — {t.footer.copyrightSuffix}
-            </p>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-              <Link to="/mentions-legales" className="hover:text-white transition-colors">
-                {t.footer.mentionsLink}
-              </Link>
-              <span aria-hidden="true">·</span>
-              <Link to="/cgv" className="hover:text-white transition-colors">
-                {t.footer.cgvShort}
-              </Link>
-              <span aria-hidden="true">·</span>
-              <Link to="/confidentialite" className="hover:text-white transition-colors">
-                {t.footer.privacyShort}
-              </Link>
-              <span aria-hidden="true">·</span>
-              <a
-                href={portalAction.href}
-                {...portalExternalProps}
-                className="hover:text-white transition-colors"
-              >
-                {t.footer.manageSubscription}
-              </a>
+          <div className="mt-12 pt-6 border-t border-slate-700/70 space-y-3 text-xs text-slate-400">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <p>
+                © 2026 {SITE_CONFIG.brandName} — {t.footer.copyrightSuffix}
+              </p>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                <Link to="/a-propos" className="hover:text-white transition-colors">
+                  {language === 'de' ? 'Über uns' : language === 'en' ? 'About' : 'À propos'}
+                </Link>
+                <span aria-hidden="true">·</span>
+                <Link to="/mentions-legales" className="hover:text-white transition-colors">
+                  {t.footer.mentionsLink}
+                </Link>
+                <span aria-hidden="true">·</span>
+                <Link to="/cgv" className="hover:text-white transition-colors">
+                  {t.footer.cgvShort}
+                </Link>
+                <span aria-hidden="true">·</span>
+                <Link to="/confidentialite" className="hover:text-white transition-colors">
+                  {t.footer.privacyShort}
+                </Link>
+                <span aria-hidden="true">·</span>
+                <a
+                  href={portalAction.href}
+                  {...portalExternalProps}
+                  className="hover:text-white transition-colors"
+                >
+                  {t.footer.manageSubscription}
+                </a>
+              </div>
             </div>
+            <p className="text-[11px] text-slate-400/90 leading-relaxed">
+              {SITE_CONFIG.legalIdentityFull} — {SITE_CONFIG.legalVatMention}
+            </p>
           </div>
         </div>
       </footer>

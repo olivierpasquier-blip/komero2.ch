@@ -1,182 +1,216 @@
+/**
+ * Central runtime & environment configuration for Komero Suisse (komero.ch).
+ * All links, webhooks, and legal details are driven by Vite environment variables
+ * with production-safe defaults for Switzerland (CHF, FR / DE / EN, nLPD & RGPD).
+ */
+
 export type Language = 'fr' | 'de' | 'en';
-
-export const SUPPORTED_LANGUAGES: readonly Language[] = ['fr', 'de', 'en'] as const;
-
+export const SUPPORTED_LANGUAGES = ['fr', 'de', 'en'] as const;
 export const HTML_LANG_BY_LANGUAGE: Record<Language, 'fr-CH' | 'de-CH' | 'en-CH'> = {
   fr: 'fr-CH',
   de: 'de-CH',
   en: 'en-CH',
 };
 
-export const OG_LOCALE_BY_LANGUAGE: Record<Language, 'fr_CH' | 'de_CH' | 'en_CH'> = {
-  fr: 'fr_CH',
-  de: 'de_CH',
-  en: 'en_CH',
-};
-
 export interface SiteConfig {
   siteUrl: string;
   brandName: string;
-  brandHeadline: string;
-  brandBaseline: string;
   currency: 'CHF';
-  priceEssentielDisplay: string;
   priceEssentielValue: string;
-  pricePremiumDisplay: string;
   pricePremiumValue: string;
+  contactEmail: string;
   contactPhoneDisplay: string;
   contactPhoneE164: string;
-  contactEmail: string;
   subscriptionEmail: string;
+  subscriptionNotice: string;
   stripeLinkEssentiel: string;
   stripeLinkPremium: string;
-  stripePortalUrl: string;
+  stripeCustomerPortalUrl: string;
   prospectWebhookUrl: string;
+  plausibleDomain: string;
+  plausibleScriptUrl: string;
   legalEntityName: string;
+  legalIdentityFull: string;
+  legalStatus: string;
   legalDirector: string;
-  legalSiret: string;
   legalAddress: string;
-  legalCity: string;
-  legalPostalCode: string;
-  legalJurisdiction: string;
-  legalHost: string;
-  vatMention: string;
+  legalSiret: string;
+  legalVatMention: string;
+  legalHostName: string;
+  legalHostAddress: string;
+  legalHostWebsite: string;
 }
 
-export const OFFICIAL_BRAND_HEADLINE =
-  'Plus visible dans votre quartier. Plus de clients en boutique.';
-export const OFFICIAL_BRAND_BASELINE =
-  'L’assistant IA qui gère vos avis Google, anime vos réseaux sociaux et fait revenir vos clients en 2 minutes par jour.';
-export const SUBSCRIPTION_MANAGEMENT_EMAIL = 'info@komero.ch';
+type EnvRecord = Record<string, string | undefined>;
+
+const runtimeEnv: EnvRecord =
+  (import.meta as unknown as { env?: EnvRecord }).env ?? {};
+
+function readEnv(source: EnvRecord, key: string): string {
+  const raw = source[key];
+  return typeof raw === 'string' ? raw.trim() : '';
+}
+
+function isValidHttpUrl(value: string): boolean {
+  return /^https?:\/\//i.test(value.trim());
+}
+
+/**
+ * Contact & résiliation sans engagement (unifié sur contact@komero.fr).
+ */
+export const SUBSCRIPTION_MANAGEMENT_EMAIL = 'contact@komero.fr';
 export const SUBSCRIPTION_MANAGEMENT_NOTICE =
-  'Pour gérer, modifier ou résilier votre abonnement sans engagement, utilisez le portail client ou écrivez à info@komero.ch';
+  'Pour gérer, modifier ou résilier votre abonnement sans engagement, utilisez le portail client ou écrivez à contact@komero.fr';
 
-export type ViteEnvLike = Record<string, string | undefined>;
-
-function readEnv(env: ViteEnvLike, key: string, fallback: string): string {
-  const value = env[key];
-  if (typeof value === 'string' && value.trim().length > 0) {
-    return value.trim();
-  }
-  return fallback;
-}
-
-/** Anciens liens Stripe (essai 30 jours) remplacés par les liens officiels 7 jours gratuits */
-const RETIRED_STRIPE_LINKS = new Set<string>([
-  'https://buy.stripe.com/4gM4gA15Udk82J6dGb6Ri02',
-  'https://buy.stripe.com/14A14o7uidk85Vi7hN6Ri01',
-  'https://buy.stripe.com/6oU4gA29Ya7WdnK45B6Ri00',
-]);
-
-function resolveStripeLink(
-  env: ViteEnvLike,
-  primaryKey: string,
-  secondaryKey: string,
-  fallback: string
-): string {
-  const primary = readEnv(env, primaryKey, '');
-  if (primary && !RETIRED_STRIPE_LINKS.has(primary)) {
-    return primary;
-  }
-  const secondary = readEnv(env, secondaryKey, '');
-  if (secondary && !RETIRED_STRIPE_LINKS.has(secondary)) {
-    return secondary;
-  }
-  return fallback;
-}
-
-/** Lien Stripe Suisse Formule Essentiel (19,90 CHF / mois avec 7 jours d'essai gratuit) */
-export const DEFAULT_STRIPE_LINK_ESSENTIEL_CHF =
-  'https://buy.stripe.com/4gMaEY01Q5RG5VidGb6Ri04';
-/** Lien Stripe Suisse Formule Premium (49,90 CHF / mois avec 7 jours d'essai gratuit) */
-export const DEFAULT_STRIPE_LINK_PREMIUM_CHF =
-  'https://buy.stripe.com/8x2dRa15Ucg44Re7hN6Ri07';
-export const DEFAULT_STRIPE_LINK_ESSENTIEL = DEFAULT_STRIPE_LINK_ESSENTIEL_CHF;
-export const DEFAULT_STRIPE_LINK_PREMIUM = DEFAULT_STRIPE_LINK_PREMIUM_CHF;
-
-export const DEFAULT_PROSPECT_WEBHOOK_URL =
+/**
+ * Webhook Make de production pour la capture des prospects (Contact / Démo / Diagnostic).
+ */
+const DEFAULT_PROSPECT_WEBHOOK_URL =
   'https://hook.eu1.make.com/2qqcqy4tjhpbjlx3nge5ms3vh3rwyk1t';
 
-export const DEFAULT_LEGAL_ENTITY_NAME =
-  'Olivier PASQUIER — Komero';
-export const DEFAULT_LEGAL_SIRET = "SIRET en cours d'attribution";
-export const DEFAULT_LEGAL_ADDRESS =
-  '34 chemin des Balmes, 69110 Sainte-Foy-lès-Lyon, France';
-export const DEFAULT_LEGAL_HOST = 'OVH SAS, 2 rue Kellermann, 59100 Roubaix, France';
-export const DEFAULT_VAT_MENTION =
-  'TVA non applicable, article 293 B du Code général des impôts';
+/**
+ * Anciens liens Stripe obsolètes bloqués afin d'éviter toute régression.
+ */
+const DEPRECATED_STRIPE_LINKS = new Set<string>([
+  'https://buy.stripe.com/4gM4gA15Udk82J6dGb6Ri02',
+  'https://buy.stripe.com/14A14o7uidk85Vi7hN6Ri01',
+  'https://buy.stripe.com/00w8wQg5a40Z2e954f67S04',
+  'https://buy.stripe.com/28E8wQ9GMgNLg4Z9kv67S03',
+  'https://buy.stripe.com/00w6oI8CI6977yt1S367S06',
+  'https://buy.stripe.com/dRm14o06c7db9GB40b67S05',
+]);
 
-export function buildSiteConfig(env: ViteEnvLike = {}): SiteConfig {
-  const webhookFromNewVar = readEnv(env, 'VITE_PROSPECT_WEBHOOK_URL', '');
-  const webhookFromLegacyVar = readEnv(env, 'VITE_MAKE_WEBHOOK_URL', '');
+function readStripeLink(
+  source: EnvRecord,
+  envKeys: readonly string[],
+  fallbackUrl: string
+): string {
+  for (const key of envKeys) {
+    const candidate = readEnv(source, key);
+    if (!isValidHttpUrl(candidate)) continue;
+    const normalized = candidate.replace(/\/+$/, '');
+    if (DEPRECATED_STRIPE_LINKS.has(normalized)) {
+      continue;
+    }
+    return candidate;
+  }
+  return fallbackUrl;
+}
+
+/** Lien Stripe Suisse Formule Essentiel (19,90 CHF / mois) */
+const DEFAULT_STRIPE_ESSENTIEL_URL = 'https://buy.stripe.com/4gMaEY01Q5RG5VidGb6Ri04';
+
+/** Lien Stripe Suisse Formule Premium (49,90 CHF / mois) */
+const DEFAULT_STRIPE_PREMIUM_URL = 'https://buy.stripe.com/8x2dRa15Ucg44Re7hN6Ri07';
+
+/** Identité légale complète — Entrepreneur individuel (EI) */
+export const DEFAULT_LEGAL_ENTITY_NAME = 'Olivier PASQUIER, EI';
+export const DEFAULT_LEGAL_STATUS = 'Entreprise individuelle (droit français)';
+export const DEFAULT_LEGAL_SIRET = '504 500 349 00023';
+export const DEFAULT_LEGAL_ADDRESS = '34 chemin des Balmes, 69110 Sainte-Foy-lès-Lyon, France';
+export const DEFAULT_LEGAL_IDENTITY_FULL =
+  'Olivier PASQUIER, entrepreneur individuel (EI), exerçant sous le nom commercial Komero — SIRET 504 500 349 00023 — 34 chemin des Balmes, 69110 Sainte-Foy-lès-Lyon, France';
+export const DEFAULT_VAT_MENTION = 'TVA non applicable, art. 293 B du CGI';
+
+function readSanitizedSiret(source: EnvRecord): string {
+  const raw = readEnv(source, 'VITE_LEGAL_SIRET');
+  if (!raw || /rcs/i.test(raw) || /en cours/i.test(raw)) {
+    return DEFAULT_LEGAL_SIRET;
+  }
+  return raw;
+}
+
+function readSanitizedAddress(source: EnvRecord): string {
+  const raw = readEnv(source, 'VITE_LEGAL_ADDRESS');
+  if (!raw || /sainte foy les lyon$/i.test(raw)) {
+    return DEFAULT_LEGAL_ADDRESS;
+  }
+  return raw;
+}
+
+function readSanitizedEntityName(source: EnvRecord): string {
+  const raw = readEnv(source, 'VITE_LEGAL_ENTITY_NAME');
+  if (!raw || /rcs/i.test(raw) || /—/.test(raw) || /soci[ée]t[ée]/i.test(raw)) {
+    return DEFAULT_LEGAL_ENTITY_NAME;
+  }
+  return raw;
+}
+
+export function buildSiteConfig(envOverrides?: EnvRecord): SiteConfig {
+  const source: EnvRecord = envOverrides ? { ...runtimeEnv, ...envOverrides } : runtimeEnv;
+  const portalCandidate =
+    readEnv(source, 'VITE_STRIPE_PORTAL_URL') ||
+    readEnv(source, 'VITE_STRIPE_CUSTOMER_PORTAL_URL');
+  const webhookCandidate =
+    readEnv(source, 'VITE_PROSPECT_WEBHOOK_URL') || DEFAULT_PROSPECT_WEBHOOK_URL;
+  const plausibleScriptCandidate = readEnv(source, 'VITE_PLAUSIBLE_SCRIPT_URL');
+  const vatCandidate = readEnv(source, 'VITE_VAT_MENTION') || readEnv(source, 'VITE_LEGAL_VAT_MENTION');
 
   return {
-    siteUrl: 'https://www.komero.ch',
+    siteUrl: 'https://komero.ch',
     brandName: 'Komero',
-    brandHeadline: OFFICIAL_BRAND_HEADLINE,
-    brandBaseline: OFFICIAL_BRAND_BASELINE,
     currency: 'CHF',
-    priceEssentielDisplay: '19,90 CHF',
     priceEssentielValue: '19.90',
-    pricePremiumDisplay: '49,90 CHF',
     pricePremiumValue: '49.90',
+    contactEmail: 'contact@komero.fr',
     contactPhoneDisplay: '+33 7 68 49 66 26',
     contactPhoneE164: '+33768496626',
-    contactEmail: 'info@komero.ch',
     subscriptionEmail: SUBSCRIPTION_MANAGEMENT_EMAIL,
-    stripeLinkEssentiel: resolveStripeLink(
-      env,
-      'VITE_STRIPE_LINK_ESSENTIEL_CHF',
-      'VITE_STRIPE_LINK_ESSENTIEL',
-      DEFAULT_STRIPE_LINK_ESSENTIEL_CHF
+    subscriptionNotice: SUBSCRIPTION_MANAGEMENT_NOTICE,
+    stripeLinkEssentiel: readStripeLink(
+      source,
+      ['VITE_STRIPE_LINK_ESSENTIEL_CHF', 'VITE_STRIPE_LINK_ESSENTIEL'],
+      DEFAULT_STRIPE_ESSENTIEL_URL
     ),
-    stripeLinkPremium: resolveStripeLink(
-      env,
-      'VITE_STRIPE_LINK_PREMIUM_CHF',
-      'VITE_STRIPE_LINK_PREMIUM',
-      DEFAULT_STRIPE_LINK_PREMIUM_CHF
+    stripeLinkPremium: readStripeLink(
+      source,
+      ['VITE_STRIPE_LINK_PREMIUM_CHF', 'VITE_STRIPE_LINK_PREMIUM'],
+      DEFAULT_STRIPE_PREMIUM_URL
     ),
-    stripePortalUrl: readEnv(env, 'VITE_STRIPE_PORTAL_URL', ''),
-    prospectWebhookUrl:
-      webhookFromNewVar || webhookFromLegacyVar || DEFAULT_PROSPECT_WEBHOOK_URL,
-    legalEntityName: readEnv(env, 'VITE_LEGAL_ENTITY_NAME', DEFAULT_LEGAL_ENTITY_NAME),
+    stripeCustomerPortalUrl: isValidHttpUrl(portalCandidate) ? portalCandidate : '',
+    prospectWebhookUrl: isValidHttpUrl(webhookCandidate) ? webhookCandidate : '',
+    plausibleDomain: readEnv(source, 'VITE_PLAUSIBLE_DOMAIN'),
+    plausibleScriptUrl: isValidHttpUrl(plausibleScriptCandidate)
+      ? plausibleScriptCandidate
+      : 'https://plausible.io/js/script.js',
+    legalEntityName: readSanitizedEntityName(source),
+    legalIdentityFull: DEFAULT_LEGAL_IDENTITY_FULL,
+    legalStatus: DEFAULT_LEGAL_STATUS,
     legalDirector: 'Olivier PASQUIER',
-    legalSiret: readEnv(env, 'VITE_LEGAL_SIRET', DEFAULT_LEGAL_SIRET),
-    legalAddress: readEnv(env, 'VITE_LEGAL_ADDRESS', DEFAULT_LEGAL_ADDRESS),
-    legalCity: 'Sainte-Foy-lès-Lyon',
-    legalPostalCode: '69110',
-    legalJurisdiction: 'Tribunal de commerce de Lyon',
-    legalHost: readEnv(env, 'VITE_LEGAL_HOST', DEFAULT_LEGAL_HOST),
-    vatMention: readEnv(env, 'VITE_VAT_MENTION', DEFAULT_VAT_MENTION),
+    legalAddress: readSanitizedAddress(source),
+    legalSiret: readSanitizedSiret(source),
+    legalVatMention: vatCandidate || DEFAULT_VAT_MENTION,
+    legalHostName: 'OVH SAS',
+    legalHostAddress: '2 rue Kellermann, 59100 Roubaix, France',
+    legalHostWebsite: 'https://www.ovhcloud.com',
   };
 }
 
-const runtimeEnv: ViteEnvLike =
-  (import.meta as { env?: ViteEnvLike }).env ?? {};
+export const createSiteConfig = buildSiteConfig;
 
-export const SITE_CONFIG: SiteConfig = buildSiteConfig(runtimeEnv);
+export const SITE_CONFIG: SiteConfig = buildSiteConfig();
 
-const PORTAL_MAIL_SUBJECTS: Record<Language, string> = {
-  fr: 'Gestion ou résiliation de mon abonnement Komero Suisse',
-  de: 'Verwaltung oder Kündigung meines Komero-Abos (Schweiz)',
-  en: 'Manage or cancel my Komero Switzerland subscription',
+const PORTAL_SUBJECTS: Record<Language, string> = {
+  fr: 'Gestion / Résiliation abonnement Komero Suisse',
+  de: 'Verwaltung / Kündigung Komero Abo Schweiz',
+  en: 'Manage / Cancel Komero Switzerland Subscription',
 };
 
-const PORTAL_MAIL_BODIES: Record<Language, string> = {
-  fr: 'Bonjour,\n\nJe souhaite gérer, modifier ou résilier mon abonnement Komero sans engagement.\n\nNom de mon commerce :\nEmail de facturation :\n\nMerci.',
-  de: 'Guten Tag,\n\nich möchte mein Komero-Abo ohne Vertragsbindung verwalten, anpassen oder kündigen.\n\nName meines Geschäfts:\nRechnungs-E-Mail:\n\nBesten Dank.',
-  en: 'Hello,\n\nI would like to manage, modify, or cancel my no-commitment Komero subscription.\n\nShop name:\nBilling email:\n\nThank you.',
+const PORTAL_BODIES: Record<Language, string> = {
+  fr: "Bonjour Komero,\n\nJe souhaite gérer, modifier ou résilier mon abonnement Komero.\n\nNom de mon commerce :\nEmail utilisé lors de la souscription Stripe :\nDemande :\n",
+  de: "Guten Tag Komero-Team,\n\nIch möchte mein Komero-Abonnement verwalten, ändern oder kündigen.\n\nName meines Geschäfts:\nBei Stripe verwendete E-Mail-Adresse:\nAnliegen:\n",
+  en: "Hello Komero team,\n\nI would like to manage, update, or cancel my Komero subscription.\n\nShop name:\nEmail used for Stripe checkout:\nRequest:\n",
 };
 
 const PORTAL_NOTICES: Record<Language, string> = {
-  fr: 'Pour gérer, modifier ou résilier votre abonnement sans engagement en 1 clic, accédez à votre portail client ou écrivez à info@komero.ch',
-  de: 'Um Ihr Abo ohne Vertragsbindung mit 1 Klick zu verwalten oder zu kündigen, nutzen Sie das Kundenportal oder schreiben Sie an info@komero.ch',
-  en: 'To manage, update, or cancel your no-commitment subscription in 1 click, use the customer portal or email info@komero.ch',
+  fr: 'Pour gérer, modifier ou résilier votre abonnement sans engagement en 1 clic, accédez à votre portail client ou écrivez à contact@komero.fr',
+  de: 'Um Ihr Abo ohne Vertragsbindung mit 1 Klick zu verwalten oder zu kündigen, nutzen Sie das Kundenportal oder schreiben Sie an contact@komero.fr',
+  en: 'To manage, update, or cancel your no-commitment subscription in 1 click, use the customer portal or email contact@komero.fr',
 };
 
 /**
- * Returns the Stripe Customer Portal link when VITE_STRIPE_PORTAL_URL is configured,
- * or falls back gracefully to a localized pre-filled mailto:info@komero.ch link.
+ * Returns the live Stripe Customer Portal URL if configured,
+ * or falls back gracefully to a localized pre-filled mailto:contact@komero.fr link.
  */
 export function getSubscriptionPortalAction(
   config: SiteConfig = SITE_CONFIG,
@@ -184,27 +218,25 @@ export function getSubscriptionPortalAction(
 ): {
   href: string;
   isExternalPortal: boolean;
-  email: string;
   notice: string;
+  email: string;
 } {
-  const email = config.subscriptionEmail || SUBSCRIPTION_MANAGEMENT_EMAIL;
-  const portalUrl = config.stripePortalUrl?.trim();
-
-  if (portalUrl && /^https?:\/\//i.test(portalUrl)) {
+  const notice = PORTAL_NOTICES[lang];
+  if (config.stripeCustomerPortalUrl) {
     return {
-      href: portalUrl,
+      href: config.stripeCustomerPortalUrl,
       isExternalPortal: true,
-      email,
-      notice: PORTAL_NOTICES[lang],
+      notice,
+      email: config.subscriptionEmail,
     };
   }
 
-  const subject = encodeURIComponent(PORTAL_MAIL_SUBJECTS[lang]);
-  const body = encodeURIComponent(PORTAL_MAIL_BODIES[lang]);
+  const subject = encodeURIComponent(PORTAL_SUBJECTS[lang]);
+  const body = encodeURIComponent(PORTAL_BODIES[lang]);
   return {
-    href: `mailto:${email}?subject=${subject}&body=${body}`,
+    href: `mailto:${config.subscriptionEmail}?subject=${subject}&body=${body}`,
     isExternalPortal: false,
-    email,
-    notice: PORTAL_NOTICES[lang],
+    notice,
+    email: config.subscriptionEmail,
   };
 }

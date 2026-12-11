@@ -42,7 +42,7 @@ const STARTER_PACK_STEPS_BY_LANG: Record<Language, StarterPackStep[]> = {
       step: '2',
       title: 'Il publie son avis Google 5★ en quelques secondes',
       description:
-        'L’accès direct à votre fiche Google encourage vos clients satisfaits à partager leur retour sur le moment et renforce votre note locale.',
+        'L’accès direct à votre fiche Google encourage vos clients à partager leur retour sur le moment et renforce votre visibilité locale.',
     },
     {
       step: '3',
@@ -62,7 +62,7 @@ const STARTER_PACK_STEPS_BY_LANG: Record<Language, StarterPackStep[]> = {
       step: '2',
       title: 'Er hinterlässt innert Sekunden eine 5★-Google-Bewertung',
       description:
-        'Der direkte Weg zu Ihrem Google-Profil motiviert zufriedene Kunden sofort zu einer Bewertung und stärkt Ihr lokales Ranking.',
+        'Der direkte Weg zu Ihrem Google-Profil motiviert Kunden sofort zu einer Bewertung und stärkt Ihre lokale Sichtbarkeit.',
     },
     {
       step: '3',
@@ -82,7 +82,7 @@ const STARTER_PACK_STEPS_BY_LANG: Record<Language, StarterPackStep[]> = {
       step: '2',
       title: 'They leave a 5★ Google review right on the spot',
       description:
-        'Direct access to your Google listing makes it effortless for happy customers to share feedback and lift your local ranking.',
+        'Direct access to your Google listing makes it effortless for customers to share feedback and lift your local visibility.',
     },
     {
       step: '3',
@@ -121,13 +121,13 @@ const FEATURES_OVERVIEW_BY_LANG: Record<Language, FeatureOverviewItem[]> = {
       tierId: 'essentiel',
       tierLabel: 'Essentiel',
       path: '/avis-google-ia',
-      shortTitle: 'Avis Google IA',
-      title: 'Avis Google IA',
-      subtitle: 'Top 3 Google Maps & réponses en 1 clic',
-      hook: 'Répondez à tous vos avis Google en 1 clic et récoltez plus d’avis 5★ chaque semaine.',
+      shortTitle: 'Réponses aux Avis Google',
+      title: 'Réponses aux Avis Google',
+      subtitle: 'Visibilité locale & réponses en 1 clic',
+      hook: 'Répondez à tous vos avis Google en 1 clic et suivez votre visibilité locale.',
       description:
         'Réponses personnalisées en 1 clic (prénom, produit cité, note), alertes par SMS et collecte facilitée grâce au Starter Pack Contacts & Avis Google offert.',
-      proofLabel: 'Note préservée à 4,8 / 5',
+      proofLabel: 'Validation en 1 clic',
       image: ASSETS.bakeryCounter,
       imageAlt:
         'Boulanger indépendant consultant ses avis Google Maps sur smartphone au comptoir de sa boulangerie avec Komero',
@@ -137,7 +137,7 @@ const FEATURES_OVERVIEW_BY_LANG: Record<Language, FeatureOverviewItem[]> = {
       tierId: 'essentiel',
       tierLabel: 'Essentiel',
       path: '/gestion-fiche-google',
-      shortTitle: 'Gestion Fiche Google',
+      shortTitle: 'Gestion de votre Fiche Google',
       title: 'Gestion de votre Fiche Google',
       subtitle: 'Horaires, jours fériés & description IA en 1 clic',
       hook: 'Gardez votre fiche Google Business toujours à jour sans vous perdre dans les réglages Google.',
@@ -155,10 +155,10 @@ const FEATURES_OVERVIEW_BY_LANG: Record<Language, FeatureOverviewItem[]> = {
       path: '/reseaux-sociaux',
       shortTitle: 'Réseaux Sociaux Express',
       title: 'Réseaux Sociaux Express',
-      subtitle: 'Photo mobile → post prêt en 15 secondes',
+      subtitle: 'Photo mobile → post Instagram & Facebook',
       hook: 'Prenez une photo en boutique : Komero rédige la légende et publie sur Instagram & Facebook.',
       description:
-        'Photo prise sur votre mobile → légende accrocheuse + hashtags de votre quartier en 15 secondes → publication simultanée Instagram & Facebook.',
+        'Photo prise sur votre mobile → légende accrocheuse + hashtags de votre quartier → publication simultanée Instagram & Facebook.',
       proofLabel: '30 posts prêts / mois',
       image: ASSETS.merchantBoutique,
       imageAlt:
@@ -168,14 +168,14 @@ const FEATURES_OVERVIEW_BY_LANG: Record<Language, FeatureOverviewItem[]> = {
       number: '04',
       tierId: 'premium',
       tierLabel: 'Premium',
-      path: '/repondeur-sms',
-      shortTitle: 'Appels Manqués & Répondeur SMS',
-      title: 'Appels Manqués & Répondeur SMS',
-      subtitle: 'Numéro pro & SMS automatique en 12 s',
+      path: '/repondeur-sms-whatsapp',
+      shortTitle: 'Rattrapage d’appels manqués',
+      title: 'Rattrapage d’appels manqués',
+      subtitle: 'Numéro pro & SMS automatique immédiat',
       hook: 'Un appel manqué en plein rush ? Le client reçoit aussitôt un SMS chaleureux.',
       description:
         'Dès qu’un appel est manqué en boutique, Komero envoie automatiquement un SMS d’accueil et prépare vos réponses par SMS aux questions fréquentes.',
-      proofLabel: 'Réponse SMS auto en 12 s',
+      proofLabel: 'SMS automatique sur appel manqué',
       image: ASSETS.hairSalon,
       imageAlt:
         'Coiffeur indépendant en salon vérifiant sur smartphone les SMS clients récupérés après un appel manqué via Komero',
@@ -185,13 +185,13 @@ const FEATURES_OVERVIEW_BY_LANG: Record<Language, FeatureOverviewItem[]> = {
       tierId: 'premium',
       tierLabel: 'Premium',
       path: '/campagnes-sms-flash',
-      shortTitle: 'Promos par SMS en 1 clic',
-      title: 'Promos par SMS en 1 clic',
-      subtitle: 'Remplissez un jour calme en 3 minutes',
+      shortTitle: 'Campagnes Promo Flash SMS',
+      title: 'Campagnes Promo Flash SMS',
+      subtitle: 'Remplissez vos créneaux calmes par SMS',
       hook: 'Écoulez vos invendus ou remplissez un jour calme en envoyant une promo à vos clients fidèles.',
       description:
-        'Rédaction IA prête en 1 clic avec mention STOP réglementaire et 95 % d’ouverture auprès de votre fichier client SMS constitué au comptoir.',
-      proofLabel: '95 % d’ouverture en 3 min',
+        'Rédaction IA prête en 1 clic avec mention STOP réglementaire auprès de votre fichier client SMS constitué au comptoir.',
+      proofLabel: '150 SMS/mois inclus · STOP',
       image: ASSETS.wineShop,
       imageAlt:
         'Caviste indépendant préparant une offre par SMS sur smartphone avec un client fidèle en boutique',
@@ -201,13 +201,13 @@ const FEATURES_OVERVIEW_BY_LANG: Record<Language, FeatureOverviewItem[]> = {
       tierId: 'premium',
       tierLabel: 'Premium',
       path: '/veille-concurrence',
-      shortTitle: 'Veille Concurrence & Tendances',
-      title: 'Veille Concurrence & Tendances Locales',
-      subtitle: 'Analyse hebdomadaire du quartier',
-      hook: 'Suivez les commerces de votre quartier et recevez chaque semaine des idées de posts prêtes.',
+      shortTitle: 'Visibilité IA & Bilan mensuel',
+      title: 'Visibilité IA & Bilan mensuel',
+      subtitle: 'Visibilité locale & bilan mensuel en CHF',
+      hook: 'Suivez votre visibilité locale et recevez chaque mois votre bilan en CHF et vos idées de posts.',
       description:
-        'Analyse hebdomadaire des commerces de votre quartier et des temps forts saisonniers locaux pour ne jamais manquer d’idées rentables.',
-      proofLabel: 'Veille quartier hebdo',
+        'Suivi régulier de votre visibilité locale, veille de votre quartier et bilan mensuel envoyé chaque 1er du mois.',
+      proofLabel: 'Visibilité locale & Bilan CHF',
       image: ASSETS.localMarketStreet,
       imageAlt:
         'Rue commerçante animée illustrant la veille locale et les tendances de quartier analysées par Komero',
@@ -219,13 +219,13 @@ const FEATURES_OVERVIEW_BY_LANG: Record<Language, FeatureOverviewItem[]> = {
       tierId: 'essentiel',
       tierLabel: 'Basis',
       path: '/avis-google-ia',
-      shortTitle: 'Google-Bewertungen KI',
-      title: 'Google-Bewertungen mit KI',
-      subtitle: 'Top 3 Google Maps & Antworten mit 1 Klick',
-      hook: 'Beantworten Sie alle Google-Bewertungen mit 1 Klick und sammeln Sie jede Woche mehr 5★.',
+      shortTitle: 'Antworten auf Google-Bewertungen',
+      title: 'Antworten auf Google-Bewertungen',
+      subtitle: 'Lokale Sichtbarkeit & Antworten mit 1 Klick',
+      hook: 'Beantworten Sie alle Google-Bewertungen mit 1 Klick und verfolgen Sie Ihre lokale Sichtbarkeit.',
       description:
         'Persönliche Antworten mit 1 Klick, sofortige SMS-Warnungen und einfache Sammlung dank dem gratis Starter Pack Kontakte & Google-Bewertungen.',
-      proofLabel: 'Top-Note 4,8 / 5 sichern',
+      proofLabel: 'Freigabe mit 1 Klick',
       image: ASSETS.bakeryCounter,
       imageAlt:
         'Bäcker prüft an der Theke auf dem Smartphone seine Google-Maps-Bewertungen mit Komero',
@@ -235,7 +235,7 @@ const FEATURES_OVERVIEW_BY_LANG: Record<Language, FeatureOverviewItem[]> = {
       tierId: 'essentiel',
       tierLabel: 'Basis',
       path: '/gestion-fiche-google',
-      shortTitle: 'Google-Profil pflegen',
+      shortTitle: 'Pflege Ihres Google-Profils',
       title: 'Pflege Ihres Google-Unternehmensprofils',
       subtitle: 'Sonderzeiten, Feiertage & KI-Beschreibung mit 1 Klick',
       hook: 'Halten Sie Ihr Google-Unternehmensprofil mit 1 Klick aktuell – ganz ohne komplizierte Einstellungen.',
@@ -253,10 +253,10 @@ const FEATURES_OVERVIEW_BY_LANG: Record<Language, FeatureOverviewItem[]> = {
       path: '/reseaux-sociaux',
       shortTitle: 'Social Media Express',
       title: 'Social Media Express',
-      subtitle: 'Handyfoto → fertiger Post in 15 Sekunden',
+      subtitle: 'Handyfoto → Instagram- & Facebook-Post',
       hook: 'Machen Sie ein Foto im Laden: Komero schreibt den Text und postet auf Instagram & Facebook.',
       description:
-        'Foto auf dem Smartphone → ansprechender Text + lokale Hashtags in 15 Sekunden → direkter Versand an Instagram & Facebook.',
+        'Foto auf dem Smartphone → ansprechender Text + lokale Hashtags → direkter Versand an Instagram & Facebook.',
       proofLabel: '30 fertige Posts / Monat',
       image: ASSETS.merchantBoutique,
       imageAlt:
@@ -266,14 +266,14 @@ const FEATURES_OVERVIEW_BY_LANG: Record<Language, FeatureOverviewItem[]> = {
       number: '04',
       tierId: 'premium',
       tierLabel: 'Premium',
-      path: '/repondeur-sms',
-      shortTitle: 'Verpasste Anrufe & SMS',
-      title: 'Verpasste Anrufe & SMS-Antwort',
-      subtitle: 'Geschäftsnummer & Auto-SMS in 12 Sek.',
+      path: '/repondeur-sms-whatsapp',
+      shortTitle: 'Verpasste Anrufe per SMS',
+      title: 'Verpasste Anrufe auffangen',
+      subtitle: 'Geschäftsnummer & automatische SMS',
       hook: 'Anruf im Stress verpasst? Ihr Kunde erhält sofort eine herzliche Begrüssungs-SMS.',
       description:
         'Bei jedem verpassten Anruf schickt Komero automatisch eine freundliche SMS und bereitet passende Antworten auf häufige Fragen vor.',
-      proofLabel: 'Auto-SMS innert 12 Sek.',
+      proofLabel: 'Auto-SMS bei verpasstem Anruf',
       image: ASSETS.hairSalon,
       imageAlt:
         'Coiffeur prüft im Salon auf dem Smartphone gerettete SMS-Anfragen nach einem verpassten Anruf',
@@ -283,13 +283,13 @@ const FEATURES_OVERVIEW_BY_LANG: Record<Language, FeatureOverviewItem[]> = {
       tierId: 'premium',
       tierLabel: 'Premium',
       path: '/campagnes-sms-flash',
-      shortTitle: 'SMS-Aktionen mit 1 Klick',
-      title: 'SMS-Flash-Aktionen mit 1 Klick',
-      subtitle: 'Ruhige Tage in 3 Minuten füllen',
+      shortTitle: 'Flash-SMS-Aktionen',
+      title: 'Flash-SMS-Aktionen',
+      subtitle: 'Ruhige Tage gezielt per SMS beleben',
       hook: 'Bieten Sie Restbestände an oder beleben Sie ruhige Tage per SMS an Ihre Stammkunden.',
       description:
-        'KI-Text mit 1 Klick inklusive STOP-Hinweis und 95 % Öffnungsrate für Ihre an der Theke gesammelte SMS-Kundenliste.',
-      proofLabel: '95 % gelesen in 3 Min.',
+        'KI-Text mit 1 Klick inklusive STOP-Hinweis für Ihre an der Theke gesammelte SMS-Kundenliste.',
+      proofLabel: '150 SMS/Mt. inklusive · STOP',
       image: ASSETS.wineShop,
       imageAlt:
         'Weinhändler zeigt einem Stammkunden im Geschäft eine SMS-Flash-Aktion auf dem Smartphone',
@@ -299,13 +299,13 @@ const FEATURES_OVERVIEW_BY_LANG: Record<Language, FeatureOverviewItem[]> = {
       tierId: 'premium',
       tierLabel: 'Premium',
       path: '/veille-concurrence',
-      shortTitle: 'Marktbeobachtung im Quartier',
-      title: 'Lokale Markt- & Trendbeobachtung',
-      subtitle: 'Wöchentliche Quartier-Analyse',
-      hook: 'Behalten Sie Ihr Quartier im Blick und erhalten Sie jede Woche fertige Beitragsideen.',
+      shortTitle: 'KI-Sichtbarkeit & Monatsbericht',
+      title: 'KI-Sichtbarkeit & Monatsbericht',
+      subtitle: 'Lokale Sichtbarkeit & Monatsbericht in CHF',
+      hook: 'Behalten Sie Ihre lokale Sichtbarkeit im Blick und erhalten Sie jeden Monat Ihren Bericht in CHF.',
       description:
-        'Wöchentliche Auswertung der Geschäfte in Ihrer Umgebung und saisonaler Trends für gewinnbringende Aktionen.',
-      proofLabel: 'Wöchentlicher Quartier-Bericht',
+        'Regelmässige Auswertung Ihrer lokalen Sichtbarkeit, Quartier-Beobachtung und Monatsbericht am 1. jedes Monats.',
+      proofLabel: 'Lokale Sichtbarkeit & CHF-Bericht',
       image: ASSETS.localMarketStreet,
       imageAlt:
         'Belebte Einkaufsstrasse als Beispiel für die wöchentliche Quartier-Analyse von Komero',
@@ -317,13 +317,13 @@ const FEATURES_OVERVIEW_BY_LANG: Record<Language, FeatureOverviewItem[]> = {
       tierId: 'essentiel',
       tierLabel: 'Essential',
       path: '/avis-google-ia',
-      shortTitle: 'AI Google Reviews',
-      title: 'AI Google Reviews',
-      subtitle: 'Top 3 Google Maps & 1-click replies',
-      hook: 'Reply to every Google review in 1 click and earn more 5★ ratings every week.',
+      shortTitle: 'Google Review Replies',
+      title: 'Google Review Replies',
+      subtitle: 'Local visibility & 1-click replies',
+      hook: 'Reply to every Google review in 1 click and monitor your local visibility.',
       description:
         'Personalized 1-click replies, instant SMS alerts, and effortless review collection with the free Contacts & Google Reviews Starter Pack.',
-      proofLabel: 'Protect a 4.8 / 5 rating',
+      proofLabel: '1-click approval',
       image: ASSETS.bakeryCounter,
       imageAlt:
         'Independent baker checking Google Maps reviews on a smartphone at the shop counter with Komero',
@@ -351,10 +351,10 @@ const FEATURES_OVERVIEW_BY_LANG: Record<Language, FeatureOverviewItem[]> = {
       path: '/reseaux-sociaux',
       shortTitle: 'Express Social Media',
       title: 'Express Social Media',
-      subtitle: 'Phone photo → ready post in 15 seconds',
+      subtitle: 'Phone photo → Instagram & Facebook post',
       hook: 'Take a photo in your shop: Komero writes the caption and publishes to Instagram & Facebook.',
       description:
-        'Photo on your phone → engaging caption + neighborhood hashtags in 15 seconds → publish simultaneously to Instagram & Facebook.',
+        'Photo on your phone → engaging caption + neighborhood hashtags → publish simultaneously to Instagram & Facebook.',
       proofLabel: '30 ready posts / month',
       image: ASSETS.merchantBoutique,
       imageAlt:
@@ -364,14 +364,14 @@ const FEATURES_OVERVIEW_BY_LANG: Record<Language, FeatureOverviewItem[]> = {
       number: '04',
       tierId: 'premium',
       tierLabel: 'Premium',
-      path: '/repondeur-sms',
-      shortTitle: 'Missed Calls & SMS Reply',
-      title: 'Missed Calls & SMS Auto-Reply',
-      subtitle: 'Shop number & auto SMS in 12 sec',
+      path: '/repondeur-sms-whatsapp',
+      shortTitle: 'Missed-Call Recovery',
+      title: 'Missed-Call Recovery',
+      subtitle: 'Shop number & automatic SMS reply',
       hook: 'Missed a call during the rush? Your caller gets a warm SMS automatically.',
       description:
         'Whenever a call goes unanswered, Komero sends a friendly welcome SMS and drafts smart answers to common customer questions.',
-      proofLabel: 'Auto SMS in 12 sec',
+      proofLabel: 'Automatic missed-call SMS',
       image: ASSETS.hairSalon,
       imageAlt:
         'Independent hairdresser checking recovered customer SMS messages on a smartphone after a missed call',
@@ -381,13 +381,13 @@ const FEATURES_OVERVIEW_BY_LANG: Record<Language, FeatureOverviewItem[]> = {
       tierId: 'premium',
       tierLabel: 'Premium',
       path: '/campagnes-sms-flash',
-      shortTitle: '1-Click Flash SMS Offers',
-      title: '1-Click Flash SMS Campaigns',
-      subtitle: 'Fill quiet hours in 3 minutes',
+      shortTitle: 'Flash SMS Promo Campaigns',
+      title: 'Flash SMS Promo Campaigns',
+      subtitle: 'Fill quiet hours via direct SMS',
       hook: 'Clear unsold fresh stock or fill a quiet afternoon by texting your loyal regulars.',
       description:
-        '1-click AI copy with STOP opt-out and a 95% open rate across the SMS customer list built at your counter.',
-      proofLabel: '95% opened in 3 min',
+        '1-click AI copy with STOP opt-out across the SMS customer list built at your counter.',
+      proofLabel: '150 SMS/mo included · STOP',
       image: ASSETS.wineShop,
       imageAlt:
         'Independent wine shop owner sharing a Flash SMS offer on a smartphone with a regular customer',
@@ -397,13 +397,13 @@ const FEATURES_OVERVIEW_BY_LANG: Record<Language, FeatureOverviewItem[]> = {
       tierId: 'premium',
       tierLabel: 'Premium',
       path: '/veille-concurrence',
-      shortTitle: 'Local Market Watch',
-      title: 'Local Competitor & Trend Watch',
-      subtitle: 'Weekly neighborhood insights',
-      hook: 'Track nearby shops and get ready-to-publish post ideas every single week.',
+      shortTitle: 'AI Visibility & Monthly Report',
+      title: 'AI Visibility & Monthly Report',
+      subtitle: 'Local visibility & monthly CHF report',
+      hook: 'Track your local visibility and receive your monthly CHF report and post ideas.',
       description:
-        'Weekly analysis of nearby businesses and seasonal local trends so you never run out of profitable ideas.',
-      proofLabel: 'Weekly local briefing',
+        'Regular local visibility tracking, neighborhood watch, and monthly summary sent on the 1st of every month.',
+      proofLabel: 'Local visibility & CHF report',
       image: ASSETS.localMarketStreet,
       imageAlt:
         'Neighborhood shopping street illustrating Komero weekly local competitor and trend watch',
@@ -418,14 +418,16 @@ export function getFeaturesOverview(lang: Language = 'fr'): FeatureOverviewItem[
 export const FEATURES_OVERVIEW: FeatureOverviewItem[] = FEATURES_OVERVIEW_BY_LANG.fr;
 
 export function getAdjacentFeatures(
-  currentPath: FeatureOverviewPath,
+  currentPath: FeatureOverviewPath | '/repondeur-sms',
   lang: Language = 'fr'
 ): {
   previous: FeatureOverviewItem;
   next: FeatureOverviewItem;
 } {
+  const normalizedTarget =
+    currentPath === '/repondeur-sms' ? '/repondeur-sms-whatsapp' : currentPath;
   const list = FEATURES_OVERVIEW_BY_LANG[lang];
-  const index = list.findIndex((item) => item.path === currentPath);
+  const index = list.findIndex((item) => item.path === normalizedTarget);
   const safeIndex = index === -1 ? 0 : index;
   const previous = list[(safeIndex - 1 + list.length) % list.length];
   const next = list[(safeIndex + 1) % list.length];
@@ -451,13 +453,13 @@ export interface PricingPlan {
   ctaLabel: string;
   stripeUrl: string;
   features: string[];
-  featureLinks?: Partial<Record<number, RoutePath | '/repondeur-sms-whatsapp'>>;
+  featureLinks?: Partial<Record<number, RoutePath>>;
 }
 
 export interface PricingComparisonRow {
   id: string;
   label: string;
-  path?: RoutePath | '/repondeur-sms-whatsapp';
+  path?: RoutePath;
   essentiel: string | boolean;
   premium: string | boolean;
 }
@@ -467,7 +469,7 @@ export function getPricingComparisonRows(lang: Language = 'fr'): PricingComparis
     return [
       {
         id: 'reviews',
-        label: 'KI-Antworten auf Google-Bewertungen (bis 100/Monat, 1-Klick-Freigabe, revDSG/DSGVO)',
+        label: 'Antworten auf Google-Bewertungen (bis 100/Monat, 1-Klick-Freigabe, revDSG/DSGVO)',
         path: '/avis-google-ia',
         essentiel: true,
         premium: true,
@@ -489,13 +491,12 @@ export function getPricingComparisonRows(lang: Language = 'fr'): PricingComparis
       {
         id: 'starter-pack',
         label: 'Starter Pack Kontakte & Express-Bewertungen (QR-Aufsteller für die Theke)',
-        path: '/roue-de-la-chance',
         essentiel: 'Gratis inklusive',
         premium: 'Gratis inklusive',
       },
       {
         id: 'missed-calls',
-        label: 'Automatische SMS bei verpasstem Anruf in 12 Sekunden',
+        label: 'Verpasste Anrufe auffangen (automatische Begrüssungs-SMS)',
         path: '/repondeur-sms-whatsapp',
         essentiel: false,
         premium: true,
@@ -509,7 +510,7 @@ export function getPricingComparisonRows(lang: Language = 'fr'): PricingComparis
       },
       {
         id: 'market-watch',
-        label: 'Empfehlungs-Tracking auf ChatGPT & Gemini + Quartier-Beobachtung',
+        label: 'KI-Sichtbarkeit & Monatsbericht (lokale Sichtbarkeit + Quartier-Beobachtung)',
         path: '/veille-concurrence',
         essentiel: false,
         premium: true,
@@ -539,7 +540,7 @@ export function getPricingComparisonRows(lang: Language = 'fr'): PricingComparis
     return [
       {
         id: 'reviews',
-        label: 'AI Google Review Replies (up to 100/month, 1-click approval, FADP/GDPR anonymization)',
+        label: 'Google Review Replies (up to 100/month, 1-click approval, FADP/GDPR anonymization)',
         path: '/avis-google-ia',
         essentiel: true,
         premium: true,
@@ -561,13 +562,12 @@ export function getPricingComparisonRows(lang: Language = 'fr'): PricingComparis
       {
         id: 'starter-pack',
         label: 'Contacts & Express Reviews Starter Pack (countertop QR stand)',
-        path: '/roue-de-la-chance',
         essentiel: 'Included free',
         premium: 'Included free',
       },
       {
         id: 'missed-calls',
-        label: 'Automatic SMS auto-reply on missed calls in 12 seconds',
+        label: 'Missed-Call Recovery (automatic welcome SMS)',
         path: '/repondeur-sms-whatsapp',
         essentiel: false,
         premium: true,
@@ -581,7 +581,7 @@ export function getPricingComparisonRows(lang: Language = 'fr'): PricingComparis
       },
       {
         id: 'market-watch',
-        label: 'ChatGPT & Gemini recommendation tracking + Neighborhood Watch',
+        label: 'AI Visibility & Monthly Report (local visibility + Neighborhood Watch)',
         path: '/veille-concurrence',
         essentiel: false,
         premium: true,
@@ -610,7 +610,7 @@ export function getPricingComparisonRows(lang: Language = 'fr'): PricingComparis
   return [
     {
       id: 'reviews',
-      label: 'Réponses IA aux Avis Google (jusqu’à 100/mois, validation en 1 clic, anonymisation nLPD/RGPD)',
+      label: 'Réponses aux Avis Google (jusqu’à 100/mois, validation en 1 clic, anonymisation nLPD/RGPD)',
       path: '/avis-google-ia',
       essentiel: true,
       premium: true,
@@ -632,13 +632,12 @@ export function getPricingComparisonRows(lang: Language = 'fr'): PricingComparis
     {
       id: 'starter-pack',
       label: 'Starter Pack Contacts & Avis Express offert (chevalet QR code de comptoir)',
-      path: '/roue-de-la-chance',
       essentiel: 'Offert',
       premium: 'Offert',
     },
     {
       id: 'missed-calls',
-      label: 'Répondeur SMS automatique sur appel manqué en 12 secondes',
+      label: 'Rattrapage d’appels manqués (SMS d’accueil automatique)',
       path: '/repondeur-sms-whatsapp',
       essentiel: false,
       premium: true,
@@ -652,7 +651,7 @@ export function getPricingComparisonRows(lang: Language = 'fr'): PricingComparis
     },
     {
       id: 'market-watch',
-      label: 'Suivi de recommandation ChatGPT & Gemini + Veille quartier',
+      label: 'Visibilité IA & Bilan mensuel (visibilité locale + veille quartier)',
       path: '/veille-concurrence',
       essentiel: false,
       premium: true,
@@ -692,10 +691,10 @@ export function getPricingPlans(lang: Language = 'fr'): PricingPlan[] {
         bonusTitle: 'GRATIS: Starter Pack Kontakte & Express-Bewertungen',
         bonusDetail:
           'QR-Code-Aufsteller für die Theke, um mehr 5★-Google-Bewertungen und freiwillige Kundenkontakte (revDSG-konform) zu sammeln',
-        ctaLabel: 'Jetzt starten (7 Tage gratis)',
+        ctaLabel: 'Jetzt starten (14 Tage gratis)',
         stripeUrl: SITE_CONFIG.stripeLinkEssentiel,
         features: [
-          'KI-Antworten auf Google-Bewertungen (bis 100/Monat, 1-Klick-Freigabe, revDSG/DSGVO-Anonymisierung)',
+          'Antworten auf Google-Bewertungen (bis 100/Monat, 1-Klick-Freigabe, revDSG/DSGVO-Anonymisierung)',
           'Pflege Ihres Google-Unternehmensprofils (Sonderöffnungszeiten, Feiertage, KI-Beschreibung)',
           'Social Media Express (30 Posts/Monat auf Instagram & Facebook)',
           'Starter Pack Kontakte & Express-Bewertungen gratis (QR-Code-Aufsteller für die Theke)',
@@ -704,29 +703,28 @@ export function getPricingPlans(lang: Language = 'fr'): PricingPlan[] {
           0: '/avis-google-ia',
           1: '/gestion-fiche-google',
           2: '/reseaux-sociaux',
-          3: '/roue-de-la-chance',
         },
       },
       {
         id: 'premium',
         name: 'Paket Premium',
-        objective: 'Kundengewinnung, ChatGPT & Stammkunden',
+        objective: 'Kundengewinnung, lokale Sichtbarkeit & Stammkunden',
         price: '49,90 CHF',
         period: '/ Monat',
         annualNote:
           'oder 39,90 CHF / Monat bei Jahreszahlung (2 Monate gratis + physisches NFC-Schild & QR-Aufsteller gratis)',
         popular: true,
-        badgeLabel: 'Am beliebtesten',
+        badgeLabel: 'Das umfassendste',
         bonusTitle: 'Komplettes Basis-Paket + Starter Pack gratis inklusive',
         bonusDetail:
           'Bei jährlicher Zahlung (39,90 CHF/Mt.): 2 Monate gratis + Ihr physisches Kit mit NFC-Schild & QR-Aufsteller inklusive',
-        ctaLabel: 'Jetzt starten (7 Tage gratis)',
+        ctaLabel: 'Jetzt starten (14 Tage gratis)',
         stripeUrl: SITE_CONFIG.stripeLinkPremium,
         features: [
-          'Komplettes Basis-Paket inklusive (Google-Bewertungen KI, Google-Profil, Social Media & Starter Pack)',
-          'Automatische SMS bei verpasstem Anruf in 12 Sekunden',
+          'Komplettes Basis-Paket inklusive (Antworten auf Google-Bewertungen, Google-Profil, Social Media Express & Starter Pack)',
+          'Verpasste Anrufe auffangen (automatische Begrüssungs-SMS)',
           'Flash-SMS-Aktionen (150 SMS/Monat inklusive, standardmässig gedeckelt, keine Überraschungskosten, STOP)',
-          'Empfehlungs-Tracking auf ChatGPT & Gemini + Quartier-Beobachtung',
+          'KI-Sichtbarkeit & Monatsbericht (lokale Sichtbarkeit + Quartier-Beobachtung)',
           'Monatlicher Kassen-Report in CHF, jeden 1. des Monats zugestellt',
         ],
         featureLinks: {
@@ -751,10 +749,10 @@ export function getPricingPlans(lang: Language = 'fr'): PricingPlan[] {
         bonusTitle: 'FREE: Contacts & Express Reviews Starter Pack',
         bonusDetail:
           'Countertop QR code stand to collect more 5★ Google reviews and voluntary customer contacts (Swiss FADP compliant)',
-        ctaLabel: 'Start now (7 days free)',
+        ctaLabel: 'Start now (14 days free)',
         stripeUrl: SITE_CONFIG.stripeLinkEssentiel,
         features: [
-          'AI Google Review Replies (up to 100/month, 1-click approval, FADP/GDPR anonymization)',
+          'Google Review Replies (up to 100/month, 1-click approval, FADP/GDPR anonymization)',
           'Google Business Profile management (special hours, public holidays, AI description)',
           'Express Social Media (30 Instagram & Facebook posts/month)',
           'Free Contacts & Express Reviews Starter Pack (countertop QR code stand)',
@@ -763,13 +761,12 @@ export function getPricingPlans(lang: Language = 'fr'): PricingPlan[] {
           0: '/avis-google-ia',
           1: '/gestion-fiche-google',
           2: '/reseaux-sociaux',
-          3: '/roue-de-la-chance',
         },
       },
       {
         id: 'premium',
         name: 'Premium Plan',
-        objective: 'Acquisition, ChatGPT & Repeat Visits',
+        objective: 'Acquisition, Local Visibility & Repeat Visits',
         price: '49.90 CHF',
         period: '/ month',
         annualNote:
@@ -779,13 +776,13 @@ export function getPricingPlans(lang: Language = 'fr'): PricingPlan[] {
         bonusTitle: 'Full Essential Plan + Free Starter Pack included',
         bonusDetail:
           'Choose annual billing (39.90 CHF/mo) to get 2 months free plus the physical NFC Plaque & QR Stand kit included',
-        ctaLabel: 'Start now (7 days free)',
+        ctaLabel: 'Start now (14 days free)',
         stripeUrl: SITE_CONFIG.stripeLinkPremium,
         features: [
-          'Full Essential plan included (AI Google Reviews, Google Profile, Social Media & Starter Pack)',
-          'Automatic SMS auto-reply on missed calls in 12 seconds',
+          'Full Essential plan included (Google Review Replies, Google Business Profile, Express Social Media & Starter Pack)',
+          'Missed-Call Recovery (automatic welcome SMS)',
           'Flash SMS Promo Campaigns (150 SMS/month included, capped by default, zero surprise overages, STOP)',
-          'ChatGPT & Gemini recommendation tracking + Neighborhood Watch',
+          'AI Visibility & Monthly Report (local visibility + Neighborhood Watch)',
           'Monthly revenue report in CHF sent on the 1st of every month',
         ],
         featureLinks: {
@@ -809,10 +806,10 @@ export function getPricingPlans(lang: Language = 'fr'): PricingPlan[] {
       bonusTitle: 'OFFERT : Starter Pack Contacts & Avis Express',
       bonusDetail:
         'Chevalet QR code de comptoir pour récolter davantage d’avis Google 5★ et enregistrer vos contacts clients volontaires (conforme nLPD)',
-      ctaLabel: 'Démarrer (7 jours gratuits)',
+      ctaLabel: 'Démarrer (14 jours gratuits)',
       stripeUrl: SITE_CONFIG.stripeLinkEssentiel,
       features: [
-        'Réponses IA aux Avis Google (jusqu’à 100/mois, validation en 1 clic, anonymisation nLPD/RGPD)',
+        'Réponses aux Avis Google (jusqu’à 100/mois, validation en 1 clic, anonymisation nLPD/RGPD)',
         'Gestion de votre Fiche Google (horaires exceptionnels, jours fériés, description IA)',
         'Réseaux Sociaux Express (30 posts/mois Instagram & Facebook)',
         'Starter Pack Contacts & Avis Express offert (chevalet QR code de comptoir)',
@@ -821,29 +818,28 @@ export function getPricingPlans(lang: Language = 'fr'): PricingPlan[] {
         0: '/avis-google-ia',
         1: '/gestion-fiche-google',
         2: '/reseaux-sociaux',
-        3: '/roue-de-la-chance',
       },
     },
     {
       id: 'premium',
       name: 'Formule Premium',
-      objective: 'Acquisition, ChatGPT & Fidélisation',
+      objective: 'Acquisition, Visibilité locale & Fidélisation',
       price: '49,90 CHF',
       period: '/ mois',
       annualNote:
         'ou 39,90 CHF / mois en annuel (2 mois offerts + Kit physique Plaque NFC & Chevalet QR offert)',
       popular: true,
-      badgeLabel: 'Le plus complet',
+      badgeLabel: 'La plus complète',
       bonusTitle: 'Tout le pack Essentiel inclus + Starter Pack offert',
       bonusDetail:
         'En formule annuelle (39,90 CHF/mois) : 2 mois offerts + Kit physique Plaque NFC & Chevalet QR offert',
-      ctaLabel: 'Démarrer (7 jours gratuits)',
+      ctaLabel: 'Démarrer (14 jours gratuits)',
       stripeUrl: SITE_CONFIG.stripeLinkPremium,
       features: [
-        'Tout le pack Essentiel inclus (Avis Google IA, Fiche Google, Réseaux Sociaux et Starter Pack)',
-        'Répondeur SMS automatique sur appel manqué en 12 secondes',
+        'Tout le pack Essentiel inclus (Réponses aux Avis Google, Gestion de votre Fiche Google, Réseaux Sociaux Express et Starter Pack)',
+        'Rattrapage d’appels manqués (SMS d’accueil automatique)',
         'Campagnes Promo Flash SMS (150 SMS/mois inclus plafonnés par défaut, zéro hors-forfait surprise, mention STOP)',
-        'Suivi de recommandation ChatGPT & Gemini + Veille quartier',
+        'Visibilité IA & Bilan mensuel (suivi visibilité locale + veille quartier)',
         'Bilan de caisse mensuel en CHF envoyé chaque 1er du mois',
       ],
       featureLinks: {
@@ -860,28 +856,28 @@ export const PRICING_PLANS = getPricingPlans('fr');
 const PRICING_FAQ_BY_LANG: Record<Language, FaqEntry[]> = {
   fr: [
     {
-      id: 'essai-7-jours',
-      question: 'Comment fonctionnent les 7 jours d’essai gratuit ?',
+      id: 'essai-gratuit',
+      question: 'Comment fonctionnent les 14 jours d’essai gratuit ?',
       answer:
-        'Vous bénéficiez de 7 jours d’essai gratuit dès votre inscription en ligne. Vous testez Komero en conditions réelles dans votre commerce avec votre Starter Pack Contacts & Avis Express offert : 0 CHF débité pendant 7 jours, et le premier prélèvement (19,90 CHF ou 49,90 CHF/mois, ou 39,90 CHF/mois en annuel) n’intervient automatiquement qu’au 8e jour sauf résiliation en 1 clic avant la fin des 7 jours.',
+        'Vous bénéficiez de 14 jours d’essai gratuit dès votre inscription en ligne. Vous testez Komero en conditions réelles dans votre commerce avec votre Starter Pack Contacts & Avis Express offert : 0 CHF débité pendant 14 jours, et le premier prélèvement (19,90 CHF ou 49,90 CHF/mois, ou 39,90 CHF/mois en annuel) n’intervient automatiquement qu’au 15e jour sauf résiliation en 1 clic avant la fin de l’essai.',
     },
     {
       id: 'empreinte-stripe',
       question: 'Pourquoi une empreinte bancaire Stripe est-elle demandée à l’inscription ?',
       answer:
-        'Le règlement en CHF est sécurisé par Stripe. L’empreinte carte vérifie simplement votre compte professionnel et permet d’activer votre espace et votre chevalet QR code sous 24h sans interruption. Aucun montant (0 CHF) n’est débité pendant les 7 premiers jours.',
+        'Le règlement en CHF est sécurisé par Stripe. L’empreinte carte vérifie simplement votre compte professionnel et permet d’activer votre espace et votre chevalet QR code sous 24h sans interruption. Aucun montant (0 CHF) n’est débité pendant les 14 premiers jours.',
     },
     {
       id: 'resiliation-1-clic',
       question: 'Comment gérer, modifier ou résilier mon abonnement sans engagement ?',
       answer:
-        'Nos formules Essentiel et Premium sont sans engagement en mensuel. Vous pouvez gérer ou résilier en 1 clic depuis votre portail client Stripe ou en écrivant à info@komero.ch avant l’échéance, sans frais ni pénalité.',
+        'Nos formules Essentiel et Premium sont sans engagement en mensuel. Vous pouvez gérer ou résilier en 1 clic depuis votre portail client Stripe ou en écrivant à contact@komero.fr avant l’échéance, sans frais ni pénalité.',
     },
     {
       id: 'gestion-fiche-google',
       question: 'La gestion de ma Fiche Google (horaires, jours fériés, description) est-elle incluse ?',
       answer:
-        'Oui. Dès la formule Essentiel (19,90 CHF/mois), vous gérez vos réponses IA aux avis Google et mettez à jour vos horaires exceptionnels, jours fériés suisses et description IA en 1 clic. La formule Premium (49,90 CHF/mois, ou 39,90 CHF/mois en annuel) ajoute le répondeur SMS en 12 s, 150 SMS Flash/mois inclus, le suivi ChatGPT & Gemini et votre Bilan de caisse mensuel en CHF.',
+        'Oui. Dès la formule Essentiel (19,90 CHF/mois), vous gérez vos Réponses aux Avis Google et mettez à jour vos horaires exceptionnels, jours fériés suisses et description IA en 1 clic. La formule Premium (49,90 CHF/mois, ou 39,90 CHF/mois en annuel) ajoute le Rattrapage d’appels manqués par SMS, 150 SMS Flash/mois inclus et Visibilité IA & Bilan mensuel en CHF.',
     },
     {
       id: 'facture-chf',
@@ -892,28 +888,28 @@ const PRICING_FAQ_BY_LANG: Record<Language, FaqEntry[]> = {
   ],
   de: [
     {
-      id: 'essai-7-jours',
-      question: 'Wie funktionieren die 7 Tage gratis Testphase?',
+      id: 'essai-gratuit',
+      question: 'Wie funktionieren die 14 Tage gratis Testphase?',
       answer:
-        'Sie testen Komero ab Ihrer Anmeldung 7 Tage lang kostenlos im echten Ladenalltag — inklusive gratis Starter Pack Kontakte & Express-Bewertungen. Während der 7 Tage werden 0 CHF abgebucht. Erst ab dem 8. Tag erfolgt die Abrechnung (19,90 CHF oder 49,90 CHF/Mt., bzw. 39,90 CHF/Mt. jährlich), sofern Sie nicht vorher mit 1 Klick kündigen.',
+        'Sie testen Komero ab Ihrer Anmeldung 14 Tage lang kostenlos im echten Ladenalltag — inklusive gratis Starter Pack Kontakte & Express-Bewertungen. Während der 14 Tage werden 0 CHF abgebucht. Erst ab dem 15. Tag erfolgt die Abrechnung (19,90 CHF oder 49,90 CHF/Mt., bzw. 39,90 CHF/Mt. jährlich), sofern Sie nicht vorher mit 1 Klick kündigen.',
     },
     {
       id: 'empreinte-stripe',
       question: 'Warum wird bei der Anmeldung eine Karte über Stripe hinterlegt?',
       answer:
-        'Die Abrechnung in CHF läuft sicher über Stripe. Die Kartenhinterlegung bestätigt Ihr Geschäftskonto und ermöglicht die sofortige Freischaltung Ihres Zugangs und QR-Aufstellers innert 24 Stunden. Während der ersten 7 Tage werden 0 CHF belastet.',
+        'Die Abrechnung in CHF läuft sicher über Stripe. Die Kartenhinterlegung bestätigt Ihr Geschäftskonto und ermöglicht die sofortige Freischaltung Ihres Zugangs und QR-Aufstellers innert 24 Stunden. Während der ersten 14 Tage werden 0 CHF belastet.',
     },
     {
       id: 'resiliation-1-clic',
       question: 'Wie kann ich mein Abo ohne Vertragsbindung verwalten oder kündigen?',
       answer:
-        'Beide Pakete (Basis und Premium) sind monatlich ohne Vertragsbindung verfügbar. Sie kündigen oder wechseln jederzeit mit 1 Klick über Ihr Stripe-Kundenportal oder per E-Mail an info@komero.ch — ohne Gebühren oder Kündigungsfrist.',
+        'Beide Pakete (Basis und Premium) sind monatlich ohne Vertragsbindung verfügbar. Sie kündigen oder wechseln jederzeit mit 1 Klick über Ihr Stripe-Kundenportal oder per E-Mail an contact@komero.fr — ohne Gebühren oder Kündigungsfrist.',
     },
     {
       id: 'gestion-fiche-google',
       question: 'Ist die Pflege meines Google-Unternehmensprofils (Öffnungszeiten, Feiertage, Beschreibung) enthalten?',
       answer:
-        'Ja. Bereits im Paket Basis (19,90 CHF/Monat) nutzen Sie KI-Antworten auf Google-Bewertungen und pflegen Sonderöffnungszeiten, Feiertage und KI-Beschreibung mit 1 Klick. Im Paket Premium (49,90 CHF/Mt. oder 39,90 CHF/Mt. jährlich) kommen Auto-SMS in 12 Sek., 150 Flash-SMS/Mt., ChatGPT & Gemini-Tracking und der monatliche Kassen-Report in CHF dazu.',
+        'Ja. Bereits im Paket Basis (19,90 CHF/Monat) nutzen Sie Antworten auf Google-Bewertungen und pflegen Sonderöffnungszeiten, Feiertage und KI-Beschreibung mit 1 Klick. Im Paket Premium (49,90 CHF/Mt. oder 39,90 CHF/Mt. jährlich) kommen automatische SMS bei verpassten Anrufen, 150 Flash-SMS/Mt. sowie KI-Sichtbarkeit & Monatsbericht in CHF dazu.',
     },
     {
       id: 'facture-chf',
@@ -924,28 +920,28 @@ const PRICING_FAQ_BY_LANG: Record<Language, FaqEntry[]> = {
   ],
   en: [
     {
-      id: 'essai-7-jours',
-      question: 'How does the 7-day free trial work?',
+      id: 'essai-gratuit',
+      question: 'How does the 14-day free trial work?',
       answer:
-        'You get 7 free days from the moment you sign up online. Test Komero live in your shop with your free Contacts & Express Reviews Starter Pack: CHF 0 is charged during the first 7 days, and billing (19.90 CHF or 49.90 CHF/mo, or 39.90 CHF/mo annually) only starts on day 8 unless you cancel in 1 click before day 7 ends.',
+        'You get 14 free days from the moment you sign up online. Test Komero live in your shop with your free Contacts & Express Reviews Starter Pack: CHF 0 is charged during the first 14 days, and billing (19.90 CHF or 49.90 CHF/mo, or 39.90 CHF/mo annually) only starts on day 15 unless you cancel in 1 click before the trial ends.',
     },
     {
       id: 'empreinte-stripe',
       question: 'Why is a Stripe card verification requested at sign-up?',
       answer:
-        'CHF payments are processed securely by Stripe. Card verification confirms your business account so we can activate your workspace and countertop QR stand within 24 hours without interruption. CHF 0 is charged during the first 7 days.',
+        'CHF payments are processed securely by Stripe. Card verification confirms your business account so we can activate your workspace and countertop QR stand within 24 hours without interruption. CHF 0 is charged during the first 14 days.',
     },
     {
       id: 'resiliation-1-clic',
       question: 'How do I manage, change, or cancel my no-commitment subscription?',
       answer:
-        'Both Essential and Premium monthly plans have zero commitment. Manage or cancel anytime in 1 click via your Stripe Customer Portal or by emailing info@komero.ch before your renewal date, with no fees or penalties.',
+        'Both Essential and Premium monthly plans have zero commitment. Manage or cancel anytime in 1 click via your Stripe Customer Portal or by emailing contact@komero.fr before your renewal date, with no fees or penalties.',
     },
     {
       id: 'gestion-fiche-google',
       question: 'Is Google Business Profile management (hours, holidays, description) included?',
       answer:
-        'Yes. Starting with the Essential Plan (19.90 CHF/month), you get AI Google Review replies plus 1-click updates for special hours, holidays, and your AI description. The Premium Plan (49.90 CHF/mo, or 39.90 CHF/mo annually) adds 12-second missed-call SMS, 150 Flash SMS/mo included, ChatGPT & Gemini tracking, and your monthly CHF revenue report.',
+        'Yes. Starting with the Essential Plan (19.90 CHF/month), you get Google Review Replies plus 1-click updates for special hours, holidays, and your AI description. The Premium Plan (49.90 CHF/mo, or 39.90 CHF/mo annually) adds Missed-Call Recovery by SMS, 150 Flash SMS/mo included, and AI Visibility & Monthly Report in CHF.',
     },
     {
       id: 'facture-chf',

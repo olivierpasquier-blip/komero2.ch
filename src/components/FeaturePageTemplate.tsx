@@ -205,7 +205,7 @@ export function FeaturePageTemplate({
                 </p>
               </div>
               <Link
-                to="/roue-de-la-chance"
+                to="/tarifs"
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#047857] hover:text-[#065F46] transition-colors"
               >
                 <span>{t.wheelBonusCta}</span>

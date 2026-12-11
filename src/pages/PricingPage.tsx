@@ -1,6 +1,5 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import {
-  AlertCircle,
   ArrowRight,
   Check,
   ChevronDown,
@@ -27,25 +26,23 @@ export function PricingPage() {
   const comparisonRows = getPricingComparisonRows(language);
   const pricingFaq = getPricingFaq(language);
 
-  const [cgvAccepted, setCgvAccepted] = useState(false);
-  const [cgvWarning, setCgvWarning] = useState(false);
+  const [acceptedPlans, setAcceptedPlans] = useState<Record<string, boolean>>({
+    essentiel: false,
+    premium: false,
+  });
   const [openFaqId, setOpenFaqId] = useState<string | null>(pricingFaq[0]?.id ?? null);
-  const cgvBoxRef = useRef<HTMLDivElement>(null);
 
   const toggleFaq = (id: string) => {
     setOpenFaqId((prev) => (prev === id ? null : id));
   };
 
-  const handleBlockedSubscribe = () => {
-    setCgvWarning(true);
-    cgvBoxRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    const checkbox = document.getElementById('cgv-consent-checkbox');
-    checkbox?.focus();
+  const togglePlanAcceptance = (planId: string, checked: boolean) => {
+    setAcceptedPlans((prev) => ({ ...prev, [planId]: checked }));
   };
 
   return (
     <div>
-      {/* 1. EN-TÊTE TARIFS CHF & OFFRE 7 JOURS GRATUITS */}
+      {/* 1. EN-TÊTE TARIFS CHF & ESSAI GRATUIT */}
       <section className="bg-white pt-10 pb-12 lg:pt-16 lg:pb-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center space-y-4">
@@ -63,179 +60,155 @@ export function PricingPage() {
         </div>
       </section>
 
-      {/* 2. COMPARATIF 2 COLONNES CHF + CASE LÉGALE OBLIGATOIRE AVANT STRIPE */}
+      {/* 2. COMPARATIF 2 COLONNES CHF + CASE CGV INDÉPENDANTE DANS CHAQUE CARTE */}
       <section className="bg-[#F8FAFC] py-12 lg:py-16 border-y border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          {/* Case à cocher légale obligatoire (non pré-cochée) */}
-          <div
-            ref={cgvBoxRef}
-            className={`max-w-3xl mx-auto rounded-2xl border p-5 sm:p-6 transition-colors ${
-              cgvAccepted
-                ? 'border-emerald-300 bg-emerald-50/70'
-                : cgvWarning
-                  ? 'border-red-400 bg-red-50/80'
-                  : 'border-slate-200 bg-white'
-            }`}
-          >
-            <label
-              htmlFor="cgv-consent-checkbox"
-              className="flex items-start gap-3.5 cursor-pointer select-none"
-            >
-              <input
-                id="cgv-consent-checkbox"
-                type="checkbox"
-                checked={cgvAccepted}
-                onChange={(e) => {
-                  setCgvAccepted(e.target.checked);
-                  if (e.target.checked) setCgvWarning(false);
-                }}
-                className="mt-1 h-5 w-5 rounded border-slate-300 text-[#2563EB] focus:ring-[#2563EB] shrink-0 cursor-pointer"
-              />
-              <span className="text-sm sm:text-base text-[#1E293B] leading-relaxed">
-                <strong className="font-semibold">
-                  {copy.cgvPrefix}
-                  <Link
-                    to="/cgv"
-                    className="text-[#2563EB] underline underline-offset-2 hover:text-[#1D4ED8]"
-                  >
-                    {copy.cgvLinkText}
-                  </Link>
-                </strong>
-                {copy.cgvSuffix}
-              </span>
-            </label>
-
-            {cgvWarning && !cgvAccepted && (
-              <p
-                role="alert"
-                className="mt-3 pl-8 flex items-center gap-2 text-xs sm:text-sm font-semibold text-red-700"
-              >
-                <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                {copy.cgvWarning}
-              </p>
-            )}
-
-            {cgvAccepted && (
-              <p
-                role="status"
-                className="mt-3 pl-8 flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#047857]"
-              >
-                <ShieldCheck className="w-4 h-4 text-[#10B981] shrink-0" aria-hidden="true" />
-                {copy.cgvAccepted}
-              </p>
-            )}
-          </div>
-
           {/* 2-Column CHF Pricing Comparison */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto items-stretch">
-            {pricingPlans.map((plan) => (
-              <article
-                key={plan.id}
-                className={`rounded-2xl p-7 sm:p-9 flex flex-col justify-between bg-white ${
-                  plan.popular
-                    ? 'border-2 border-[#2563EB] shadow-[0_24px_60px_-28px_rgba(37,99,235,0.28)]'
-                    : 'border border-slate-200'
-                }`}
-              >
-                <div className="space-y-6">
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <p className="text-xs font-semibold text-[#2563EB]">{plan.objective}</p>
-                      <h2 className="text-2xl font-extrabold text-[#1E293B] mt-1">{plan.name}</h2>
-                    </div>
-                    {plan.badgeLabel && (
-                      <span className="px-3 py-1 rounded-md bg-[#10B981] text-white text-xs font-bold whitespace-nowrap shrink-0">
-                        {plan.badgeLabel}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="border-y border-slate-200/80 py-5 space-y-2.5">
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <div className="flex items-baseline gap-2">
-                        <span className="text-4xl font-extrabold text-[#1E293B] tabular-nums">
-                          {plan.price}
-                        </span>
-                        <span className="text-sm font-medium text-slate-500">{plan.period}</span>
+            {pricingPlans.map((plan) => {
+              const isAccepted = Boolean(acceptedPlans[plan.id]);
+              const checkboxId = `cgv-consent-${plan.id}`;
+              return (
+                <article
+                  key={plan.id}
+                  className={`rounded-2xl p-7 sm:p-9 flex flex-col justify-between bg-white ${
+                    plan.popular
+                      ? 'border-2 border-[#2563EB] shadow-[0_24px_60px_-28px_rgba(37,99,235,0.28)]'
+                      : 'border border-slate-200'
+                  }`}
+                >
+                  <div className="space-y-6">
+                    <div className="flex items-start justify-between gap-4">
+                      <div>
+                        <p className="text-xs font-semibold text-[#2563EB]">{plan.objective}</p>
+                        <h2 className="text-2xl font-extrabold text-[#1E293B] mt-1">{plan.name}</h2>
                       </div>
-                      <span className="text-xs font-bold text-[#047857] bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-md">
-                        {copy.trialBadge}
-                      </span>
+                      {plan.badgeLabel && (
+                        <span className="px-3 py-1 rounded-md bg-[#10B981] text-white text-xs font-bold whitespace-nowrap shrink-0">
+                          {plan.badgeLabel}
+                        </span>
+                      )}
                     </div>
-                    {plan.annualNote && (
-                      <p className="text-xs sm:text-sm font-semibold text-[#1D4ED8] bg-blue-50/90 border border-blue-200/80 rounded-lg px-3 py-2 leading-snug">
-                        {plan.annualNote}
+
+                    <div className="border-y border-slate-200/80 py-5 space-y-2.5">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <div className="flex items-baseline gap-2">
+                          <span className="text-4xl font-extrabold text-[#1E293B] tabular-nums">
+                            {plan.price}
+                          </span>
+                          <span className="text-sm font-medium text-slate-500">{plan.period}</span>
+                        </div>
+                        <span className="text-xs font-bold text-[#047857] bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-md">
+                          {copy.trialBadge}
+                        </span>
+                      </div>
+                      {plan.annualNote && (
+                        <p className="text-xs sm:text-sm font-semibold text-[#1D4ED8] bg-blue-50/90 border border-blue-200/80 rounded-lg px-3 py-2 leading-snug">
+                          {plan.annualNote}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* Bonus Starter Pack Highlight */}
+                    <div className="rounded-xl border border-emerald-200 bg-emerald-50/90 p-4 space-y-1">
+                      <div className="flex items-start gap-2 text-xs sm:text-sm font-bold text-[#047857]">
+                        <Gift className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" aria-hidden="true" />
+                        <span>{plan.bonusTitle}</span>
+                      </div>
+                      <p className="text-xs text-slate-700 leading-relaxed pl-6">
+                        {plan.bonusDetail}
                       </p>
-                    )}
+                    </div>
+
+                    <ul className="space-y-3.5 text-sm sm:text-base text-slate-700">
+                      {plan.features.map((feat, idx) => {
+                        const targetPath = plan.featureLinks?.[idx];
+                        return (
+                          <li key={feat} className="flex items-start gap-3">
+                            <Check
+                              className="w-5 h-5 text-[#10B981] shrink-0 mt-0.5"
+                              aria-hidden="true"
+                            />
+                            {targetPath ? (
+                              <Link
+                                to={targetPath}
+                                className="text-slate-700 hover:text-[#2563EB] underline decoration-slate-300 hover:decoration-[#2563EB] underline-offset-4 transition-colors"
+                              >
+                                {feat}
+                              </Link>
+                            ) : (
+                              <span>{feat}</span>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
                   </div>
 
-                  {/* Bonus Starter Pack Highlight */}
-                  <div className="rounded-xl border border-emerald-200 bg-emerald-50/90 p-4 space-y-1">
-                    <div className="flex items-start gap-2 text-xs sm:text-sm font-bold text-[#047857]">
-                      <Gift className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" aria-hidden="true" />
-                      <span>{plan.bonusTitle}</span>
+                  {/* Case d'acceptation des CGV intégrée dans la carte, juste au-dessus du bouton */}
+                  <div className="pt-8 space-y-3.5">
+                    <div
+                      className={`rounded-xl border p-3.5 transition-colors ${
+                        isAccepted
+                          ? 'border-emerald-300 bg-emerald-50/70'
+                          : 'border-slate-200 bg-[#F8FAFC]'
+                      }`}
+                    >
+                      <label
+                        htmlFor={checkboxId}
+                        className="flex items-start gap-3 cursor-pointer select-none"
+                      >
+                        <input
+                          id={checkboxId}
+                          type="checkbox"
+                          checked={isAccepted}
+                          onChange={(e) => togglePlanAcceptance(plan.id, e.target.checked)}
+                          className="mt-0.5 h-4.5 w-4.5 rounded border-slate-300 text-[#2563EB] focus:ring-[#2563EB] shrink-0 cursor-pointer"
+                        />
+                        <span className="text-xs sm:text-sm text-[#1E293B] leading-snug">
+                          {copy.cgvPrefix}
+                          <Link
+                            to="/cgv"
+                            className="font-semibold text-[#2563EB] underline underline-offset-2 hover:text-[#1D4ED8]"
+                          >
+                            {copy.cgvLinkText}
+                          </Link>
+                          {copy.cgvSuffix}
+                        </span>
+                      </label>
                     </div>
-                    <p className="text-xs text-slate-700 leading-relaxed pl-6">
-                      {plan.bonusDetail}
+
+                    {isAccepted ? (
+                      <a
+                        href={plan.stripeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-plan-cta={plan.id}
+                        className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm sm:text-base font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#2563EB]"
+                      >
+                        <span>{plan.ctaLabel}</span>
+                        <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        disabled
+                        data-plan-cta={plan.id}
+                        aria-describedby={checkboxId}
+                        className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-slate-200 text-slate-500 text-sm sm:text-base font-bold cursor-not-allowed opacity-85"
+                      >
+                        <Lock className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        <span>{plan.ctaLabel}</span>
+                      </button>
+                    )}
+
+                    <p className="text-center text-xs text-slate-500">
+                      {isAccepted ? copy.stripeRedirectNote : copy.stripeLockedNote}
                     </p>
                   </div>
-
-                  <ul className="space-y-3.5 text-sm sm:text-base text-slate-700">
-                    {plan.features.map((feat, idx) => {
-                      const targetPath = plan.featureLinks?.[idx];
-                      return (
-                        <li key={feat} className="flex items-start gap-3">
-                          <Check
-                            className="w-5 h-5 text-[#10B981] shrink-0 mt-0.5"
-                            aria-hidden="true"
-                          />
-                          {targetPath ? (
-                            <Link
-                              to={targetPath}
-                              className="text-slate-700 hover:text-[#2563EB] underline decoration-slate-300 hover:decoration-[#2563EB] underline-offset-4 transition-colors"
-                            >
-                              {feat}
-                            </Link>
-                          ) : (
-                            <span>{feat}</span>
-                          )}
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-
-                <div className="pt-8 space-y-2.5">
-                  {cgvAccepted ? (
-                    <a
-                      href={plan.stripeUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-plan-cta={plan.id}
-                      className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm sm:text-base font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#2563EB]"
-                    >
-                      <span>{plan.ctaLabel}</span>
-                      <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    </a>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={handleBlockedSubscribe}
-                      data-plan-cta={plan.id}
-                      aria-describedby="cgv-consent-checkbox"
-                      className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-slate-200 hover:bg-slate-300/90 text-slate-700 text-sm sm:text-base font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#2563EB]"
-                    >
-                      <Lock className="w-4 h-4 shrink-0" aria-hidden="true" />
-                      <span>{plan.ctaLabel}</span>
-                    </button>
-                  )}
-
-                  <p className="text-center text-xs text-slate-500">
-                    {cgvAccepted ? copy.stripeRedirectNote : copy.stripeLockedNote}
-                  </p>
-                </div>
-              </article>
-            ))}
+                </article>
+              );
+            })}
           </div>
 
           <div className="space-y-1.5 text-center max-w-3xl mx-auto">

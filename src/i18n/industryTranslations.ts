@@ -97,7 +97,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
   fr: {
     ui: {
       radarCta: 'Recevoir mon Radar Quartier gratuit',
-      startCta: 'Démarrer (7 jours gratuits)',
+      startCta: 'Démarrer (14 jours gratuits)',
       previewBadge: 'Aperçu de l’interface',
       momentsKicker: '3 moments clés du quotidien · Avant / Après en 2 min/jour',
       momentsHeading: 'Ce qui change concrètement dans votre commerce dès la 1re semaine',
@@ -106,13 +106,13 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
       beforeLabel: 'Avant Komero',
       afterLabel: 'Avec Komero (2 min/jour)',
       offerKicker: 'Starter Pack Contacts & Avis Google offert · Radar Quartier inclus',
-      offerTitle: 'Essentiel 19,90 CHF/mois ou Premium 49,90 CHF/mois — 7 jours gratuits',
+      offerTitle: 'Essentiel 19,90 CHF/mois ou Premium 49,90 CHF/mois — 14 jours gratuits',
       offerBody:
-        'Testez librement pendant 7 jours (0 CHF débité), sans engagement et conforme à la nLPD suisse et au RGPD européen.',
+        'Testez librement pendant 14 jours (0 CHF débité), sans engagement et conforme à la nLPD suisse et au RGPD européen.',
       offerEssentielLine:
-        'Essentiel (19,90 CHF / mois) : Gestion Fiche Google & jours fériés, Avis Google IA, Réseaux Sociaux Express & Starter Pack Contacts & Avis Google offert.',
+        'Essentiel (19,90 CHF / mois) : Gestion de votre Fiche Google & jours fériés, Réponses aux Avis Google, Réseaux Sociaux Express & Starter Pack Contacts & Avis Google offert.',
       offerPremiumLine:
-        'Premium (49,90 CHF / mois) : tout Essentiel + SMS automatique sur appel manqué en 12 s, Campagnes Promo Flash SMS (STOP inclus) & Veille Concurrence.',
+        'Premium (49,90 CHF / mois) : tout Essentiel + Rattrapage d’appels manqués par SMS, Campagnes Promo Flash SMS (STOP inclus) & Visibilité IA & Bilan mensuel.',
       offerRadarNote:
         'Vous voulez d’abord voir où vous vous situez face aux commerces de votre NPA ? Demandez votre Radar Quartier gratuit.',
       offerFoot: 'Sans engagement · Résiliable en 1 clic · Hébergement Europe · Conforme nLPD & RGPD',
@@ -131,25 +131,25 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
         badge: 'Boulangerie & Pâtisserie · Suisse',
         h1: 'Rattrapez chaque commande au rush du midi et écoulez vos invendus du soir en 1 clic.',
         subtitle:
-          'Pendant que vous servez au comptoir, Komero répond par SMS en 12 s aux appels manqués, vend vos paniers du soir par SMS Flash et propulse votre boulangerie dans le Top 3 Google Maps & ChatGPT de votre NPA.',
+          'Pendant que vous servez au comptoir, Komero répond automatiquement par SMS aux appels manqués, vend vos paniers du soir par SMS Flash et renforce la visibilité locale de votre boulangerie dans votre NPA.',
         heroHighlights: [
-          'SMS appel manqué en 12 s au rush',
+          'SMS automatique sur appel manqué au rush',
           'Paniers invendus écoulés par SMS Flash',
           'Starter Pack Contacts & Avis Google offert',
         ],
         trustLine:
-          '19,90 ou 49,90 CHF/mois · 7 jours d’essai gratuit · Conforme nLPD & RGPD · PC & Mobile PWA',
+          '19,90 ou 49,90 CHF/mois · 14 jours d’essai gratuit · Conforme nLPD & RGPD · PC & Mobile PWA',
         mockup: {
           browserUrl: 'app.komero.ch/boulangerie',
           shopName: 'Boulangerie du Lac · 1003 Lausanne',
-          shopMeta: '4,9★ Google Maps · Top 3 NPA 1003 · 184 clients SMS',
-          kpiA: 'SMS appel manqué : 12 s',
+          shopMeta: '4,9★ Google Maps · NPA 1003 · 184 clients SMS',
+          kpiA: 'SMS appel manqué : Auto',
           kpiB: 'Paniers soir vendus : 100 %',
           actions: [
             {
               id: 'missed-call',
               tabLabel: 'Appel manqué (12h15)',
-              channelTag: 'Répondeur SMS · 12 s',
+              channelTag: 'Répondeur SMS · Auto',
               customerName: 'Lukas M.',
               timestamp: '12h15 · Rush comptoir',
               incomingLabel: 'Appel manqué détecté + réponse client',
@@ -158,7 +158,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
               aiDraftLabel: 'Réponse SMS prête à valider (1 clic)',
               aiDraftText:
                 'Bonjour Lukas, merci pour votre appel ! Votre tresse au beurre et vos 2 tartelettes sont réservées au comptoir jusqu’à 18h30. À tout à l’heure — Boulangerie du Lac.',
-              metaNote: 'SMS envoyé automatiquement en 12 s · Conforme nLPD',
+              metaNote: 'SMS envoyé automatiquement · Conforme nLPD',
               ctaIdle: 'Envoyer la confirmation SMS',
               ctaDone: 'Confirmation envoyée à Lukas M.',
               doneSubtext: 'Commande sauvegardée · Client rassuré sans quitter la caisse',
@@ -175,22 +175,22 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
               aiDraftLabel: 'Campagne SMS Flash prête (STOP inclus)',
               aiDraftText:
                 'Boulangerie du Lac (1003): 8 paniers anti-gaspi du soir à 12 CHF dès 17h45. Répondez OUI pour réserver le vôtre ! STOP au 36180',
-              metaNote: '132 / 150 car. · Mention STOP conforme · 95 % lus en 3 min',
+              metaNote: '132 / 150 car. · Mention STOP conforme · SMS direct',
               ctaIdle: 'Lancer le SMS Flash (184 contacts)',
               ctaDone: 'SMS Flash envoyé à 184 clients',
-              doneSubtext: '8 paniers réservés en 14 min · Zéro gaspillage',
+              doneSubtext: '8 paniers réservés · Zéro gaspillage',
             },
           ],
         },
         moments: [
           {
             timeBadge: '12h15 · Rush du midi',
-            title: 'Appels manqués au comptoir rattrapés en 12 secondes',
-            toolBadge: 'Répondeur SMS IA',
+            title: 'Appels manqués au comptoir rattrapés automatiquement par SMS',
+            toolBadge: 'Rattrapage d’appels manqués',
             beforeText:
               'Queue jusqu’à la porte : le téléphone sonne dans le vide, les commandes de gâteaux ou de tresses partent chez le concurrent d’à côté.',
             afterText:
-              'Un SMS chaleureux part en 12 s avec vos horaires et permet au client d’écrire sa commande. Vous validez en 1 clic dès que la file se calme.',
+              'Un SMS chaleureux part automatiquement avec vos horaires et permet au client d’écrire sa commande. Vous validez en 1 clic dès que la file se calme.',
             resultTag: '100 % des appels rattrapés sans interrompre le service',
           },
           {
@@ -201,7 +201,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
               'Pains spéciaux et pâtisseries du jour restent sur les étagères à la fermeture ou sont bradés avec de lourdes commissions sur des applis tierces.',
             afterText:
               'Vous envoyez en 1 clic un SMS court conforme STOP à votre fichier clients constitué au comptoir : vos habitués du quartier passent tout récupérer.',
-            resultTag: '0 % de commission · 95 % de SMS lus en moins de 3 min',
+            resultTag: '0 % de commission · SMS direct & STOP inclus',
           },
           {
             timeBadge: 'Veille de jour férié · 2 min',
@@ -210,7 +210,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
             beforeText:
               'À l’Ascension, Pentecôte ou au 1er Août, Google affiche de mauvais horaires et vos avis 5★ restent sans réponse faute de temps.',
             afterText:
-              'Horaires exceptionnels mis à jour en 1 clic sur Google Maps et réponses locales rédigées par l’IA pour grimper dans le Top 3 Google & ChatGPT.',
+              'Horaires exceptionnels mis à jour en 1 clic sur Google Maps et réponses locales rédigées par l’IA pour renforcer votre visibilité locale.',
             resultTag: 'Signal fort Google Maps · Note 4,8★ préservée',
           },
         ],
@@ -244,25 +244,25 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
         badge: 'Salon de Coiffure & Beauté · Suisse',
         h1: 'Ne perdez plus un rendez-vous au bac à shampoing et remplissez vos créneaux creux par SMS.',
         subtitle:
-          'Mains dans la couleur ou en soin ? Komero rattrape vos appels manqués par SMS en 12 s, remplit un créneau annulé en 1 clic et publie vos photos avant/après sur Instagram, Facebook & Google en 15 secondes.',
+          'Mains dans la couleur ou en soin ? Komero rattrape vos appels manqués automatiquement par SMS, remplit un créneau annulé en 1 clic et publie vos photos avant/après sur Instagram, Facebook & Google en 15 secondes.',
         heroHighlights: [
-          'SMS appel manqué en 12 s en plein soin',
+          'SMS automatique sur appel manqué en plein soin',
           'Créneaux creux remplis par SMS Flash',
           'Avant/après publié en 15 s sur IG, FB & Google',
         ],
         trustLine:
-          '19,90 ou 49,90 CHF/mois · 7 jours d’essai gratuit · Conforme nLPD & RGPD · PC & Mobile PWA',
+          '19,90 ou 49,90 CHF/mois · 14 jours d’essai gratuit · Conforme nLPD & RGPD · PC & Mobile PWA',
         mockup: {
           browserUrl: 'app.komero.ch/coiffure',
           shopName: 'Salon Atelier Lumière · 1205 Genève',
-          shopMeta: '4,9★ Google Maps · Top 3 NPA 1205 · 215 clientes SMS',
-          kpiA: 'Appel rattrapé : 12 s',
-          kpiB: 'Créneau rempli : 18 min',
+          shopMeta: '4,9★ Google Maps · NPA 1205 · 215 clientes SMS',
+          kpiA: 'Appel rattrapé : Auto',
+          kpiB: 'Créneaux creux : SMS',
           actions: [
             {
               id: 'shampoo-call',
               tabLabel: 'Appel en plein soin',
-              channelTag: 'Répondeur SMS · 12 s',
+              channelTag: 'Répondeur SMS · Auto',
               customerName: 'Elena V.',
               timestamp: '10h40 · Bac à shampoing',
               incomingLabel: 'Appel manqué + message reçu',
@@ -271,7 +271,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
               aiDraftLabel: 'Réponse SMS prête en 1 clic',
               aiDraftText:
                 'Bonjour Elena, j’étais en soin ! Il me reste vendredi à 09h30 pour votre balayage + coupe. Souhaitez-vous que je vous bloque ce créneau ? — Atelier Lumière',
-              metaNote: 'Lien de réservation ou réponse SMS directe · Conforme nLPD',
+              metaNote: 'Lien Planity, Treatwell ou autre agenda inséré dans le SMS · nLPD',
               ctaIdle: 'Bloquer et envoyer le SMS',
               ctaDone: 'SMS envoyé à Elena V.',
               doneSubtext: 'Rendez-vous balayage confirmé · 165 CHF de chiffre sauvegardé',
@@ -298,22 +298,22 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
         moments: [
           {
             timeBadge: '10h40 · Mains au bac',
-            title: 'Chaque appel manqué en plein soin reçoit un SMS en 12 s',
-            toolBadge: 'Répondeur SMS IA',
+            title: 'Chaque appel manqué en plein soin reçoit un SMS automatique',
+            toolBadge: 'Rattrapage d’appels manqués',
             beforeText:
               'Impossible de décrocher les mains dans le shampoing ou la coloration : la cliente appelle le salon suivant sur Google Maps.',
             afterText:
-              'Komero envoie un SMS immédiat en 12 s avec votre lien de prise de rendez-vous ou recueille la demande par écrit. Vous confirmez entre deux clientes.',
+              'Komero envoie un SMS immédiat avec votre lien de prise de rendez-vous ou recueille la demande par écrit. Vous confirmez entre deux clientes.',
             resultTag: 'Zéro rendez-vous perdu pendant vos prestations',
           },
           {
             timeBadge: 'Mardi 13h30 · Désistement',
-            title: 'Remplissez vos créneaux creux en 20 minutes par SMS Flash',
+            title: 'Remplissez vos créneaux creux rapidement par SMS Flash',
             toolBadge: 'Campagnes Promo Flash SMS',
             beforeText:
               'Un désistement de dernière minute laisse 2 heures vides dans votre agenda et plombe la rentabilité de la journée.',
             afterText:
-              'Un SMS ciblé conforme STOP part à votre fichier clientes fidèles : « 1 créneau libéré aujourd’hui à 15h30 ». Le fauteuil se remplit en quelques minutes.',
+              'Un SMS ciblé conforme STOP part à votre fichier clientes fidèles : « 1 créneau libéré aujourd’hui à 15h30 ». Le fauteuil se remplit rapidement.',
             resultTag: 'Agenda complet même après un désistement imprévu',
           },
           {
@@ -324,7 +324,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
               'Vos plus belles coupes dorment dans la galerie photo de votre téléphone par manque de temps pour rédiger des posts le soir.',
             afterText:
               'Prenez la photo au salon : Komero rédige la légende, ajoute les hashtags de votre ville suisse et publie en 15 s sur vos 3 canaux.',
-            resultTag: 'Vitrine active sur Instagram, Google Maps & ChatGPT',
+            resultTag: 'Vitrine active sur Instagram & Google Maps',
           },
         ],
         faqs: [
@@ -332,19 +332,19 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
             id: 'salon-faq-1',
             question: 'Komero fonctionne-t-il avec mon outil de réservation en ligne actuel ?',
             answer:
-              'Oui. Vous indiquez simplement le lien de votre agenda en ligne (Salonkee, Treatwell, Planity ou votre site) dans Komero : il est inséré automatiquement dans vos SMS sur appel manqué et vos campagnes créneaux creux.',
+              'Oui. Lien Planity, Treatwell ou autre agenda inséré dans le SMS : vous renseignez l’adresse de votre agenda (Salonkee, Planity, Treatwell ou votre site) dans Komero pour qu’elle soit reprise automatiquement dans vos SMS sur appel manqué et vos campagnes créneaux creux.',
           },
           {
             id: 'salon-faq-2',
             question: 'Comment obtenir plus d’avis Google 5★ de mes clientes satisfaites ?',
             answer:
-              'Le Starter Pack Contacts & Avis Google offert inclut votre chevalet QR code à poser à la caisse ou au miroir. Vos clientes scannent en 15 secondes, rejoignent votre fichier SMS (nLPD) et déposent un avis Google qui fait remonter votre salon dans le Top 3 local.',
+              'Le Starter Pack Contacts & Avis Google offert inclut votre chevalet QR code à poser à la caisse ou au miroir. Vos clientes scannent en 15 secondes, rejoignent votre fichier SMS (nLPD) et déposent un avis Google qui renforce la visibilité locale de votre salon.',
           },
           {
             id: 'salon-faq-3',
             question: 'Combien coûte Komero pour un salon indépendant en Suisse ?',
             answer:
-              'Deux formules transparentes sans engagement avec 7 jours d’essai gratuit : Essentiel à 19,90 CHF/mois (Fiche Google, Avis IA, Réseaux Sociaux Express & Starter Pack) ou Premium à 49,90 CHF/mois (avec SMS appels manqués 12 s, SMS Flash créneaux creux et Veille locale).',
+              'Deux formules transparentes sans engagement avec 14 jours d’essai gratuit : Essentiel à 19,90 CHF/mois (Gestion de votre Fiche Google, Réponses aux Avis Google, Réseaux Sociaux Express & Starter Pack) ou Premium à 49,90 CHF/mois (avec Rattrapage d’appels manqués par SMS, Campagnes Promo Flash SMS et Visibilité IA & Bilan mensuel).',
           },
         ],
       },
@@ -353,22 +353,22 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
         path: '/metiers/restaurant-cafe',
         icon: 'restaurant',
         name: 'Restaurant & Café',
-        shortSubtitle: 'Plat du jour 11h15, réservations SMS & Top 3 Google Maps',
+        shortSubtitle: 'Plat du jour 11h15, réservations SMS & visibilité locale',
         badge: 'Restaurant & Café · Suisse',
         h1: 'Publiez votre plat du jour à 11h15 et ne ratez plus une table pendant le coup de feu.',
         subtitle:
-          'En cuisine ou en salle, Komero diffuse la photo du plat du jour en 15 s, rattrape par SMS en 12 s les appels de réservation manqués et répond à 100 % de vos avis Google pour dominer Google Maps & ChatGPT.',
+          'En cuisine ou en salle, Komero diffuse la photo du plat du jour en 15 s, rattrape automatiquement par SMS les appels de réservation manqués et répond à 100 % de vos avis Google pour renforcer votre visibilité locale.',
         heroHighlights: [
           'Plat du jour publié en 15 s à 11h15',
-          'Réservations manquées rattrapées en 12 s',
-          'Top 3 Google Maps & ChatGPT local',
+          'Réservations manquées rattrapées par SMS',
+          'Visibilité locale Google Maps renforcée',
         ],
         trustLine:
-          '19,90 ou 49,90 CHF/mois · 7 jours d’essai gratuit · Conforme nLPD & RGPD · PC & Mobile PWA',
+          '19,90 ou 49,90 CHF/mois · 14 jours d’essai gratuit · Conforme nLPD & RGPD · PC & Mobile PWA',
         mockup: {
           browserUrl: 'app.komero.ch/restaurant',
           shopName: 'Bistrot du Marché · 1004 Lausanne',
-          shopMeta: '4,8★ Google Maps · 312 avis · Top 3 NPA 1004',
+          shopMeta: '4,8★ Google Maps · 312 avis · NPA 1004',
           kpiA: 'Post plat du jour : 15 s',
           kpiB: 'Tables rattrapées : 100 %',
           actions: [
@@ -401,7 +401,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
               aiDraftLabel: 'Réponse IA personnalisée (mots-clés locaux)',
               aiDraftText:
                 'Un grand merci Camille pour votre visite au Bistrot du Marché à Lausanne ! Toute l’équipe est ravie que nos filets de perche et notre terrasse vous aient plu. Au plaisir de vous revoir très vite.',
-              metaNote: 'Anonymisé nLPD · Booste Google Maps & recommandations ChatGPT',
+              metaNote: 'Anonymisé nLPD · Renforce votre visibilité locale',
               ctaIdle: 'Publier la réponse en 1 clic',
               ctaDone: 'Réponse publiée sur Google',
               doneSubtext: 'Taux de réponse 100 % · Signal fort pour Google Maps',
@@ -422,36 +422,36 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
           {
             timeBadge: '12h30 · Coup de feu',
             title: 'Réservations manquées en plein service rattrapées par SMS',
-            toolBadge: 'Répondeur SMS IA',
+            toolBadge: 'Rattrapage d’appels manqués',
             beforeText:
               'En plein service du midi, les appels pour réserver le soir sonnent dans le vide : des tables de 4 à 6 couverts filent ailleurs.',
             afterText:
-              'Un SMS part automatiquement en 12 s avec votre lien de réservation ou une confirmation directe par SMS. Vous validez entre deux tables.',
+              'Un SMS part automatiquement avec votre lien de réservation ou une confirmation directe par SMS. Vous validez entre deux tables.',
             resultTag: 'Plus aucune table perdue pendant le service',
           },
           {
             timeBadge: '15h00 · Fin de service (2 min)',
-            title: 'Réponses aux avis Google en 1 clic pour dominer Google Maps & ChatGPT',
+            title: 'Réponses aux avis Google en 1 clic pour votre visibilité locale',
             toolBadge: 'Avis Google IA & Fiche Google',
             beforeText:
               'Les avis s’accumulent sans réponse et un avis mitigé passe inaperçu pendant plusieurs jours, freinant votre classement local.',
             afterText:
               'Alerte SMS immédiate sur avis critique et réponses naturelles en 1 clic enrichies des mots-clés de votre cuisine et de votre ville.',
-            resultTag: 'Top 3 Google Maps & recommandé par les recherches IA',
+            resultTag: 'Visibilité locale renforcée sur Google Maps',
           },
         ],
         faqs: [
           {
             id: 'resto-faq-1',
-            question: 'En quoi Komero aide-t-il mon restaurant à ressortir sur Google Maps et ChatGPT ?',
+            question: 'En quoi Komero aide-t-il mon restaurant à renforcer sa visibilité locale ?',
             answer:
-              'Google Maps et les moteurs IA comme ChatGPT privilégient les établissements avec des avis récents auxquels le gérant répond, des horaires fiables et des photos fraîches. Komero automatise ces 3 signaux en 2 minutes par jour.',
+              'Google Maps et les moteurs de recherche valorisent les établissements avec des avis récents auxquels le gérant répond, des horaires fiables et des photos fraîches. Komero automatise ces 3 signaux en 2 minutes par jour.',
           },
           {
             id: 'resto-faq-2',
             question: 'Puis-je utiliser mon lien TheFork, Local.ch ou mon propre formulaire dans le SMS appel manqué ?',
             answer:
-              'Oui, vous personnalisez librement le SMS envoyé en 12 secondes lors d’un appel manqué : lien de réservation en ligne ou invitation à indiquer le nombre de couverts et l’heure directement par SMS.',
+              'Oui, vous personnalisez librement le SMS envoyé automatiquement lors d’un appel manqué : lien de réservation en ligne ou invitation à indiquer le nombre de couverts et l’heure directement par SMS.',
           },
           {
             id: 'resto-faq-3',
@@ -477,7 +477,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
           'Invitations dégustation envoyées par SMS',
         ],
         trustLine:
-          '19,90 ou 49,90 CHF/mois · 7 jours d’essai gratuit · Conforme nLPD & RGPD · PC & Mobile PWA',
+          '19,90 ou 49,90 CHF/mois · 14 jours d’essai gratuit · Conforme nLPD & RGPD · PC & Mobile PWA',
         mockup: {
           browserUrl: 'app.komero.ch/caviste',
           shopName: 'Cave & Épicerie du Vignoble · 1800 Vevey',
@@ -497,10 +497,10 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
               aiDraftLabel: 'SMS VIP prêt à envoyer (STOP inclus)',
               aiDraftText:
                 'Cave du Vignoble (Vevey): Vendredi 17h30, dégustation Chasselas de Lavaux & fromages d’alpage offerte aux fidèles. Répondez OUI ! STOP 36180',
-              metaNote: '142 / 150 car. · Opt-in comptoir nLPD · 95 % d’ouverture',
+              metaNote: '142 / 150 car. · Opt-in comptoir nLPD · SMS direct',
               ctaIdle: 'Inviter mes 162 clients VIP',
               ctaDone: '162 invitations SMS envoyées',
-              doneSubtext: '18 places confirmées en 25 min · Panier moyen boosté',
+              doneSubtext: '18 places confirmées · Panier moyen boosté',
             },
             {
               id: 'arrival-post',
@@ -549,7 +549,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
             beforeText:
               'Les newsletters finissent dans les spams et vos dégustations du vendredi manquent parfois de participants.',
             afterText:
-              'Un SMS court et élégant part à vos clients fidèles du quartier : taux de lecture de 95 % en 3 minutes et réponses immédiates.',
+              'Un SMS court et élégant part à vos clients fidèles du quartier pour obtenir des réponses rapides et remplir vos dégustations.',
             resultTag: 'Dégustations complètes & clients fidélisés toute l’année',
           },
         ],
@@ -570,7 +570,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
             id: 'wine-faq-3',
             question: 'Que se passe-t-il si un client appelle pendant que je conseille en boutique ?',
             answer:
-              'Avec la formule Premium (49,90 CHF/mois), Komero envoie un SMS automatique en 12 secondes pour indiquer que vous êtes en conseil client et lui permettre de demander la disponibilité d’un vin ou d’un panier garni.',
+              'Avec la formule Premium (49,90 CHF/mois), Komero envoie un SMS automatique pour indiquer que vous êtes en conseil client et lui permettre de demander la disponibilité d’un vin ou d’un panier garni.',
           },
         ],
       },
@@ -590,7 +590,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
           'Relance clients fidèles par SMS (STOP & nLPD)',
         ],
         trustLine:
-          '19,90 ou 49,90 CHF/mois · 7 jours d’essai gratuit · Conforme nLPD & RGPD · PC & Mobile PWA',
+          '19,90 ou 49,90 CHF/mois · 14 jours d’essai gratuit · Conforme nLPD & RGPD · PC & Mobile PWA',
         mockup: {
           browserUrl: 'app.komero.ch/boutique',
           shopName: 'Boutique L’Atelier · 2000 Neuchâtel',
@@ -648,7 +648,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
           {
             timeBadge: '1 clic · Fériés & soldes',
             title: 'Horaires exceptionnels et fiche Google toujours à jour',
-            toolBadge: 'Gestion Fiche Google',
+            toolBadge: 'Gestion de votre Fiche Google',
             beforeText:
               'Ouverture spéciale avant Noël, pont férié cantonal ou fermeture inventaire : un mauvais horaire sur Google fait perdre des visites.',
             afterText:
@@ -662,7 +662,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
             beforeText:
               'Face aux géants en ligne, il est difficile de faire revenir vos acheteurs d’un jour sans budget publicitaire lourd.',
             afterText:
-              'Le Starter Pack Contacts & Avis Google remplit votre fichier au comptoir et vous permet d’envoyer une offre privée lue à 95 % en 3 minutes.',
+              'Le Starter Pack Contacts & Avis Google remplit votre fichier au comptoir et vous permet d’envoyer une offre privée directe par SMS.',
             resultTag: 'Clients fidélisés & chiffre d’affaires boosté les jours calmes',
           },
         ],
@@ -671,7 +671,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
             id: 'retail-faq-1',
             question: 'Quels types de boutiques indépendantes utilisent Komero en Suisse ?',
             answer:
-              'Fleuristes, boutiques de prêt-à-porter, décoration, librairies, opticiens, bijouteries, concept stores et artisans créateurs : tout commerce de proximité qui veut remonter sur Google Maps et fidéliser sa clientèle locale.',
+              'Fleuristes, boutiques de prêt-à-porter, décoration, librairies, opticiens, bijouteries, concept stores et artisans créateurs : tout commerce de proximité qui veut renforcer sa visibilité locale et fidéliser sa clientèle.',
           },
           {
             id: 'retail-faq-2',
@@ -683,7 +683,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
             id: 'retail-faq-3',
             question: 'Puis-je commencer par Essentiel à 19,90 CHF/mois puis passer à Premium ?',
             answer:
-              'Oui, sans engagement. Vous profitez de 7 jours d’essai gratuit sur la formule choisie (Essentiel 19,90 CHF/mois ou Premium 49,90 CHF/mois) et pouvez changer ou résilier en 1 clic à tout moment.',
+              'Oui, sans engagement. Vous profitez de 14 jours d’essai gratuit sur la formule choisie (Essentiel 19,90 CHF/mois ou Premium 49,90 CHF/mois) et pouvez changer ou résilier en 1 clic à tout moment.',
           },
         ],
       },
@@ -693,7 +693,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
   de: {
     ui: {
       radarCta: 'Kostenlosen Quartier-Radar anfordern',
-      startCta: 'Jetzt starten (7 Tage gratis)',
+      startCta: 'Jetzt starten (14 Tage gratis)',
       previewBadge: 'Vorschau',
       momentsKicker: '3 Schlüsselmomente im Alltag · Vorher / Nachher in 2 Min./Tag',
       momentsHeading: 'Was sich in Ihrem Geschäft ab der ersten Woche konkret verändert',
@@ -702,13 +702,13 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
       beforeLabel: 'Ohne Komero',
       afterLabel: 'Mit Komero (2 Min./Tag)',
       offerKicker: 'Gratis Starter Pack Kontakte & Google-Bewertungen · Quartier-Radar inklusive',
-      offerTitle: 'Basis 19,90 CHF/Monat oder Premium 49,90 CHF/Monat — 7 Tage gratis',
+      offerTitle: 'Basis 19,90 CHF/Monat oder Premium 49,90 CHF/Monat — 14 Tage gratis',
       offerBody:
-        'Testen Sie 7 Tage lang unverbindlich (0 CHF Belastung), ohne Vertragsbindung und konform mit dem Schweizer revDSG und der DSGVO.',
+        'Testen Sie 14 Tage lang unverbindlich (0 CHF Belastung), ohne Vertragsbindung und konform mit dem Schweizer revDSG und der DSGVO.',
       offerEssentielLine:
-        'Basis (19,90 CHF / Monat): Pflege Google-Unternehmensprofil & Feiertage, Google-Bewertungen KI, Social Media Express & gratis Starter Pack Kontakte & Google-Bewertungen.',
+        'Basis (19,90 CHF / Monat): Pflege Google-Unternehmensprofil & Feiertage, Antworten auf Google-Bewertungen, Social Media Express & gratis Starter Pack Kontakte & Google-Bewertungen.',
       offerPremiumLine:
-        'Premium (49,90 CHF / Monat): alles aus Basis + automatische SMS bei verpasstem Anruf in 12 Sek., SMS-Flash-Aktionen (inkl. STOP) & lokale Marktbeobachtung.',
+        'Premium (49,90 CHF / Monat): alles aus Basis + automatische SMS bei verpasstem Anruf, Flash-SMS-Aktionen (inkl. STOP) & KI-Sichtbarkeit & Monats-Report.',
       offerRadarNote:
         'Möchten Sie zuerst sehen, wo Ihr Geschäft in Ihrer PLZ gegenüber der Nachbarschaft steht? Fordern Sie Ihren kostenlosen Quartier-Radar an.',
       offerFoot: 'Ohne Vertragsbindung · Mit 1 Klick kündbar · Hosting Europa · revDSG- & DSGVO-konform',
@@ -727,25 +727,25 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
         badge: 'Bäckerei & Konditorei · Schweiz',
         h1: 'Sichern Sie jede Bestellung im Mittagsandrang und verkaufen Sie Abend-Restbestände mit 1 Klick.',
         subtitle:
-          'Während Sie an der Theke bedienen, beantwortet Komero verpasste Anrufe innert 12 Sek. per SMS, verkauft Ihre Abend-Überraschungstüten per SMS-Flash und bringt Ihre Bäckerei in die Top 3 auf Google Maps & ChatGPT Ihrer PLZ.',
+          'Während Sie an der Theke bedienen, beantwortet Komero verpasste Anrufe automatisch per SMS, verkauft Ihre Abend-Überraschungstüten per SMS-Flash und stärkt die lokale Sichtbarkeit Ihrer Bäckerei in Ihrer PLZ.',
         heroHighlights: [
-          'Auto-SMS in 12 Sek. im Mittagsandrang',
+          'Auto-SMS bei verpasstem Anruf im Mittagsandrang',
           'Restbestände am Abend per SMS-Flash verkaufen',
           'Gratis Starter Pack Kontakte & Google-Bewertungen',
         ],
         trustLine:
-          '19,90 oder 49,90 CHF/Monat · 7 Tage gratis testen · revDSG- & DSGVO-konform · PC & Handy PWA',
+          '19,90 oder 49,90 CHF/Monat · 14 Tage gratis testen · revDSG- & DSGVO-konform · PC & Handy PWA',
         mockup: {
           browserUrl: 'app.komero.ch/baeckerei',
           shopName: 'Bäckerei Sonnenschein · 8008 Zürich',
-          shopMeta: '4,9★ Google Maps · Top 3 PLZ 8008 · 184 SMS-Stammkunden',
-          kpiA: 'Anruf-SMS: 12 Sek.',
+          shopMeta: '4,9★ Google Maps · PLZ 8008 · 184 SMS-Stammkunden',
+          kpiA: 'Anruf-SMS: Auto',
           kpiB: 'Abend-Säckli: 100 % weg',
           actions: [
             {
               id: 'missed-call',
               tabLabel: 'Verpasster Anruf (12:15)',
-              channelTag: 'SMS-Antwort · 12 Sek.',
+              channelTag: 'SMS-Antwort · Auto',
               customerName: 'Lukas M.',
               timestamp: '12:15 · Mittagsandrang',
               incomingLabel: 'Verpasster Anruf + Kundenantwort',
@@ -754,7 +754,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
               aiDraftLabel: 'SMS-Antwort bereit (1 Klick)',
               aiDraftText:
                 'Grüezi Lukas, danke für Ihren Anruf! Ihr Butterzopf und 2 Himbeertörtli liegen bis 18:30 Uhr an der Theke bereit. Bis später — Bäckerei Sonnenschein.',
-              metaNote: 'Automatische Begrüssungs-SMS in 12 Sek. · revDSG-konform',
+              metaNote: 'Automatische Begrüssungs-SMS · revDSG-konform',
               ctaIdle: 'Bestätigung per SMS senden',
               ctaDone: 'SMS an Lukas M. gesendet',
               doneSubtext: 'Bestellung gesichert ohne die Kasse zu verlassen',
@@ -771,33 +771,33 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
               aiDraftLabel: 'SMS-Flash-Kampagne bereit (inkl. STOP)',
               aiDraftText:
                 'Bäckerei Sonnenschein (8008): 8 frische Abend-Säckli für 12 CHF ab 17:45! Mit JA antworten zum Reservieren. STOP an 36180',
-              metaNote: '125 / 150 Zeichen · STOP-Vermerk inklusive · 95 % in 3 Min. gelesen',
+              metaNote: '125 / 150 Zeichen · STOP-Vermerk inklusive · Direkte SMS',
               ctaIdle: 'SMS-Flash starten (184 Kontakte)',
               ctaDone: 'SMS-Flash an 184 Kunden gesendet',
-              doneSubtext: 'Alle 8 Säckli innert 14 Min. reserviert · 0 % Kommission',
+              doneSubtext: 'Alle 8 Säckli reserviert · 0 % Kommission',
             },
           ],
         },
         moments: [
           {
             timeBadge: '12:15 · Mittagsandrang',
-            title: 'Verpasste Anrufe an der Theke in 12 Sekunden per SMS auffangen',
-            toolBadge: 'KI-SMS-Assistent',
+            title: 'Verpasste Anrufe an der Theke automatisch per SMS auffangen',
+            toolBadge: 'Verpasste Anrufe auffangen',
             beforeText:
               'Schlange bis zur Tür: Das Telefon klingelt ins Leere und Torten- oder Zopfbestellungen landen bei der Konkurrenz.',
             afterText:
-              'Innert 12 Sek. geht eine freundliche SMS mit Öffnungszeiten und Bestellmöglichkeit raus. Sie bestätigen mit 1 Klick, sobald Ruhe einkehrt.',
+              'Automatisch geht eine freundliche SMS mit Öffnungszeiten und Bestellmöglichkeit raus. Sie bestätigen mit 1 Klick, sobald Ruhe einkehrt.',
             resultTag: '100 % der Anrufe gerettet ohne Stress im Verkauf',
           },
           {
             timeBadge: '17:30 · Abend-Restbestände',
             title: 'Restbestände per SMS-Flash verkaufen (max. 150 Zeichen + STOP)',
-            toolBadge: 'SMS-Flash-Aktionen',
+            toolBadge: 'Flash-SMS-Aktionen',
             beforeText:
               'Spezialbrote und Patisserie bleiben am Abend liegen oder müssen mit hohen App-Provisionen abgegeben werden.',
             afterText:
               'Ein kurzer, revDSG-konformer SMS-Flash an Ihre eigene Theken-Kundenliste genügt: Ihre Quartier-Stammkunden holen alles direkt ab.',
-            resultTag: '0 % Provision · 95 % Leserate in unter 3 Minuten',
+            resultTag: '0 % Provision · Direkte SMS inkl. STOP',
           },
           {
             timeBadge: 'Vor Feiertagen · 2 Min.',
@@ -806,7 +806,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
             beforeText:
               'An Auffahrt, Pfingsten oder am 1. August zeigt Google falsche Zeiten und 5★-Bewertungen bleiben unbeantwortet.',
             afterText:
-              'Sonderöffnungszeiten mit 1 Klick auf Google Maps synchronisiert und lokale KI-Antworten für die Top 3 auf Google & ChatGPT.',
+              'Sonderöffnungszeiten mit 1 Klick auf Google Maps synchronisiert und lokale KI-Antworten für mehr Sichtbarkeit vor Ort.',
             resultTag: 'Starkes Google-Maps-Signal · 4,8★-Schnitt geschützt',
           },
         ],
@@ -840,25 +840,25 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
         badge: 'Coiffeur & Kosmetikstudio · Schweiz',
         h1: 'Verlieren Sie keinen Termin mehr am Waschbecken und füllen Sie freie Zeitfenster per SMS.',
         subtitle:
-          'Hände in der Farbe oder Behandlung? Komero fängt verpasste Anrufe in 12 Sek. per SMS auf, füllt kurzfristige Terminlücken mit 1 Klick und postet Ihre Vorher/Nachher-Fotos in 15 Sek. auf Instagram, Facebook & Google.',
+          'Hände in der Farbe oder Behandlung? Komero fängt verpasste Anrufe automatisch per SMS auf, füllt kurzfristige Terminlücken mit 1 Klick und postet Ihre Vorher/Nachher-Fotos in 15 Sek. auf Instagram, Facebook & Google.',
         heroHighlights: [
-          'Auto-SMS in 12 Sek. während der Behandlung',
+          'Auto-SMS bei verpasstem Anruf während der Behandlung',
           'Freie Zeitfenster per SMS-Flash füllen',
           'Vorher/Nachher in 15 Sek. auf IG, FB & Google',
         ],
         trustLine:
-          '19,90 oder 49,90 CHF/Monat · 7 Tage gratis testen · revDSG- & DSGVO-konform · PC & Handy PWA',
+          '19,90 oder 49,90 CHF/Monat · 14 Tage gratis testen · revDSG- & DSGVO-konform · PC & Handy PWA',
         mockup: {
           browserUrl: 'app.komero.ch/coiffeur',
           shopName: 'Coiffeur Atelier Seefeld · 8008 Zürich',
-          shopMeta: '4,9★ Google Maps · Top 3 PLZ 8008 · 215 SMS-Kundinnen',
-          kpiA: 'Anruf-SMS: 12 Sek.',
-          kpiB: 'Lücke gefüllt: 18 Min.',
+          shopMeta: '4,9★ Google Maps · PLZ 8008 · 215 SMS-Kundinnen',
+          kpiA: 'Anruf-SMS: Auto',
+          kpiB: 'Lücken: Per SMS',
           actions: [
             {
               id: 'shampoo-call',
               tabLabel: 'Anruf beim Waschen',
-              channelTag: 'SMS-Antwort · 12 Sek.',
+              channelTag: 'SMS-Antwort · Auto',
               customerName: 'Elena V.',
               timestamp: '10:40 · Am Waschbecken',
               incomingLabel: 'Verpasster Anruf + Antwort erhalten',
@@ -894,22 +894,22 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
         moments: [
           {
             timeBadge: '10:40 · Am Waschbecken',
-            title: 'Jeder verpasste Anruf erhält innert 12 Sekunden eine SMS',
-            toolBadge: 'KI-SMS-Assistent',
+            title: 'Jeder verpasste Anruf erhält automatisch eine SMS',
+            toolBadge: 'Verpasste Anrufe auffangen',
             beforeText:
               'Mit Farbe an den Händen können Sie nicht abnehmen — die Neukundin ruft direkt den nächsten Coiffeur auf Google Maps an.',
             afterText:
-              'Komero sendet nach 12 Sek. eine freundliche SMS mit Ihrem Buchungslink oder nimmt den Terminwunsch schriftlich entgegen.',
+              'Komero sendet automatisch eine freundliche SMS mit Ihrem Buchungslink oder nimmt den Terminwunsch schriftlich entgegen.',
             resultTag: 'Keine verlorenen Termine mehr während der Bedienung',
           },
           {
             timeBadge: 'Dienstag 13:30 · Absage',
-            title: 'Freie Zeitfenster in 20 Minuten per SMS-Flash füllen',
-            toolBadge: 'SMS-Flash-Aktionen',
+            title: 'Freie Zeitfenster rasch per SMS-Flash füllen',
+            toolBadge: 'Flash-SMS-Aktionen',
             beforeText:
               'Eine kurzfristige Absage reisst eine 2-Stunden-Lücke in den Kalender und kostet wertvollen Tagesumsatz.',
             afterText:
-              'Eine gezielte SMS (inkl. STOP) an Ihre Stammkundinnen meldet den freien Platz um 15:30 Uhr — der Stuhl ist innert Minuten wieder besetzt.',
+              'Eine gezielte SMS (inkl. STOP) an Ihre Stammkundinnen meldet den freien Platz um 15:30 Uhr — der Stuhl ist rasch wieder besetzt.',
             resultTag: 'Voller Terminkalender trotz spontaner Absagen',
           },
           {
@@ -920,15 +920,15 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
               'Ihre schönsten Looks bleiben auf dem Handy liegen, weil abends nach Feierabend die Energie zum Posten fehlt.',
             afterText:
               'Foto machen: Komero schreibt die passende Bildunterschrift mit Quartier-Hashtags und postet gleichzeitig auf allen 3 Kanälen.',
-            resultTag: 'Aktives Schaufenster auf Instagram, Google Maps & ChatGPT',
+            resultTag: 'Aktives Schaufenster auf Instagram & Google Maps',
           },
         ],
         faqs: [
           {
             id: 'salon-faq-1',
-            question: 'Funktioniert Komero mit meinem bestehenden Buchungssystem (z. B. Salonkee oder Treatwell)?',
+            question: 'Funktioniert Komero mit meinem bestehenden Buchungssystem (z. B. Salonkee, Planity oder Treatwell)?',
             answer:
-              'Ja. Sie hinterlegen einfach Ihren persönlichen Buchungslink in Komero: Er wird automatisch in jeder Auto-SMS bei verpasstem Anruf und in Ihren SMS-Flash-Aktionen eingebunden.',
+              'Ja. Ihr Buchungslink (Planity, Treatwell, Salonkee oder ein anderer Kalender) wird direkt in die SMS eingefügt — sowohl bei verpassten Anrufen als auch in Ihren SMS-Flash-Aktionen.',
           },
           {
             id: 'salon-faq-2',
@@ -940,7 +940,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
             id: 'salon-faq-3',
             question: 'Was kostet Komero für einen Schweizer Coiffeur oder ein Kosmetikstudio?',
             answer:
-              'Zwei transparente Pakete ohne Vertragsbindung mit 7 Tagen Gratis-Test: Basis für 19,90 CHF/Monat (Google-Profil, KI-Bewertungen, Social Media & Starter Pack) oder Premium für 49,90 CHF/Monat (inkl. 12-Sek.-SMS, SMS-Flash & Marktbeobachtung).',
+              'Zwei transparente Pakete ohne Vertragsbindung mit 14 Tagen Gratis-Test: Basis für 19,90 CHF/Monat (Google-Profil, Antworten auf Google-Bewertungen, Social Media Express & Starter Pack) oder Premium für 49,90 CHF/Monat (inkl. Auto-SMS bei verpasstem Anruf, Flash-SMS & Monats-Report).',
           },
         ],
       },
@@ -949,22 +949,22 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
         path: '/metiers/restaurant-cafe',
         icon: 'restaurant',
         name: 'Restaurant & Café',
-        shortSubtitle: 'Tagesmenü 11:15, Reservierungen per SMS & Top 3 Maps',
+        shortSubtitle: 'Tagesmenü 11:15, Reservierungen per SMS & lokale Sichtbarkeit',
         badge: 'Restaurant & Café · Schweiz',
         h1: 'Posten Sie Ihr Tagesmenü um 11:15 Uhr und verpassen Sie keinen Tisch mehr im Mittagsservice.',
         subtitle:
-          'In der Küche oder im Service: Komero veröffentlicht das Tagesmenü in 15 Sek., fängt verpasste Tischreservierungen in 12 Sek. per SMS auf und beantwortet Google-Bewertungen mit 1 Klick für die Top 3 auf Google Maps & ChatGPT.',
+          'In der Küche oder im Service: Komero veröffentlicht das Tagesmenü in 15 Sek., fängt verpasste Tischreservierungen automatisch per SMS auf und beantwortet Google-Bewertungen mit 1 Klick für Ihre lokale Sichtbarkeit.',
         heroHighlights: [
           'Tagesmenü-Foto in 15 Sek. um 11:15 Uhr',
-          'Verpasste Reservierungen in 12 Sek. per SMS',
-          'Top 3 auf Google Maps & ChatGPT lokal',
+          'Verpasste Reservierungen per SMS auffangen',
+          'Starke lokale Sichtbarkeit auf Google Maps',
         ],
         trustLine:
-          '19,90 oder 49,90 CHF/Monat · 7 Tage gratis testen · revDSG- & DSGVO-konform · PC & Handy PWA',
+          '19,90 oder 49,90 CHF/Monat · 14 Tage gratis testen · revDSG- & DSGVO-konform · PC & Handy PWA',
         mockup: {
           browserUrl: 'app.komero.ch/restaurant',
           shopName: 'Bistro am Marktplatz · 4001 Basel',
-          shopMeta: '4,8★ Google Maps · 312 Bewertungen · Top 3 PLZ 4001',
+          shopMeta: '4,8★ Google Maps · 312 Bewertungen · PLZ 4001',
           kpiA: 'Menü-Post: 15 Sek.',
           kpiB: 'Tische gerettet: 100 %',
           actions: [
@@ -997,7 +997,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
               aiDraftLabel: 'Personalisierte KI-Antwort (lokale Keywords)',
               aiDraftText:
                 'Herzlichen Dank, Camille, für Ihren Besuch im Bistro am Marktplatz in Basel! Es freut unser ganzes Team, dass Ihnen die Eglifilets und unsere Terrasse gefallen haben. Bis ganz bald!',
-              metaNote: 'revDSG-anonymisiert · Stärkt Google Maps & ChatGPT-Empfehlungen',
+              metaNote: 'revDSG-anonymisiert · Stärkt Ihre lokale Sichtbarkeit',
               ctaIdle: 'Antwort mit 1 Klick veröffentlichen',
               ctaDone: 'Antwort auf Google live',
               doneSubtext: '100 % Antwortrate · Top-Signal für lokale Suchanfragen',
@@ -1017,23 +1017,23 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
           },
           {
             timeBadge: '12:30 · Stosszeit',
-            title: 'Verpasste Reservierungen im Service innert 12 Sek. per SMS retten',
-            toolBadge: 'KI-SMS-Assistent',
+            title: 'Verpasste Reservierungen im Service automatisch per SMS retten',
+            toolBadge: 'Verpasste Anrufe auffangen',
             beforeText:
               'Während des Mittagsservice klingelt das Telefon für Abendreservationen ins Leere — Gruppen buchen einfach anderswo.',
             afterText:
-              'Eine herzliche SMS geht in 12 Sek. mit Ihrem Reservationslink raus oder sammelt Personenzahl & Uhrzeit direkt per SMS.',
+              'Eine herzliche SMS geht automatisch mit Ihrem Reservationslink raus oder sammelt Personenzahl & Uhrzeit direkt per SMS.',
             resultTag: 'Kein verlorener Tisch mehr während des Service',
           },
           {
             timeBadge: '15:00 · Nach dem Service (2 Min.)',
-            title: 'Google-Bewertungen mit 1 Klick beantworten für Top 3 Google & ChatGPT',
+            title: 'Google-Bewertungen mit 1 Klick beantworten für lokale Sichtbarkeit',
             toolBadge: 'KI-Bewertungen & Google-Profil',
             beforeText:
               'Bewertungen bleiben wochenlang unbeantwortet und kritisches Feedback fällt erst zu spät auf.',
             afterText:
               'Sofortiger SMS-Alarm bei kritischen Bewertungen und 1-Klick-Antworten mit den Schlüsselwörtern Ihrer Küche und Ihrer Stadt.',
-            resultTag: 'Top 3 auf Google Maps & sichtbar in KI-Empfehlungen',
+            resultTag: 'Stärkere lokale Sichtbarkeit auf Google Maps',
           },
         ],
         faqs: [
@@ -1073,7 +1073,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
           'Degustations-Einladungen per SMS-Flash',
         ],
         trustLine:
-          '19,90 oder 49,90 CHF/Monat · 7 Tage gratis testen · revDSG- & DSGVO-konform · PC & Handy PWA',
+          '19,90 oder 49,90 CHF/Monat · 14 Tage gratis testen · revDSG- & DSGVO-konform · PC & Handy PWA',
         mockup: {
           browserUrl: 'app.komero.ch/weinhandlung',
           shopName: 'Wein & Feinkost Rebberg · 3011 Bern',
@@ -1093,10 +1093,10 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
               aiDraftLabel: 'VIP-SMS bereit (inkl. STOP)',
               aiDraftText:
                 'Wein & Feinkost Rebberg (3011): Fr 17:30 gratis Degustation Walliser Pinot Noir & Alpkäse für Stammkunden! Mit JA reservieren. STOP 36180',
-              metaNote: '140 / 150 Zeichen · revDSG Opt-in · 95 % in 3 Min. gelesen',
+              metaNote: '140 / 150 Zeichen · revDSG Opt-in · Direkte SMS',
               ctaIdle: '162 VIP-Kunden einladen',
               ctaDone: '162 SMS-Einladungen gesendet',
-              doneSubtext: 'Alle 18 Plätze in 25 Min. vergeben · Höherer Warenkorb',
+              doneSubtext: 'Alle 18 Plätze vergeben · Höherer Warenkorb',
             },
             {
               id: 'arrival-post',
@@ -1141,11 +1141,11 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
           {
             timeBadge: 'Donnerstag 16:00 · Event',
             title: 'Degustationen & Spezialverkäufe mit 1 SMS füllen',
-            toolBadge: 'SMS-Flash-Aktionen',
+            toolBadge: 'Flash-SMS-Aktionen',
             beforeText:
               'E-Mail-Newsletter gehen im Postfach unter und Degustationen bleiben unter ihren Möglichkeiten.',
             afterText:
-              'Eine kurze, stilvolle SMS erreicht Ihre Stammkunden innert 3 Minuten zu 95 % — Rückmeldungen kommen sofort.',
+              'Eine kurze, stilvolle SMS erreicht Ihre Stammkunden direkt — Rückmeldungen kommen rasch.',
             resultTag: 'Ausgebuchte Degustationen & treue Stammkundschaft',
           },
         ],
@@ -1166,7 +1166,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
             id: 'wine-faq-3',
             question: 'Was passiert bei Anrufen während einer intensiven Kundenberatung?',
             answer:
-              'Im Premium-Paket (49,90 CHF/Monat) sendet Komero nach 12 Sekunden automatisch eine höfliche SMS, damit Kunden ihren Weinwunsch oder Geschenkkorb direkt schriftlich anfragen können.',
+              'Im Premium-Paket (49,90 CHF/Monat) sendet Komero automatisch eine höfliche SMS, damit Kunden ihren Weinwunsch oder Geschenkkorb direkt schriftlich anfragen können.',
           },
         ],
       },
@@ -1186,7 +1186,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
           'Stammkunden-SMS (STOP & revDSG-konform)',
         ],
         trustLine:
-          '19,90 oder 49,90 CHF/Monat · 7 Tage gratis testen · revDSG- & DSGVO-konform · PC & Handy PWA',
+          '19,90 oder 49,90 CHF/Monat · 14 Tage gratis testen · revDSG- & DSGVO-konform · PC & Handy PWA',
         mockup: {
           browserUrl: 'app.komero.ch/boutique',
           shopName: 'Boutique Werkstatthaus · 6003 Luzern',
@@ -1258,7 +1258,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
             beforeText:
               'Gegen Online-Riesen ist es schwer, Einmalkäufer ohne teure Online-Werbung wieder ins Geschäft zu bringen.',
             afterText:
-              'Das Starter Pack Kontakte & Google-Bewertungen füllt Ihre Kundenliste an der Kasse — Ihre SMS-Einladung wird innert 3 Min. zu 95 % gelesen.',
+              'Das Starter Pack Kontakte & Google-Bewertungen füllt Ihre Kundenliste an der Kasse — Ihre SMS-Einladung erreicht Stammkunden direkt.',
             resultTag: 'Mehr Stammkunden & Umsatz an ruhigen Werktagen',
           },
         ],
@@ -1279,7 +1279,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
             id: 'retail-faq-3',
             question: 'Kann ich mit Basis (19,90 CHF/Monat) starten und später auf Premium wechseln?',
             answer:
-              'Ja, jederzeit und ohne Vertragsbindung. Sie starten mit 7 Tagen Gratis-Test (Basis 19,90 CHF/Mt. oder Premium 49,90 CHF/Mt.) und wechseln oder kündigen mit 1 Klick.',
+              'Ja, jederzeit und ohne Vertragsbindung. Sie starten mit 14 Tagen Gratis-Test (Basis 19,90 CHF/Mt. oder Premium 49,90 CHF/Mt.) und wechseln oder kündigen mit 1 Klick.',
           },
         ],
       },
@@ -1289,7 +1289,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
   en: {
     ui: {
       radarCta: 'Get my free Neighborhood Radar',
-      startCta: 'Start now (7 days free)',
+      startCta: 'Start now (14 days free)',
       previewBadge: 'Interface preview',
       momentsKicker: '3 daily shop moments · Before / After in 2 min/day',
       momentsHeading: 'What concretely changes in your shop from week one',
@@ -1298,13 +1298,13 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
       beforeLabel: 'Before Komero',
       afterLabel: 'With Komero (2 min/day)',
       offerKicker: 'Free Contacts & Google Reviews Starter Pack · Neighborhood Radar included',
-      offerTitle: 'Essential 19.90 CHF/month or Premium 49.90 CHF/month — 7 days free',
+      offerTitle: 'Essential 19.90 CHF/month or Premium 49.90 CHF/month — 14 days free',
       offerBody:
-        'Try Komero free for 7 days (0 CHF charged), with zero commitment and full compliance with the Swiss FADP and European GDPR.',
+        'Try Komero free for 14 days (0 CHF charged), with zero commitment and full compliance with the Swiss FADP and European GDPR.',
       offerEssentielLine:
-        'Essential (19.90 CHF / month): Google Business Profile & Swiss holidays, AI Google Reviews, Express Social Media & free Contacts & Google Reviews Starter Pack.',
+        'Essential (19.90 CHF / month): Google Business Profile & Swiss holidays, AI Google Review Replies, Express Social Media & free Contacts & Google Reviews Starter Pack.',
       offerPremiumLine:
-        'Premium (49.90 CHF / month): everything in Essential + 12-second missed-call SMS, Flash SMS campaigns (STOP included) & Local Market Watch.',
+        'Premium (49.90 CHF / month): everything in Essential + automatic missed-call SMS, Flash SMS campaigns (STOP included) & AI Visibility & Monthly Report.',
       offerRadarNote:
         'Want to see how your shop ranks against nearby competitors in your Swiss postal code first? Request your free Neighborhood Radar.',
       offerFoot: 'No commitment · 1-click cancel · Hosted in Europe · Swiss FADP & GDPR compliant',
@@ -1321,27 +1321,27 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
         name: 'Bakery & Pastry Shop',
         shortSubtitle: 'Lunch rush SMS, unsold evening bags & Swiss holidays',
         badge: 'Bakery & Pastry Shop · Switzerland',
-        h1: 'Save every lunch-rush order in 12 seconds and clear evening unsold bakes in 1 click.',
+        h1: 'Save every lunch-rush order automatically and clear evening unsold bakes in 1 click.',
         subtitle:
-          'While you serve the counter queue, Komero auto-texts missed callers in 12 s, sells evening surprise bags via Flash SMS, and lifts your bakery into the Google Maps & ChatGPT Top 3 for your postal code.',
+          'While you serve the counter queue, Komero auto-texts missed callers, sells evening surprise bags via Flash SMS, and strengthens your bakery’s local visibility in your postal code.',
         heroHighlights: [
-          '12-second missed-call SMS during peak rush',
+          'Automatic missed-call SMS during peak rush',
           'Unsold evening bags cleared via Flash SMS',
           'Free Contacts & Google Reviews Starter Pack',
         ],
         trustLine:
-          '19.90 or 49.90 CHF/month · 7-day free trial · Swiss FADP & GDPR compliant · Desktop & Mobile PWA',
+          '19.90 or 49.90 CHF/month · 14-day free trial · Swiss FADP & GDPR compliant · Desktop & Mobile PWA',
         mockup: {
           browserUrl: 'app.komero.ch/bakery',
           shopName: 'Boulangerie du Lac · 1003 Lausanne',
-          shopMeta: '4.9★ Google Maps · Top 3 ZIP 1003 · 184 SMS regulars',
-          kpiA: 'Missed-call SMS: 12 s',
+          shopMeta: '4.9★ Google Maps · ZIP 1003 · 184 SMS regulars',
+          kpiA: 'Missed-call SMS: Auto',
           kpiB: 'Evening bags: 100% sold',
           actions: [
             {
               id: 'missed-call',
               tabLabel: 'Missed call (12:15)',
-              channelTag: 'Auto SMS · 12 s',
+              channelTag: 'Auto SMS',
               customerName: 'Lukas M.',
               timestamp: '12:15 · Lunch rush',
               incomingLabel: 'Missed call + customer text reply',
@@ -1350,7 +1350,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
               aiDraftLabel: '1-click SMS reply ready',
               aiDraftText:
                 'Hi Lukas, thanks for calling! Your butter loaf and 2 raspberry tarts are reserved at the counter until 6:30 PM. See you soon — Boulangerie du Lac.',
-              metaNote: 'Welcome SMS sent automatically in 12 s · Swiss FADP compliant',
+              metaNote: 'Welcome SMS sent automatically · Swiss FADP compliant',
               ctaIdle: 'Send SMS confirmation',
               ctaDone: 'Confirmation sent to Lukas M.',
               doneSubtext: 'Order saved without leaving the counter',
@@ -1367,33 +1367,33 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
               aiDraftLabel: 'Flash SMS campaign ready (STOP included)',
               aiDraftText:
                 'Boulangerie du Lac (1003): 8 fresh evening surprise bags for 12 CHF from 5:45 PM! Reply YES to reserve yours. STOP to 36180',
-              metaNote: '125 / 150 chars · STOP opt-out included · 95% read in 3 min',
+              metaNote: '125 / 150 chars · STOP opt-out included · Direct SMS',
               ctaIdle: 'Send Flash SMS (184 contacts)',
               ctaDone: 'Flash SMS sent to 184 regulars',
-              doneSubtext: 'All 8 bags reserved in 14 min · 0% third-party commission',
+              doneSubtext: 'All 8 bags reserved · 0% third-party commission',
             },
           ],
         },
         moments: [
           {
             timeBadge: '12:15 · Lunch rush',
-            title: 'Missed counter calls caught in 12 seconds by SMS',
-            toolBadge: 'AI SMS Auto-Reply',
+            title: 'Missed counter calls caught automatically by SMS',
+            toolBadge: 'Missed-Call Recovery',
             beforeText:
               'Queue out the door: the phone rings unanswered and custom cake or bread orders go to the bakery down the street.',
             afterText:
-              'A warm SMS goes out in 12 s with your hours and lets customers text their order. You confirm in 1 click once the queue clears.',
+              'A warm SMS goes out automatically with your hours and lets customers text their order. You confirm in 1 click once the queue clears.',
             resultTag: '100% of missed calls recovered without pausing service',
           },
           {
             timeBadge: '17:30 · Evening unsold bakes',
             title: 'Clear end-of-day bags via Flash SMS (max 150 chars + STOP)',
-            toolBadge: '1-Click Flash SMS',
+            toolBadge: 'Flash SMS Promo Campaigns',
             beforeText:
               'Specialty loaves and pastries sit unsold at closing time or lose heavy margins to third-party discount apps.',
             afterText:
               'Send a crisp, STOP-compliant SMS to your own countertop customer list: local regulars walk right in to pick up every bag.',
-            resultTag: '0% app commission · 95% read rate under 3 minutes',
+            resultTag: '0% app commission · Direct SMS with STOP',
           },
           {
             timeBadge: 'Before Swiss holidays · 2 min',
@@ -1402,7 +1402,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
             beforeText:
               'On Ascension, Whit Monday, or August 1, Google shows wrong hours and 5★ reviews pile up with no replies.',
             afterText:
-              'Special hours sync to Google Maps in 1 click while AI-crafted local replies lift your shop into the Google & ChatGPT Top 3.',
+              'Special hours sync to Google Maps in 1 click while AI-crafted local replies strengthen your local visibility.',
             resultTag: 'Strong Google Maps ranking · 4.8★ rating protected',
           },
         ],
@@ -1436,25 +1436,25 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
         badge: 'Hair & Beauty Salon · Switzerland',
         h1: 'Never miss a booking at the shampoo bowl and fill last-minute gaps by SMS.',
         subtitle:
-          'Hands busy with color or a treatment? Komero texts missed callers in 12 s, fills empty slots in 1 click via Flash SMS, and posts your before/after photos to Instagram, Facebook & Google in 15 seconds.',
+          'Hands busy with color or a treatment? Komero texts missed callers automatically, fills empty slots in 1 click via Flash SMS, and posts your before/after photos to Instagram, Facebook & Google in 15 seconds.',
         heroHighlights: [
-          '12-second missed-call SMS during treatments',
+          'Automatic missed-call SMS during treatments',
           'Empty calendar gaps filled via Flash SMS',
           'Before/after posted in 15 s on IG, FB & Google',
         ],
         trustLine:
-          '19.90 or 49.90 CHF/month · 7-day free trial · Swiss FADP & GDPR compliant · Desktop & Mobile PWA',
+          '19.90 or 49.90 CHF/month · 14-day free trial · Swiss FADP & GDPR compliant · Desktop & Mobile PWA',
         mockup: {
           browserUrl: 'app.komero.ch/salon',
           shopName: 'Atelier Lumière Salon · 1205 Geneva',
-          shopMeta: '4.9★ Google Maps · Top 3 ZIP 1205 · 215 SMS clients',
-          kpiA: 'Missed-call SMS: 12 s',
-          kpiB: 'Gap filled: 18 min',
+          shopMeta: '4.9★ Google Maps · ZIP 1205 · 215 SMS clients',
+          kpiA: 'Missed-call SMS: Auto',
+          kpiB: 'Gaps filled: Flash SMS',
           actions: [
             {
               id: 'shampoo-call',
               tabLabel: 'Call during treatment',
-              channelTag: 'Auto SMS · 12 s',
+              channelTag: 'Auto SMS',
               customerName: 'Elena V.',
               timestamp: '10:40 · At the shampoo bowl',
               incomingLabel: 'Missed call + client reply',
@@ -1490,22 +1490,22 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
         moments: [
           {
             timeBadge: '10:40 · Hands busy',
-            title: 'Every missed call during a treatment gets an SMS in 12 s',
-            toolBadge: 'AI SMS Auto-Reply',
+            title: 'Every missed call during a treatment gets an automatic SMS',
+            toolBadge: 'Missed-Call Recovery',
             beforeText:
               'You cannot answer with dye or shampoo on your hands, so prospective clients immediately call the next salon on Google Maps.',
             afterText:
-              'Komero sends a warm SMS in 12 s with your online booking link or lets them text their preferred time. You confirm between appointments.',
+              'Komero sends a warm SMS automatically with your online booking link or lets them text their preferred time. You confirm between appointments.',
             resultTag: 'Zero lost appointments during treatments',
           },
           {
             timeBadge: 'Tuesday 13:30 · Cancellation',
-            title: 'Fill quiet hours or cancellations in 20 minutes by Flash SMS',
-            toolBadge: '1-Click Flash SMS',
+            title: 'Fill quiet hours or cancellations quickly by Flash SMS',
+            toolBadge: 'Flash SMS Promo Campaigns',
             beforeText:
               'A last-minute cancellation leaves a 2-hour empty hole in your day and hurts daily salon revenue.',
             afterText:
-              'One STOP-compliant SMS to your regular clients announces the newly opened 3:30 PM chair — filled in minutes.',
+              'One STOP-compliant SMS to your regular clients announces the newly opened 3:30 PM chair — filled quickly.',
             resultTag: 'Full chair schedule even after sudden cancellations',
           },
           {
@@ -1516,7 +1516,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
               'Your best hair and beauty transformations stay buried in your camera roll because you are too tired to post at night.',
             afterText:
               'Snap the photo in-salon: Komero writes the caption, adds neighborhood hashtags, and publishes to all 3 channels in 15 seconds.',
-            resultTag: 'Active showcase on Instagram, Google Maps & ChatGPT',
+            resultTag: 'Active showcase on Instagram & Google Maps',
           },
         ],
         faqs: [
@@ -1524,7 +1524,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
             id: 'salon-faq-1',
             question: 'Does Komero work alongside my existing online booking tool?',
             answer:
-              'Yes. Simply paste your Salonkee, Treatwell, Planity, or website booking link into Komero and it is automatically included in missed-call SMS replies and gap-filling Flash SMS offers.',
+              'Yes. Your Planity, Treatwell, Salonkee, or website booking link is inserted directly into your missed-call SMS replies and gap-filling Flash SMS offers.',
           },
           {
             id: 'salon-faq-2',
@@ -1536,7 +1536,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
             id: 'salon-faq-3',
             question: 'How much does Komero cost for an independent Swiss salon?',
             answer:
-              'Two transparent plans with no commitment and a 7-day free trial: Essential at 19.90 CHF/month (Google Profile, AI Reviews, Express Social & Starter Pack) or Premium at 49.90 CHF/month (adds 12 s missed-call SMS, Flash SMS & Local Market Watch).',
+              'Two transparent plans with no commitment and a 14-day free trial: Essential at 19.90 CHF/month (Google Profile, AI Reviews, Express Social & Starter Pack) or Premium at 49.90 CHF/month (adds automatic missed-call SMS, Flash SMS & AI Visibility & Monthly Report).',
           },
         ],
       },
@@ -1545,22 +1545,22 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
         path: '/metiers/restaurant-cafe',
         icon: 'restaurant',
         name: 'Restaurant & Café',
-        shortSubtitle: '11:15 daily special, missed booking SMS & Top 3 Maps',
+        shortSubtitle: '11:15 daily special, missed booking SMS & local visibility',
         badge: 'Restaurant & Café · Switzerland',
         h1: 'Publish your daily special at 11:15 AM and never miss a table during lunch rush.',
         subtitle:
-          'In the kitchen or on the floor, Komero posts your daily dish in 15 s, catches missed reservation calls by SMS in 12 s, and replies to 100% of Google reviews in 1 click to dominate Google Maps & ChatGPT.',
+          'In the kitchen or on the floor, Komero posts your daily dish in 15 s, catches missed reservation calls automatically by SMS, and replies to 100% of Google reviews in 1 click to strengthen local visibility.',
         heroHighlights: [
           'Daily special posted in 15 s at 11:15 AM',
-          'Missed bookings caught in 12 s by SMS',
-          'Top 3 on Google Maps & ChatGPT locally',
+          'Missed bookings caught automatically by SMS',
+          'Strong local visibility on Google Maps',
         ],
         trustLine:
-          '19.90 or 49.90 CHF/month · 7-day free trial · Swiss FADP & GDPR compliant · Desktop & Mobile PWA',
+          '19.90 or 49.90 CHF/month · 14-day free trial · Swiss FADP & GDPR compliant · Desktop & Mobile PWA',
         mockup: {
           browserUrl: 'app.komero.ch/restaurant',
           shopName: 'Bistrot du Marché · 1004 Lausanne',
-          shopMeta: '4.8★ Google Maps · 312 reviews · Top 3 ZIP 1004',
+          shopMeta: '4.8★ Google Maps · 312 reviews · ZIP 1004',
           kpiA: 'Daily dish post: 15 s',
           kpiB: 'Tables saved: 100%',
           actions: [
@@ -1593,7 +1593,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
               aiDraftLabel: 'Personalized AI reply (local keywords)',
               aiDraftText:
                 'Thank you so much Camille for dining at Bistrot du Marché in Lausanne! Our team is thrilled you enjoyed the lake perch fillets and our terrace. We look forward to welcoming you back soon.',
-              metaNote: 'FADP anonymized · Strengthens Google Maps & ChatGPT visibility',
+              metaNote: 'FADP anonymized · Strengthens local visibility',
               ctaIdle: 'Publish reply in 1 click',
               ctaDone: 'Reply published on Google',
               doneSubtext: '100% response rate · Strong Google Maps ranking signal',
@@ -1613,37 +1613,37 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
           },
           {
             timeBadge: '12:30 · Peak service',
-            title: 'Missed reservation calls caught in 12 seconds by SMS',
-            toolBadge: 'AI SMS Auto-Reply',
+            title: 'Missed reservation calls caught automatically by SMS',
+            toolBadge: 'Missed-Call Recovery',
             beforeText:
               'During lunch rush, evening table inquiries ring out unanswered and parties of 4–6 book elsewhere.',
             afterText:
-              'An automatic SMS goes out in 12 s with your booking link or lets guests text party size and time directly.',
+              'An automatic SMS goes out with your booking link or lets guests text party size and time directly.',
             resultTag: 'Zero missed tables during busy service hours',
           },
           {
             timeBadge: '15:00 · Post-service (2 min)',
-            title: '1-click Google review replies to dominate Google Maps & ChatGPT',
+            title: '1-click Google review replies for local visibility',
             toolBadge: 'AI Reviews & Google Profile',
             beforeText:
               'Reviews sit unanswered for weeks and an occasional 3★ comment slips by unnoticed, holding back local search rankings.',
             afterText:
               'Instant SMS alert on critical reviews plus 1-click replies enriched with your cuisine and city keywords.',
-            resultTag: 'Top 3 Google Maps & recommended in AI local search',
+            resultTag: 'Stronger local visibility on Google Maps',
           },
         ],
         faqs: [
           {
             id: 'resto-faq-1',
-            question: 'How does Komero help my restaurant rank higher on Google Maps and ChatGPT?',
+            question: 'How does Komero help my restaurant strengthen its local visibility?',
             answer:
-              'Google Maps and AI engines like ChatGPT favor venues with fresh reviews that receive timely owner replies, accurate holiday hours, and recent photos. Komero maintains all three signals in 2 minutes a day.',
+              'Google Maps and local search engines favor venues with fresh reviews that receive timely owner replies, accurate holiday hours, and recent photos. Komero maintains all three signals in 2 minutes a day.',
           },
           {
             id: 'resto-faq-2',
             question: 'Can I include my TheFork, Local.ch, or website booking link in the missed-call SMS?',
             answer:
-              'Yes. Customize your 12-second missed-call SMS with your exact reservation URL or invite guests to reply with party size and preferred time directly by text.',
+              'Yes. Customize your automatic missed-call SMS with your exact reservation URL or invite guests to reply with party size and preferred time directly by text.',
           },
           {
             id: 'resto-faq-3',
@@ -1669,7 +1669,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
           'Tasting invitations sent via Flash SMS',
         ],
         trustLine:
-          '19.90 or 49.90 CHF/month · 7-day free trial · Swiss FADP & GDPR compliant · Desktop & Mobile PWA',
+          '19.90 or 49.90 CHF/month · 14-day free trial · Swiss FADP & GDPR compliant · Desktop & Mobile PWA',
         mockup: {
           browserUrl: 'app.komero.ch/wineshop',
           shopName: 'Cave & Épicerie du Vignoble · 1800 Vevey',
@@ -1689,10 +1689,10 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
               aiDraftLabel: 'VIP SMS invite ready (STOP included)',
               aiDraftText:
                 'Cave du Vignoble (1800): Friday 5:30 PM complimentary Lavaux Chasselas & alpine cheese tasting for regulars! Reply YES to join. STOP 36180',
-              metaNote: '139 / 150 chars · Countertop FADP opt-in · 95% open rate',
+              metaNote: '139 / 150 chars · Countertop FADP opt-in · Direct SMS',
               ctaIdle: 'Invite my 162 VIP regulars',
               ctaDone: '162 SMS invites delivered',
-              doneSubtext: 'All 18 tasting spots booked in 25 min · Higher basket size',
+              doneSubtext: 'All 18 tasting spots booked · Higher basket size',
             },
             {
               id: 'arrival-post',
@@ -1737,11 +1737,11 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
           {
             timeBadge: 'Thursday 16:00 · Tasting night',
             title: 'Fill tastings and private sales with 1 SMS',
-            toolBadge: '1-Click Flash SMS',
+            toolBadge: 'Flash SMS Promo Campaigns',
             beforeText:
               'Email newsletters get buried in promotions tabs and Friday evening tastings risk empty glasses.',
             afterText:
-              'A crisp, tasteful SMS reaches your neighborhood regulars with a 95% read rate in 3 minutes and instant RSVPs.',
+              'A crisp, tasteful SMS reaches your neighborhood regulars directly for quick RSVPs.',
             resultTag: 'Sold-out tastings & loyal repeat visits all year',
           },
         ],
@@ -1762,7 +1762,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
             id: 'wine-faq-3',
             question: 'What happens if a customer calls while I am advising someone in-store?',
             answer:
-              'On the Premium plan (49.90 CHF/month), Komero sends an automatic SMS in 12 seconds letting the caller know you are assisting a shopper and inviting them to text their bottle or gift-hamper request.',
+              'On the Premium plan (49.90 CHF/month), Komero sends an automatic SMS letting the caller know you are assisting a shopper and inviting them to text their bottle or gift-hamper request.',
           },
         ],
       },
@@ -1782,7 +1782,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
           'Loyal shopper SMS follow-up (STOP & FADP)',
         ],
         trustLine:
-          '19.90 or 49.90 CHF/month · 7-day free trial · Swiss FADP & GDPR compliant · Desktop & Mobile PWA',
+          '19.90 or 49.90 CHF/month · 14-day free trial · Swiss FADP & GDPR compliant · Desktop & Mobile PWA',
         mockup: {
           browserUrl: 'app.komero.ch/boutique',
           shopName: 'Boutique L’Atelier · 2000 Neuchâtel',
@@ -1854,7 +1854,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
             beforeText:
               'Competing with online giants makes it hard to turn one-time visitors into repeat regulars without costly ads.',
             afterText:
-              'The free Contacts & Google Reviews Starter Pack builds your list at checkout so a 1-click private SMS reaches 95% of regulars in 3 minutes.',
+              'The free Contacts & Google Reviews Starter Pack builds your list at checkout so a 1-click private SMS reaches your regulars directly.',
             resultTag: 'Higher repeat visits & stronger revenue on slow days',
           },
         ],
@@ -1875,7 +1875,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
             id: 'retail-faq-3',
             question: 'Can I start on Essential (19.90 CHF/month) and upgrade to Premium anytime?',
             answer:
-              'Yes, with zero commitment. Start with a 7-day free trial on Essential (19.90 CHF/month) or Premium (49.90 CHF/month) and switch plans or cancel in 1 click whenever you like.',
+              'Yes, with zero commitment. Start with a 14-day free trial on Essential (19.90 CHF/month) or Premium (49.90 CHF/month) and switch plans or cancel in 1 click whenever you like.',
           },
         ],
       },

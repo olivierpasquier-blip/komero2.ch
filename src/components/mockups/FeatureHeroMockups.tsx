@@ -45,7 +45,6 @@ const REVIEWS_HERO_COPY: Record<
     publishedBtn: string;
     altToneBtn: string;
     shopName: string;
-    recommended: string;
     mapsCategory: string;
     ownerReplyLabel: string;
     pendingBadge: string;
@@ -57,14 +56,13 @@ const REVIEWS_HERO_COPY: Record<
     browserTitle: 'app.komero.ch/avis-google',
     previewLabel: 'Aperçu de l’interface',
     headerBrand: 'Komero · Avis Google IA',
-    headerStat: '98% répondus',
+    headerStat: 'Avis suivis',
     reviewSelectorAria: 'Choisir un avis client exemple',
     aiLabel: "Réponse préparée par l'IA",
     validateBtn: 'Valider et publier',
     publishedBtn: 'Publiée sur Google',
     altToneBtn: 'Autre ton',
     shopName: 'Boulangerie du Lac',
-    recommended: 'Recommandé',
     mapsCategory: 'Boulangerie artisanale · Ouvert',
     ownerReplyLabel: 'Réponse Komero publiée',
     pendingBadge: 'À valider',
@@ -109,14 +107,13 @@ const REVIEWS_HERO_COPY: Record<
     browserTitle: 'app.komero.ch/bewertungen',
     previewLabel: 'Vorschau',
     headerBrand: 'Komero · Google-Bewertungen KI',
-    headerStat: '98% beantwortet',
+    headerStat: 'Bewertungen gepflegt',
     reviewSelectorAria: 'Beispielbewertung auswählen',
     aiLabel: 'Von der KI vorbereitete Antwort',
     validateBtn: 'Bestätigen & senden',
     publishedBtn: 'Auf Google live',
     altToneBtn: 'Anderer Ton',
     shopName: 'Bäckerei Sonnenschein',
-    recommended: 'Empfohlen',
     mapsCategory: 'Handwerksbäckerei · Geöffnet',
     ownerReplyLabel: 'Komero-Antwort live',
     pendingBadge: 'Bereit',
@@ -161,14 +158,13 @@ const REVIEWS_HERO_COPY: Record<
     browserTitle: 'app.komero.ch/google-reviews',
     previewLabel: 'Interface preview',
     headerBrand: 'Komero · Google Reviews AI',
-    headerStat: '98% replied',
+    headerStat: 'Reviews managed',
     reviewSelectorAria: 'Choose a sample customer review',
     aiLabel: 'AI-prepared reply',
     validateBtn: 'Approve & publish',
     publishedBtn: 'Published on Google',
     altToneBtn: 'Switch tone',
     shopName: 'Lakeview Bakery',
-    recommended: 'Recommended',
     mapsCategory: 'Artisan Bakery · Open now',
     ownerReplyLabel: 'Published Komero reply',
     pendingBadge: 'Pending',
@@ -396,9 +392,6 @@ export function GoogleReviewsHeroVisual() {
                     <p className="text-[11px] font-extrabold text-[#1E293B] leading-tight">
                       {c.shopName}
                     </p>
-                    <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-emerald-50 text-[#047857] border border-emerald-200 text-[9px] font-bold shrink-0">
-                      {c.recommended}
-                    </span>
                   </div>
                   <div className="flex items-center gap-1">
                     <span className="text-[10px] font-bold text-[#1E293B] tabular-nums">4,9</span>
@@ -651,6 +644,7 @@ const SMS_RESPONDER_HERO_COPY: Record<
   {
     browserUrl: string;
     inboxHeader: string;
+    channelLabel: string;
     missedCallLabel: string;
     autoBadge: string;
     phoneHeader: string;
@@ -666,7 +660,8 @@ const SMS_RESPONDER_HERO_COPY: Record<
 > = {
   fr: {
     browserUrl: 'app.komero.ch/messagerie',
-    inboxHeader: 'Komero · Appels & SMS centralisés',
+    inboxHeader: 'Komero · SMS centralisés',
+    channelLabel: 'SMS centralisés',
     missedCallLabel: 'Appel manqué · +41 79 342 18 90',
     autoBadge: 'SMS envoyé automatiquement',
     phoneHeader: 'La Boulangerie du Soleil',
@@ -684,7 +679,8 @@ const SMS_RESPONDER_HERO_COPY: Record<
   },
   de: {
     browserUrl: 'app.komero.ch/posteingang',
-    inboxHeader: 'Komero · Zentraler Anruf- & SMS-Eingang',
+    inboxHeader: 'Komero · Zentralisierte SMS',
+    channelLabel: 'Zentralisierte SMS',
     missedCallLabel: 'Verpasster Anruf · +41 79 342 18 90',
     autoBadge: 'SMS automatisch gesendet',
     phoneHeader: 'La Boulangerie du Soleil',
@@ -702,7 +698,8 @@ const SMS_RESPONDER_HERO_COPY: Record<
   },
   en: {
     browserUrl: 'app.komero.ch/inbox',
-    inboxHeader: 'Komero · Unified Call & SMS Inbox',
+    inboxHeader: 'Komero · Centralized SMS',
+    channelLabel: 'Centralized SMS',
     missedCallLabel: 'Missed call · +41 79 342 18 90',
     autoBadge: 'SMS sent automatically',
     phoneHeader: 'La Boulangerie du Soleil',
@@ -778,7 +775,7 @@ export function SmsResponderHeroVisual() {
             </div>
 
             <div className="flex items-center justify-between text-[11px] text-slate-500 px-1">
-              <span>WhatsApp &amp; SMS</span>
+              <span>{c.channelLabel}</span>
               <span className="font-semibold text-[#047857] tabular-nums">100% suivis</span>
             </div>
           </div>
@@ -879,7 +876,7 @@ const SMS_FLASH_HERO_COPY: Record<
     phoneSender: 'La Boulangerie du Soleil',
     phoneTime: "À l'instant",
     receivedTag: 'SMS reçu en direct',
-    openRate: '98% lus en 3 min',
+    openRate: 'SMS direct · STOP inclus',
   },
   de: {
     browserUrl: 'app.komero.ch/sms-kampagnen',
@@ -893,7 +890,7 @@ const SMS_FLASH_HERO_COPY: Record<
     phoneSender: 'La Boulangerie du Soleil',
     phoneTime: 'Gerade eben',
     receivedTag: 'SMS live erhalten',
-    openRate: '98% in 3 Min. gelesen',
+    openRate: 'Direkt-SMS · STOP inkl.',
   },
   en: {
     browserUrl: 'app.komero.ch/sms-campaigns',
@@ -907,7 +904,7 @@ const SMS_FLASH_HERO_COPY: Record<
     phoneSender: 'La Boulangerie du Soleil',
     phoneTime: 'Just now',
     receivedTag: 'SMS delivered live',
-    openRate: '98% read in 3 min',
+    openRate: 'Direct SMS · STOP included',
   },
 };
 

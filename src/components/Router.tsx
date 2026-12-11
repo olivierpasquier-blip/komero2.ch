@@ -37,6 +37,11 @@ export function RouterProvider({
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    const normalizedOnLoad = normalizeRoutePath(window.location.pathname);
+    const cleanedCurrent = window.location.pathname.replace(/\/+$/, '') || '/';
+    if (normalizedOnLoad !== cleanedCurrent) {
+      window.history.replaceState({}, '', `${normalizedOnLoad}${window.location.search}${window.location.hash}`);
+    }
     const handlePopState = () => {
       setLocationState({
         path: normalizeRoutePath(window.location.pathname),

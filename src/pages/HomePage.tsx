@@ -285,17 +285,10 @@ export function HomePage() {
                   {copy.starterBanner}
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                  <Link
-                    to="/roue-de-la-chance"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8] transition-colors"
-                  >
-                    {copy.starterLinkWheel}
-                    <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  </Link>
+                <div className="flex flex-wrap items-center justify-end gap-3 pt-1">
                   <Link
                     to="/tarifs"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E293B] hover:text-[#2563EB] transition-colors"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8] transition-colors"
                   >
                     {copy.starterLinkPricing}
                     <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />

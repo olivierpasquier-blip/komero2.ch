@@ -1,30 +1,36 @@
 {
   "cleanUrls": true,
+  "trailingSlash": false,
   "redirects": [
     {
       "source": "/:path*",
       "has": [
         {
           "type": "host",
-          "value": "komero.ch"
+          "value": "www.komero.ch"
         }
       ],
-      "destination": "https://www.komero.ch/:path*",
-      "statusCode": 301
+      "destination": "https://komero.ch/:path*",
+      "permanent": true
     },
     {
       "source": "/assistant-whatsapp-appel-manque",
-      "destination": "/repondeur-sms",
+      "destination": "/repondeur-sms-whatsapp",
+      "statusCode": 301
+    },
+    {
+      "source": "/roue-de-la-chance",
+      "destination": "/tarifs",
       "statusCode": 301
     },
     {
       "source": "/roue-de-la-fortune",
-      "destination": "/roue-de-la-chance",
+      "destination": "/tarifs",
       "statusCode": 301
     },
     {
       "source": "/roue-chance",
-      "destination": "/roue-de-la-chance",
+      "destination": "/tarifs",
       "statusCode": 301
     },
     {
@@ -40,28 +46,11 @@
   ],
   "headers": [
     {
-      "source": "/llms.txt",
+      "source": "/assets/(.*)",
       "headers": [
         {
-          "key": "Content-Type",
-          "value": "text/plain; charset=utf-8"
-        },
-        {
           "key": "Cache-Control",
-          "value": "public, max-age=3600"
-        }
-      ]
-    },
-    {
-      "source": "/robots.txt",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "text/plain; charset=utf-8"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=3600"
+          "value": "public, max-age=31536000, immutable"
         }
       ]
     },
@@ -74,14 +63,52 @@
         },
         {
           "key": "Cache-Control",
-          "value": "public, max-age=3600"
+          "value": "public, max-age=3600, s-maxage=3600"
+        }
+      ]
+    },
+    {
+      "source": "/robots.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, s-maxage=3600"
+        }
+      ]
+    },
+    {
+      "source": "/llms.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, s-maxage=3600"
         }
       ]
     }
   ],
   "rewrites": [
     {
-      "source": "/((?!llms\\.txt$|robots\\.txt$|sitemap\\.xml$|favicon\\.ico$|manifest\\.json$|assets/).*)",
+      "source": "/sitemap.xml",
+      "destination": "/sitemap.xml"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "/robots.txt"
+    },
+    {
+      "source": "/llms.txt",
+      "destination": "/llms.txt"
+    },
+    {
+      "source": "/(.*)",
       "destination": "/index.html"
     }
   ]

@@ -1,5 +1,5 @@
 # Komero Suisse — Robots & AI Crawlers Policy
-# AI index: https://www.komero.ch/llms.txt
+# AI index: https://komero.ch/llms.txt
 
 User-agent: *
 Allow: /
@@ -25,4 +25,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://www.komero.ch/sitemap.xml
+Sitemap: https://komero.ch/sitemap.xml

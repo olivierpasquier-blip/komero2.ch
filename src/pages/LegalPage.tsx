@@ -146,7 +146,16 @@ export function LegalPage({ docType }: { docType: LegalDocType }) {
           <div className="space-y-1">
             <p className="text-xs font-semibold text-slate-500">{ui.publisherLabel}</p>
             <p className="font-bold text-[#1E293B]">{SITE_CONFIG.legalEntityName}</p>
-            <p className="text-xs text-slate-600">{SITE_CONFIG.legalSiret}</p>
+            <p className="text-xs text-slate-600">
+              {language === 'de'
+                ? 'Rechtsform: Einzelunternehmen (französisches Recht, EI)'
+                : language === 'en'
+                  ? 'Legal status: Sole proprietorship (French law, EI)'
+                  : `Statut : ${SITE_CONFIG.legalStatus}`}
+            </p>
+            <p className="text-xs text-slate-600">
+              SIRET : {SITE_CONFIG.legalSiret} · {SITE_CONFIG.legalVatMention}
+            </p>
           </div>
           <div className="space-y-1.5">
             <p className="flex items-start gap-2 text-xs sm:text-sm">

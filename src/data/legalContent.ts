@@ -8,172 +8,156 @@ export interface LegalSection {
   includePortalAction?: boolean;
 }
 
-export function buildLegalContent(
-  config: SiteConfig = SITE_CONFIG,
-  lang: Language = 'fr'
-): {
+export interface LegalBundle {
   mentionsLegales: LegalSection[];
   cgvArticles: LegalSection[];
   confidentialite: LegalSection[];
-} {
+}
+
+export function buildLegalContent(
+  config: SiteConfig = SITE_CONFIG,
+  lang: Language = 'fr'
+): LegalBundle {
   if (lang === 'de') {
     return {
       mentionsLegales: [
         {
           id: 'editeur',
-          heading: '1. Betreiber der Website (Impressum)',
+          heading: '1. Betreiber der Website komero.ch',
           paragraphs: [
-            `Die Website ${config.siteUrl} wird betrieben von ${config.legalEntityName}, Inhaber der Marke ${config.brandName}.`,
-          ],
-          bullets: [
-            `Betreiber: ${config.legalEntityName}`,
-            `Registrierung: ${config.legalSiret}`,
-            `Geschäftsadresse: ${config.legalAddress}`,
-            `Verantwortlich für den Inhalt: ${config.legalDirector}`,
-            `Telefon: ${config.contactPhoneDisplay}`,
-            `Kontakt-E-Mail: ${config.contactEmail}`,
+            `Die Website komero.ch wird herausgegeben von: ${config.legalIdentityFull}.`,
+            'Rechtsform: Einzelunternehmen (französisches Recht — Entreprise individuelle, EI).',
+            `Verantwortlich für die Veröffentlichung: ${config.legalEntityName}.`,
+            `E-Mail: ${config.contactEmail} — Telefon: ${config.contactPhoneDisplay}.`,
+            `Mehrwertsteuerhinweis: ${config.legalVatMention}.`,
           ],
         },
         {
           id: 'hebergement',
-          heading: '2. Hosting der Website',
+          heading: '2. Hosting',
           paragraphs: [
-            `Die Website ${config.siteUrl} wird auf einer sicheren europäischen Infrastruktur gemäss Schweizer revDSG und europäischer DSGVO gehostet.`,
+            `Die Website und die zugehörigen Dienste werden in Europa gehostet von ${config.legalHostName}, ${config.legalHostAddress} (${config.legalHostWebsite}).`,
           ],
-          bullets: [`Hostinganbieter: ${config.legalHost}`],
         },
         {
-          id: 'propriete-intellectuelle',
+          id: 'propriete',
           heading: '3. Geistiges Eigentum',
           paragraphs: [
-            `Die Marke ${config.brandName} sowie alle Grafiken, Logos, Texte, Oberflächen, Icons und Softwarebestandteile auf ${config.siteUrl} sind urheberrechtlich geschützt und bleiben ausschliessliches Eigentum von ${config.legalEntityName}.`,
-            'Jede vollständige oder teilweise Vervielfältigung, Änderung oder Weitergabe ohne vorherige schriftliche Zustimmung ist untersagt.',
+            'Alle Inhalte der Website komero.ch (Texte, visuelle Elemente, Mockups, Logos, Quellcode, Struktur und Marke Komero) sind urheberrechtlich geschützt. Jede unbefugte Vervielfältigung oder Nutzung ist untersagt.',
+          ],
+        },
+        {
+          id: 'contact',
+          heading: '4. Kontakt & Support',
+          paragraphs: [
+            `Bei Fragen zum Dienst, zu Ihren Daten oder zur Verwaltung Ihres Abos erreichen Sie uns unter ${config.contactEmail} oder telefonisch unter ${config.contactPhoneDisplay}.`,
           ],
         },
       ],
       cgvArticles: [
         {
-          id: 'article-1',
-          heading: 'Artikel 1 — Gegenstand und Geltungsbereich (B2B)',
+          id: 'art-1',
+          heading: 'Artikel 1 — Gegenstand & Geltungsbereich (B2B Schweiz)',
           paragraphs: [
-            `Diese Allgemeinen Geschäftsbedingungen (AGB) regeln die Geschäftsbeziehung zwischen ${config.brandName} (${config.legalSiret}, ${config.legalAddress}, Kontakt: ${config.contactPhoneDisplay} / ${config.contactEmail}), nachfolgend «Anbieter», und gewerblichen Kunden (Läden, Handwerksbetriebe, Gastronomie, Dienstleister) auf ${config.siteUrl}, nachfolgend «Kunde».`,
+            `Diese Allgemeinen Geschäftsbedingungen (AGB) regeln die vertraglichen Beziehungen zwischen ${config.legalIdentityFull} (nachfolgend « Komero ») und jedem selbstständigen Gewerbetreibenden, Handwerker oder lokalen Geschäft (nachfolgend « Kunde »), das ein Komero-Abonnement auf komero.ch abschliesst.`,
             'Die Komero-Dienste richten sich ausschliesslich an Gewerbetreibende und Unternehmen (B2B).',
           ],
         },
         {
-          id: 'article-2',
-          heading: 'Artikel 2 — Leistungsbeschreibung (SaaS-Plattform)',
+          id: 'art-2',
+          heading: 'Artikel 2 — Beschreibung der Pakete',
           paragraphs: [
-            'Komero stellt dem Kunden eine Online-Plattform für PC/Mac und Smartphone bereit, verfügbar in zwei Paketen:',
-          ],
-          bullets: [
-            'Paket Basis: Google-Bewertungen mit KI (bis 100 Antworten/Monat + SMS-Alarm), Pflege Ihres Google-Unternehmensprofils (Sonderöffnungszeiten, Feiertage & KI-Beschreibung mit 1 Klick), Social Media Express (bis 30 Beiträge/Monat auf Instagram & Facebook) sowie das gratis Starter Pack Kontakte & Express-Bewertungen.',
-            'Paket Premium: Gesamtes Basis-Paket inklusive Starter Pack + Vollständigkeits-Audit & Google-Beiträge + automatische SMS bei verpasstem Anruf in 12 Sek. + SMS-Flash-Aktionen (150 SMS/Monat inklusive, STOP) + Empfehlungs-Tracking auf ChatGPT & Gemini + monatlicher Kassen-Report in CHF.',
+            'Paket Basis: KI-Antworten auf Google-Bewertungen mit 1-Klick-Freigabe, Pflege Ihres Google-Unternehmensprofils (reguläre & Sonderöffnungszeiten, Schweizer Feiertage, KI-Beschreibung bis 750 Zeichen), Social Media Express (Instagram & Facebook), Zugang auf PC & Smartphone (PWA) sowie gratis Starter Pack Kontakte & Google-Bewertungen (QR-Aufsteller).',
+            'Paket Premium: gesamter Umfang des Pakets Basis inklusive gratis Starter Pack + Vollständigkeits-Audit & Google-Beiträge + automatische Begrüssungs-SMS bei verpassten Anrufen in 12 Sekunden, Flash-SMS-Aktionen mit STOP-Hinweis, lokale Marktbeobachtung im Quartier und monatlicher Kassen-Report in CHF.',
           ],
         },
         {
-          id: 'article-3',
-          heading: 'Artikel 3 — Preise in CHF und Zahlungsbedingungen',
+          id: 'art-3',
+          heading: 'Artikel 3 — Preise in CHF & Zahlungsbedingungen',
           paragraphs: [
-            `Die Komero-Abonnements gelten ohne Vertragsbindung zu monatlichen Preisen von ${config.priceEssentielDisplay} / Monat für das Paket Basis und ${config.pricePremiumDisplay} / Monat für das Paket Premium. Steuerlicher Hinweis: ${config.vatMention}.`,
-            'Die Zahlung erfolgt monatlich per Kreditkarte über den sicheren Zahlungsdienstleister Stripe. Im Rahmen der Testphase wird bei Anmeldung eine Karte hinterlegt; der Kunde profitiert von 7 Tagen gratis Testphase ab Anmeldung. Die erste monatliche Abbuchung in CHF erfolgt automatisch nach Ablauf der 7 Tage, sofern der Kunde das Abo nicht zuvor mit 1 Klick kündigt.',
-            'Bei Zahlungsverzug oder fehlgeschlagener Abbuchung kann der Zugang vorübergehend ausgesetzt werden, bis der offene Betrag beglichen ist.',
+            `Die Preise werden in Schweizer Franken (CHF) angegeben: Paket Basis zu 19,90 CHF/Monat und Paket Premium zu 49,90 CHF/Monat (oder 39,90 CHF/Monat bei jährlicher Zahlung). ${config.legalVatMention}.`,
+            'Die Zahlung erfolgt monatlich in CHF per Kreditkarte über den sicheren Zahlungsdienst Stripe. Bei der Anmeldung wird eine Karte hinterlegt; der Kunde erhält 7 Tage gratis Testphase (0 CHF Belastung während 7 Tagen), die erste Abbuchung erfolgt automatisch ab dem 8. Tag, sofern nicht vor Ablauf der 7 Tage gekündigt wird.',
+            'Nach jeder Zahlung wird automatisch eine Geschäftsrechnung in CHF per E-Mail versendet.',
           ],
         },
         {
-          id: 'article-4',
-          heading: 'Artikel 4 — Laufzeit und Kündigung mit 1 Klick',
+          id: 'art-4',
+          heading: 'Artikel 4 — Laufzeit, ohne Vertragsbindung & 1-Klick-Kündigung',
           paragraphs: [
-            'Das Abonnement läuft jeweils für einen (1) Monat und verlängert sich automatisch um einen weiteren Monat, sofern es nicht gekündigt wird.',
-            `Sie können Ihr Abo jederzeit mit 1 Klick über das Stripe-Kundenportal oder per E-Mail an ${config.subscriptionEmail} ohne Gebühren und ohne Kündigungsfrist beenden. Nach Ablauf der 7-tägigen Gratis-Testphase bleibt ein begonnener Monat bis zum Ende der laufenden Abrechnungsperiode aktiv.`,
+            'Die monatlichen Abonnements Basis und Premium laufen ohne Mindestlaufzeit und verlängern sich monatlich stillschweigend.',
+            `Sie können Ihr Abo jederzeit mit 1 Klick über Ihr Stripe-Kundenportal oder per E-Mail an ${config.subscriptionEmail} vor dem nächsten Abrechnungsdatum verwalten, ändern oder kündigen — ohne Gebühren oder Kündigungsfrist. Jeder bereits begonnene Abrechnungsmonat bleibt geschuldet.`,
           ],
           includePortalAction: true,
         },
         {
-          id: 'article-5',
-          heading: 'Artikel 5 — Menschliche Freigabe & Datenschutz (revDSG & DSGVO)',
+          id: 'art-5',
+          heading: 'Artikel 5 — Menschliche Freigabe & Kundenverantwortung',
           paragraphs: [
-            'Die von der KI vorgeschlagenen Texte (Google-Antworten, Social-Media-Beiträge, SMS) dienen als Entwürfe. Der Kunde prüft und bestätigt Inhalte vor Veröffentlichung und bleibt für die unter seinem Namen veröffentlichten Texte verantwortlich.',
-            'Bei Nutzung des Starter Packs und der SMS-Aktionen handelt der Kunde als Verantwortlicher gemäss dem revidierten Schweizer Datenschutzgesetz (revDSG) und der DSGVO für die Daten seiner eigenen Kundschaft (Einwilligung und STOP-Hinweis). Komero handelt als technischer Auftragsverarbeiter.',
+            'Mit Ausnahme der automatischen Begrüssungs-SMS bei verpasstem Anruf (Paket Premium) erfolgt keine Veröffentlichung (Google-Bewertungen, Google-Profil, Instagram, Facebook, Flash-SMS) ohne vorherige Freigabe des Kunden.',
+            'Der Kunde garantiert, für den Versand von Flash-SMS über die gültige Einwilligung (Opt-in) seiner Kontakte gemäss dem Schweizer revDSG und der DSGVO zu verfügen.',
           ],
         },
         {
-          id: 'article-6',
-          heading: 'Artikel 6 — Verfügbarkeit und Haftung',
+          id: 'art-6',
+          heading: 'Artikel 6 — Verfügbarkeit & Haftung',
           paragraphs: [
-            'Der Anbieter bemüht sich um eine hohe Verfügbarkeit der Plattform. Für Unterbrüche durch Wartung, Telekomnetze oder Änderungen externer Plattformen (Google Business Profile, Meta / Instagram / Facebook, SMS-Anbieter) wird keine Haftung übernommen.',
-            'Ausser bei Vorsatz oder grober Fahrlässigkeit ist die Haftung des Anbieters auf den Betrag des zuletzt bezahlten Monatsabonnements begrenzt.',
+            'Komero verpflichtet sich zu einer sorgfältigen Bereitstellung der Plattform (Mittelverpflichtung). Eine Haftung für Ausfälle externer Drittplattformen (Google, Meta/Instagram, Mobilfunknetze, Stripe) ist ausgeschlossen.',
+            'Soweit gesetzlich zulässig, ist die Gesamthaftung von Komero auf die vom Kunden in den letzten drei (3) Monaten bezahlten Abogebühren begrenzt.',
           ],
         },
         {
-          id: 'article-7',
-          heading: 'Artikel 7 — Geistiges Eigentum und Dateneigentum',
+          id: 'art-7',
+          heading: 'Artikel 7 — Geistiges Eigentum & Kundendaten',
           paragraphs: [
-            'Plattform, Marke, Design und Software bleiben Eigentum des Anbieters. Der Kunde erhält für die Dauer seines Abos ein persönliches, nicht übertragbares Nutzungsrecht.',
-            'Sämtliche über das Geschäft und das Starter Pack gesammelten Kundenkontakte bleiben zu 100 % Eigentum des Kunden und können vor Kontoschliessung auf einfache Anfrage exportiert werden.',
+            'Die Plattform Komero, Marke, Oberfläche und Technologien bleiben ausschliessliches Eigentum von Komero. Der Kunde erhält für die Dauer seines Abos ein nicht ausschliessliches Nutzungsrecht.',
+            'Die gesammelten Kundenkontakte bleiben zu 100 % Eigentum des Kunden und können jederzeit im Standardformat exportiert werden.',
           ],
         },
         {
-          id: 'article-8',
-          heading: 'Artikel 8 — Anwendbares Recht und Gerichtsstand',
+          id: 'art-8',
+          heading: 'Artikel 8 — Anwendbares Recht & Gerichtsstand',
           paragraphs: [
-            'Diese AGB unterstehen dem Recht am Sitz des Anbieters unter Beachtung zwingender gesetzlicher Bestimmungen.',
-            `Soweit keine gütliche Einigung erzielt wird, ist der Gerichtsstand ${config.legalJurisdiction}.`,
+            'Diese AGB unterliegen dem am Geschäftssitz von Komero anwendbaren Recht, vorbehaltlich zwingender gesetzlicher Bestimmungen. Vor jedem Rechtsweg suchen die Parteien eine einvernehmliche Lösung.',
           ],
         },
       ],
       confidentialite: [
         {
           id: 'responsable',
-          heading: '1. Verantwortliche Stelle (revDSG & DSGVO)',
+          heading: '1. Verantwortlicher (revDSG Schweiz & DSGVO)',
           paragraphs: [
-            `Verantwortlich für die Datenbearbeitung auf ${config.siteUrl} gemäss dem Schweizer Bundesgesetz über den Datenschutz (revDSG) und der europäischen DSGVO ist ${config.brandName}, ${config.legalAddress} (${config.legalSiret}).`,
-            `Bei Fragen zum Datenschutz erreichen Sie uns direkt per E-Mail an ${config.contactEmail} oder telefonisch unter ${config.contactPhoneDisplay}.`,
+            `Verantwortlich für die Datenbearbeitung auf komero.ch ist ${config.legalIdentityFull}.`,
+            `Datenschutz-Kontakt: ${config.contactEmail} — Telefon: ${config.contactPhoneDisplay}.`,
           ],
         },
         {
           id: 'donnees-collectees',
-          heading: '2. Bearbeitete Daten und Zwecke',
+          heading: '2. Bearbeitete Daten & Zwecke',
           paragraphs: [
-            'Komero erhebt ausschliesslich Daten, die für Kontaktanfragen, den Betrieb der Plattform und die Abrechnung in CHF erforderlich sind:',
-          ],
-          bullets: [
-            'Kontaktdaten aus dem Formular /contact (Geschäftsname, Branche, PLZ/Ort, Name, Mobilnummer, geschäftliche E-Mail, Anliegen): ausschliesslich zur Beantwortung Ihrer Demo- oder Analyseanfrage.',
-            'Zahlungs- und Abodaten sicher über Stripe verarbeitet (Kreditkartendaten werden niemals auf Komero-Servern gespeichert).',
-            'Technische Nutzungsdaten und aggregierte Reichweitenmessung (Google Tag Manager) zur Verbesserung der Website-Stabilität.',
+            'Über das Kontakt- und Demo-Formular erhebt Komero ausschliesslich die von Ihnen eingegebenen Daten (Geschäftsname, PLZ/Ort, Telefonnummer sowie optional Branche, E-Mail, Anliegen und Nachricht), um Ihre Anfrage zu bearbeiten und Ihre Demo vorzubereiten.',
+            'Im Rahmen des laufenden Dienstes werden die für Google-Bewertungen, Social-Media-Beiträge und SMS erforderlichen Daten gemäss revDSG (Schweiz) und DSGVO mit aktiver Anonymisierung vor der KI-Verarbeitung behandelt.',
           ],
         },
         {
-          id: 'base-legale-conservation',
-          heading: '3. Rechtsgrundlagen und Aufbewahrungsdauer',
+          id: 'cookies-analytics',
+          heading: '3. Keine Werbe-Cookies',
           paragraphs: [
-            'Die Bearbeitung erfolgt gestützt auf Ihre Einwilligung, zur Vertragsabwicklung, auf berechtigtem Geschäftsinteresse (B2B) oder aufgrund gesetzlicher Pflichten gemäss revDSG und DSGVO.',
-          ],
-          bullets: [
-            'Inaktive Interessenten: Aufbewahrung maximal drei (3) Jahre ab dem letzten Kontakt.',
-            'Abonnenten und Buchhaltungsbelege: Vertragsdauer zuzüglich der gesetzlichen Aufbewahrungspflicht von zehn (10) Jahren.',
-            'Technische Browser-Daten und Cookies: maximal dreizehn (13) Monate.',
+            'komero.ch verwendet keine Werbe- oder Drittanbieter-Tracking-Cookies. Für anonyme Reichweitenmessungen kann eine cookiefreie Lösung (Plausible) eingesetzt werden, weshalb kein störendes Cookie-Banner erforderlich ist.',
           ],
         },
         {
           id: 'sous-traitants',
-          heading: '4. Auftragsverarbeiter und sicheres Hosting in Europa',
+          heading: '4. Auftragsbearbeiter & Hosting in Europa',
           paragraphs: [
-            'Ihre Daten werden niemals an Dritte verkauft. Wir arbeiten ausschliesslich mit geprüften Partnern gemäss revDSG und DSGVO:',
-          ],
-          bullets: [
-            `Webhosting: ${config.legalHost}.`,
-            'Sichere Zahlung in CHF & Kundenportal: Stripe (PCI-DSS-zertifiziert).',
-            'Technische Automatisierung & SMS: Google, Make (CRM-Verarbeitung der Anfragen) und Twilio (geschäftlicher SMS-Versand).',
+            'Ihre Daten werden niemals an Dritte verkauft. Die Bearbeitung erfolgt ausschliesslich durch ausgewählte technische Auftragsbearbeiter: OVH SAS (Hosting in Europa), Stripe (sichere Zahlungen in CHF), Make (Automatisierung) und Twilio (SMS-Versand mit STOP-Verwaltung).',
           ],
         },
         {
-          id: 'droits-cnil',
-          heading: '5. Ihre Rechte (revDSG Schweiz / EDÖB & DSGVO)',
+          id: 'conservation-droits',
+          heading: '5. Aufbewahrung & Ihre Rechte (revDSG & DSGVO)',
           paragraphs: [
-            'Gemäss dem revidierten Schweizer Datenschutzgesetz (revDSG) und der DSGVO haben Sie jederzeit das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch sowie Datenherausgabe.',
-            `Senden Sie dazu einfach eine E-Mail an ${config.contactEmail} (Antwort innert maximal 30 Tagen).`,
-            'Zudem steht Ihnen das Beschwerderecht beim Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB, edoeb.admin.ch) in der Schweiz sowie bei der zuständigen europäischen Datenschutzbehörde (CNIL, cnil.fr) offen.',
+            'Kontaktanfragen werden höchstens 3 Jahre nach dem letzten Kontakt aufbewahrt; Rechnungsdaten gemäss gesetzlicher Aufbewahrungspflicht.',
+            `Sie haben jederzeit das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung und Herausgabe Ihrer Daten per E-Mail an ${config.contactEmail}.`,
           ],
         },
       ],
@@ -185,104 +169,101 @@ export function buildLegalContent(
       mentionsLegales: [
         {
           id: 'editeur',
-          heading: '1. Website Publisher',
+          heading: '1. Publisher of komero.ch',
           paragraphs: [
-            `The website ${config.siteUrl} is published by ${config.legalEntityName}, operating under the brand ${config.brandName}.`,
-          ],
-          bullets: [
-            `Publisher: ${config.legalEntityName}`,
-            `Registration: ${config.legalSiret}`,
-            `Business address: ${config.legalAddress}`,
-            `Publication director: ${config.legalDirector}`,
-            `Phone: ${config.contactPhoneDisplay}`,
-            `Contact email: ${config.contactEmail}`,
+            `The website komero.ch is published by: ${config.legalIdentityFull}.`,
+            'Legal status: Sole proprietorship (French law — Entreprise individuelle, EI).',
+            `Publication director: ${config.legalEntityName}.`,
+            `Email: ${config.contactEmail} — Phone: ${config.contactPhoneDisplay}.`,
+            `VAT notice: ${config.legalVatMention}.`,
           ],
         },
         {
           id: 'hebergement',
           heading: '2. Hosting',
           paragraphs: [
-            `The website ${config.siteUrl} is hosted on a secure European infrastructure compliant with the Swiss FADP and European GDPR.`,
+            `This website and its associated services are hosted in Europe by ${config.legalHostName}, ${config.legalHostAddress} (${config.legalHostWebsite}).`,
           ],
-          bullets: [`Hosting provider: ${config.legalHost}`],
         },
         {
-          id: 'propriete-intellectuelle',
+          id: 'propriete',
           heading: '3. Intellectual Property',
           paragraphs: [
-            `The ${config.brandName} brand, interfaces, logos, text, visual assets, icons, and software on ${config.siteUrl} remain the exclusive property of ${config.legalEntityName}.`,
-            'Any reproduction, modification, or redistribution without prior written authorization is strictly prohibited.',
+            'All content on komero.ch (copy, visuals, mockups, logos, code, layout, and the Komero brand) is protected by intellectual property law. Any unauthorized reproduction or commercial reuse is prohibited.',
+          ],
+        },
+        {
+          id: 'contact',
+          heading: '4. Contact & Support',
+          paragraphs: [
+            `For any question about the service, your data, or subscription management, please contact ${config.contactEmail} or call ${config.contactPhoneDisplay}.`,
           ],
         },
       ],
       cgvArticles: [
         {
-          id: 'article-1',
-          heading: 'Article 1 — Scope (B2B)',
+          id: 'art-1',
+          heading: 'Article 1 — Scope & Purpose (B2B Switzerland)',
           paragraphs: [
-            `These Terms of Sale govern the contractual relationship between ${config.brandName} (${config.legalSiret}, ${config.legalAddress}, contact: ${config.contactPhoneDisplay} / ${config.contactEmail}), the "Provider", and any business customer subscribing on ${config.siteUrl}, the "Client".`,
-            'Komero services are intended exclusively for business professionals (B2B).',
+            `These Terms of Sale govern the contractual relationship between ${config.legalIdentityFull} (hereafter “Komero”) and any independent shopkeeper, artisan, or business (hereafter “the Client”) subscribing to Komero on komero.ch.`,
+            'Komero services are strictly reserved for business professionals (B2B).',
           ],
         },
         {
-          id: 'article-2',
-          heading: 'Article 2 — Services Description (SaaS)',
+          id: 'art-2',
+          heading: 'Article 2 — Description of Plans',
           paragraphs: [
-            'Komero provides an online software platform accessible on desktop and mobile in two plans:',
-          ],
-          bullets: [
-            'Essential Plan: AI Google Reviews (up to 100 replies/month + SMS alerts), Google Business Profile management (special hours, holidays & 1-click AI description), Express Social Media (up to 30 Instagram & Facebook posts/month), and the free Contacts & Express Reviews Starter Pack.',
-            'Premium Plan: Full Essential Plan including the free Starter Pack + Completeness audit & Google Posts + automatic missed-call SMS in 12 seconds + Flash SMS Campaigns (150 SMS/month included, STOP) + ChatGPT & Gemini recommendation tracking + monthly CHF revenue report.',
+            'Essential Plan: AI Google Review replies with 1-click approval, Google Business Profile management (regular & special hours, Swiss public holidays, AI description up to 750 characters), Express Social Media (Instagram & Facebook), Desktop & Mobile PWA access, plus the free Contacts & Google Reviews Starter Pack (countertop QR stand).',
+            'Premium Plan: Full Essential Plan including the free Starter Pack + Completeness audit & Google Posts + automatic missed-call SMS in 12 seconds, Flash SMS campaigns with STOP opt-out, local competitor watch, and monthly CHF revenue report.',
           ],
         },
         {
-          id: 'article-3',
+          id: 'art-3',
           heading: 'Article 3 — CHF Pricing & Payment Terms',
           paragraphs: [
-            `Komero subscriptions have no minimum term and are priced at ${config.priceEssentielValue} CHF / month for the Essential Plan and ${config.pricePremiumValue} CHF / month for the Premium Plan. Tax notice: ${config.vatMention}.`,
-            'Payments are billed monthly in CHF by credit card via Stripe. A card verification is recorded at sign-up; the Client receives a 7-day free trial starting from registration (CHF 0 charged during 7 days), and the first monthly payment is charged automatically on day 8 unless canceled in 1 click beforehand.',
-            'In the event of failed or overdue payment, access to the platform may be temporarily suspended until settled.',
+            `Prices are displayed in Swiss Francs (CHF): Essential Plan at 19.90 CHF/month and Premium Plan at 49.90 CHF/month (or 39.90 CHF/month billed annually). ${config.legalVatMention}.`,
+            'Payments are billed monthly in CHF by credit card via Stripe. A card verification is recorded at sign-up; the Client receives a 7-day free trial (CHF 0 charged during the first 7 days), with the first monthly charge occurring automatically on day 8 unless canceled before the end of day 7.',
+            'A professional business invoice in CHF is automatically emailed after each payment.',
           ],
         },
         {
-          id: 'article-4',
-          heading: 'Article 4 — Duration & 1-Click Cancellation',
+          id: 'art-4',
+          heading: 'Article 4 — Duration, No Lock-In & 1-Click Cancellation',
           paragraphs: [
-            'Subscriptions run on a monthly rolling basis with no long-term lock-in.',
-            `You may manage, update, or cancel your subscription anytime in 1 click via the Stripe Customer Portal or by emailing ${config.subscriptionEmail}, with no fees or notice period. After the 7-day free trial, any started billing month remains accessible until the end of the current period.`,
+            'Monthly Essential and Premium subscriptions have no minimum lock-in period and renew automatically each month.',
+            `You may manage, update, or cancel your subscription anytime in 1 click via the Stripe Customer Portal or by emailing ${config.subscriptionEmail} before your renewal date, with no fees or penalties. Any billing period already started remains due.`,
           ],
           includePortalAction: true,
         },
         {
-          id: 'article-5',
-          heading: 'Article 5 — Human Approval & Data Protection (FADP & GDPR)',
+          id: 'art-5',
+          heading: 'Article 5 — Human Validation & Client Responsibility',
           paragraphs: [
-            'AI-generated drafts (Google review replies, social captions, SMS) are writing suggestions. The Client reviews and approves publications and remains solely responsible for published content.',
-            'When using the Starter Pack and Flash SMS campaigns, the Client acts as Data Controller under the Swiss Federal Act on Data Protection (FADP) and GDPR for their own customers’ data (explicit opt-in and STOP compliance). Komero acts strictly as technical Data Processor.',
+            'Except for automatic missed-call welcome SMS (Premium plan), nothing (Google review replies, Google Profile updates, Instagram/Facebook posts, Flash SMS) is published or sent without the Client’s prior approval.',
+            'The Client warrants that all contacts messaged via Flash SMS have provided valid opt-in consent in compliance with the Swiss FADP and GDPR.',
           ],
         },
         {
-          id: 'article-6',
+          id: 'art-6',
           heading: 'Article 6 — Availability & Liability',
           paragraphs: [
-            'The Provider uses reasonable commercial efforts to keep the platform available and cannot be held liable for downtime caused by maintenance, telecom carriers, or third-party platform changes (Google Business Profile, Meta / Instagram / Facebook, SMS carriers).',
-            'Except in cases of gross negligence or willful misconduct, total liability is capped at the amount paid by the Client for the most recent monthly billing cycle.',
+            'Komero uses reasonable efforts to keep the platform available. Komero is not liable for outages caused by third-party platforms (Google, Meta/Instagram, telecom networks, Stripe).',
+            'To the fullest extent permitted by law, Komero’s aggregate financial liability is capped at the subscription fees paid by the Client over the preceding three (3) months.',
           ],
         },
         {
-          id: 'article-7',
-          heading: 'Article 7 — Intellectual Property & Customer Data Ownership',
+          id: 'art-7',
+          heading: 'Article 7 — Intellectual Property & Client Data',
           paragraphs: [
-            'The Komero platform, brand, interface, and software remain the exclusive property of the Provider. The Client receives a non-exclusive, non-transferable right of use during the active subscription.',
-            'All customer SMS lists collected via the Client’s shop and Starter Pack remain 100% the property of the Client and may be exported upon request prior to account closure.',
+            'The Komero platform, brand, interface, and software remain the exclusive property of Komero. The Client is granted a non-exclusive right of use for the duration of their subscription.',
+            'Customer contacts collected by the Client remain 100% the Client’s property and can be exported in standard format at any time.',
           ],
         },
         {
-          id: 'article-8',
-          heading: 'Article 8 — Governing Law & Jurisdiction',
+          id: 'art-8',
+          heading: 'Article 8 — Governing Law & Dispute Resolution',
           paragraphs: [
-            'These Terms of Sale are governed by the law applicable at the Provider’s registered office, subject to mandatory statutory provisions.',
-            `Failing amicable settlement, any dispute shall fall under the jurisdiction of ${config.legalJurisdiction}.`,
+            'These Terms of Sale are governed by the law applicable at Komero’s place of business, subject to mandatory legal provisions. Both parties agree to seek an amicable resolution before any legal action.',
           ],
         },
       ],
@@ -291,227 +272,191 @@ export function buildLegalContent(
           id: 'responsable',
           heading: '1. Data Controller (Swiss FADP & GDPR)',
           paragraphs: [
-            `The Data Controller for personal data collected on ${config.siteUrl} under the revised Swiss Federal Act on Data Protection (FADP) and European GDPR is ${config.brandName}, ${config.legalAddress} (${config.legalSiret}).`,
-            `For any privacy question or request, contact us at ${config.contactEmail} or ${config.contactPhoneDisplay}.`,
+            `The data controller for personal data processed on komero.ch is ${config.legalIdentityFull}.`,
+            `Privacy contact: ${config.contactEmail} — Phone: ${config.contactPhoneDisplay}.`,
           ],
         },
         {
           id: 'donnees-collectees',
           heading: '2. Data Collected & Purposes',
           paragraphs: [
-            'Komero collects only the data strictly needed to handle inquiries, operate the platform, and manage CHF billing:',
-          ],
-          bullets: [
-            'Contact & demo form details from /contact (shop name, sector, postal code/city, name, mobile phone, business email, request): used solely to respond to your demo or visibility check request.',
-            'Billing and subscription data securely processed via Stripe (payment card details never touch Komero servers).',
-            'Technical usage and aggregate audience metrics (Google Tag Manager) to maintain site stability and performance.',
+            'Through the contact and demo request form, Komero only collects the details you submit (business name, postal code/city, mobile phone, plus optional sector, email, topic, and message) to handle your inquiry and prepare your demonstration.',
+            'Within the active platform, data needed for Google reviews, social posts, and SMS is processed strictly under the Swiss FADP and GDPR, with active anonymization before AI processing.',
           ],
         },
         {
-          id: 'base-legale-conservation',
-          heading: '3. Legal Basis & Retention Periods',
+          id: 'cookies-analytics',
+          heading: '3. Zero Advertising Cookies',
           paragraphs: [
-            'Processing is based on explicit consent, performance of the subscription contract, B2B legitimate interest, or statutory obligations under the Swiss FADP and GDPR.',
-          ],
-          bullets: [
-            'Inactive prospects: retained for up to three (3) years from the last interaction.',
-            'Active subscribers & accounting invoices: duration of the contract plus statutory ten (10)-year accounting retention.',
-            'Technical navigation cookies: maximum thirteen (13) months.',
+            'komero.ch uses no advertising or third-party tracking cookies. Anonymous audience statistics may use a cookieless tool (Plausible), removing the need for an intrusive cookie banner.',
           ],
         },
         {
           id: 'sous-traitants',
-          heading: '4. Data Processors & European Hosting',
+          heading: '4. Sub-Processors & European Hosting',
           paragraphs: [
-            'Your data is never sold to third parties. It is processed exclusively by vetted providers compliant with the Swiss FADP and GDPR:',
-          ],
-          bullets: [
-            `Web hosting: ${config.legalHost}.`,
-            'Secure CHF payments & customer portal: Stripe (PCI-DSS certified).',
-            'Technical operations & SMS routing: Google, Make (lead CRM routing), and Twilio (business SMS delivery).',
+            'Your data is never sold to third parties. It is processed exclusively by vetted technical sub-processors: OVH SAS (European hosting), Stripe (secure CHF payments), Make (automation), and Twilio (SMS delivery with STOP opt-out handling).',
           ],
         },
         {
-          id: 'droits-cnil',
-          heading: '5. Your Rights (Swiss FDPIC & GDPR)',
+          id: 'conservation-droits',
+          heading: '5. Retention & Your Rights (Swiss FADP & GDPR)',
           paragraphs: [
-            'Under the Swiss Federal Act on Data Protection (FADP) and GDPR, you have the right to access, rectify, erase, restrict, object to processing, and export your personal data.',
-            `Exercise these rights at any time by emailing ${config.contactEmail} (response within 30 days maximum).`,
-            'You also have the right to lodge a complaint with the Swiss Federal Data Protection and Information Commissioner (FDPIC — edoeb.admin.ch) or the relevant European supervisory authority (CNIL — cnil.fr).',
+            'Prospect inquiries are retained for a maximum of 3 years after last contact; billing records follow statutory retention periods.',
+            `You may exercise your rights of access, rectification, deletion, restriction, and portability at any time by emailing ${config.contactEmail}.`,
           ],
         },
       ],
     };
   }
 
-  // Default: French (fr-CH)
-  const mentionsLegales: LegalSection[] = [
-    {
-      id: 'editeur',
-      heading: '1. Éditeur du site',
-      paragraphs: [
-        `Le site internet ${config.siteUrl} est édité par ${config.legalEntityName}, exploitant la marque commerciale ${config.brandName}.`,
-      ],
-      bullets: [
-        `Éditeur : ${config.legalEntityName}`,
-        `Immatriculation (SIRET) : ${config.legalSiret}`,
-        `Adresse professionnelle : ${config.legalAddress}`,
-        `Directeur de la publication : ${config.legalDirector}`,
-        `Téléphone : ${config.contactPhoneDisplay}`,
-        `Email de contact : ${config.contactEmail}`,
-      ],
-    },
-    {
-      id: 'hebergement',
-      heading: '2. Hébergement du site',
-      paragraphs: [
-        `Le site ${config.siteUrl} est hébergé sur une infrastructure sécurisée conforme à la nLPD suisse et au RGPD européen.`,
-      ],
-      bullets: [`Hébergeur : ${config.legalHost}`],
-    },
-    {
-      id: 'propriete-intellectuelle',
-      heading: '3. Propriété intellectuelle',
-      paragraphs: [
-        `La marque ${config.brandName}, l’ensemble des interfaces graphiques, logos, textes, maquettes, icônes, codes sources, logiciels et contenus présents sur ${config.siteUrl} sont protégés par le droit de la propriété intellectuelle et demeurent la propriété exclusive de ${config.legalEntityName}.`,
-        'Toute reproduction, représentation, modification, diffusion ou exploitation, totale ou partielle, sans autorisation écrite préalable est strictement interdite.',
-      ],
-    },
-  ];
-
-  const cgvArticles: LegalSection[] = [
-    {
-      id: 'article-1',
-      heading: 'Article 1 — Objet et champ d’application (B2B)',
-          paragraphs: [
-            `Les présentes Conditions Générales de Vente (CGV) régissent exclusivement les relations contractuelles entre ${config.brandName} (${config.legalSiret}, domiciliée au ${config.legalAddress}, contact : ${config.contactPhoneDisplay} / ${config.contactEmail}), ci-après dénommée le « Prestataire », et tout professionnel (commerçant, artisan, restaurateur ou société) souscrivant sur ${config.siteUrl}, ci-après dénommé le « Client ».`,
-            'Les services Komero étant destinés exclusivement aux professionnels agissant dans le cadre de leur activité commerciale, les dispositions applicables aux consommateurs ne sont pas applicables.',
-          ],
-        },
-        {
-          id: 'article-2',
-          heading: 'Article 2 — Description des services (Logiciel SaaS)',
-          paragraphs: [
-            'Komero met à disposition du Client une plateforme logicielle en ligne (SaaS) accessible sur ordinateur (PC/Mac) et sur smartphone, déclinée en deux formules :',
-          ],
-          bullets: [
-            'Formule Essentiel : Réponses IA aux Avis Google (jusqu’à 100 réponses personnalisées par mois et alertes SMS), Gestion de votre Fiche Google (horaires exceptionnels, jours fériés et description IA en 1 clic), Réseaux Sociaux Express (jusqu’à 30 publications Instagram & Facebook par mois) et Starter Pack Contacts & Avis Express offert pendant toute la durée de l’abonnement.',
-            'Formule Premium : intégralité de la Formule Essentiel (incluant Avis Google IA, Gestion de votre Fiche Google et Starter Pack offert) + Audit de complétude & actualités Google Posts + Répondeur SMS automatique sur appel manqué en 12 s + Campagnes Promo Flash SMS (150 SMS/mois inclus, mention STOP) + Suivi de recommandation ChatGPT & Gemini + Bilan de caisse mensuel en CHF.',
-          ],
-    },
-    {
-      id: 'article-3',
-      heading: 'Article 3 — Tarifs en CHF et modalités de paiement',
-      paragraphs: [
-        `Les abonnements Komero Suisse sont proposés sans engagement de durée aux tarifs mensuels de ${config.priceEssentielDisplay} / mois pour la Formule Essentiel et de ${config.pricePremiumDisplay} / mois pour la Formule Premium. Mention fiscale : ${config.vatMention}.`,
-        'Le paiement s’effectue mensuellement en francs suisses (CHF) par carte bancaire via le prestataire sécurisé Stripe. Une empreinte bancaire est enregistrée à la souscription ; le Client bénéficie de 7 jours d’essai gratuit à compter de l’inscription (0 CHF débité pendant 7 jours) et le premier prélèvement mensuel intervient automatiquement au 8e jour, sauf résiliation en 1 clic préalable par le Client.',
-        'En cas de retard ou de défaut de paiement, l’accès au service peut être suspendu jusqu’à régularisation de l’échéance impayée.',
-      ],
-    },
-    {
-      id: 'article-4',
-      heading: 'Article 4 — Durée, gestion et résiliation en 1 clic sans engagement',
-      paragraphs: [
-        'L’abonnement est conclu pour une durée d’un (1) mois renouvelable tacitement de mois en mois, sans durée minimale.',
-        `Pour gérer, modifier ou résilier votre abonnement sans engagement en 1 clic, accédez à votre portail client Stripe ou écrivez-nous directement à ${config.subscriptionEmail}. La demande est traitée sans frais ni préavis. Tout mois entamé après la période d’essai de 7 jours gratuits reste dû et l’accès demeure actif jusqu’à la fin de la période en cours.`,
-      ],
-      includePortalAction: true,
-    },
-    {
-      id: 'article-5',
-      heading: 'Article 5 — Contrôle humain et conformité nLPD (Suisse) & RGPD',
-      paragraphs: [
-        'Les textes générés par l’intelligence artificielle de Komero (réponses aux avis Google, légendes Instagram/Facebook, messages SMS) constituent des propositions d’aide à la rédaction. Le Client conserve le contrôle humain avant publication et demeure seul responsable des contenus validés sous son enseigne.',
-        'Dans le cadre de l’utilisation du Starter Pack Contacts & Avis Google et des Campagnes Promo Flash SMS, le Client agit en qualité de Responsable de traitement au sens de la nouvelle Loi fédérale sur la protection des données (nLPD, Suisse) et du RGPD : il s’engage à respecter la collecte consentie et la mention « STOP ». Komero agit exclusivement en qualité de sous-traitant technique.',
-      ],
-    },
-    {
-      id: 'article-6',
-      heading: 'Article 6 — Disponibilité et responsabilité',
-      paragraphs: [
-        'Le Prestataire est tenu à une obligation de moyens concernant la disponibilité de la plateforme Komero. Sa responsabilité ne saurait être engagée en cas d’interruption liée à une maintenance, aux réseaux télécoms ou à une évolution des plateformes tierces (Google Business Profile, Meta / Instagram / Facebook, opérateurs SMS).',
-        'En toute hypothèse, et sauf faute lourde ou dol, la responsabilité financière totale du Prestataire est plafonnée au montant encaissé auprès du Client au titre du dernier mois d’abonnement.',
-      ],
-    },
-    {
-      id: 'article-7',
-      heading: 'Article 7 — Propriété intellectuelle et propriété des données',
-      paragraphs: [
-        'La plateforme Komero, la marque, le logo, l’interface et les algorithmes demeurent la propriété exclusive du Prestataire. Le Client bénéficie d’un droit d’utilisation personnel, non exclusif et non cessible pendant la durée de son abonnement.',
-        'Les fichiers clients SMS collectés par le Client via son commerce et le Starter Pack restent la propriété entière et exclusive du Client ; ils sont exportables sur simple demande avant la clôture du compte.',
-      ],
-    },
-    {
-      id: 'article-8',
-      heading: 'Article 8 — Droit applicable et juridiction compétente',
-      paragraphs: [
-        'Les présentes Conditions Générales de Vente sont soumises au droit applicable au siège du Prestataire, sous réserve des dispositions impératives applicables.',
-        `À défaut d’accord amiable entre les parties, tout litige relève de la compétence du ${config.legalJurisdiction}.`,
-      ],
-    },
-  ];
-
-  const confidentialite: LegalSection[] = [
-    {
-      id: 'responsable',
-      heading: '1. Responsable du traitement (nLPD Suisse & RGPD)',
-      paragraphs: [
-        `Le responsable du traitement des données personnelles collectées sur ${config.siteUrl} au sens de la nouvelle Loi fédérale sur la protection des données (nLPD — Suisse) et du RGPD européen est ${config.brandName}, domiciliée au ${config.legalAddress} (${config.legalSiret}).`,
-        `Pour toute question relative à vos données personnelles, vous pouvez contacter directement Komero à l’adresse : ${config.contactEmail} ou par téléphone au ${config.contactPhoneDisplay}.`,
-      ],
-    },
-    {
-      id: 'donnees-collectees',
-      heading: '2. Données collectées et finalités',
-      paragraphs: [
-        'Komero collecte uniquement les données nécessaires à la gestion des demandes commerciales, à la fourniture de la plateforme et à la facturation en CHF :',
-      ],
-      bullets: [
-        'Données de prospection et de démo issues du formulaire /contact (nom du commerce, secteur d’activité, NPA / ville, prénom & nom, téléphone portable, email professionnel, besoin / formule et précisions) : utilisées uniquement pour répondre à votre demande et préparer votre diagnostic gratuit.',
-        'Données de facturation et d’abonnement gérées de manière sécurisée via Stripe en CHF (les coordonnées bancaires ne transitent jamais sur les serveurs de Komero).',
-        'Données d’utilisation technique et mesure d’audience globale (Google Tag Manager) permettant d’améliorer la qualité et la stabilité du service.',
-      ],
-    },
-    {
-      id: 'base-legale-conservation',
-      heading: '3. Base légale et durée de conservation',
-      paragraphs: [
-        'Les traitements reposent sur le consentement explicite recueilli sur le formulaire, l’exécution du contrat d’abonnement, l’intérêt légitime commercial B2B ou le respect d’obligations légales conformément à la nLPD suisse et au RGPD.',
-      ],
-      bullets: [
-        'Prospects inactifs : conservation pendant trois (3) ans maximum à compter du dernier échange.',
-        'Clients abonnés et facturation : durée de la relation contractuelle augmentée des obligations légales comptables et fiscales de dix (10) ans.',
-        'Cookies et données techniques de navigation : treize (13) mois maximum.',
-      ],
-    },
-    {
-      id: 'sous-traitants',
-      heading: '4. Sous-traitants et hébergement conforme nLPD & RGPD',
-      paragraphs: [
-        'Vos données ne sont jamais revendues à des tiers. Elles sont traitées uniquement par des prestataires sélectionnés pour leur conformité à la nLPD et au RGPD :',
-      ],
-      bullets: [
-        `Hébergement web : ${config.legalHost}.`,
-        'Paiement sécurisé en CHF, portail client et facturation : Stripe (certifié PCI-DSS).',
-        'Exécution technique et automatisation : Google, Make (gestion CRM des demandes de contact) et Twilio (acheminement SMS professionnels).',
-      ],
-    },
-    {
-      id: 'droits-cnil',
-      heading: '5. Vos droits et recours (PFPDT Suisse & CNIL)',
-      paragraphs: [
-        'Conformément à la nouvelle Loi fédérale sur la protection des données (nLPD, Suisse) et au RGPD, vous disposez d’un droit d’accès, de rectification, d’effacement, d’opposition et de portabilité sur vos données personnelles.',
-        `Vous pouvez exercer ces droits à tout moment par e-mail à ${config.contactEmail} (réponse sous 30 jours maximum).`,
-        'Vous disposez également du droit d’introduire une réclamation auprès du Préposé fédéral à la protection des données et à la transparence (PFPDT en Suisse, edoeb.admin.ch) ainsi qu’auprès de la CNIL (cnil.fr).',
-      ],
-    },
-  ];
-
-  return { mentionsLegales, cgvArticles, confidentialite };
+  return {
+    mentionsLegales: [
+      {
+        id: 'editeur',
+        heading: '1. Éditeur du site komero.ch',
+        paragraphs: [
+          `Le site komero.ch est édité par : ${config.legalIdentityFull}.`,
+          `Statut : ${config.legalStatus}.`,
+          `Directeur de la publication : ${config.legalEntityName}.`,
+          `E-mail : ${config.contactEmail} — Téléphone : ${config.contactPhoneDisplay}.`,
+          `Mention TVA : ${config.legalVatMention}.`,
+        ],
+      },
+      {
+        id: 'hebergement',
+        heading: '2. Hébergement',
+        paragraphs: [
+          `Le site et ses infrastructures associées sont hébergés en Europe par ${config.legalHostName}, ${config.legalHostAddress} (${config.legalHostWebsite}).`,
+        ],
+      },
+      {
+        id: 'propriete',
+        heading: '3. Propriété intellectuelle',
+        paragraphs: [
+          'L’ensemble des éléments présents sur le site komero.ch (textes, visuels, maquettes interactives, logos, code source, architecture et marque Komero) est protégé par le droit de la propriété intellectuelle. Toute reproduction ou utilisation sans autorisation préalable écrite est interdite.',
+        ],
+      },
+      {
+        id: 'contact',
+        heading: '4. Contact et support',
+        paragraphs: [
+          `Pour toute question relative au service, à vos données personnelles ou à la gestion de votre abonnement, écrivez à ${config.contactEmail} ou appelez le ${config.contactPhoneDisplay}.`,
+        ],
+      },
+    ],
+    cgvArticles: [
+      {
+        id: 'art-1',
+        heading: 'Article 1 — Objet et champ d’application (B2B Suisse)',
+        paragraphs: [
+          `Les présentes Conditions Générales de Vente (CGV) régissent exclusivement les relations contractuelles entre ${config.legalIdentityFull} (ci-après « Komero ») et tout commerçant, artisan ou professionnel indépendant (ci-après « le Client ») souscrivant un abonnement Komero sur le site komero.ch.`,
+          'Les services Komero sont strictement réservés à une clientèle professionnelle (B2B).',
+        ],
+      },
+      {
+        id: 'art-2',
+        heading: 'Article 2 — Description des formules',
+        paragraphs: [
+          'Formule Essentiel : Réponses aux Avis Google avec validation en 1 clic, Gestion de votre Fiche Google (horaires réguliers et exceptionnels, jours fériés suisses, description IA jusqu’à 750 caractères), Réseaux Sociaux Express (Instagram & Facebook), accès PC & Mobile (PWA) et Starter Pack Contacts & Avis Google offert (chevalet QR code).',
+          'Formule Premium : intégralité de la Formule Essentiel (incluant Réponses aux Avis Google, Gestion de votre Fiche Google et Starter Pack offert) + Audit de complétude & Google Posts + Rattrapage d’appels manqués par SMS en 12 secondes, Campagnes Promo Flash SMS avec mention STOP, Visibilité IA & Bilan mensuel.',
+        ],
+      },
+      {
+        id: 'art-3',
+        heading: 'Article 3 — Tarifs en CHF et modalités de paiement',
+        paragraphs: [
+          `Les tarifs sont indiqués en francs suisses (CHF) : Formule Essentiel à 19,90 CHF/mois et Formule Premium à 49,90 CHF/mois (ou 39,90 CHF/mois en facturation annuelle). ${config.legalVatMention}.`,
+          'Le paiement s’effectue mensuellement en francs suisses (CHF) par carte bancaire via la plateforme de paiement sécurisée Stripe. Une empreinte bancaire est enregistrée à la souscription ; le Client bénéficie de 7 jours d’essai gratuit (0 CHF débité pendant 7 jours), le premier prélèvement intervenant automatiquement au 8e jour sauf résiliation avant la fin des 7 jours.',
+          'Une facture professionnelle en CHF est transmise automatiquement par email après chaque échéance.',
+        ],
+      },
+      {
+        id: 'art-4',
+        heading: 'Article 4 — Durée, sans engagement et résiliation en 1 clic',
+        paragraphs: [
+          'Les abonnements mensuels Essentiel et Premium sont conclus sans engagement de durée minimale et se renouvellent tacitement chaque mois.',
+          `Pour gérer, modifier ou résilier votre abonnement sans engagement en 1 clic, accédez à votre portail client Stripe ou écrivez-nous directement à ${config.subscriptionEmail} avant la date d’échéance, sans frais ni préavis. Tout mois d’abonnement entamé reste dû.`,
+        ],
+        includePortalAction: true,
+      },
+      {
+        id: 'art-5',
+        heading: 'Article 5 — Validation humaine et responsabilité du Client',
+        paragraphs: [
+          'À l’exception du SMS d’accueil automatique sur appel manqué (Formule Premium), aucune publication (réponse aux avis Google, mise à jour de Fiche Google, post Instagram ou Facebook, campagne SMS Flash) n’est publiée ni envoyée sans la validation préalable du Client.',
+          'Le Client garantit disposer du consentement préalable (opt-in) de ses contacts pour tout envoi de SMS promotionnels, conformément à la nLPD (Suisse) et au RGPD.',
+        ],
+      },
+      {
+        id: 'art-6',
+        heading: 'Article 6 — Disponibilité et limitation de responsabilité',
+        paragraphs: [
+          'Komero est tenu à une obligation de moyens concernant la disponibilité de la plateforme. Sa responsabilité ne saurait être engagée en cas d’interruption imputable à un service tiers (Google, Meta/Instagram, opérateurs télécoms, Stripe).',
+          'En toute hypothèse, et sauf faute lourde ou dol, la responsabilité financière totale de Komero est plafonnée au montant encaissé auprès du Client au cours des trois (3) derniers mois.',
+        ],
+      },
+      {
+        id: 'art-7',
+        heading: 'Article 7 — Propriété intellectuelle et propriété des données',
+        paragraphs: [
+          'La plateforme Komero, la marque, le logo, l’interface et les algorithmes demeurent la propriété exclusive de Komero. Le Client bénéficie d’un droit d’utilisation personnel et non exclusif pendant la durée de son abonnement.',
+          'Le fichier client constitué par le Client lui appartient à 100 % et reste exportable à tout moment au format standard.',
+        ],
+      },
+      {
+        id: 'art-8',
+        heading: 'Article 8 — Droit applicable et règlement des litiges',
+        paragraphs: [
+          'Les présentes Conditions Générales de Vente sont soumises au droit applicable au siège de Komero, sous réserve des dispositions impératives applicables. En cas de différend, les parties s’engagent à rechercher une solution amiable avant toute procédure judiciaire.',
+        ],
+      },
+    ],
+    confidentialite: [
+      {
+        id: 'responsable',
+        heading: '1. Responsable du traitement (nLPD Suisse & RGPD)',
+        paragraphs: [
+          `Le responsable du traitement des données personnelles collectées sur komero.ch est ${config.legalIdentityFull}.`,
+          `Contact protection des données : ${config.contactEmail} — Téléphone : ${config.contactPhoneDisplay}.`,
+        ],
+      },
+      {
+        id: 'donnees-collectees',
+        heading: '2. Données collectées et finalités',
+        paragraphs: [
+          'Via le formulaire de contact et de demande de démo, Komero collecte uniquement les données que vous transmettez (nom du commerce, NPA/ville, téléphone portable, et de façon facultative secteur, e-mail, sujet et message) afin de traiter votre demande et préparer votre démonstration.',
+          'Dans le cadre de l’utilisation du service, les données nécessaires à la gestion de vos avis Google, réseaux sociaux et SMS sont traitées conformément à la Loi fédérale suisse sur la protection des données (nLPD) et au RGPD, avec anonymisation active avant traitement par l’IA.',
+        ],
+      },
+      {
+        id: 'cookies-analytics',
+        heading: '3. Zéro cookie publicitaire',
+        paragraphs: [
+          'Le site komero.ch ne dépose aucun cookie publicitaire ni traceur tiers. La mesure d’audience peut s’appuyer sur une solution respectueuse sans cookies (Plausible), évitant tout bandeau intrusif.',
+        ],
+      },
+      {
+        id: 'sous-traitants',
+        heading: '4. Sous-traitants et hébergement en Europe',
+        paragraphs: [
+          'Vos données ne sont jamais revendues à des tiers. Elles sont traitées uniquement par des sous-traitants techniques sélectionnés pour leur conformité à la nLPD et au RGPD : OVH SAS (hébergement en Europe), Stripe (paiement sécurisé en CHF), Make (automatisation) et Twilio (acheminement SMS avec gestion automatique du STOP).',
+        ],
+      },
+      {
+        id: 'conservation-droits',
+        heading: '5. Conservation et exercice de vos droits (nLPD & RGPD)',
+        paragraphs: [
+          'Les données de contact prospects sont conservées 3 ans maximum après le dernier échange ; les données de facturation sont conservées conformément aux obligations légales comptables.',
+          `Vous disposez à tout moment d’un droit d’accès, de rectification, d’effacement, de limitation et de portabilité de vos données en écrivant à ${config.contactEmail}.`,
+        ],
+      },
+    ],
+  };
 }
 
-const DEFAULT_LEGAL_CONTENT = buildLegalContent(SITE_CONFIG, 'fr');
+const DEFAULT_FR_LEGAL = buildLegalContent(SITE_CONFIG, 'fr');
+export const MENTIONS_LEGALES_SECTIONS = DEFAULT_FR_LEGAL.mentionsLegales;
+export const CGV_ARTICLES = DEFAULT_FR_LEGAL.cgvArticles;
+export const CONFIDENTIALITE_SECTIONS = DEFAULT_FR_LEGAL.confidentialite;
 
-export const MENTIONS_LEGALES_SECTIONS: LegalSection[] = DEFAULT_LEGAL_CONTENT.mentionsLegales;
-export const CGV_ARTICLES: LegalSection[] = DEFAULT_LEGAL_CONTENT.cgvArticles;
-export const CONFIDENTIALITE_SECTIONS: LegalSection[] = DEFAULT_LEGAL_CONTENT.confidentialite;

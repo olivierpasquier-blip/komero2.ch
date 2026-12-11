@@ -1,48 +1,34 @@
-import {
-  HTML_LANG_BY_LANGUAGE,
-  SITE_CONFIG,
-  type Language,
-} from '../config/siteConfig';
-
-export type IndustryRoutePath =
-  | '/metiers/boulangerie-patisserie'
-  | '/metiers/salon-coiffure-beaute'
-  | '/metiers/restaurant-cafe'
-  | '/metiers/caviste-epicerie-fine'
-  | '/metiers/boutique-independante';
-
-export type RoutePath =
-  | '/'
-  | '/gestion-fiche-google'
-  | '/avis-google-ia'
-  | '/reseaux-sociaux'
-  | '/repondeur-sms'
-  | '/campagnes-sms-flash'
-  | '/veille-concurrence'
-  | '/roue-de-la-chance'
-  | IndustryRoutePath
-  | '/tarifs'
-  | '/contact'
-  | '/informations-legales'
-  | '/mentions-legales'
-  | '/cgv'
-  | '/confidentialite';
+import { SITE_CONFIG, type Language } from '../config/siteConfig';
+import type { IndustryRoutePath } from '../i18n/industryTranslations';
 
 export type FeatureRoutePath =
   | '/avis-google-ia'
   | '/reseaux-sociaux'
   | '/repondeur-sms'
+  | '/repondeur-sms-whatsapp'
   | '/campagnes-sms-flash'
   | '/veille-concurrence';
 
-export type FeatureOverviewPath = FeatureRoutePath | '/gestion-fiche-google';
+export type FeatureOverviewPath = '/gestion-fiche-google' | FeatureRoutePath;
+
+export type RoutePath =
+  | '/'
+  | FeatureOverviewPath
+  | IndustryRoutePath
+  | '/tarifs'
+  | '/contact'
+  | '/a-propos'
+  | '/informations-legales'
+  | '/mentions-legales'
+  | '/cgv'
+  | '/confidentialite';
 
 export interface PageSeoMeta {
   path: RoutePath;
   title: string;
   description: string;
-  ogImage: string;
   breadcrumbLabel: string;
+  robots: string;
   keywords: string[];
 }
 
@@ -53,548 +39,593 @@ export interface FaqEntry {
 }
 
 export const SITE_ORIGIN = SITE_CONFIG.siteUrl;
-export const CONTACT_PHONE_DISPLAY = SITE_CONFIG.contactPhoneDisplay;
-export const CONTACT_PHONE_E164 = SITE_CONFIG.contactPhoneE164;
-export const CONTACT_EMAIL = SITE_CONFIG.contactEmail;
+export const OG_IMAGE_URL = `${SITE_ORIGIN}/assets/komero-og-1200x630.png`;
+export const LOGO_IMAGE_URL = `${SITE_ORIGIN}/assets/komero-logo-header.png`;
 
-export const LEGAL_ENTITY = {
-  brandName: SITE_CONFIG.brandName,
-  legalStatus: SITE_CONFIG.legalEntityName,
-  director: SITE_CONFIG.legalDirector,
-  siretMention: SITE_CONFIG.legalSiret,
-  address: SITE_CONFIG.legalAddress,
-  city: SITE_CONFIG.legalCity,
-  postalCode: SITE_CONFIG.legalPostalCode,
-  jurisdiction: SITE_CONFIG.legalJurisdiction,
-  contactEmail: SITE_CONFIG.contactEmail,
-  phoneDisplay: SITE_CONFIG.contactPhoneDisplay,
-  phoneE164: SITE_CONFIG.contactPhoneE164,
-  host: SITE_CONFIG.legalHost,
-  vatMention: SITE_CONFIG.vatMention,
-} as const;
+const LEGAL_ROUTES = new Set<RoutePath>([
+  '/informations-legales',
+  '/mentions-legales',
+  '/cgv',
+  '/confidentialite',
+]);
 
-const OG_IMAGE = '/assets/komero-og-1200x630.png';
+export function isLegalRoutePath(path: RoutePath): boolean {
+  return LEGAL_ROUTES.has(path);
+}
 
 export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> = {
   fr: {
     '/': {
       path: '/',
-      title: 'Komero Suisse — Assistant IA clé en main pour commerçants',
+      title: 'Komero : avis Google, réseaux et SMS pour commerçants',
       description:
-        'Vos avis Google, réseaux sociaux et appels manqués gérés en 2 min/jour avec votre validation. Assistant IA clé en main en Suisse. 7 jours gratuits.',
-      ogImage: OG_IMAGE,
+        'Vos avis Google, votre fiche Google, vos réseaux sociaux et vos appels manqués gérés simplement avec votre validation en 1 clic. Assistant IA en Suisse.',
       breadcrumbLabel: 'Accueil',
-      keywords: ['assistant IA commerçant Suisse', 'avis Google', 'visibilité locale'],
+      robots: 'index, follow',
+      keywords: [
+        'assistant IA commerçant Suisse',
+        'réponse avis Google IA',
+        'gestion fiche Google Suisse',
+        'rattrapage appels manqués SMS',
+      ],
     },
     '/gestion-fiche-google': {
       path: '/gestion-fiche-google',
-      title: 'Gestion Fiche Google Business & Horaires IA | Komero',
+      title: 'Gestion de votre Fiche Google en Suisse | Komero',
       description:
-        'Synchronisez horaires exceptionnels, jours fériés suisses, description optimisée IA et actualités sur Google Maps en 1 clic avec Komero.',
-      ogImage: OG_IMAGE,
-      breadcrumbLabel: 'Gestion Fiche Google',
-      keywords: ['gestion fiche Google Suisse', 'Google Business Profile', 'horaires jours fériés'],
+        'Horaires exceptionnels, jours fériés suisses, description IA et actualités synchronisées sur Google Maps en 1 clic. Inclus dès 19,90 CHF/mois.',
+      breadcrumbLabel: 'Gestion de votre Fiche Google',
+      robots: 'index, follow',
+      keywords: [
+        'gestion fiche Google Suisse',
+        'Google Business Profile commerçant',
+        'horaires jours fériés Google Maps',
+      ],
     },
     '/avis-google-ia': {
       path: '/avis-google-ia',
-      title: 'Avis Google IA & Google Maps Suisse | Komero',
+      title: 'Avis Google IA & visibilité locale | Komero',
       description:
-        'Répondez en 1 clic à vos avis Google conforme nLPD & RGPD, recevez des alertes SMS et grimpez dans le Top 3 Google Maps de votre quartier.',
-      ogImage: OG_IMAGE,
-      breadcrumbLabel: 'Avis Google IA',
-      keywords: ['avis Google IA', 'Google Maps Suisse', 'nLPD'],
+        'Répondez en 1 clic à vos avis Google conforme nLPD & RGPD, recevez des alertes SMS et suivez votre visibilité locale sur Google Maps.',
+      breadcrumbLabel: 'Réponses aux Avis Google',
+      robots: 'index, follow',
+      keywords: [
+        'avis Google IA Suisse',
+        'réponse avis Google',
+        'visibilité locale Google Maps',
+      ],
     },
     '/reseaux-sociaux': {
       path: '/reseaux-sociaux',
-      title: 'Réseaux Sociaux Instagram & Facebook Suisse | Komero',
+      title: 'Réseaux Sociaux Express pour commerçants | Komero',
       description:
-        'Prenez une photo en boutique sur mobile : Komero rédige légende et hashtags locaux en 15 secondes et publie sur Instagram et Facebook.',
-      ogImage: OG_IMAGE,
+        'Prenez une photo en boutique sur votre mobile : Komero rédige la légende et les hashtags locaux puis publie sur Instagram et Facebook.',
       breadcrumbLabel: 'Réseaux Sociaux Express',
-      keywords: ['posts Instagram commerçant', 'Facebook boutique Suisse'],
+      robots: 'index, follow',
+      keywords: [
+        'réseaux sociaux commerçant Suisse',
+        'publication Instagram Facebook commerce',
+      ],
     },
     '/repondeur-sms': {
-      path: '/repondeur-sms',
-      title: 'Appels Manqués & Répondeur SMS IA Suisse | Komero',
+      path: '/repondeur-sms-whatsapp',
+      title: 'Rattrapage d’appels manqués par SMS | Komero',
       description:
-        'Un appel manqué en plein rush ? Komero envoie aussitôt un SMS chaleureux en 12 s et prépare vos réponses par SMS sur PC et mobile.',
-      ogImage: OG_IMAGE,
-      breadcrumbLabel: 'Appels Manqués & Répondeur SMS',
-      keywords: ['répondeur SMS appel manqué', 'numéro pro commerce Suisse'],
+        'Un appel manqué en plein rush ? Komero envoie aussitôt un SMS chaleureux et centralise vos réponses SMS sur PC et mobile.',
+      breadcrumbLabel: 'Rattrapage d’appels manqués',
+      robots: 'index, follow',
+      keywords: [
+        'rattrapage appel manqué SMS',
+        'répondeur SMS commerçant Suisse',
+      ],
+    },
+    '/repondeur-sms-whatsapp': {
+      path: '/repondeur-sms-whatsapp',
+      title: 'Rattrapage d’appels manqués par SMS | Komero',
+      description:
+        'Un appel manqué en plein rush ? Komero envoie aussitôt un SMS chaleureux et centralise vos réponses SMS sur PC et mobile.',
+      breadcrumbLabel: 'Rattrapage d’appels manqués',
+      robots: 'index, follow',
+      keywords: [
+        'rattrapage appel manqué SMS',
+        'répondeur SMS commerçant Suisse',
+      ],
     },
     '/campagnes-sms-flash': {
       path: '/campagnes-sms-flash',
-      title: 'Campagnes SMS Commerçants & Promo Flash | Komero',
+      title: 'Campagnes Promo Flash SMS en Suisse | Komero',
       description:
-        'Exploitez votre fichier client SMS constitué au comptoir : écoulez vos invendus ou remplissez un jour calme en 1 clic (STOP inclus, nLPD).',
-      ogImage: OG_IMAGE,
-      breadcrumbLabel: 'Promos par SMS en 1 clic',
-      keywords: ['campagne SMS commerçant Suisse', 'fidélisation SMS'],
+        'Écoulez vos invendus ou remplissez un jour calme avec un SMS ciblé conforme nLPD et mention STOP auprès de vos clients fidèles.',
+      breadcrumbLabel: 'Campagnes Promo Flash SMS',
+      robots: 'index, follow',
+      keywords: [
+        'campagne SMS commerçant Suisse',
+        'promo flash SMS nLPD',
+      ],
     },
     '/veille-concurrence': {
       path: '/veille-concurrence',
-      title: 'Veille Concurrence & Tendances Locales IA | Komero',
+      title: 'Visibilité IA & Bilan mensuel | Komero',
       description:
-        'Analysez les commerces de votre quartier en Suisse, anticipez les tendances saisonnières et recevez chaque semaine des idées de posts.',
-      ogImage: OG_IMAGE,
-      breadcrumbLabel: 'Veille Concurrence & Tendances',
-      keywords: ['veille concurrence locale', 'tendances quartier Suisse'],
-    },
-    '/roue-de-la-chance': {
-      path: '/roue-de-la-chance',
-      title: 'Starter Pack Contacts & Avis Express QR Code | Komero',
-      description:
-        'Récoltez davantage d’avis Google 5★ et enregistrez vos contacts clients volontaires au comptoir avec le Starter Pack QR code conforme nLPD.',
-      ogImage: OG_IMAGE,
-      breadcrumbLabel: 'Starter Pack Contacts & Avis Express',
-      keywords: ['chevalet QR code comptoir', 'avis Google 5 étoiles Suisse'],
+        'Suivez votre visibilité locale, analysez les commerces de votre quartier et recevez chaque 1er du mois votre bilan mensuel en CHF.',
+      breadcrumbLabel: 'Visibilité IA & Bilan mensuel',
+      robots: 'index, follow',
+      keywords: [
+        'visibilité IA commerce local',
+        'bilan mensuel commerçant Suisse',
+      ],
     },
     '/metiers/boulangerie-patisserie': {
       path: '/metiers/boulangerie-patisserie',
-      title: 'Assistant IA Boulangerie & Pâtisserie Suisse | Komero',
+      title: 'Komero pour Boulangerie & Pâtisserie en Suisse',
       description:
-        'Rattrapez vos appels au rush en 12 s, vendez vos invendus par SMS Flash (STOP) et grimpez Top 3 Google Maps en Suisse. 7 jours gratuits dès 19,90 CHF.',
-      ogImage: OG_IMAGE,
+        'Rattrapez vos appels au rush par SMS, vendez vos invendus du soir par SMS Flash (STOP) et soignez votre visibilité locale en Suisse. Dès 19,90 CHF.',
       breadcrumbLabel: 'Boulangerie & Pâtisserie',
-      keywords: ['boulangerie Suisse SMS', 'pâtisserie avis Google', 'invendus SMS Flash'],
+      robots: 'index, follow',
+      keywords: ['assistant IA boulangerie Suisse', 'SMS invendus boulangerie'],
     },
     '/metiers/salon-coiffure-beaute': {
       path: '/metiers/salon-coiffure-beaute',
-      title: 'Assistant IA Coiffure & Beauté en Suisse | Komero',
+      title: 'Komero pour Salon de Coiffure & Beauté en Suisse',
       description:
-        'SMS automatique sur appel manqué en 12 s, créneaux creux remplis par SMS Flash et photos avant/après sur IG, FB & Google. 7 jours gratuits en CHF.',
-      ogImage: OG_IMAGE,
+        'SMS automatique sur appel manqué avec lien d’agenda en ligne, créneaux creux relancés par SMS Flash et photos avant/après sur IG, FB et Google.',
       breadcrumbLabel: 'Salon de Coiffure & Beauté',
-      keywords: ['salon coiffure Suisse SMS', 'créneaux creux coiffure', 'Google Maps beauté'],
+      robots: 'index, follow',
+      keywords: ['SMS appel manqué coiffeur Suisse', 'avis Google institut beauté'],
     },
     '/metiers/restaurant-cafe': {
       path: '/metiers/restaurant-cafe',
-      title: 'Assistant IA Restaurant & Café en Suisse | Komero',
+      title: 'Komero pour Restaurant & Café en Suisse',
       description:
-        'Publiez votre plat du jour à 11h15 en 15 s, rattrapez les réservations par SMS et dominez Google Maps & ChatGPT. 7 jours gratuits dès 19,90 CHF.',
-      ogImage: OG_IMAGE,
+        'Publiez votre plat du jour sur Instagram et Facebook, rattrapez les réservations par SMS et soignez vos avis Google en Suisse. Dès 19,90 CHF.',
       breadcrumbLabel: 'Restaurant & Café',
-      keywords: ['restaurant Suisse Google Maps', 'plat du jour Instagram', 'réservation SMS'],
+      robots: 'index, follow',
+      keywords: ['avis Google restaurant Suisse', 'SMS réservation restaurant'],
     },
     '/metiers/caviste-epicerie-fine': {
       path: '/metiers/caviste-epicerie-fine',
-      title: 'Assistant IA Caviste & Épicerie Fine Suisse | Komero',
+      title: 'Komero pour Caviste & Épicerie Fine en Suisse',
       description:
-        'Publiez vos arrivages en 15 s, récoltez contacts & avis 5★ au comptoir (nLPD) et remplissez vos dégustations par SMS. 7 jours gratuits en Suisse.',
-      ogImage: OG_IMAGE,
+        'Publiez vos arrivages, récoltez contacts et avis 5★ au comptoir (nLPD) et remplissez vos dégustations par SMS en Suisse.',
       breadcrumbLabel: 'Caviste & Épicerie Fine',
-      keywords: ['caviste Suisse SMS', 'épicerie fine avis Google', 'dégustation SMS'],
+      robots: 'index, follow',
+      keywords: ['fidélisation caviste Suisse', 'SMS dégustation épicerie fine'],
     },
     '/metiers/boutique-independante': {
       path: '/metiers/boutique-independante',
-      title: 'Assistant IA Boutique Indépendante Suisse | Komero',
+      title: 'Komero pour Boutique Indépendante en Suisse',
       description:
-        'Diffusez vos nouveautés sur Instagram, Facebook & Google, ajustez vos horaires en 1 clic et relancez vos fidèles par SMS. Dès 19,90 CHF/mois.',
-      ogImage: OG_IMAGE,
+        'Mettez en avant vos nouveautés sur Instagram, Facebook et Google Maps, fidélisez par SMS et gérez vos avis Google en 1 clic.',
       breadcrumbLabel: 'Boutique Indépendante',
-      keywords: ['boutique indépendante Suisse', 'commerce quartier Google Maps', 'fidélisation SMS'],
+      robots: 'index, follow',
+      keywords: ['marketing boutique indépendante Suisse', 'avis Google boutique'],
     },
     '/tarifs': {
       path: '/tarifs',
-      title: 'Tarifs Komero Suisse en CHF (7 jours gratuits)',
+      title: 'Tarifs Komero Suisse en CHF — Sans engagement',
       description:
-        'Comparez Komero Essentiel (19,90 CHF/mois) et Premium (49,90 CHF/mois) sans engagement : 7 jours gratuits et Starter Pack Contacts inclus.',
-      ogImage: OG_IMAGE,
-      breadcrumbLabel: 'Tarifs en CHF',
-      keywords: ['tarif Komero CHF', 'abonnement commerçant Suisse'],
+        'Comparez Komero Essentiel (19,90 CHF/mois) et Premium (49,90 CHF/mois) sans engagement, avec Starter Pack Contacts inclus.',
+      breadcrumbLabel: 'Tarifs',
+      robots: 'index, follow',
+      keywords: ['tarifs Komero Suisse CHF', 'abonnement 19,90 CHF', 'abonnement 49,90 CHF'],
     },
     '/contact': {
       path: '/contact',
-      title: 'Contact Komero Suisse & Radar Quartier Gratuit',
+      title: 'Contact & Démo 5 min — Komero Suisse',
       description:
-        'Recevez votre Radar Quartier gratuit ou réservez une démo de 5 min en visio partout en Suisse via info@komero.ch ou au +33 7 68 49 66 26.',
-      ogImage: OG_IMAGE,
-      breadcrumbLabel: 'Contact & Radar Quartier',
-      keywords: ['démo Komero Suisse', 'info@komero.ch'],
+        'Recevez votre Radar Quartier gratuit ou réservez une démo de 5 min en visio partout en Suisse via contact@komero.fr ou au +33 7 68 49 66 26.',
+      breadcrumbLabel: 'Contact & Démo',
+      robots: 'index, follow',
+      keywords: ['démo Komero Suisse', 'contact@komero.fr'],
+    },
+    '/a-propos': {
+      path: '/a-propos',
+      title: 'À propos de Komero | Assistant IA pour commerçants',
+      description:
+        'Identité de l’éditeur Olivier PASQUIER (EI), coordonnées et présentation de Komero, assistant IA pour commerçants et artisans indépendants.',
+      breadcrumbLabel: 'À propos',
+      robots: 'index, follow',
+      keywords: ['à propos Komero', 'Olivier PASQUIER EI', 'assistant IA commerçants'],
     },
     '/informations-legales': {
       path: '/informations-legales',
-      title: 'Informations légales, CGV CHF & nLPD | Komero Suisse',
+      title: 'Informations légales | Komero',
       description:
-        'Consultez les mentions légales, les CGV B2B en CHF et la politique de confidentialité conforme nLPD (Suisse) et RGPD de www.komero.ch.',
-      ogImage: OG_IMAGE,
+        'Mentions légales, Conditions Générales de Vente B2B en CHF et politique de confidentialité nLPD & RGPD de Komero.',
       breadcrumbLabel: 'Informations légales',
-      keywords: ['informations légales komero.ch', 'nLPD', 'CGV CHF'],
+      robots: 'noindex, follow',
+      keywords: ['informations légales Komero'],
     },
     '/mentions-legales': {
       path: '/mentions-legales',
-      title: 'Mentions légales — Komero Suisse (komero.ch)',
+      title: 'Mentions légales | Komero',
       description:
-        'Mentions légales du site www.komero.ch édité par Olivier PASQUIER — Komero et hébergé chez OVH SAS : éditeur, contact et propriété.',
-      ogImage: OG_IMAGE,
+        'Mentions légales du site komero.ch édité par Olivier PASQUIER, entrepreneur individuel (EI) et hébergé chez OVH SAS.',
       breadcrumbLabel: 'Mentions légales',
-      keywords: ['mentions légales komero.ch', 'OVH'],
+      robots: 'noindex, follow',
+      keywords: ['mentions légales Komero'],
     },
     '/cgv': {
       path: '/cgv',
-      title: 'Conditions Générales de Vente B2B CHF | Komero',
+      title: 'Conditions Générales de Vente (CGV) | Komero',
       description:
-        'CGV B2B en 8 articles des abonnements Komero Suisse en CHF (19,90 et 49,90 CHF), 7 jours gratuits, paiement Stripe et résiliation 1 clic.',
-      ogImage: OG_IMAGE,
-      breadcrumbLabel: 'Conditions Générales de Vente (CGV)',
-      keywords: ['CGV Komero CHF', 'sans engagement'],
+        'CGV B2B en 8 articles des abonnements Komero Suisse en CHF (19,90 et 49,90 CHF), paiement Stripe et résiliation 1 clic.',
+      breadcrumbLabel: 'CGV',
+      robots: 'noindex, follow',
+      keywords: ['CGV Komero Suisse'],
     },
     '/confidentialite': {
       path: '/confidentialite',
-      title: 'Politique de confidentialité nLPD & RGPD | Komero',
+      title: 'Politique de confidentialité (nLPD & RGPD) | Komero',
       description:
-        'Politique de confidentialité conforme nLPD (Suisse) et RGPD de www.komero.ch : données collectées, conservation, sous-traitants et droits.',
-      ogImage: OG_IMAGE,
-      breadcrumbLabel: 'Politique de confidentialité',
-      keywords: ['confidentialité nLPD Suisse', 'RGPD komero.ch'],
+        'Politique de protection des données de komero.ch conforme à la nLPD suisse et au RGPD : sous-traitants, hébergement Europe et vos droits.',
+      breadcrumbLabel: 'Confidentialité',
+      robots: 'noindex, follow',
+      keywords: ['confidentialité Komero', 'nLPD Suisse'],
     },
   },
-
   de: {
     '/': {
       path: '/',
-      title: 'Komero Schweiz — Schlüsselfertiger KI-Assistent für Läden',
+      title: 'Komero: Google-Bewertungen, Social Media & SMS',
       description:
-        'Google-Bewertungen, Social Media & verpasste Anrufe in 2 Min./Tag mit Ihrer Freigabe. Der einfache KI-Assistent für Geschäfte in der Schweiz.',
-      ogImage: OG_IMAGE,
+        'Google-Bewertungen, Google-Profil, Social Media und verpasste Anrufe einfach verwaltet mit Ihrer 1-Klick-Freigabe. KI-Assistent für die Schweiz.',
       breadcrumbLabel: 'Startseite',
-      keywords: ['KI Assistent Geschäft Schweiz', 'Google Bewertungen'],
+      robots: 'index, follow',
+      keywords: ['KI-Assistent Geschäfte Schweiz', 'Google-Bewertungen KI'],
     },
     '/gestion-fiche-google': {
       path: '/gestion-fiche-google',
-      title: 'Google-Unternehmensprofil & Feiertage KI | Komero CH',
+      title: 'Pflege Ihres Google-Unternehmensprofils | Komero',
       description:
-        'Aktualisieren Sie Sonderöffnungszeiten, Schweizer Feiertage, KI-Beschreibung und Neuigkeiten auf Google Maps mit 1 Klick über Komero.',
-      ogImage: OG_IMAGE,
-      breadcrumbLabel: 'Google-Profil verwalten',
-      keywords: ['Google Unternehmensprofil Schweiz', 'Sonderöffnungszeiten', 'Google Maps'],
+        'Sonderöffnungszeiten, Schweizer Feiertage, KI-Beschreibung und Beiträge auf Google Maps mit 1 Klick. Ab 19,90 CHF/Monat.',
+      breadcrumbLabel: 'Google-Profil pflegen',
+      robots: 'index, follow',
+      keywords: ['Google Unternehmensprofil Schweiz', 'Google Maps Öffnungszeiten'],
     },
     '/avis-google-ia': {
       path: '/avis-google-ia',
-      title: 'Google-Bewertungen KI & Google Maps Schweiz | Komero',
+      title: 'Google-Bewertungen & lokale Sichtbarkeit | Komero',
       description:
-        'Beantworten Sie Google-Bewertungen mit 1 Klick (revDSG & DSGVO), erhalten Sie SMS-Alarme und klettern Sie in die Top 3 auf Google Maps.',
-      ogImage: OG_IMAGE,
-      breadcrumbLabel: 'Google-Bewertungen KI',
-      keywords: ['Google Bewertungen KI', 'Google Maps Schweiz'],
+        'Beantworten Sie Google-Bewertungen mit 1 Klick (revDSG & DSGVO), erhalten Sie SMS-Alarme und verfolgen Sie Ihre lokale Sichtbarkeit.',
+      breadcrumbLabel: 'Antworten auf Google-Bewertungen',
+      robots: 'index, follow',
+      keywords: ['Google-Bewertungen KI Schweiz', 'lokale Sichtbarkeit'],
     },
     '/reseaux-sociaux': {
       path: '/reseaux-sociaux',
-      title: 'Social Media Express für Läden (CH) | Komero',
+      title: 'Social Media Express für lokale Geschäfte | Komero',
       description:
-        'Foto im Geschäft machen: Komero schreibt Text und lokale Hashtags in 15 Sekunden und veröffentlicht direkt auf Instagram und Facebook.',
-      ogImage: OG_IMAGE,
+        'Machen Sie ein Foto im Laden: Komero schreibt den Text mit lokalen Hashtags und veröffentlicht auf Instagram und Facebook.',
       breadcrumbLabel: 'Social Media Express',
-      keywords: ['Instagram Laden Schweiz', 'Facebook Gewerbe'],
+      robots: 'index, follow',
+      keywords: ['Social Media lokales Geschäft Schweiz'],
     },
     '/repondeur-sms': {
-      path: '/repondeur-sms',
-      title: 'Verpasste Anrufe & SMS-Antwort KI | Komero Schweiz',
+      path: '/repondeur-sms-whatsapp',
+      title: 'Verpasste Anrufe per SMS auffangen | Komero',
       description:
-        'Anruf im Kundenandrang verpasst? Komero sendet innert 12 Sek. eine freundliche SMS und bereitet Ihre Antworten auf PC und Handy vor.',
-      ogImage: OG_IMAGE,
-      breadcrumbLabel: 'Verpasste Anrufe & SMS',
-      keywords: ['verpasster Anruf SMS', 'Geschäftsnummer Schweiz'],
+        'Anruf im Kundenandrang verpasst? Komero sendet automatisch eine freundliche SMS und bündelt Ihre SMS-Antworten auf PC und Handy.',
+      breadcrumbLabel: 'Verpasste Anrufe per SMS',
+      robots: 'index, follow',
+      keywords: ['Auto-SMS verpasster Anruf Schweiz'],
+    },
+    '/repondeur-sms-whatsapp': {
+      path: '/repondeur-sms-whatsapp',
+      title: 'Verpasste Anrufe per SMS auffangen | Komero',
+      description:
+        'Anruf im Kundenandrang verpasst? Komero sendet automatisch eine freundliche SMS und bündelt Ihre SMS-Antworten auf PC und Handy.',
+      breadcrumbLabel: 'Verpasste Anrufe per SMS',
+      robots: 'index, follow',
+      keywords: ['Auto-SMS verpasster Anruf Schweiz'],
     },
     '/campagnes-sms-flash': {
       path: '/campagnes-sms-flash',
-      title: 'SMS-Flash-Aktionen für Geschäfte (CH) | Komero',
+      title: 'Flash-SMS-Aktionen in der Schweiz | Komero',
       description:
-        'Nutzen Sie Ihre SMS-Kundenliste von der Theke: Füllen Sie ruhige Zeiten oder verkaufen Sie Restbestände mit 1 Klick (STOP & revDSG).',
-      ogImage: OG_IMAGE,
-      breadcrumbLabel: 'SMS-Flash-Aktionen',
-      keywords: ['SMS Marketing Geschäft Schweiz', 'Stammkunden SMS'],
+        'Verkaufen Sie Restbestände oder beleben Sie ruhige Tage mit revDSG-konformen SMS inklusive STOP an Ihre Stammkunden.',
+      breadcrumbLabel: 'Flash-SMS-Aktionen',
+      robots: 'index, follow',
+      keywords: ['SMS-Kampagne Geschäft Schweiz', 'Flash-SMS revDSG'],
     },
     '/veille-concurrence': {
       path: '/veille-concurrence',
-      title: 'Lokale Marktbeobachtung & Quartier-Trends | Komero',
+      title: 'KI-Sichtbarkeit & Monatsbericht | Komero',
       description:
-        'Beobachten Sie Geschäfte in Ihrem Quartier, erkennen Sie saisonale Trends in der Schweiz und erhalten Sie jede Woche fertige Post-Ideen.',
-      ogImage: OG_IMAGE,
-      breadcrumbLabel: 'Marktbeobachtung im Quartier',
-      keywords: ['Marktbeobachtung Quartier', 'Trends Schweiz'],
-    },
-    '/roue-de-la-chance': {
-      path: '/roue-de-la-chance',
-      title: 'Starter Pack Kontakte & Express-Bewertungen | Komero',
-      description:
-        'Sammeln Sie mehr 5★-Google-Bewertungen und freiwillige Kundenkontakte an der Theke mit dem revDSG-konformen QR-Code-Aufsteller von Komero.',
-      ogImage: OG_IMAGE,
-      breadcrumbLabel: 'Starter Pack Kontakte & Express-Bewertungen',
-      keywords: ['QR Code Aufsteller Theke', 'Google Bewertungen sammeln'],
+        'Verfolgen Sie Ihre lokale Sichtbarkeit im Quartier und erhalten Sie am 1. jedes Monats Ihren Monatsbericht in CHF.',
+      breadcrumbLabel: 'KI-Sichtbarkeit & Monatsbericht',
+      robots: 'index, follow',
+      keywords: ['lokale Sichtbarkeit Schweiz', 'Monatsbericht CHF'],
     },
     '/metiers/boulangerie-patisserie': {
       path: '/metiers/boulangerie-patisserie',
-      title: 'KI-Assistent Bäckerei & Konditorei Schweiz | Komero',
+      title: 'Komero für Bäckerei & Konditorei in der Schweiz',
       description:
-        'Verpasste Anrufe in 12 Sek. per SMS retten, Abend-Restbestände per SMS-Flash verkaufen & Top 3 auf Google Maps in der Schweiz. 7 Tage gratis testen.',
-      ogImage: OG_IMAGE,
+        'Verpasste Anrufe per SMS auffangen, Abend-Restbestände per Flash-SMS (STOP) verkaufen und lokale Sichtbarkeit stärken. Ab 19,90 CHF.',
       breadcrumbLabel: 'Bäckerei & Konditorei',
-      keywords: ['Bäckerei Schweiz SMS', 'Konditorei Google Bewertungen', 'SMS-Flash'],
+      robots: 'index, follow',
+      keywords: ['Bäckerei Marketing Schweiz'],
     },
     '/metiers/salon-coiffure-beaute': {
       path: '/metiers/salon-coiffure-beaute',
-      title: 'KI-Assistent Coiffeur & Kosmetik Schweiz | Komero',
+      title: 'Komero für Coiffeur & Kosmetikstudio Schweiz',
       description:
-        'Auto-SMS am Waschbecken in 12 Sek., Terminlücken per SMS-Flash füllen & Vorher/Nachher in 15 Sek. auf IG, FB & Google. 7 Tage gratis ab 19,90 CHF.',
-      ogImage: OG_IMAGE,
+        'Auto-SMS mit Online-Buchungslink bei verpassten Anrufen, Terminlücken per Flash-SMS füllen und Vorher/Nachher auf IG, FB & Google.',
       breadcrumbLabel: 'Coiffeur & Kosmetikstudio',
-      keywords: ['Coiffeur Schweiz SMS', 'Kosmetikstudio Google Maps', 'Terminlücken füllen'],
+      robots: 'index, follow',
+      keywords: ['Coiffeur SMS verpasste Anrufe Schweiz'],
     },
     '/metiers/restaurant-cafe': {
       path: '/metiers/restaurant-cafe',
-      title: 'KI-Assistent Restaurant & Café Schweiz | Komero',
+      title: 'Komero für Restaurant & Café in der Schweiz',
       description:
-        'Tagesmenü um 11:15 in 15 Sek. posten, verpasste Tischreservationen per SMS retten & Top 3 Google Maps & ChatGPT. 7 Tage gratis ab 19,90 CHF/Monat.',
-      ogImage: OG_IMAGE,
+        'Tagesmenü auf Instagram & Facebook posten, verpasste Tischreservationen per SMS auffangen und Google-Bewertungen pflegen. Ab 19,90 CHF.',
       breadcrumbLabel: 'Restaurant & Café',
-      keywords: ['Restaurant Schweiz Google Maps', 'Tagesmenü Instagram', 'Tischreservation SMS'],
+      robots: 'index, follow',
+      keywords: ['Restaurant Google Bewertungen Schweiz'],
     },
     '/metiers/caviste-epicerie-fine': {
       path: '/metiers/caviste-epicerie-fine',
-      title: 'KI-Assistent Weinhandlung & Feinkost CH | Komero',
+      title: 'Komero für Weinhandlung & Feinkost Schweiz',
       description:
-        'Wein-Neuheiten in 15 Sek. posten, Kontakte & 5★-Bewertungen per QR (revDSG) sammeln & Degustationen per SMS füllen. 7 Tage gratis in der Schweiz.',
-      ogImage: OG_IMAGE,
+        'Wein-Neuheiten posten, Kontakte & 5★-Bewertungen per QR (revDSG) sammeln und Degustationen per SMS füllen.',
       breadcrumbLabel: 'Weinhandlung & Feinkost',
-      keywords: ['Weinhandlung Schweiz SMS', 'Feinkost Google Bewertungen', 'Degustation SMS'],
+      robots: 'index, follow',
+      keywords: ['Weinhandlung Kundenbindung Schweiz'],
     },
     '/metiers/boutique-independante': {
       path: '/metiers/boutique-independante',
-      title: 'KI-Assistent Einzelhandel & Boutique CH | Komero',
+      title: 'Komero für Einzelhandel & Boutique Schweiz',
       description:
-        'Neuheiten auf Instagram, Facebook & Google zeigen, Sonderöffnungszeiten mit 1 Klick pflegen & Stammkunden per SMS erreichen. Ab 19,90 CHF/Monat.',
-      ogImage: OG_IMAGE,
+        'Neuheiten auf Instagram, Facebook und Google Maps teilen, Stammkunden per SMS informieren und Bewertungen mit 1 Klick beantworten.',
       breadcrumbLabel: 'Einzelhandel & Boutique',
-      keywords: ['Einzelhandel Schweiz Google Maps', 'Boutique Stammkunden SMS', 'revDSG'],
+      robots: 'index, follow',
+      keywords: ['Boutique Marketing Schweiz'],
     },
     '/tarifs': {
       path: '/tarifs',
-      title: 'Preise Komero Schweiz in CHF (7 Tage gratis)',
+      title: 'Preise Komero Schweiz in CHF — Ohne Bindung',
       description:
-        'Vergleichen Sie Basis (19,90 CHF/Mt.) und Premium (49,90 CHF/Mt.) ohne Vertragsbindung: 7 Tage gratis testen und Starter Pack inklusive.',
-      ogImage: OG_IMAGE,
-      breadcrumbLabel: 'Preise in CHF',
-      keywords: ['Komero Preise CHF', 'Abo Geschäft Schweiz'],
+        'Vergleichen Sie Basis (19,90 CHF/Mt.) und Premium (49,90 CHF/Mt.) ohne Vertragsbindung inklusive Starter Pack Kontakte.',
+      breadcrumbLabel: 'Preise',
+      robots: 'index, follow',
+      keywords: ['Komero Preise Schweiz CHF'],
     },
     '/contact': {
       path: '/contact',
-      title: 'Kontakt Komero Schweiz & gratis Quartier-Radar',
+      title: 'Kontakt & 5-Min.-Demo — Komero Schweiz',
       description:
-        'Erhalten Sie Ihren kostenlosen Quartier-Radar oder eine 5-Min.-Video-Demo in der ganzen Schweiz über info@komero.ch oder +33 7 68 49 66 26.',
-      ogImage: OG_IMAGE,
-      breadcrumbLabel: 'Kontakt & Quartier-Radar',
-      keywords: ['Komero Demo Schweiz', 'info@komero.ch'],
+        'Erhalten Sie Ihren kostenlosen Quartier-Radar oder eine 5-Min.-Video-Demo in der ganzen Schweiz über contact@komero.fr oder +33 7 68 49 66 26.',
+      breadcrumbLabel: 'Kontakt & Demo',
+      robots: 'index, follow',
+      keywords: ['Komero Demo Schweiz', 'contact@komero.fr'],
+    },
+    '/a-propos': {
+      path: '/a-propos',
+      title: 'Über Komero | KI-Assistent für lokale Geschäfte',
+      description:
+        'Rechtliche Identität von Olivier PASQUIER (EI), Kontaktdaten und Vorstellung von Komero für unabhängige Geschäfte und Handwerker.',
+      breadcrumbLabel: 'Über uns',
+      robots: 'index, follow',
+      keywords: ['Über Komero', 'Olivier PASQUIER EI'],
     },
     '/informations-legales': {
       path: '/informations-legales',
-      title: 'Rechtliches, AGB CHF & revDSG | Komero Schweiz',
+      title: 'Rechtliche Hinweise | Komero',
       description:
-        'Impressum, B2B-AGB in CHF und Datenschutzerklärung gemäss Schweizer revDSG und europäischer DSGVO für www.komero.ch.',
-      ogImage: OG_IMAGE,
+        'Impressum, B2B-AGB in CHF und Datenschutzerklärung nach Schweizer revDSG und DSGVO für komero.ch.',
       breadcrumbLabel: 'Rechtliches',
-      keywords: ['Impressum komero.ch', 'revDSG', 'AGB CHF'],
+      robots: 'noindex, follow',
+      keywords: ['Impressum Komero'],
     },
     '/mentions-legales': {
       path: '/mentions-legales',
-      title: 'Impressum — Komero Schweiz (komero.ch)',
+      title: 'Impressum | Komero',
       description:
-        'Impressum der Website www.komero.ch betrieben von Olivier PASQUIER — Komero und gehostet bei OVH SAS: Betreiber, Kontakt und Urheberrecht.',
-      ogImage: OG_IMAGE,
+        'Impressum der Website komero.ch herausgegeben von Olivier PASQUIER, Einzelunternehmen (EI) und gehostet bei OVH SAS.',
       breadcrumbLabel: 'Impressum',
-      keywords: ['Impressum komero.ch', 'OVH'],
+      robots: 'noindex, follow',
+      keywords: ['Impressum Komero'],
     },
     '/cgv': {
       path: '/cgv',
-      title: 'AGB B2B in CHF (ohne Vertragsbindung) | Komero',
+      title: 'Allgemeine Geschäftsbedingungen (AGB) | Komero',
       description:
-        'Allgemeine Geschäftsbedingungen in 8 Artikeln für Komero-Abos in CHF (19,90 & 49,90 CHF), 7 Tage gratis, Stripe und 1-Klick-Kündigung.',
-      ogImage: OG_IMAGE,
-      breadcrumbLabel: 'AGB (CHF)',
-      keywords: ['AGB Komero CHF', 'ohne Vertragsbindung'],
+        'AGB in 8 Artikeln für Komero-Abos in CHF (19,90 & 49,90 CHF), Stripe-Zahlung und 1-Klick-Kündigung.',
+      breadcrumbLabel: 'AGB',
+      robots: 'noindex, follow',
+      keywords: ['AGB Komero Schweiz'],
     },
     '/confidentialite': {
       path: '/confidentialite',
-      title: 'Datenschutzerklärung revDSG & DSGVO | Komero',
+      title: 'Datenschutzerklärung (revDSG & DSGVO) | Komero',
       description:
-        'Datenschutzerklärung gemäss Schweizer revDSG und DSGVO für www.komero.ch: Datenbearbeitung, Aufbewahrung, Partner und Ihre Rechte.',
-      ogImage: OG_IMAGE,
+        'Datenschutz auf komero.ch gemäss Schweizer revDSG und DSGVO: Auftragsbearbeiter, Hosting in Europa und Ihre Rechte.',
       breadcrumbLabel: 'Datenschutz',
-      keywords: ['Datenschutz revDSG Schweiz', 'DSGVO komero.ch'],
+      robots: 'noindex, follow',
+      keywords: ['Datenschutz Komero', 'revDSG Schweiz'],
     },
   },
-
   en: {
     '/': {
       path: '/',
-      title: 'Komero Switzerland — Turnkey AI Assistant for Local Shops',
+      title: 'Komero: Google Reviews, Social Media & SMS',
       description:
-        'Your Google reviews, social media, and missed calls managed in 2 min/day with your approval. Simple turnkey AI assistant in Switzerland. 7 days free.',
-      ogImage: OG_IMAGE,
+        'Your Google reviews, Google Profile, social media, and missed calls managed simply with your 1-click approval. AI assistant in Switzerland.',
       breadcrumbLabel: 'Home',
-      keywords: ['AI assistant local shop Switzerland', 'Google reviews'],
+      robots: 'index, follow',
+      keywords: ['AI assistant local shops Switzerland', 'Google review replies AI'],
     },
     '/gestion-fiche-google': {
       path: '/gestion-fiche-google',
-      title: 'Google Business Profile & Holiday Hours AI | Komero',
+      title: 'Google Business Profile Management | Komero',
       description:
-        'Keep Swiss public holiday hours, AI-optimized business descriptions, and local shop updates live on Google Maps in 1 click with Komero.',
-      ogImage: OG_IMAGE,
-      breadcrumbLabel: 'Google Profile Management',
-      keywords: ['Google Business Profile Switzerland', 'holiday hours Google Maps', 'local SEO'],
+        'Special hours, Swiss public holidays, AI description, and updates synced to Google Maps in 1 click. Included from 19.90 CHF/month.',
+      breadcrumbLabel: 'Google Business Profile',
+      robots: 'index, follow',
+      keywords: ['Google Business Profile Switzerland'],
     },
     '/avis-google-ia': {
       path: '/avis-google-ia',
-      title: 'AI Google Reviews & Google Maps (CH) | Komero',
+      title: 'AI Google Reviews & Local Visibility | Komero',
       description:
-        'Reply to Google reviews in 1 click (Swiss FADP & GDPR compliant), get instant SMS alerts, and rank in your neighborhood Google Maps Top 3.',
-      ogImage: OG_IMAGE,
-      breadcrumbLabel: 'AI Google Reviews',
-      keywords: ['AI Google reviews', 'Google Maps Switzerland'],
+        'Reply to Google reviews in 1 click (Swiss FADP & GDPR compliant), get instant SMS alerts, and track your local visibility.',
+      breadcrumbLabel: 'Google Review Replies',
+      robots: 'index, follow',
+      keywords: ['Google reviews AI Switzerland', 'local visibility Google Maps'],
     },
     '/reseaux-sociaux': {
       path: '/reseaux-sociaux',
-      title: 'Express Social Media for Local Shops (CH) | Komero',
+      title: 'Express Social Media for Local Shops | Komero',
       description:
-        'Snap a photo in your shop: Komero writes your caption and local hashtags in 15 seconds and publishes directly to Instagram and Facebook.',
-      ogImage: OG_IMAGE,
+        'Take a photo in your shop on mobile: Komero drafts the caption and local hashtags then publishes to Instagram and Facebook.',
       breadcrumbLabel: 'Express Social Media',
-      keywords: ['Instagram local shop Switzerland', 'Facebook shop posts'],
+      robots: 'index, follow',
+      keywords: ['social media local shop Switzerland'],
     },
     '/repondeur-sms': {
-      path: '/repondeur-sms',
-      title: 'Missed Calls & AI SMS Auto-Reply (CH) | Komero',
+      path: '/repondeur-sms-whatsapp',
+      title: 'Missed-Call SMS Auto-Reply | Komero',
       description:
-        'Missed a call during peak hours? Komero sends a warm welcome SMS in 12 seconds and prepares instant replies on desktop and mobile.',
-      ogImage: OG_IMAGE,
-      breadcrumbLabel: 'Missed Calls & SMS Reply',
-      keywords: ['missed call SMS reply', 'business number Switzerland'],
+        'Missed a call during peak hours? Komero sends a warm welcome SMS automatically and centralizes your SMS replies on desktop and mobile.',
+      breadcrumbLabel: 'Missed-Call Recovery',
+      robots: 'index, follow',
+      keywords: ['missed call SMS Switzerland'],
+    },
+    '/repondeur-sms-whatsapp': {
+      path: '/repondeur-sms-whatsapp',
+      title: 'Missed-Call SMS Auto-Reply | Komero',
+      description:
+        'Missed a call during peak hours? Komero sends a warm welcome SMS automatically and centralizes your SMS replies on desktop and mobile.',
+      breadcrumbLabel: 'Missed-Call Recovery',
+      robots: 'index, follow',
+      keywords: ['missed call SMS Switzerland'],
     },
     '/campagnes-sms-flash': {
       path: '/campagnes-sms-flash',
-      title: 'Flash SMS Campaigns for Local Shops (CH) | Komero',
+      title: 'Flash SMS Promo Campaigns | Komero',
       description:
-        'Turn your countertop SMS list into immediate visits: clear unsold stock or fill quiet days in 1 click (STOP opt-out & Swiss FADP compliant).',
-      ogImage: OG_IMAGE,
-      breadcrumbLabel: '1-Click Flash SMS Offers',
-      keywords: ['Flash SMS local shop Switzerland', 'SMS loyalty'],
+        'Clear unsold stock or fill quiet hours with Swiss FADP-compliant Flash SMS campaigns with STOP opt-out to your loyal regulars.',
+      breadcrumbLabel: 'Flash SMS Promo Campaigns',
+      robots: 'index, follow',
+      keywords: ['Flash SMS campaign Switzerland'],
     },
     '/veille-concurrence': {
       path: '/veille-concurrence',
-      title: 'Local Market Watch & Neighborhood Trends | Komero',
+      title: 'AI Visibility & Monthly Report | Komero',
       description:
-        'Track nearby shops in Switzerland, spot seasonal neighborhood trends early, and receive ready-to-publish post ideas every single week.',
-      ogImage: OG_IMAGE,
-      breadcrumbLabel: 'Local Market Watch',
-      keywords: ['local market watch Switzerland', 'neighborhood trends'],
-    },
-    '/roue-de-la-chance': {
-      path: '/roue-de-la-chance',
-      title: 'Contacts & Express Reviews QR Starter Pack | Komero',
-      description:
-        'Collect more 5★ Google reviews and voluntary customer SMS contacts at your counter with the Swiss FADP-compliant Komero QR stand.',
-      ogImage: OG_IMAGE,
-      breadcrumbLabel: 'Contacts & Express Reviews Starter Pack',
-      keywords: ['countertop QR stand', 'collect Google reviews'],
+        'Monitor your local visibility, keep an eye on neighborhood activity, and receive your monthly CHF summary on the 1st of every month.',
+      breadcrumbLabel: 'AI Visibility & Monthly Report',
+      robots: 'index, follow',
+      keywords: ['local visibility Switzerland', 'monthly CHF report'],
     },
     '/metiers/boulangerie-patisserie': {
       path: '/metiers/boulangerie-patisserie',
-      title: 'AI Assistant for Swiss Bakeries & Pastries | Komero',
+      title: 'Komero for Bakeries & Pastry Shops in Switzerland',
       description:
-        'Auto-text missed lunch-rush callers in 12 s, sell unsold evening bags via Flash SMS (STOP), and rank Top 3 on Google Maps in Switzerland. 7 days free.',
-      ogImage: OG_IMAGE,
+        'Auto-text missed rush callers, sell unsold evening bags via Flash SMS (STOP), and boost local visibility in Switzerland. From 19.90 CHF.',
       breadcrumbLabel: 'Bakery & Pastry Shop',
-      keywords: ['bakery Switzerland SMS', 'pastry Google reviews', 'Flash SMS'],
+      robots: 'index, follow',
+      keywords: ['bakery marketing Switzerland'],
     },
     '/metiers/salon-coiffure-beaute': {
       path: '/metiers/salon-coiffure-beaute',
-      title: 'AI Assistant for Swiss Hair & Beauty Salons | Komero',
+      title: 'Komero for Hair & Beauty Salons in Switzerland',
       description:
-        'Catch missed calls during treatments in 12 s by SMS, fill empty slots fast, and post before/after photos in 15 s on IG, FB & Google. 7 days free.',
-      ogImage: OG_IMAGE,
+        'Catch missed calls by SMS with your booking link, fill empty slots via Flash SMS, and post before/after photos on IG, FB & Google.',
       breadcrumbLabel: 'Hair & Beauty Salon',
-      keywords: ['hair salon Switzerland SMS', 'beauty salon Google Maps', 'fill empty slots'],
+      robots: 'index, follow',
+      keywords: ['hair salon missed call SMS Switzerland'],
     },
     '/metiers/restaurant-cafe': {
       path: '/metiers/restaurant-cafe',
-      title: 'AI Assistant for Restaurants & Cafés (CH) | Komero',
+      title: 'Komero for Restaurants & Cafés in Switzerland',
       description:
-        'Post your daily special at 11:15 in 15 s, save missed bookings via SMS, and rank Top 3 on Google Maps & ChatGPT in Switzerland. From 19.90 CHF/mo.',
-      ogImage: OG_IMAGE,
+        'Post your daily special on Instagram & Facebook, save missed booking calls via SMS, and manage Google reviews in Switzerland. From 19.90 CHF.',
       breadcrumbLabel: 'Restaurant & Café',
-      keywords: ['restaurant Switzerland Google Maps', 'daily special Instagram', 'booking SMS'],
+      robots: 'index, follow',
+      keywords: ['restaurant Google reviews Switzerland'],
     },
     '/metiers/caviste-epicerie-fine': {
       path: '/metiers/caviste-epicerie-fine',
-      title: 'AI Assistant for Wine Shops & Delis (CH) | Komero',
+      title: 'Komero for Wine Shops & Delis in Switzerland',
       description:
-        'Share new arrivals in 15 s, collect 5★ Google reviews & FADP contacts via countertop QR, and fill tastings by SMS. 7-day free trial in CHF.',
-      ogImage: OG_IMAGE,
-      breadcrumbLabel: 'Wine Shop & Delicatessen',
-      keywords: ['wine shop Switzerland SMS', 'delicatessen Google reviews', 'tasting SMS'],
+        'Share new arrivals, collect 5★ Google reviews & FADP contacts via countertop QR, and fill tastings by SMS in Switzerland.',
+      breadcrumbLabel: 'Wine Shop & Deli',
+      robots: 'index, follow',
+      keywords: ['wine shop loyalty Switzerland'],
     },
     '/metiers/boutique-independante': {
       path: '/metiers/boutique-independante',
-      title: 'AI Assistant for Independent Retail Shops | Komero',
+      title: 'Komero for Independent Boutiques in Switzerland',
       description:
-        'Showcase new arrivals on Instagram, Facebook & Google, update holiday hours in 1 click, and bring regulars back by SMS. From 19.90 CHF/month.',
-      ogImage: OG_IMAGE,
-      breadcrumbLabel: 'Independent Retail Shop',
-      keywords: ['independent retail Switzerland', 'local boutique Google Maps', 'FADP SMS'],
+        'Showcase new arrivals on Instagram, Facebook, and Google Maps, re-engage regulars by SMS, and reply to Google reviews in 1 click.',
+      breadcrumbLabel: 'Independent Boutique',
+      robots: 'index, follow',
+      keywords: ['independent boutique marketing Switzerland'],
     },
     '/tarifs': {
       path: '/tarifs',
-      title: 'Komero Switzerland Pricing in CHF (7 Days Free)',
+      title: 'Komero Switzerland Pricing in CHF — No Lock-In',
       description:
-        'Compare Essential (19.90 CHF/mo) and Premium (49.90 CHF/mo) with no commitment: 7-day free trial and Contacts Starter Pack included.',
-      ogImage: OG_IMAGE,
-      breadcrumbLabel: 'CHF Pricing',
-      keywords: ['Komero CHF pricing', 'no commitment Switzerland'],
+        'Compare Essential (19.90 CHF/mo) and Premium (49.90 CHF/mo) with no commitment and the Contacts Starter Pack included.',
+      breadcrumbLabel: 'Pricing',
+      robots: 'index, follow',
+      keywords: ['Komero Switzerland pricing CHF'],
     },
     '/contact': {
       path: '/contact',
-      title: 'Contact Komero Switzerland & Free Neighborhood Radar',
+      title: 'Contact & 5-Min Demo — Komero Switzerland',
       description:
-        'Request your free Neighborhood Radar or a 5-minute video demo anywhere in Switzerland via info@komero.ch or +33 7 68 49 66 26.',
-      ogImage: OG_IMAGE,
-      breadcrumbLabel: 'Contact & Neighborhood Radar',
-      keywords: ['Komero demo Switzerland', 'info@komero.ch'],
+        'Request your free Neighborhood Radar or a 5-minute video demo anywhere in Switzerland via contact@komero.fr or +33 7 68 49 66 26.',
+      breadcrumbLabel: 'Contact & Demo',
+      robots: 'index, follow',
+      keywords: ['Komero demo Switzerland', 'contact@komero.fr'],
+    },
+    '/a-propos': {
+      path: '/a-propos',
+      title: 'About Komero | AI Assistant for Local Shops',
+      description:
+        'Legal identity of Olivier PASQUIER (EI), contact details, and overview of Komero, AI assistant for independent shops and artisans.',
+      breadcrumbLabel: 'About',
+      robots: 'index, follow',
+      keywords: ['About Komero', 'Olivier PASQUIER EI'],
     },
     '/informations-legales': {
       path: '/informations-legales',
-      title: 'Legal Info, CHF Terms & FADP Privacy | Komero CH',
+      title: 'Legal Information | Komero',
       description:
-        'Read the legal notice, B2B Terms of Sale in CHF, and Swiss FADP & GDPR Privacy Policy for www.komero.ch.',
-      ogImage: OG_IMAGE,
-      breadcrumbLabel: 'Legal information',
-      keywords: ['legal notice komero.ch', 'Swiss FADP', 'CHF terms'],
+        'Legal notice, B2B Terms of Sale in CHF, and Swiss FADP & GDPR privacy policy for komero.ch.',
+      breadcrumbLabel: 'Legal Info',
+      robots: 'noindex, follow',
+      keywords: ['Komero legal notice'],
     },
     '/mentions-legales': {
       path: '/mentions-legales',
-      title: 'Legal Notice — Komero Switzerland (komero.ch)',
+      title: 'Legal Notice | Komero',
       description:
-        'Legal notice for www.komero.ch published by Olivier PASQUIER — Komero and hosted by OVH SAS: publisher, contact, and intellectual property.',
-      ogImage: OG_IMAGE,
+        'Legal notice for komero.ch published by Olivier PASQUIER, sole proprietor (EI) and hosted by OVH SAS.',
       breadcrumbLabel: 'Legal Notice',
-      keywords: ['legal notice komero.ch', 'OVH'],
+      robots: 'noindex, follow',
+      keywords: ['Komero legal notice'],
     },
     '/cgv': {
       path: '/cgv',
-      title: 'B2B Terms of Sale in CHF | Komero Switzerland',
+      title: 'Terms of Sale (B2B CHF) | Komero',
       description:
-        '8-article B2B Terms of Sale for Komero Switzerland CHF subscriptions (19.90 & 49.90 CHF), 7-day free trial, Stripe, and 1-click cancellation.',
-      ogImage: OG_IMAGE,
-      breadcrumbLabel: 'Terms of Sale (B2B)',
-      keywords: ['Komero CHF terms', 'no commitment'],
+        '8-article B2B Terms of Sale for Komero Switzerland CHF subscriptions (19.90 & 49.90 CHF), Stripe billing, and 1-click cancellation.',
+      breadcrumbLabel: 'Terms of Sale',
+      robots: 'noindex, follow',
+      keywords: ['Komero Terms of Sale'],
     },
     '/confidentialite': {
       path: '/confidentialite',
-      title: 'Privacy Policy (Swiss FADP & GDPR) | Komero CH',
+      title: 'Privacy Policy (Swiss FADP & GDPR) | Komero',
       description:
-        'Swiss FADP and GDPR Privacy Policy for www.komero.ch: data collected, retention periods, processors, and your privacy rights.',
-      ogImage: OG_IMAGE,
+        'Data protection policy for komero.ch under Swiss FADP and GDPR: sub-processors, European hosting, and your rights.',
       breadcrumbLabel: 'Privacy Policy',
-      keywords: ['Swiss FADP privacy', 'GDPR komero.ch'],
+      robots: 'noindex, follow',
+      keywords: ['Komero privacy policy', 'Swiss FADP'],
     },
   },
 };
@@ -602,172 +633,134 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
 export const PAGE_SEO: Record<RoutePath, PageSeoMeta> = PAGE_SEO_BY_LANG.fr;
 
 export function getPageSeo(path: RoutePath, lang: Language = 'fr'): PageSeoMeta {
-  return PAGE_SEO_BY_LANG[lang][path];
+  return PAGE_SEO_BY_LANG[lang][path] ?? PAGE_SEO_BY_LANG[lang]['/'];
 }
+
+const VALID_ROUTES = new Set<RoutePath>(Object.keys(PAGE_SEO_BY_LANG.fr) as RoutePath[]);
 
 export function normalizeRoutePath(pathname: string): RoutePath {
   const cleaned = pathname.replace(/\/+$/, '') || '/';
-  if (cleaned === '/repondeur-sms-whatsapp' || cleaned === '/assistant-whatsapp-appel-manque') {
-    return '/repondeur-sms';
+  if (cleaned === '/repondeur-sms-whatsapp') {
+    return '/repondeur-sms-whatsapp';
   }
-  if (cleaned === '/roue-de-la-fortune' || cleaned === '/roue-chance') {
-    return '/roue-de-la-chance';
+  if (cleaned === '/assistant-whatsapp-appel-manque') {
+    return '/repondeur-sms-whatsapp';
   }
-  if (cleaned === '/commander' || cleaned === '/offres') {
+  if (
+    cleaned === '/roue-de-la-chance' ||
+    cleaned === '/roue-de-la-fortune' ||
+    cleaned === '/roue-chance' ||
+    cleaned === '/commander' ||
+    cleaned === '/offres'
+  ) {
     return '/tarifs';
   }
-  if (cleaned in PAGE_SEO) {
+  if (VALID_ROUTES.has(cleaned as RoutePath)) {
     return cleaned as RoutePath;
   }
   return '/';
 }
 
-const NOINDEX_ROUTES = new Set<RoutePath>(['/mentions-legales', '/cgv', '/confidentialite']);
-
-export function getRobotsDirective(path: RoutePath): 'noindex, follow' | 'index, follow' {
-  return NOINDEX_ROUTES.has(path) ? 'noindex, follow' : 'index, follow';
+export function getCanonicalUrl(path: RoutePath): string {
+  const canonicalPath =
+    path === '/repondeur-sms' ? '/repondeur-sms-whatsapp' : path;
+  return canonicalPath === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${canonicalPath}`;
 }
 
-export function buildCanonicalUrl(path: RoutePath, origin: string = SITE_ORIGIN): string {
-  const base = origin.replace(/\/+$/, '');
-  return path === '/' ? `${base}/` : `${base}${path}`;
-}
-
-export function buildHreflangAlternates(
-  path: RoutePath,
-  origin: string = SITE_ORIGIN
-): Array<{ hreflang: 'fr-CH' | 'de-CH' | 'en-CH' | 'x-default'; href: string }> {
-  const canonical = buildCanonicalUrl(path, origin);
-  return [
-    { hreflang: 'fr-CH', href: canonical },
-    { hreflang: 'de-CH', href: `${canonical}?lang=de` },
-    { hreflang: 'en-CH', href: `${canonical}?lang=en` },
-    { hreflang: 'x-default', href: canonical },
-  ];
-}
-
-export function buildOrganizationJsonLd(lang: Language = 'fr') {
-  const description = PAGE_SEO_BY_LANG[lang]['/'].description;
+export function buildOrganizationJsonLd(): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
-    '@type': ['Organization', 'LocalBusiness'],
-    name: SITE_CONFIG.brandName,
-    legalName: SITE_CONFIG.brandName,
-    url: `${SITE_ORIGIN}/`,
-    logo: `${SITE_ORIGIN}/assets/komero-icon.png`,
-    image: `${SITE_ORIGIN}/assets/komero-og-1200x630.png`,
-    email: SITE_CONFIG.contactEmail,
-    telephone: SITE_CONFIG.contactPhoneE164,
+    '@type': 'Organization',
+    name: 'Komero',
+    legalName: 'Olivier PASQUIER, entrepreneur individuel',
+    url: SITE_ORIGIN,
+    email: 'contact@komero.fr',
+    telephone: '+33768496626',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: SITE_CONFIG.legalAddress,
-      postalCode: SITE_CONFIG.legalPostalCode,
-      addressLocality: SITE_CONFIG.legalCity,
+      streetAddress: '34 chemin des Balmes',
+      postalCode: '69110',
+      addressLocality: 'Sainte-Foy-lès-Lyon',
       addressCountry: 'FR',
     },
-    areaServed: [
-      { '@type': 'Country', name: 'Suisse' },
-      { '@type': 'City', name: 'Genève' },
-      { '@type': 'City', name: 'Lausanne' },
-      { '@type': 'City', name: 'Zürich' },
-      { '@type': 'City', name: 'Basel' },
-    ],
-    description,
-    inLanguage: ['fr-CH', 'de-CH', 'en-CH'],
-    contactPoint: {
-      '@type': 'ContactPoint',
-      telephone: SITE_CONFIG.contactPhoneE164,
-      email: SITE_CONFIG.contactEmail,
-      contactType: 'sales',
-      areaServed: ['CH', 'FR'],
-      availableLanguage: ['French', 'German', 'English'],
+    areaServed: 'CH',
+    identifier: {
+      '@type': 'PropertyValue',
+      propertyID: 'SIRET',
+      value: '50450034900023',
     },
   };
 }
 
-export function buildSoftwareApplicationJsonLd(lang: Language = 'fr') {
-  const copy = {
-    fr: {
-      ess: 'Formule Essentiel',
-      prem: 'Formule Premium',
-      essDesc:
-        'Réponses IA aux Avis Google (jusqu’à 100/mois, validation 1 clic, nLPD/RGPD) + Gestion de votre Fiche Google + Réseaux Sociaux Express (30 posts/mois) + Starter Pack Contacts & Avis Express offert, 7 jours gratuits, sans engagement.',
-      premDesc:
-        'Tout le pack Essentiel + Répondeur SMS automatique sur appel manqué en 12 s + Campagnes Promo Flash SMS (150 SMS/mois inclus, STOP) + Suivi de recommandation ChatGPT & Gemini + Bilan de caisse mensuel en CHF (49,90 CHF/mois ou 39,90 CHF/mois en annuel avec 2 mois offerts + Kit Plaque NFC & Chevalet QR offert).',
-    },
-    de: {
-      ess: 'Paket Basis',
-      prem: 'Paket Premium',
-      essDesc:
-        'KI-Antworten auf Google-Bewertungen (bis 100/Mt., 1-Klick-Freigabe, revDSG/DSGVO) + Pflege Ihres Google-Unternehmensprofils + Social Media Express (30 Posts/Mt.) + Gratis Starter Pack Kontakte & Express-Bewertungen, 7 Tage gratis, ohne Vertragsbindung.',
-      premDesc:
-        'Komplettes Basis-Paket + automatische SMS bei verpasstem Anruf in 12 Sek. + Flash-SMS-Aktionen (150 SMS/Mt. inklusive, STOP) + Empfehlungs-Tracking auf ChatGPT & Gemini + monatlicher Kassen-Report in CHF (49,90 CHF/Mt. oder 39,90 CHF/Mt. jährlich inkl. 2 Gratis-Monate & NFC-Schild + QR-Aufsteller).',
-    },
-    en: {
-      ess: 'Essential Plan',
-      prem: 'Premium Plan',
-      essDesc:
-        'AI Google Review Replies (up to 100/mo, 1-click approval, FADP/GDPR) + Google Business Profile management + Express Social Media (30 posts/mo) + Free Contacts & Express Reviews Starter Pack, 7 days free, no commitment.',
-      premDesc:
-        'Full Essential Plan + automatic missed-call SMS in 12 seconds + Flash SMS Campaigns (150 SMS/mo included, STOP) + ChatGPT & Gemini recommendation tracking + monthly CHF revenue report (49.90 CHF/mo or 39.90 CHF/mo annually with 2 months free + physical NFC plaque & QR stand included).',
-    },
-  }[lang];
-
-  const activeHtmlLang = HTML_LANG_BY_LANGUAGE[lang];
-  const allSwissLanguages = [
-    activeHtmlLang,
-    ...(['fr-CH', 'de-CH', 'en-CH'] as const).filter((code) => code !== activeHtmlLang),
-  ];
+export function buildSoftwareApplicationJsonLd(lang: Language = 'fr'): Record<string, unknown> {
+  const copy =
+    lang === 'de'
+      ? {
+          description:
+            'KI-Assistent für unabhängige Geschäfte und Handwerker in der Schweiz: Antworten auf Google-Bewertungen, Google-Unternehmensprofil, Social Media Express, verpasste Anrufe per SMS und Flash-SMS-Aktionen.',
+          essentielName: 'Komero Paket Basis (Monatlich CHF)',
+          essentielDesc:
+            'Antworten auf Google-Bewertungen + Pflege Ihres Google-Unternehmensprofils + Social Media Express + Starter Pack Kontakte inklusive.',
+          premiumName: 'Komero Paket Premium (Monatlich CHF)',
+          premiumDesc:
+            'Komplettes Basis-Paket + automatische SMS bei verpasstem Anruf + Flash-SMS-Aktionen + KI-Sichtbarkeit & Monatsbericht in CHF.',
+        }
+      : lang === 'en'
+        ? {
+            description:
+              'AI assistant for independent shops and artisans in Switzerland: Google Review Replies, Google Business Profile management, Express Social Media, Missed-Call Recovery by SMS, and Flash SMS Campaigns.',
+            essentielName: 'Komero Essential Plan (Monthly CHF)',
+            essentielDesc:
+              'Google Review Replies + Google Business Profile management + Express Social Media + Contacts Starter Pack included.',
+            premiumName: 'Komero Premium Plan (Monthly CHF)',
+            premiumDesc:
+              'Full Essential Plan + automatic missed-call SMS + Flash SMS Campaigns + AI Visibility & Monthly Report in CHF.',
+          }
+        : {
+            description:
+              'Assistant IA pour commerçants et artisans indépendants en Suisse : Réponses aux Avis Google, Gestion de votre Fiche Google, Réseaux Sociaux Express, Rattrapage d’appels manqués et Campagnes Promo Flash SMS.',
+            essentielName: 'Komero Formule Essentiel (Mensuel CHF)',
+            essentielDesc:
+              'Réponses aux Avis Google + Gestion de votre Fiche Google + Réseaux Sociaux Express + Starter Pack Contacts offert.',
+            premiumName: 'Komero Formule Premium (Mensuel CHF)',
+            premiumDesc:
+              'Tout le pack Essentiel + Rattrapage d’appels manqués par SMS + Campagnes Promo Flash SMS + Visibilité IA & Bilan mensuel en CHF.',
+          };
 
   return {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
-    name: SITE_CONFIG.brandName,
+    name: 'Komero',
     applicationCategory: 'BusinessApplication',
-    operatingSystem: 'Web, Mobile (iOS, Android), Windows, macOS',
-    url: `${SITE_ORIGIN}/`,
-    inLanguage: allSwissLanguages,
-    description: PAGE_SEO_BY_LANG[lang]['/'].description,
+    operatingSystem: 'Web, iOS, Android',
+    url: SITE_ORIGIN,
+    description: copy.description,
     offers: [
       {
         '@type': 'Offer',
-        name: copy.ess,
-        price: SITE_CONFIG.priceEssentielValue,
+        name: copy.essentielName,
+        price: '19.90',
         priceCurrency: 'CHF',
         url: `${SITE_ORIGIN}/tarifs`,
-        priceSpecification: {
-          '@type': 'UnitPriceSpecification',
-          price: SITE_CONFIG.priceEssentielValue,
-          priceCurrency: 'CHF',
-          unitText: 'MONTH',
-          valueAddedTaxIncluded: false,
-        },
-        description: copy.essDesc,
+        description: copy.essentielDesc,
       },
       {
         '@type': 'Offer',
-        name: copy.prem,
-        price: SITE_CONFIG.pricePremiumValue,
+        name: copy.premiumName,
+        price: '49.90',
         priceCurrency: 'CHF',
         url: `${SITE_ORIGIN}/tarifs`,
-        priceSpecification: {
-          '@type': 'UnitPriceSpecification',
-          price: SITE_CONFIG.pricePremiumValue,
-          priceCurrency: 'CHF',
-          unitText: 'MONTH',
-          valueAddedTaxIncluded: false,
-        },
-        description: copy.premDesc,
+        description: copy.premiumDesc,
       },
     ],
   };
 }
 
-export function buildFaqJsonLd(items: FaqEntry[]) {
+export function buildFaqPageJsonLd(entries: FaqEntry[]): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: items.map((item) => ({
+    mainEntity: entries.map((item) => ({
       '@type': 'Question',
       name: item.question,
       acceptedAnswer: {
@@ -780,25 +773,25 @@ export function buildFaqJsonLd(items: FaqEntry[]) {
 
 export function buildBreadcrumbJsonLd(
   path: RoutePath,
-  origin: string = SITE_ORIGIN,
   lang: Language = 'fr'
-) {
-  const seoMap = PAGE_SEO_BY_LANG[lang];
-  const items = [
+): Record<string, unknown> {
+  const homeLabel = lang === 'de' ? 'Startseite' : lang === 'en' ? 'Home' : 'Accueil';
+  const items: Array<Record<string, unknown>> = [
     {
       '@type': 'ListItem',
       position: 1,
-      name: seoMap['/'].breadcrumbLabel,
-      item: buildCanonicalUrl('/', origin),
+      name: homeLabel,
+      item: `${SITE_ORIGIN}/`,
     },
   ];
 
   if (path !== '/') {
+    const pageMeta = getPageSeo(path, lang);
     items.push({
       '@type': 'ListItem',
       position: 2,
-      name: seoMap[path].breadcrumbLabel,
-      item: buildCanonicalUrl(path, origin),
+      name: pageMeta.breadcrumbLabel,
+      item: getCanonicalUrl(path),
     });
   }
 

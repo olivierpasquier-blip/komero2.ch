@@ -1,24 +1,20 @@
 import { useEffect } from 'react';
-import { HTML_LANG_BY_LANGUAGE, OG_LOCALE_BY_LANGUAGE } from '../config/siteConfig';
 import { getPricingFaq } from '../data/komeroContent';
-import { getIndustryFaq, isIndustryRoutePath } from '../i18n/industryTranslations';
 import { useLanguage } from '../i18n/LanguageContext';
-import { trackPageView } from '../lib/analytics';
+import { getIndustryFaq, isIndustryRoutePath } from '../i18n/industryTranslations';
 import {
-  SITE_ORIGIN,
   buildBreadcrumbJsonLd,
-  buildCanonicalUrl,
-  buildFaqJsonLd,
-  buildHreflangAlternates,
+  buildFaqPageJsonLd,
   buildOrganizationJsonLd,
   buildSoftwareApplicationJsonLd,
+  getCanonicalUrl,
   getPageSeo,
-  getRobotsDirective,
-  type RoutePath,
+  OG_IMAGE_URL,
 } from '../lib/seo';
+import { useRouter } from './Router';
 
-function upsertMetaTag(attr: 'name' | 'property', key: string, content: string) {
-  let tag = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
+function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
+  let tag = document.head.querySelector(`meta[${attr}="${key}"]`) as HTMLMetaElement | null;
   if (!tag) {
     tag = document.createElement('meta');
     tag.setAttribute(attr, key);
@@ -27,79 +23,86 @@ function upsertMetaTag(attr: 'name' | 'property', key: string, content: string) 
   tag.setAttribute('content', content);
 }
 
-function upsertCanonical(href: string) {
-  let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+function upsertLink(rel: string, href: string) {
+  let link = document.head.querySelector(`link[rel="${rel}"]`) as HTMLLinkElement | null;
   if (!link) {
     link = document.createElement('link');
-    link.setAttribute('rel', 'canonical');
+    link.setAttribute('rel', rel);
     document.head.appendChild(link);
   }
   link.setAttribute('href', href);
 }
 
-export function SeoHead({ path }: { path: RoutePath }) {
+function upsertJsonLd(id: string, data: Record<string, unknown> | null) {
+  const existing = document.head.querySelector(`script#${id}[type="application/ld+json"]`);
+  if (!data) {
+    if (existing) existing.remove();
+    return;
+  }
+  const script = existing ?? document.createElement('script');
+  script.id = id;
+  script.setAttribute('type', 'application/ld+json');
+  script.textContent = JSON.stringify(data);
+  if (!existing) {
+    document.head.appendChild(script);
+  }
+}
+
+export function SeoHead() {
+  const { path } = useRouter();
   const { language } = useLanguage();
 
   useEffect(() => {
     const meta = getPageSeo(path, language);
-    const canonical = buildCanonicalUrl(path, SITE_ORIGIN);
-    const absoluteOgImage = `${SITE_ORIGIN}${meta.ogImage}`;
+    const canonicalUrl = getCanonicalUrl(path);
+    const htmlLang = language === 'de' ? 'de-CH' : language === 'en' ? 'en-CH' : 'fr-CH';
+    const ogLocale = language === 'de' ? 'de_CH' : language === 'en' ? 'en_CH' : 'fr_CH';
 
-    document.documentElement.lang = HTML_LANG_BY_LANGUAGE[language];
+    document.documentElement.lang = htmlLang;
     document.title = meta.title;
 
-    upsertMetaTag('name', 'description', meta.description);
-    upsertMetaTag('name', 'robots', getRobotsDirective(path));
-    upsertMetaTag('property', 'og:locale', OG_LOCALE_BY_LANGUAGE[language]);
-    upsertMetaTag('property', 'og:title', meta.title);
-    upsertMetaTag('property', 'og:description', meta.description);
-    upsertMetaTag('property', 'og:url', canonical);
-    upsertMetaTag('property', 'og:image', absoluteOgImage);
-    upsertMetaTag('name', 'twitter:title', meta.title);
-    upsertMetaTag('name', 'twitter:description', meta.description);
-    upsertMetaTag('name', 'twitter:image', absoluteOgImage);
-    upsertCanonical(canonical);
+    upsertMeta('name', 'description', meta.description);
+    upsertMeta('name', 'keywords', meta.keywords.join(', '));
+    upsertMeta('name', 'robots', meta.robots);
 
-    const existingAlternates = document.head.querySelectorAll('link[rel="alternate"][hreflang]');
-    existingAlternates.forEach((node) => node.remove());
+    upsertMeta('property', 'og:type', 'website');
+    upsertMeta('property', 'og:site_name', 'Komero');
+    upsertMeta('property', 'og:locale', ogLocale);
+    upsertMeta('property', 'og:title', meta.title);
+    upsertMeta('property', 'og:description', meta.description);
+    upsertMeta('property', 'og:url', canonicalUrl);
+    upsertMeta('property', 'og:image', OG_IMAGE_URL);
 
-    buildHreflangAlternates(path, SITE_ORIGIN).forEach(({ hreflang, href }) => {
-      const link = document.createElement('link');
-      link.setAttribute('rel', 'alternate');
-      link.setAttribute('hreflang', hreflang);
-      link.setAttribute('href', href);
-      link.setAttribute('data-komero-hreflang', 'true');
-      document.head.appendChild(link);
-    });
+    upsertMeta('name', 'twitter:card', 'summary_large_image');
+    upsertMeta('name', 'twitter:title', meta.title);
+    upsertMeta('name', 'twitter:description', meta.description);
+    upsertMeta('name', 'twitter:image', OG_IMAGE_URL);
 
-    const existingScripts = document.head.querySelectorAll('script[data-komero-jsonld="true"]');
-    existingScripts.forEach((node) => node.remove());
+    upsertLink('canonical', canonicalUrl);
 
-    const schemas: Record<string, unknown>[] = [
-      buildOrganizationJsonLd(language),
-      buildSoftwareApplicationJsonLd(language),
-      buildBreadcrumbJsonLd(path, SITE_ORIGIN, language),
-    ];
+    // Clean up any stale hreflang tags (omitted until komero.fr parity is confirmed)
+    document.head
+      .querySelectorAll('link[rel="alternate"][hreflang]')
+      .forEach((node) => node.remove());
+
+    // Strict JSON-LD structured data:
+    // - Organization on all pages
+    // - SoftwareApplication ONLY on homepage (/)
+    // - FAQPage ONLY on pages displaying an FAQ (/tarifs and the 5 /metiers/* pages)
+    upsertJsonLd('komero-ld-org', buildOrganizationJsonLd());
+    upsertJsonLd(
+      'komero-ld-software',
+      path === '/' ? buildSoftwareApplicationJsonLd(language) : null
+    );
+    upsertJsonLd('komero-ld-breadcrumb', buildBreadcrumbJsonLd(path, language));
 
     if (path === '/tarifs') {
-      schemas.push(buildFaqJsonLd(getPricingFaq(language)));
+      upsertJsonLd('komero-ld-faq', buildFaqPageJsonLd(getPricingFaq(language)));
     } else if (isIndustryRoutePath(path)) {
-      schemas.push(buildFaqJsonLd(getIndustryFaq(path, language)));
+      upsertJsonLd('komero-ld-faq', buildFaqPageJsonLd(getIndustryFaq(path, language)));
+    } else {
+      upsertJsonLd('komero-ld-faq', null);
     }
-
-    schemas.forEach((schema) => {
-      const script = document.createElement('script');
-      script.type = 'application/ld+json';
-      script.setAttribute('data-komero-jsonld', 'true');
-      script.textContent = JSON.stringify(schema);
-      document.head.appendChild(script);
-    });
-
-    trackPageView({
-      pagePath: `${path}${window.location.search || ''}`,
-      pageTitle: meta.title,
-      pageLocation: window.location.href,
-    });
   }, [path, language]);
 
   return null;
