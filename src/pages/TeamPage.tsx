@@ -30,7 +30,7 @@ const TEAM_COPY: Record<Language, TeamCopy> = {
     olivierRole: 'Fondateur',
     olivierAlt: 'Olivier Pasquier, fondateur de Komero',
     olivierBio:
-      'J’ai 15 ans d’expérience dans le retail spécialisé, en France et en Suisse. J’ai dirigé des magasins, puis encadré des commerces à Genève et à Vésenaz : je connais le quotidien des commerçants romands, l’exigence d’accueil et de qualité de la clientèle suisse. J’y ai appris qu’un client revient quand on l’a bien accueilli, et qu’il oublie vite quand personne ne lui répond. Seulement, en magasin, on n’a pas le temps de répondre à chaque avis Google, de poster sur Instagram ou de rappeler chaque appel manqué. J’ai créé Komero pour ça. Ma passion reste la relation client : émerveiller chaque client à chaque visite.',
+      'J’ai 15 ans d’expérience dans le retail spécialisé, en France et en Suisse. J’ai dirigé des magasins, puis encadré des commerces à Genève et à Vésenaz : je connais le quotidien des commerçants romands, l’exigence d’accueil et de qualité de la clientèle suisse. J’y ai appris qu’un client revient quand on l’a bien accueilli, et qu’il oublie vite quand personne ne lui répond. Seulement, en magasin, on n’a pas le temps de répondre à chaque avis Google, de poster sur Instagram ou de rappeler chaque appel manqué. J’ai créé Komero pour ça. Ma passion reste la relation client : émerveiller chaque client à chaque visite. Je suis basé à Lyon.',
     mathieuName: 'Mathieu Guillemot',
     mathieuRole: 'Directeur technique',
     mathieuAlt: 'Mathieu Guillemot, directeur technique de Komero',
@@ -54,7 +54,7 @@ const TEAM_COPY: Record<Language, TeamCopy> = {
     olivierRole: 'Gründer',
     olivierAlt: 'Olivier Pasquier, Gründer von Komero',
     olivierBio:
-      'Ich habe 15 Jahre Erfahrung im Fachhandel in Frankreich und der Schweiz. Ich habe Geschäfte geleitet und später Läden in Genf und Vésenaz begleitet: Ich kenne den Alltag der Geschäfte in der Schweiz sowie die hohen Ansprüche der Schweizer Kundschaft an Empfang und Qualität. Dabei habe ich gelernt, dass Kundinnen und Kunden wiederkommen, wenn man sie herzlich empfängt — und schnell vergessen, wenn niemand antwortet. Nur fehlt im Laden die Zeit, jede Google-Bewertung zu beantworten, auf Instagram zu posten oder jeden verpassten Anruf zurückzurufen. Genau dafür habe ich Komero gegründet. Meine Leidenschaft bleibt die Kundenbeziehung: jeden Besuch zu einem besonderen Moment machen.',
+      'Ich habe 15 Jahre Erfahrung im Fachhandel in Frankreich und der Schweiz. Ich habe Geschäfte geleitet und später Läden in Genf und Vésenaz begleitet: Ich kenne den Alltag der Geschäfte in der Schweiz sowie die hohen Ansprüche der Schweizer Kundschaft an Empfang und Qualität. Dabei habe ich gelernt, dass Kundinnen und Kunden wiederkommen, wenn man sie herzlich empfängt — und schnell vergessen, wenn niemand antwortet. Nur fehlt im Laden die Zeit, jede Google-Bewertung zu beantworten, auf Instagram zu posten oder jeden verpassten Anruf zurückzurufen. Genau dafür habe ich Komero gegründet. Meine Leidenschaft bleibt die Kundenbeziehung: jeden Besuch zu einem besonderen Moment machen. Ich bin in Lyon ansässig.',
     mathieuName: 'Mathieu Guillemot',
     mathieuRole: 'Technischer Leiter',
     mathieuAlt: 'Mathieu Guillemot, technischer Leiter von Komero',
@@ -78,7 +78,7 @@ const TEAM_COPY: Record<Language, TeamCopy> = {
     olivierRole: 'Founder',
     olivierAlt: 'Olivier Pasquier, founder of Komero',
     olivierBio:
-      'I have 15 years of experience in specialty retail across France and Switzerland. I managed stores and then oversaw shops in Geneva and Vésenaz: I know the daily reality of Swiss shopkeepers and the high standards of welcome and quality expected by Swiss customers. I learned that a customer comes back when warmly welcomed, and quickly moves on when no one replies. Yet in a busy shop, there is no time to answer every Google review, post on Instagram, or return every missed call. That is why I created Komero. My passion remains customer care: delighting every customer on every visit.',
+      'I have 15 years of experience in specialty retail across France and Switzerland. I managed stores and then oversaw shops in Geneva and Vésenaz: I know the daily reality of Swiss shopkeepers and the high standards of welcome and quality expected by Swiss customers. I learned that a customer comes back when warmly welcomed, and quickly moves on when no one replies. Yet in a busy shop, there is no time to answer every Google review, post on Instagram, or return every missed call. That is why I created Komero. My passion remains customer care: delighting every customer on every visit. I am based in Lyon.',
     mathieuName: 'Mathieu Guillemot',
     mathieuRole: 'Chief Technology Officer',
     mathieuAlt: 'Mathieu Guillemot, Chief Technology Officer of Komero',

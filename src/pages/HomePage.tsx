@@ -31,7 +31,7 @@ const HOME_TEAM_COPY = {
     kicker: 'L’équipe',
     heading: 'Fait par des gens du terrain, pour les commerçants',
     summary:
-      'Un ancien responsable de commerces à Genève et à Vésenaz et un directeur technique basé à Lyon, à votre écoute.',
+      'Un ancien responsable de commerces à Genève et à Vésenaz et un directeur technique, tous deux basés à Lyon et à votre écoute.',
     olivierRole: 'Fondateur',
     olivierAlt: 'Olivier Pasquier, fondateur de Komero',
     mathieuRole: 'Directeur technique',
@@ -42,7 +42,7 @@ const HOME_TEAM_COPY = {
     kicker: 'Das Team',
     heading: 'Von Menschen aus der Praxis, für Ladeninhaber gemacht',
     summary:
-      'Ein ehemaliger Ladenverantwortlicher in Genf und Vésenaz und ein technischer Leiter mit Sitz in Lyon — persönlich für Sie da.',
+      'Ein ehemaliger Ladenverantwortlicher in Genf und Vésenaz und ein technischer Leiter — beide mit Sitz in Lyon und persönlich für Sie da.',
     olivierRole: 'Gründer',
     olivierAlt: 'Olivier Pasquier, Gründer von Komero',
     mathieuRole: 'Technischer Leiter',
@@ -53,7 +53,7 @@ const HOME_TEAM_COPY = {
     kicker: 'The team',
     heading: 'Built by field practitioners, for independent shopkeepers',
     summary:
-      'A former retail manager in Geneva and Vésenaz and a Lyon-based CTO, working side by side for independent shops.',
+      'A former retail manager in Geneva and Vésenaz and a CTO, both based in Lyon and working side by side for independent shops.',
     olivierRole: 'Founder',
     olivierAlt: 'Olivier Pasquier, founder of Komero',
     mathieuRole: 'Chief Technology Officer',
