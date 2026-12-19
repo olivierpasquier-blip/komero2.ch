@@ -1,0 +1,397 @@
+export type BlogArticlePath =
+  | '/blog/jours-feries-geneve-horaires-google'
+  | '/blog/repondre-avis-google-lausanne'
+  | '/blog/commerce-fribourg-francais-allemand';
+
+export type BlogRoutePath = '/blog' | BlogArticlePath;
+
+export interface BlogImageAsset {
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+}
+
+export interface OptionalStorefrontImage {
+  src: string;
+  alt: string;
+  caption: string;
+  /**
+   * True uniquement lorsque le fichier photo réel existe dans public/images/blog/.
+   * Tant qu'il est absent, rien n'est rendu (aucun cadre vide, aucune image cassée).
+   */
+  available: boolean;
+}
+
+export interface BlogSampleModel {
+  heading: string;
+  text: string;
+}
+
+export interface BlogTableData {
+  headers: [string, string];
+  rows: Array<[string, string]>;
+}
+
+export interface BlogArticleSection {
+  id: string;
+  heading: string;
+  paragraphs?: string[];
+  listItems?: string[];
+  listOrdered?: boolean;
+  table?: BlogTableData;
+  paragraphsAfterTable?: string[];
+  models?: BlogSampleModel[];
+  inlineImage?: BlogImageAsset;
+  optionalStorefrontImage?: OptionalStorefrontImage;
+}
+
+export interface BlogArticle {
+  path: BlogArticlePath;
+  slug: string;
+  city: string;
+  category: string;
+  seoTitle: string;
+  seoDescription: string;
+  keywords: string[];
+  h1: string;
+  excerpt: string;
+  datePublished: string;
+  dateModified: string;
+  dateLabelFr: string;
+  readingTimeMinutes: number;
+  headerImage: BlogImageAsset;
+  intro: string;
+  sections: BlogArticleSection[];
+}
+
+export const BLOG_INDEX_PATH: BlogRoutePath = '/blog';
+
+export const BLOG_ARTICLES: readonly BlogArticle[] = [
+  {
+    path: '/blog/jours-feries-geneve-horaires-google',
+    slug: 'jours-feries-geneve-horaires-google',
+    city: 'Genève',
+    category: 'Fiche Google',
+    seoTitle: 'Jours fériés à Genève : horaires Google à jour',
+    seoDescription:
+      'Jeûne genevois, 31 décembre, Vendredi saint : les jours fériés des commerces genevois et comment garder vos horaires Google justes toute l’année.',
+    keywords: [
+      'jours fériés Genève commerces',
+      'horaires Google Genève',
+      'Jeûne genevois fiche Google',
+      'Restauration de la République 31 décembre',
+    ],
+    h1: 'Jours fériés à Genève : gardez vos horaires Google justes toute l’année',
+    excerpt:
+      'Jeûne genevois, 31 décembre, Vendredi saint : les neuf jours fériés du canton de Genève et une méthode en trois temps pour garder des horaires Google exacts.',
+    datePublished: '2026-12-19',
+    dateModified: '2026-12-19',
+    dateLabelFr: '19 décembre 2026',
+    readingTimeMinutes: 3,
+    headerImage: {
+      src: '/images/blog/geneve-jet-d-eau-quais.png',
+      alt: 'Illustration des quais de Genève et du Jet d’eau',
+      caption: 'Genève, d’où viennent vos clients',
+      width: 1600,
+      height: 900,
+    },
+    intro:
+      'Un client qui se déplace pour trouver une porte fermée alors que Google annonçait « ouvert » ne revient pas toujours. À Genève, le risque est plus grand qu’ailleurs en Suisse : le canton a deux jours fériés qu’on ne trouve pas chez ses voisins, le Jeûne genevois et le 31 décembre. Cet article fait le tour des jours fériés qui comptent pour un commerce genevois et d’une méthode simple pour que votre fiche Google ne vous trahisse pas.',
+    sections: [
+      {
+        id: 'les-neuf-jours-feries-du-canton-de-geneve',
+        heading: 'Les neuf jours fériés du canton de Genève',
+        paragraphs: [
+          'La loi genevoise sur les jours fériés en déclare neuf : le 1er janvier, le Vendredi saint, le lundi de Pâques, l’Ascension, le lundi de Pentecôte, le 1er août, le Jeûne genevois, Noël et le 31 décembre. Sur ces neuf jours, deux sont propres à Genève.',
+        ],
+        listItems: [
+          'Le Jeûne genevois tombe le jeudi qui suit le premier dimanche de septembre. Il ne concerne que le canton de Genève. Les autres cantons romands ont un autre repère en septembre, le Jeûne fédéral.',
+          'La Restauration de la République se fête le 31 décembre, le même jour que la Saint-Sylvestre, et c’est un jour férié à Genève. Beaucoup de commerçants pensent à Noël et au 1er janvier, et oublient que la veille est aussi fermée pour les employés.',
+        ],
+      },
+      {
+        id: 'le-calendrier-2027-pour-votre-fiche-google',
+        heading: 'Le calendrier 2027 pour votre fiche Google',
+        table: {
+          headers: ['Jour férié', 'Date en 2027'],
+          rows: [
+            ['Nouvel An', 'vendredi 1er janvier'],
+            ['Vendredi saint', 'vendredi 26 mars'],
+            ['Lundi de Pâques', 'lundi 29 mars'],
+            ['Ascension', 'jeudi 6 mai'],
+            ['Lundi de Pentecôte', 'lundi 17 mai'],
+            ['1er août', 'dimanche 1er août'],
+            ['Jeûne genevois', 'jeudi 9 septembre'],
+            ['Noël', 'samedi 25 décembre'],
+            ['Restauration de la République', 'vendredi 31 décembre'],
+          ],
+        },
+        paragraphsAfterTable: [
+          'Ces dates sont celles publiées par la Ville de Genève. Vérifiez toujours le calendrier officiel avant de les reporter dans votre fiche.',
+        ],
+      },
+      {
+        id: 'pourquoi-les-horaires-google-comptent-autant',
+        heading: 'Pourquoi les horaires Google comptent autant',
+        paragraphs: [
+          'Quand quelqu’un cherche « boulangerie ouverte » ou « coiffeur près de moi », Google affiche directement dans les résultats si un commerce est ouvert ou fermé. Des horaires faux ont un double effet : le client déçu laisse parfois un avis à une étoile, et vous perdez la visite de celui qui aurait poussé votre porte.',
+        ],
+        optionalStorefrontImage: {
+          src: '/images/blog/commerce-geneve-vitrine-ferme.jpg',
+          alt: 'Panneau d’horaires exceptionnels sur la vitrine d’un commerce à Genève',
+          caption: 'Un panneau ne remplace pas la fiche Google',
+          available: false,
+        },
+      },
+      {
+        id: 'une-methode-en-trois-temps',
+        heading: 'Une méthode en trois temps',
+        listOrdered: true,
+        listItems: [
+          'Une fois par an, en janvier. Reportez les jours fériés de l’année dans votre agenda et repérez ceux qui tombent un jour d’ouverture habituel.',
+          'Une semaine avant chaque jour férié. Ouvrez votre fiche Google, ajoutez les horaires exceptionnels du jour (fermé ou horaires réduits) et vérifiez qu’ils s’affichent.',
+          'Le lendemain. Repérez les avis du week-end ou du pont : un client qui s’est plaint d’une porte fermée mérite une réponse polie et rapide.',
+        ],
+        inlineImage: {
+          src: '/images/blog/fiche-google-horaires-exceptionnels.png',
+          alt: 'Exemple d’horaires exceptionnels ajoutés sur une fiche Google',
+          caption:
+            'Les horaires exceptionnels dans Google (exemple illustratif, valeurs fictives)',
+          width: 1200,
+          height: 675,
+        },
+      },
+      {
+        id: 'ou-komero-vous-aide',
+        heading: 'Où Komero vous aide',
+        paragraphs: [
+          'Komero tient un calendrier cantonal et vous alerte à l’avance pour confirmer vos horaires Google en un clic. Rien n’est publié sans votre validation. Vous gardez la main, et l’oubli du Jeûne genevois ne se produit plus.',
+        ],
+      },
+    ],
+  },
+  {
+    path: '/blog/repondre-avis-google-lausanne',
+    slug: 'repondre-avis-google-lausanne',
+    city: 'Lausanne',
+    category: 'Avis Google',
+    seoTitle: 'Avis Google à Lausanne : répondre avec méthode',
+    seoDescription:
+      'Comment répondre aux avis Google, bons ou mauvais, quand on tient un commerce à Lausanne : méthode en 4 étapes et trois modèles de réponses.',
+    keywords: [
+      'avis Google Lausanne',
+      'répondre avis Google commerce',
+      'modèles réponses avis Google',
+      'visibilité locale Lausanne',
+    ],
+    h1: 'Avis Google à Lausanne : répondre avec méthode, sans y passer vos soirées',
+    excerpt:
+      'Une méthode courte en quatre étapes et trois modèles prêts à adapter pour répondre aux avis Google positifs, critiques ou mitigés sans y passer vos soirées.',
+    datePublished: '2026-11-18',
+    dateModified: '2026-11-18',
+    dateLabelFr: '18 novembre 2026',
+    readingTimeMinutes: 3,
+    headerImage: {
+      src: '/images/blog/lausanne-cathedrale-vue-ville.png',
+      alt: 'Illustration de Lausanne avec sa cathédrale, la colline et le lac Léman',
+      caption: 'Lausanne, ses commerçants et leurs clients',
+      width: 1600,
+      height: 900,
+    },
+    intro:
+      'Entre Saint-François, le Flon et Ouchy, les commerçants lausannois partagent la même réalité : un avis Google arrive pendant le service, et personne n’a le temps d’y répondre. Le soir, on n’a plus l’énergie. Trois jours plus tard, la réponse paraît tardive. Voici une méthode courte pour répondre bien, vite et sans fausse note, avec trois modèles à adapter.',
+    sections: [
+      {
+        id: 'pourquoi-repondre-meme-a-un-bon-avis',
+        heading: 'Pourquoi répondre, même à un bon avis',
+        paragraphs: [
+          'Une réponse ne s’adresse pas seulement à l’auteur de l’avis. Elle est lue par ceux qui hésitent à pousser votre porte. Elle montre que le commerce est tenu par quelqu’un qui écoute, ce que les étoiles seules ne disent pas. Une bonne réponse prend moins d’une minute à écrire quand on a une méthode.',
+        ],
+        optionalStorefrontImage: {
+          src: '/images/blog/commerce-lausanne-comptoir.jpg',
+          alt: 'Commerçant lausannois qui consulte un avis Google sur son téléphone',
+          caption: 'Une réponse prend moins d’une minute avec une méthode',
+          available: false,
+        },
+      },
+      {
+        id: 'la-methode-en-quatre-etapes',
+        heading: 'La méthode en quatre étapes',
+        listOrdered: true,
+        listItems: [
+          'Remerciez en citant un détail. « Merci pour votre passage » ne suffit pas. Reprenez un mot du client : la coupe, le plat, l’accueil.',
+          'Reconnaissez un problème sans vous justifier. Face à une critique, dites ce que vous avez compris, sans accuser le client ni vous défendre point par point.',
+          'Proposez une suite concrète. Un contact direct, un geste, une invitation à revenir. Une promesse que vous pouvez tenir.',
+          'Restez court. Trois à cinq phrases. Pas de coordonnées personnelles du client, pas de détails sur sa visite.',
+        ],
+      },
+      {
+        id: 'trois-modeles-a-adapter',
+        heading: 'Trois modèles à adapter',
+        models: [
+          {
+            heading: 'Avis positif (exemple).',
+            text: 'Merci beaucoup pour votre retour. Nous sommes ravis que l’accueil et la qualité vous aient plu. Au plaisir de vous revoir bientôt dans notre boutique.',
+          },
+          {
+            heading: 'Avis critique sur l’attente (exemple).',
+            text: 'Merci d’avoir pris le temps de nous écrire. Nous sommes désolés que l’attente ait été longue ce jour-là. Nous regardons comment mieux gérer les heures de pointe. Si vous le souhaitez, écrivez-nous directement : nous aimerions vous accueillir dans de meilleures conditions.',
+          },
+          {
+            heading: 'Avis mitigé (exemple).',
+            text: 'Merci pour votre avis, qui nous aide à progresser. Nous retenons votre remarque sur les horaires. Nous sommes heureux que le reste de votre visite se soit bien passé et nous espérons vous revoir.',
+          },
+        ],
+        inlineImage: {
+          src: '/images/blog/avis-google-exemple-reponse.png',
+          alt: 'Exemple de réponse à un avis Google',
+          caption: 'Un avis et sa réponse (exemple illustratif, valeurs fictives)',
+          width: 1200,
+          height: 675,
+        },
+      },
+      {
+        id: 'les-erreurs-a-eviter',
+        heading: 'Les erreurs à éviter',
+        listItems: [
+          'Répondre avec le même texte à tous les avis : les clients et Google le voient.',
+          'Répondre à chaud, le soir d’une mauvaise journée.',
+          'Citer le nom complet du client ou des détails de sa commande, ce qui pose un problème de protection des données.',
+          'Laisser un avis sans réponse pendant des semaines.',
+        ],
+      },
+      {
+        id: 'ce-que-komero-prend-en-charge',
+        heading: 'Ce que Komero prend en charge',
+        paragraphs: [
+          'Komero prépare une réponse personnalisée et courtoise à chaque avis Google, en anonymisant les informations selon la nLPD et le RGPD. Vous relisez, vous ajustez si besoin, et vous publiez en un clic. Rien n’est publié sans votre validation.',
+        ],
+      },
+    ],
+  },
+  {
+    path: '/blog/commerce-fribourg-francais-allemand',
+    slug: 'commerce-fribourg-francais-allemand',
+    city: 'Fribourg',
+    category: 'Réseaux sociaux et avis',
+    seoTitle: 'Commerce à Fribourg : avis et posts en deux langues',
+    seoDescription:
+      'Fribourg est bilingue : comment répondre à vos avis Google et publier sur les réseaux en français et en allemand, sans doubler votre temps de travail.',
+    keywords: [
+      'commerce Fribourg bilingue',
+      'avis Google français allemand Fribourg',
+      'posts réseaux sociaux bilingues Suisse',
+      'Fribourg Freiburg commerçants',
+    ],
+    h1: 'Commerce à Fribourg : répondre en français et en allemand, sans doubler votre travail',
+    excerpt:
+      'La règle d’or pour répondre aux avis Google et publier sur Instagram et Facebook en français et en allemand à Fribourg, sans doubler votre charge de travail.',
+    datePublished: '2026-10-15',
+    dateModified: '2026-10-15',
+    dateLabelFr: '15 octobre 2026',
+    readingTimeMinutes: 3,
+    headerImage: {
+      src: '/images/blog/fribourg-vieille-ville-pont.png',
+      alt: 'Illustration de la vieille ville de Fribourg, de son pont et de la Sarine',
+      caption: 'Fribourg / Freiburg, une ville, deux langues',
+      width: 1600,
+      height: 900,
+    },
+    intro:
+      'Fribourg s’écrit Freiburg en allemand, et les deux versions sont officielles. Pour un commerçant de la ville ou du canton, cela change une chose très concrète : vos clients vous écrivent en français ou en allemand, et ils remarquent la langue de votre réponse. Cet article propose une règle simple pour tenir les deux langues sans y passer vos soirées.',
+    sections: [
+      {
+        id: 'un-canton-a-deux-langues',
+        heading: 'Un canton à deux langues',
+        paragraphs: [
+          'Le canton de Fribourg a deux langues officielles, le français et l’allemand. En 2024, 68,3 % de sa population avait le français comme langue principale et 25,1 % l’allemand ou le suisse allemand. Un quart des clients potentiels lit donc en allemand, et le canton est l’un des trois cantons officiellement bilingues de Suisse, avec Berne et le Valais.',
+          'Pour un commerce, cela veut dire une chose simple : répondre dans la langue du client est la marque d’attention la plus visible que vous puissiez faire.',
+        ],
+      },
+      {
+        id: 'la-regle-dor-la-langue-de-lavis',
+        heading: 'La règle d’or : la langue de l’avis',
+        listItems: [
+          'Avis en français, réponse en français. Avis en allemand, réponse en allemand. Pas de traduction dans l’autre langue, qui allonge la réponse et ne sert à personne.',
+          'Allemand standard à l’écrit. Même si le client écrit en dialecte, une réponse en allemand standard est la norme à l’écrit.',
+          'Vouvoiement dans les deux langues. Le « vous » et le « Sie » sont la valeur sûre pour un commerce.',
+        ],
+        optionalStorefrontImage: {
+          src: '/images/blog/commerce-fribourg-vitrine-bilingue.jpg',
+          alt: 'Panneau bilingue français-allemand sur la vitrine d’un commerce à Fribourg',
+          caption: 'Le bilinguisme se voit dès la vitrine',
+          available: false,
+        },
+      },
+      {
+        id: 'un-modele-de-reponse-dans-les-deux-langues',
+        heading: 'Un modèle de réponse dans les deux langues',
+        models: [
+          {
+            heading: 'En français (exemple).',
+            text: 'Merci beaucoup pour votre retour. Nous sommes ravis que l’accueil vous ait plu. Au plaisir de vous revoir bientôt.',
+          },
+          {
+            heading: 'En allemand (Beispiel).',
+            text: 'Vielen Dank für Ihre Rückmeldung. Wir freuen uns sehr, dass Ihnen der Empfang gefallen hat. Wir freuen uns auf Ihren nächsten Besuch.',
+          },
+        ],
+        inlineImage: {
+          src: '/images/blog/avis-google-bilingue-exemple.png',
+          alt: 'Exemple de réponses à un avis en français et à un avis en allemand',
+          caption:
+            'Chaque avis reçoit une réponse dans sa langue (exemple illustratif, valeurs fictives)',
+          width: 1200,
+          height: 675,
+        },
+      },
+      {
+        id: 'vos-posts-une-langue-ou-deux',
+        heading: 'Vos posts : une langue ou deux ?',
+        paragraphs: [
+          'Pour un post Instagram ou Facebook, deux approches fonctionnent. La première : une seule langue par post, en alternant d’un post à l’autre. La seconde : le même post en deux blocs courts, français puis allemand, séparés par une ligne vide. La seconde est plus longue à écrire mais ne laisse personne de côté. Choisissez-en une et tenez-la pendant un mois avant de juger.',
+        ],
+      },
+      {
+        id: 'ce-que-komero-fait-pour-vous',
+        heading: 'Ce que Komero fait pour vous',
+        paragraphs: [
+          'Komero prépare vos réponses aux avis Google dans la langue du client, en français, en allemand, en italien ou en anglais, et vous les validez avant publication. Pour les réseaux, vous partez d’une photo et recevez un post prêt à valider. Rien n’est publié sans votre accord.',
+        ],
+      },
+    ],
+  },
+];
+
+export const BLOG_ARTICLE_PATHS: readonly BlogArticlePath[] = BLOG_ARTICLES.map(
+  (article) => article.path
+);
+
+export const BLOG_ROUTE_PATHS: readonly BlogRoutePath[] = [
+  BLOG_INDEX_PATH,
+  ...BLOG_ARTICLE_PATHS,
+];
+
+const BLOG_ARTICLE_BY_PATH: Record<BlogArticlePath, BlogArticle> = {
+  '/blog/jours-feries-geneve-horaires-google': BLOG_ARTICLES[0],
+  '/blog/repondre-avis-google-lausanne': BLOG_ARTICLES[1],
+  '/blog/commerce-fribourg-francais-allemand': BLOG_ARTICLES[2],
+};
+
+export function isBlogArticlePath(path: string): path is BlogArticlePath {
+  return path in BLOG_ARTICLE_BY_PATH;
+}
+
+export function isBlogRoutePath(path: string): path is BlogRoutePath {
+  return path === BLOG_INDEX_PATH || isBlogArticlePath(path);
+}
+
+export function getBlogArticle(path: BlogArticlePath): BlogArticle {
+  return BLOG_ARTICLE_BY_PATH[path];
+}
+
+export function getRelatedBlogArticles(path: BlogArticlePath): BlogArticle[] {
+  return BLOG_ARTICLES.filter((article) => article.path !== path);
+}

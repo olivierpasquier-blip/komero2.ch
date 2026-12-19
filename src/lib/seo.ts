@@ -1,4 +1,12 @@
 import { SITE_CONFIG, type Language } from '../config/siteConfig';
+import {
+  BLOG_ARTICLES,
+  getBlogArticle,
+  isBlogArticlePath,
+  isBlogRoutePath,
+  type BlogArticlePath,
+  type BlogRoutePath,
+} from '../data/blogArticles';
 import type { IndustryRoutePath } from '../i18n/industryTranslations';
 
 export type FeatureRoutePath =
@@ -15,6 +23,7 @@ export type RoutePath =
  | '/'
  | FeatureOverviewPath
  | IndustryRoutePath
+ | BlogRoutePath
  | '/tarifs'
  | '/lancement'
  | '/qui-sommes-nous'
@@ -234,6 +243,39 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  robots: 'index, follow',
  keywords: ['qui sommes-nous Komero', 'Olivier Pasquier', 'Mathieu Guillemot'],
  },
+ '/blog': {
+ path: '/blog',
+ title: 'Blog Komero : avis Google et visibilité en Romandie',
+ description:
+ 'Guides pratiques pour commerçants de Suisse romande : jours fériés suisses sur Google, réponses aux avis et communication bilingue.',
+ breadcrumbLabel: 'Blog',
+ robots: 'index, follow',
+ keywords: ['blog Komero Suisse romande', 'avis Google Suisse', 'visibilité locale Romandie'],
+ },
+ '/blog/jours-feries-geneve-horaires-google': {
+ path: '/blog/jours-feries-geneve-horaires-google',
+ title: BLOG_ARTICLES[0].seoTitle,
+ description: BLOG_ARTICLES[0].seoDescription,
+ breadcrumbLabel: BLOG_ARTICLES[0].seoTitle,
+ robots: 'index, follow',
+ keywords: BLOG_ARTICLES[0].keywords,
+ },
+ '/blog/repondre-avis-google-lausanne': {
+ path: '/blog/repondre-avis-google-lausanne',
+ title: BLOG_ARTICLES[1].seoTitle,
+ description: BLOG_ARTICLES[1].seoDescription,
+ breadcrumbLabel: BLOG_ARTICLES[1].seoTitle,
+ robots: 'index, follow',
+ keywords: BLOG_ARTICLES[1].keywords,
+ },
+ '/blog/commerce-fribourg-francais-allemand': {
+ path: '/blog/commerce-fribourg-francais-allemand',
+ title: BLOG_ARTICLES[2].seoTitle,
+ description: BLOG_ARTICLES[2].seoDescription,
+ breadcrumbLabel: BLOG_ARTICLES[2].seoTitle,
+ robots: 'index, follow',
+ keywords: BLOG_ARTICLES[2].keywords,
+ },
  '/contact': {
  path: '/contact',
  title: 'Contact et démo de 5 minutes | Komero Suisse',
@@ -424,6 +466,39 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  breadcrumbLabel: 'Über uns',
  robots: 'index, follow',
  keywords: ['Über uns Komero', 'Olivier Pasquier', 'Mathieu Guillemot'],
+ },
+ '/blog': {
+ path: '/blog',
+ title: 'Komero Blog: Google-Bewertungen & Sichtbarkeit Schweiz',
+ description:
+ 'Praxisnahe Leitfäden für Geschäfte in der Schweiz: kantonale Feiertage im Google-Profil, Antworten auf Bewertungen und zweisprachige Posts.',
+ breadcrumbLabel: 'Blog',
+ robots: 'index, follow',
+ keywords: ['Komero Blog Schweiz', 'Google-Bewertungen Schweiz'],
+ },
+ '/blog/jours-feries-geneve-horaires-google': {
+ path: '/blog/jours-feries-geneve-horaires-google',
+ title: BLOG_ARTICLES[0].seoTitle,
+ description: BLOG_ARTICLES[0].seoDescription,
+ breadcrumbLabel: BLOG_ARTICLES[0].seoTitle,
+ robots: 'index, follow',
+ keywords: BLOG_ARTICLES[0].keywords,
+ },
+ '/blog/repondre-avis-google-lausanne': {
+ path: '/blog/repondre-avis-google-lausanne',
+ title: BLOG_ARTICLES[1].seoTitle,
+ description: BLOG_ARTICLES[1].seoDescription,
+ breadcrumbLabel: BLOG_ARTICLES[1].seoTitle,
+ robots: 'index, follow',
+ keywords: BLOG_ARTICLES[1].keywords,
+ },
+ '/blog/commerce-fribourg-francais-allemand': {
+ path: '/blog/commerce-fribourg-francais-allemand',
+ title: BLOG_ARTICLES[2].seoTitle,
+ description: BLOG_ARTICLES[2].seoDescription,
+ breadcrumbLabel: BLOG_ARTICLES[2].seoTitle,
+ robots: 'index, follow',
+ keywords: BLOG_ARTICLES[2].keywords,
  },
  '/contact': {
  path: '/contact',
@@ -616,6 +691,39 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  robots: 'index, follow',
  keywords: ['About Komero', 'Olivier Pasquier', 'Mathieu Guillemot'],
  },
+ '/blog': {
+ path: '/blog',
+ title: 'Komero Blog: Google Reviews & Local Visibility CH',
+ description:
+ 'Practical guides for Swiss local shopkeepers: cantonal public holidays on Google, replying to reviews, and bilingual customer outreach.',
+ breadcrumbLabel: 'Blog',
+ robots: 'index, follow',
+ keywords: ['Komero blog Switzerland', 'Google reviews Switzerland'],
+ },
+ '/blog/jours-feries-geneve-horaires-google': {
+ path: '/blog/jours-feries-geneve-horaires-google',
+ title: BLOG_ARTICLES[0].seoTitle,
+ description: BLOG_ARTICLES[0].seoDescription,
+ breadcrumbLabel: BLOG_ARTICLES[0].seoTitle,
+ robots: 'index, follow',
+ keywords: BLOG_ARTICLES[0].keywords,
+ },
+ '/blog/repondre-avis-google-lausanne': {
+ path: '/blog/repondre-avis-google-lausanne',
+ title: BLOG_ARTICLES[1].seoTitle,
+ description: BLOG_ARTICLES[1].seoDescription,
+ breadcrumbLabel: BLOG_ARTICLES[1].seoTitle,
+ robots: 'index, follow',
+ keywords: BLOG_ARTICLES[1].keywords,
+ },
+ '/blog/commerce-fribourg-francais-allemand': {
+ path: '/blog/commerce-fribourg-francais-allemand',
+ title: BLOG_ARTICLES[2].seoTitle,
+ description: BLOG_ARTICLES[2].seoDescription,
+ breadcrumbLabel: BLOG_ARTICLES[2].seoTitle,
+ robots: 'index, follow',
+ keywords: BLOG_ARTICLES[2].keywords,
+ },
  '/contact': {
  path: '/contact',
  title: 'Contact & 5-Minute Demo | Komero Switzerland',
@@ -704,8 +812,20 @@ export function getCanonicalUrl(path: RoutePath): string {
  return canonicalPath === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${canonicalPath}`;
 }
 
+export function getPageOgImage(path: RoutePath): string {
+ if (isBlogArticlePath(path)) {
+ const article = getBlogArticle(path);
+ return `${SITE_ORIGIN}${article.headerImage.src}`;
+ }
+ return OG_IMAGE_URL;
+}
+
+export function getPageOgType(path: RoutePath): 'article' | 'website' {
+ return isBlogArticlePath(path) ? 'article' : 'website';
+}
+
 export function getHreflangAlternates(path: RoutePath): HreflangAlternate[] {
- if (isLegalRoutePath(path)) {
+ if (isLegalRoutePath(path) || isBlogRoutePath(path)) {
  return [];
  }
  const canonicalPath =
@@ -860,6 +980,38 @@ export function buildFaqPageJsonLd(entries: FaqEntry[]): Record<string, unknown>
  };
 }
 
+export function buildArticleJsonLd(path: BlogArticlePath): Record<string, unknown> {
+ const article = getBlogArticle(path);
+ return {
+ '@context': 'https://schema.org',
+ '@type': 'Article',
+ headline: article.h1,
+ description: article.seoDescription,
+ image: `${SITE_ORIGIN}${article.headerImage.src}`,
+ datePublished: article.datePublished,
+ dateModified: article.dateModified,
+ inLanguage: 'fr-CH',
+ mainEntityOfPage: {
+ '@type': 'WebPage',
+ '@id': getCanonicalUrl(path),
+ },
+ author: {
+ '@type': 'Organization',
+ name: 'Komero',
+ url: `${SITE_ORIGIN}/`,
+ },
+ publisher: {
+ '@type': 'Organization',
+ name: 'Komero',
+ url: `${SITE_ORIGIN}/`,
+ logo: {
+ '@type': 'ImageObject',
+ url: LOGO_IMAGE_URL,
+ },
+ },
+ };
+}
+
 export function buildBreadcrumbJsonLd(
  path: RoutePath,
  lang: Language = 'fr'
@@ -874,7 +1026,21 @@ export function buildBreadcrumbJsonLd(
  },
  ];
 
- if (path !== '/') {
+ if (isBlogArticlePath(path)) {
+ const pageMeta = getPageSeo(path, lang);
+ items.push({
+ '@type': 'ListItem',
+ position: 2,
+ name: 'Blog',
+ item: getCanonicalUrl('/blog'),
+ });
+ items.push({
+ '@type': 'ListItem',
+ position: 3,
+ name: pageMeta.breadcrumbLabel,
+ item: getCanonicalUrl(path),
+ });
+ } else if (path !== '/') {
  const pageMeta = getPageSeo(path, lang);
  items.push({
  '@type': 'ListItem',

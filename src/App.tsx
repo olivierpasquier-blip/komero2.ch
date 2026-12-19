@@ -7,6 +7,8 @@ import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
 import type { Language } from './config/siteConfig';
 import { captureUtmParams, trackPageView } from './lib/analytics';
 import { getCanonicalUrl, getPageSeo, type RoutePath } from './lib/seo';
+import { BlogArticlePage } from './pages/BlogArticlePage';
+import { BlogIndexPage } from './pages/BlogIndexPage';
 import { ContactPage } from './pages/ContactPage';
 import { GoogleProfilePage } from './pages/GoogleProfilePage';
 import { GoogleReviewsPage } from './pages/GoogleReviewsPage';
@@ -48,6 +50,12 @@ function PageContent() {
       return <LaunchPage />;
     case '/tarifs':
       return <PricingPage />;
+    case '/blog':
+      return <BlogIndexPage />;
+    case '/blog/jours-feries-geneve-horaires-google':
+    case '/blog/repondre-avis-google-lausanne':
+    case '/blog/commerce-fribourg-francais-allemand':
+      return <BlogArticlePage path={path} />;
     case '/contact':
       return <ContactPage />;
     case '/qui-sommes-nous':

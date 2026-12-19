@@ -1,8 +1,10 @@
 import { useEffect } from 'react';
+import { getBlogArticle, isBlogArticlePath } from '../data/blogArticles';
 import { getPricingFaq } from '../data/komeroContent';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getIndustryFaq, isIndustryRoutePath } from '../i18n/industryTranslations';
 import {
+  buildArticleJsonLd,
   buildBreadcrumbJsonLd,
   buildFaqPageJsonLd,
   buildOrganizationJsonLd,
@@ -10,8 +12,9 @@ import {
   buildTeamPersonsJsonLd,
   getCanonicalUrl,
   getHreflangAlternates,
+  getPageOgImage,
+  getPageOgType,
   getPageSeo,
-  OG_IMAGE_URL,
 } from '../lib/seo';
 import { useRouter } from './Router';
 
@@ -23,6 +26,11 @@ function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
     document.head.appendChild(tag);
   }
   tag.setAttribute('content', content);
+}
+
+function removeMeta(attr: 'name' | 'property', key: string) {
+  const existing = document.head.querySelector(`meta[${attr}="${key}"]`);
+  if (existing) existing.remove();
 }
 
 function upsertLink(rel: string, href: string) {
@@ -58,6 +66,8 @@ export function SeoHead() {
     const meta = getPageSeo(path, language);
     const canonicalUrl = getCanonicalUrl(path);
     const hreflangAlternates = getHreflangAlternates(path);
+    const ogImageUrl = getPageOgImage(path);
+    const ogType = getPageOgType(path);
     const htmlLang = language === 'de' ? 'de-CH' : language === 'en' ? 'en-CH' : 'fr-CH';
     const ogLocale = language === 'de' ? 'de_CH' : language === 'en' ? 'en_CH' : 'fr_CH';
 
@@ -68,23 +78,32 @@ export function SeoHead() {
     upsertMeta('name', 'keywords', meta.keywords.join(', '));
     upsertMeta('name', 'robots', meta.robots);
 
-    upsertMeta('property', 'og:type', 'website');
+    upsertMeta('property', 'og:type', ogType);
     upsertMeta('property', 'og:site_name', 'Komero');
     upsertMeta('property', 'og:locale', ogLocale);
     upsertMeta('property', 'og:title', meta.title);
     upsertMeta('property', 'og:description', meta.description);
     upsertMeta('property', 'og:url', canonicalUrl);
-    upsertMeta('property', 'og:image', OG_IMAGE_URL);
+    upsertMeta('property', 'og:image', ogImageUrl);
+
+    if (isBlogArticlePath(path)) {
+      const article = getBlogArticle(path);
+      upsertMeta('property', 'article:published_time', article.datePublished);
+      upsertMeta('property', 'article:modified_time', article.dateModified);
+    } else {
+      removeMeta('property', 'article:published_time');
+      removeMeta('property', 'article:modified_time');
+    }
 
     upsertMeta('name', 'twitter:card', 'summary_large_image');
     upsertMeta('name', 'twitter:url', canonicalUrl);
     upsertMeta('name', 'twitter:title', meta.title);
     upsertMeta('name', 'twitter:description', meta.description);
-    upsertMeta('name', 'twitter:image', OG_IMAGE_URL);
+    upsertMeta('name', 'twitter:image', ogImageUrl);
 
     upsertLink('canonical', canonicalUrl);
 
-    // Refresh hreflang alternates (fr-CH -> www.komero.ch, fr-FR & x-default -> www.komero.fr)
+    // Refresh hreflang alternates (empty on legal and blog pages)
     document.head
       .querySelectorAll('link[rel="alternate"][hreflang]')
       .forEach((node) => node.remove());
@@ -102,6 +121,7 @@ export function SeoHead() {
     // - SoftwareApplication on homepage (/) and /tarifs
     // - FAQPage ONLY on pages displaying an FAQ (/tarifs and the 5 /metiers/* pages)
     // - Person (@graph for Olivier Pasquier & Mathieu Guillemot) on /qui-sommes-nous
+    // - Article on blog article pages
     upsertJsonLd('komero-ld-org', buildOrganizationJsonLd());
     upsertJsonLd(
       'komero-ld-breadcrumb',
@@ -123,6 +143,10 @@ export function SeoHead() {
     upsertJsonLd(
       'komero-ld-team',
       path === '/qui-sommes-nous' ? buildTeamPersonsJsonLd(language) : null
+    );
+    upsertJsonLd(
+      'komero-ld-article',
+      isBlogArticlePath(path) ? buildArticleJsonLd(path) : null
     );
   }, [path, language]);
 

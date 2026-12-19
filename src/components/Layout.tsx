@@ -10,6 +10,7 @@ import {
   X,
 } from 'lucide-react';
 import { SITE_CONFIG, getSubscriptionPortalAction } from '../config/siteConfig';
+import { isBlogArticlePath, isBlogRoutePath } from '../data/blogArticles';
 import { ASSETS, getFeaturesOverview } from '../data/komeroContent';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getIndustryList, isIndustryRoutePath } from '../i18n/industryTranslations';
@@ -65,19 +66,32 @@ export function Breadcrumb({ path }: { path: RoutePath }) {
 
   const t = TRANSLATIONS[language].nav;
   const pageSeo = getPageSeo(path, language);
+  const isBlogArticle = isBlogArticlePath(path);
 
   return (
     <nav aria-label={t.breadcrumbAria} className="bg-[#F8FAFC] border-b border-slate-200/80 print:hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
-        <ol className="flex items-center gap-2 text-xs sm:text-sm text-slate-500">
-          <li>
+        <ol className="flex items-center gap-2 text-xs sm:text-sm text-slate-500 min-w-0">
+          <li className="shrink-0">
             <Link to="/" className="hover:text-[#2563EB] transition-colors">
               {t.breadcrumbHome}
             </Link>
           </li>
-          <li aria-hidden="true" className="text-slate-400">
+          <li aria-hidden="true" className="text-slate-400 shrink-0">
             <ChevronRight className="w-3.5 h-3.5" />
           </li>
+          {isBlogArticle && (
+            <>
+              <li className="shrink-0">
+                <Link to="/blog" className="hover:text-[#2563EB] transition-colors">
+                  Blog
+                </Link>
+              </li>
+              <li aria-hidden="true" className="text-slate-400 shrink-0">
+                <ChevronRight className="w-3.5 h-3.5" />
+              </li>
+            </>
+          )}
           <li aria-current="page" className="font-medium text-[#1E293B] truncate">
             {pageSeo.breadcrumbLabel}
           </li>
@@ -204,7 +218,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
       {/* Sticky Header: Brand | Navigation | Primary CTA + SVG Flag Switcher */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 print:hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3 sm:gap-5">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-6 xl:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
           {/* Left: Official Transparent Komero Logo */}
           <Link
             to="/"
@@ -215,10 +229,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <KomeroBrandMark />
           </Link>
 
-          {/* Center: 4 clean entries max */}
+          {/* Center: Clean single-line navigation */}
           <nav
             aria-label={t.nav.mainNavAria}
-            className="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-medium text-slate-600"
+            className="hidden xl:flex items-center gap-3.5 2xl:gap-5 text-sm font-medium text-slate-600"
           >
             <Link
               to="/"
@@ -380,6 +394,18 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </Link>
 
             <Link
+              to="/blog"
+              aria-current={isBlogRoutePath(path) ? 'page' : undefined}
+              className={`whitespace-nowrap shrink-0 py-1 transition-colors border-b-2 ${
+                isBlogRoutePath(path)
+                  ? 'text-[#1E293B] font-semibold border-[#2563EB]'
+                  : 'border-transparent hover:text-[#1E293B] hover:border-slate-300'
+              }`}
+            >
+              Blog
+            </Link>
+
+            <Link
               to="/qui-sommes-nous"
               aria-current={path === '/qui-sommes-nous' ? 'page' : undefined}
               className={`whitespace-nowrap shrink-0 py-1 transition-colors border-b-2 ${
@@ -430,7 +456,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-navigation-drawer"
               aria-label={mobileMenuOpen ? t.nav.closeMenu : t.nav.openMenu}
-              className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 text-[#1E293B] hover:bg-slate-50 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+              className="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 text-[#1E293B] hover:bg-slate-50 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -442,7 +468,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <nav
             id="mobile-navigation-drawer"
             aria-label={t.nav.mobileMenuAria}
-            className="lg:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-5 shadow-lg max-h-[82vh] overflow-y-auto"
+            className="xl:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-5 shadow-lg max-h-[82vh] overflow-y-auto"
           >
             {/* Language Switcher inside Mobile Menu */}
             <div className="flex items-center justify-between gap-3 px-3 py-2.5 mb-2 rounded-xl bg-[#F8FAFC] border border-slate-200">
@@ -515,6 +541,18 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 }`}
               >
                 {t.nav.pricing}
+              </Link>
+
+              <Link
+                to="/blog"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`px-3 py-2.5 rounded-lg text-base font-medium ${
+                  isBlogRoutePath(path)
+                    ? 'bg-blue-50 text-[#2563EB]'
+                    : 'text-[#1E293B] hover:bg-slate-50'
+                }`}
+              >
+                Blog
               </Link>
 
               <Link
@@ -671,6 +709,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   </Link>
                 </li>
                 <li>
+                  <Link to="/blog" className="hover:text-white transition-colors">
+                    Blog
+                  </Link>
+                </li>
+                <li>
                   <Link to="/contact" className="hover:text-white transition-colors">
                     {t.nav.contact}
                   </Link>
@@ -725,6 +768,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 © 2026 {SITE_CONFIG.brandName} — {t.footer.copyrightSuffix}
               </p>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                <Link to="/blog" className="hover:text-white transition-colors">
+                  Blog
+                </Link>
+                <span aria-hidden="true">·</span>
                 <Link to="/qui-sommes-nous" className="hover:text-white transition-colors">
                   {aboutLabel}
                 </Link>

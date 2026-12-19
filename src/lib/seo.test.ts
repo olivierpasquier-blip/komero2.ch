@@ -17,6 +17,7 @@ import {
   PAGE_SEO,
   PAGE_SEO_BY_LANG,
   SITE_ORIGIN,
+  buildArticleJsonLd,
   buildBreadcrumbJsonLd,
   buildFaqPageJsonLd,
   buildOrganizationJsonLd,
@@ -24,11 +25,14 @@ import {
   buildTeamPersonsJsonLd,
   getCanonicalUrl,
   getHreflangAlternates,
+  getPageOgImage,
+  getPageOgType,
   getPageSeo,
   isLegalRoutePath,
   normalizeRoutePath,
   type RoutePath,
 } from './seo';
+import { BLOG_ARTICLES, BLOG_ARTICLE_PATHS } from '../data/blogArticles';
 import {
   PRERENDER_ROUTES,
   buildRouteHeadTags,
@@ -45,9 +49,9 @@ import { TRANSLATIONS } from '../i18n/translations';
 import { INDUSTRY_ROUTE_PATHS } from '../i18n/industryTranslations';
 import { MOCKUP_TRANSLATIONS } from '../i18n/mockupTranslations';
 
-test('all 21 routes across FR, DE, and EN have clean metadata, canonical https://www.komero.ch, and optimized /assets/ paths', () => {
+test('all 25 routes across FR, DE, and EN have clean metadata, canonical https://www.komero.ch, and optimized /assets/ paths', () => {
   const routes = Object.keys(PAGE_SEO) as RoutePath[];
-  assert.equal(routes.length, 21);
+  assert.equal(routes.length, 25);
   assert.equal(SITE_ORIGIN, 'https://www.komero.ch');
   assert.equal(FR_SITE_ORIGIN, 'https://www.komero.fr');
 
@@ -66,7 +70,7 @@ test('all 21 routes across FR, DE, and EN have clean metadata, canonical https:/
 
   for (const lang of SUPPORTED_LANGUAGES) {
     const seoMap = PAGE_SEO_BY_LANG[lang];
-    assert.equal(Object.keys(seoMap).length, 21);
+    assert.equal(Object.keys(seoMap).length, 25);
 
     for (const route of routes) {
       const meta = seoMap[route];
@@ -125,6 +129,10 @@ test('normalizeRoutePath resolves canonical routes, redirects wheel aliases to /
   assert.equal(normalizeRoutePath('/cgv'), '/cgv');
   assert.equal(normalizeRoutePath('/confidentialite'), '/confidentialite');
   assert.equal(normalizeRoutePath('/contact'), '/contact');
+  assert.equal(normalizeRoutePath('/blog/'), '/blog');
+  for (const blogPath of BLOG_ARTICLE_PATHS) {
+    assert.equal(normalizeRoutePath(`${blogPath}/`), blogPath);
+  }
   for (const industryPath of INDUSTRY_ROUTE_PATHS) {
     assert.equal(normalizeRoutePath(`${industryPath}/`), industryPath);
   }
@@ -315,10 +323,14 @@ test('FAQPage, BreadcrumbList, Person (/qui-sommes-nous), and hreflang build val
     { hrefLang: 'x-default', href: 'https://www.komero.fr/tarifs' },
   ]);
   assert.deepEqual(getHreflangAlternates('/mentions-legales'), []);
+  assert.deepEqual(getHreflangAlternates('/blog'), []);
+  for (const blogPath of BLOG_ARTICLE_PATHS) {
+    assert.deepEqual(getHreflangAlternates(blogPath), []);
+  }
 });
 
 test('SSG prerendering emits www.komero.ch canonicals, hreflang, twitter:url, scoped JSON-LD, and marks legal routes noindex', () => {
-  assert.equal(PRERENDER_ROUTES.length, 19);
+  assert.equal(PRERENDER_ROUTES.length, 23);
   assert.ok(PRERENDER_ROUTES.some((r) => r.urlPath === '/lancement'));
   assert.ok(PRERENDER_ROUTES.some((r) => r.urlPath === '/qui-sommes-nous'));
   assert.ok(!PRERENDER_ROUTES.some((r) => r.urlPath === '/a-propos'));
@@ -513,6 +525,109 @@ test('every prerendered route renders exactly one H1 across FR, DE, and EN, and 
           'Répondez à vos avis Google en plusieurs langues, avec un suivi de votre visibilité locale'
         );
       }
+      if (entry.routePath === '/blog') {
+        assert.equal(
+          plainH1,
+          'Blog Komero : avis Google et visibilité locale en Suisse romande'
+        );
+      }
+    }
+  }
+});
+
+test('blog index and 3 Romandie articles emit Article + 3-level BreadcrumbList JSON-LD, header OG image, zero hreflang, and hide missing storefront photos', () => {
+  const blogIndexHead = buildRouteHeadTags('/blog', 'fr');
+  assert.ok(blogIndexHead.includes('<link rel="canonical" href="https://www.komero.ch/blog" />'));
+  assert.ok(!blogIndexHead.includes('hreflang='));
+  assert.ok(!blogIndexHead.includes('"@type":"Article"'));
+  assert.ok(!blogIndexHead.includes('"@type":"FAQPage"'));
+
+  for (const article of BLOG_ARTICLES) {
+    assert.ok(article.seoTitle.length <= 60);
+    assert.ok(article.seoDescription.length <= 155);
+    assert.equal(getPageOgType(article.path), 'article');
+    assert.equal(getPageOgImage(article.path), `https://www.komero.ch${article.headerImage.src}`);
+
+    const head = buildRouteHeadTags(article.path, 'fr');
+    assert.ok(head.includes(`<link rel="canonical" href="https://www.komero.ch${article.path}" />`));
+    assert.ok(!head.includes('hreflang='), `Blog article ${article.path} must not emit hreflang`);
+    assert.ok(head.includes('<meta property="og:type" content="article" />'));
+    assert.ok(
+      head.includes(`<meta property="og:image" content="https://www.komero.ch${article.headerImage.src}" />`)
+    );
+    assert.ok(
+      head.includes(`<meta name="twitter:image" content="https://www.komero.ch${article.headerImage.src}" />`)
+    );
+    assert.ok(head.includes('"@type":"Article"'));
+    assert.ok(!head.includes('"@type":"FAQPage"'));
+
+    const articleJsonLd = buildArticleJsonLd(article.path) as {
+      '@type': string;
+      headline: string;
+      description: string;
+      image: string;
+      datePublished: string;
+      dateModified: string;
+      author: { '@type': string; name: string };
+      publisher: { '@type': string; name: string };
+    };
+    assert.equal(articleJsonLd['@type'], 'Article');
+    assert.equal(articleJsonLd.headline, article.h1);
+    assert.equal(articleJsonLd.description, article.seoDescription);
+    assert.equal(articleJsonLd.image, `https://www.komero.ch${article.headerImage.src}`);
+    assert.equal(articleJsonLd.datePublished, article.datePublished);
+    assert.equal(articleJsonLd.dateModified, article.dateModified);
+    assert.equal(articleJsonLd.author['@type'], 'Organization');
+    assert.equal(articleJsonLd.author.name, 'Komero');
+    assert.equal(articleJsonLd.publisher['@type'], 'Organization');
+    assert.equal(articleJsonLd.publisher.name, 'Komero');
+
+    const expectedDates = ['2026-12-19', '2026-11-18', '2026-10-15'];
+    assert.deepEqual(
+      BLOG_ARTICLES.map((item) => item.datePublished),
+      expectedDates
+    );
+
+    const crumb = buildBreadcrumbJsonLd(article.path, 'fr') as {
+      itemListElement: Array<{ position: number; name: string; item: string }>;
+    };
+    assert.equal(crumb.itemListElement.length, 3);
+    assert.equal(crumb.itemListElement[0].name, 'Accueil');
+    assert.equal(crumb.itemListElement[1].name, 'Blog');
+    assert.equal(crumb.itemListElement[1].item, 'https://www.komero.ch/blog');
+    assert.equal(crumb.itemListElement[2].item, `https://www.komero.ch${article.path}`);
+
+    const html = renderToString(
+      React.createElement(App, { initialPath: article.path, initialLanguage: 'fr' })
+    );
+    assert.ok(html.includes(article.h1));
+    assert.ok(html.includes('30 jours offerts aux 5 premiers commerces suisses, sans carte bancaire'));
+    assert.ok(html.includes('href="/lancement"'));
+    assert.ok(html.includes('href="/tarifs"'));
+    assert.ok(html.includes('À lire aussi'));
+    assert.ok(html.includes('exemple illustratif, valeurs fictives'));
+    assert.ok(!html.includes('commerce-geneve-vitrine-ferme.jpg'));
+    assert.ok(!html.includes('commerce-lausanne-comptoir.jpg'));
+    assert.ok(!html.includes('commerce-fribourg-vitrine-bilingue.jpg'));
+    assert.ok(!/lorem/i.test(html));
+
+    // Verify no caption uses the word "photo"
+    const figcaptions = [...html.matchAll(/<figcaption[^>]*>([\s\S]*?)<\/figcaption>/gi)].map(
+      (m) => m[1]
+    );
+    assert.equal(figcaptions.length, 2);
+    for (const caption of figcaptions) {
+      assert.ok(!/\bphoto\b/i.test(caption), `Caption must not contain "photo": ${caption}`);
+    }
+
+    // Verify both other articles are linked in "À lire aussi"
+    for (const other of BLOG_ARTICLES) {
+      if (other.path !== article.path) {
+        assert.ok(
+          html.includes(`href="${other.path}"`),
+          `Missing related article link ${other.path} on ${article.path}`
+        );
+      }
     }
   }
 });
@@ -549,6 +664,10 @@ test('public/sitemap.xml, public/llms.txt, public/robots.txt, and vercel.json ma
     'https://www.komero.ch/metiers/boutique-independante',
     'https://www.komero.ch/qui-sommes-nous',
     'https://www.komero.ch/contact',
+    'https://www.komero.ch/blog',
+    'https://www.komero.ch/blog/jours-feries-geneve-horaires-google',
+    'https://www.komero.ch/blog/repondre-avis-google-lausanne',
+    'https://www.komero.ch/blog/commerce-fribourg-francais-allemand',
   ];
 
   const locMatches = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);

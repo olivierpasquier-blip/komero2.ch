@@ -1,7 +1,9 @@
 import type { Language } from '../config/siteConfig';
+import { getBlogArticle, isBlogArticlePath } from '../data/blogArticles';
 import { getPricingFaq } from '../data/komeroContent';
 import { getIndustryFaq, isIndustryRoutePath } from '../i18n/industryTranslations';
 import {
+  buildArticleJsonLd,
   buildBreadcrumbJsonLd,
   buildFaqPageJsonLd,
   buildOrganizationJsonLd,
@@ -9,8 +11,9 @@ import {
   buildTeamPersonsJsonLd,
   getCanonicalUrl,
   getHreflangAlternates,
+  getPageOgImage,
+  getPageOgType,
   getPageSeo,
-  OG_IMAGE_URL,
   type RoutePath,
 } from './seo';
 
@@ -40,6 +43,19 @@ export const PRERENDER_ROUTES: readonly PrerenderRouteEntry[] = [
   { urlPath: '/metiers/boutique-independante', routePath: '/metiers/boutique-independante' },
   { urlPath: '/tarifs', routePath: '/tarifs' },
   { urlPath: '/lancement', routePath: '/lancement' },
+  { urlPath: '/blog', routePath: '/blog' },
+  {
+    urlPath: '/blog/jours-feries-geneve-horaires-google',
+    routePath: '/blog/jours-feries-geneve-horaires-google',
+  },
+  {
+    urlPath: '/blog/repondre-avis-google-lausanne',
+    routePath: '/blog/repondre-avis-google-lausanne',
+  },
+  {
+    urlPath: '/blog/commerce-fribourg-francais-allemand',
+    routePath: '/blog/commerce-fribourg-francais-allemand',
+  },
   { urlPath: '/qui-sommes-nous', routePath: '/qui-sommes-nous' },
   { urlPath: '/contact', routePath: '/contact' },
   { urlPath: '/mentions-legales', routePath: '/mentions-legales' },
@@ -62,7 +78,10 @@ export function buildRouteHeadTags(
   const meta = getPageSeo(routePath, lang);
   const canonicalUrl = getCanonicalUrl(routePath);
   const hreflangAlternates = getHreflangAlternates(routePath);
+  const ogImageUrl = getPageOgImage(routePath);
+  const ogType = getPageOgType(routePath);
   const ogLocale = lang === 'de' ? 'de_CH' : lang === 'en' ? 'en_CH' : 'fr_CH';
+  const blogArticle = isBlogArticlePath(routePath) ? getBlogArticle(routePath) : null;
 
   const jsonLdScripts: Array<{ id: string; payload: Record<string, unknown> }> = [
     { id: 'komero-ld-org', payload: buildOrganizationJsonLd() },
@@ -101,6 +120,13 @@ export function buildRouteHeadTags(
     });
   }
 
+  if (isBlogArticlePath(routePath)) {
+    jsonLdScripts.push({
+      id: 'komero-ld-article',
+      payload: buildArticleJsonLd(routePath),
+    });
+  }
+
   const lines = [
     `<title>${escapeHtmlAttr(meta.title)}</title>`,
     `<meta name="description" content="${escapeHtmlAttr(meta.description)}" />`,
@@ -111,18 +137,24 @@ export function buildRouteHeadTags(
       (alt) =>
         `<link rel="alternate" hreflang="${escapeHtmlAttr(alt.hrefLang)}" href="${escapeHtmlAttr(alt.href)}" />`
     ),
-    `<meta property="og:type" content="website" />`,
+    `<meta property="og:type" content="${ogType}" />`,
     `<meta property="og:site_name" content="Komero" />`,
     `<meta property="og:locale" content="${ogLocale}" />`,
     `<meta property="og:url" content="${escapeHtmlAttr(canonicalUrl)}" />`,
     `<meta property="og:title" content="${escapeHtmlAttr(meta.title)}" />`,
     `<meta property="og:description" content="${escapeHtmlAttr(meta.description)}" />`,
-    `<meta property="og:image" content="${escapeHtmlAttr(OG_IMAGE_URL)}" />`,
+    `<meta property="og:image" content="${escapeHtmlAttr(ogImageUrl)}" />`,
+    ...(blogArticle
+      ? [
+          `<meta property="article:published_time" content="${escapeHtmlAttr(blogArticle.datePublished)}" />`,
+          `<meta property="article:modified_time" content="${escapeHtmlAttr(blogArticle.dateModified)}" />`,
+        ]
+      : []),
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:url" content="${escapeHtmlAttr(canonicalUrl)}" />`,
     `<meta name="twitter:title" content="${escapeHtmlAttr(meta.title)}" />`,
     `<meta name="twitter:description" content="${escapeHtmlAttr(meta.description)}" />`,
-    `<meta name="twitter:image" content="${escapeHtmlAttr(OG_IMAGE_URL)}" />`,
+    `<meta name="twitter:image" content="${escapeHtmlAttr(ogImageUrl)}" />`,
     ...jsonLdScripts.map(
       ({ id, payload }) =>
         `<script id="${id}" type="application/ld+json">${JSON.stringify(payload)}</script>`
@@ -148,7 +180,7 @@ export function injectPrerenderedPage(
   output = output
     .replace(/<title>[\s\S]*?<\/title>\s*/gi, '')
     .replace(/<meta\s+name="(?:description|keywords|robots|twitter:[^"]+)"[^>]*>\s*/gi, '')
-    .replace(/<meta\s+property="og:[^"]+"[^>]*>\s*/gi, '')
+    .replace(/<meta\s+property="(?:og|article):[^"]+"[^>]*>\s*/gi, '')
     .replace(/<link\s+rel="(?:canonical|alternate)"[^>]*>\s*/gi, '')
     .replace(/<script\s+id="komero-ld-[^"]+"[^>]*>[\s\S]*?<\/script>\s*/gi, '');
 
