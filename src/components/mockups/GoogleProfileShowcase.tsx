@@ -83,7 +83,7 @@ interface GoogleProfileCopy {
 const COPY_BY_LANG: Record<Language, GoogleProfileCopy> = {
   fr: {
     kicker: 'Aperçu en direct · Gestion complète de votre Fiche Google',
-    title: 'Horaires exceptionnels, jours fériés et fiche optimisée par l’IA en 1 clic',
+    title: 'Horaires exceptionnels, jours fériés et fiche optimisée par l’IA',
     subtitle:
       'Google favorise les commerces dont la fiche est régulièrement mise à jour. Testez la synchronisation en direct entre Komero PC et Google Maps Mobile.',
     tabHours: 'Horaires & Jours fériés',
@@ -106,7 +106,7 @@ const COPY_BY_LANG: Record<Language, GoogleProfileCopy> = {
     pendingStatus: 'En attente de publication',
     publishedStatus: 'Synchronisé sur Google',
     sectionHoursTitle: 'Ouvertures & Fermetures Exceptionnelles',
-    sectionHoursSub: 'Synchronisez vos jours fériés suisses et horaires spéciaux en 1 clic.',
+    sectionHoursSub: 'Synchronisez vos jours fériés suisses et horaires spéciaux simplement.',
     openLabel: 'Ouvert',
     closedLabel: 'Fermé',
     publishMapsBtn: 'Publier sur Google Maps',
@@ -169,7 +169,7 @@ const COPY_BY_LANG: Record<Language, GoogleProfileCopy> = {
   },
   de: {
     kicker: 'Live-Vorschau · Pflege Ihres Google-Unternehmensprofils',
-    title: 'Sonderöffnungszeiten, Feiertage & KI-Optimierung mit 1 Klick',
+    title: 'Sonderöffnungszeiten, Feiertage & KI-Optimierung',
     subtitle:
       'Google bevorzugt Geschäfte mit aktuell gepflegtem Profil. Testen Sie die Live-Synchronisierung zwischen Komero PC und Google Maps am Smartphone.',
     tabHours: 'Zeiten & Feiertage',
@@ -192,7 +192,7 @@ const COPY_BY_LANG: Record<Language, GoogleProfileCopy> = {
     pendingStatus: 'Bereit zur Veröffentlichung',
     publishedStatus: 'Auf Google synchronisiert',
     sectionHoursTitle: 'Sonderöffnungs- & Feiertagszeiten',
-    sectionHoursSub: 'Synchronisieren Sie Schweizer Feiertage und Spezialzeiten mit 1 Klick.',
+    sectionHoursSub: 'Synchronisieren Sie Schweizer Feiertage und Spezialzeiten ganz einfach.',
     openLabel: 'Geöffnet',
     closedLabel: 'Geschlossen',
     publishMapsBtn: 'Auf Google Maps veröffentlichen',
@@ -255,7 +255,7 @@ const COPY_BY_LANG: Record<Language, GoogleProfileCopy> = {
   },
   en: {
     kicker: 'Live preview · Complete Google Business Profile management',
-    title: 'Special holiday hours & AI profile optimization in 1 click',
+    title: 'Special holiday hours & AI profile optimization',
     subtitle:
       'Google ranks shops higher when their profile stays fresh and accurate. Test live sync between Komero Desktop and Google Maps Mobile.',
     tabHours: 'Hours & Holidays',
@@ -278,7 +278,7 @@ const COPY_BY_LANG: Record<Language, GoogleProfileCopy> = {
     pendingStatus: 'Ready to publish',
     publishedStatus: 'Synced on Google',
     sectionHoursTitle: 'Special Holiday Openings & Closures',
-    sectionHoursSub: 'Sync Swiss public holidays and seasonal hours to Google Maps in 1 click.',
+    sectionHoursSub: 'Sync Swiss public holidays and seasonal hours straight to Google Maps.',
     openLabel: 'Open',
     closedLabel: 'Closed',
     publishMapsBtn: 'Publish to Google Maps',

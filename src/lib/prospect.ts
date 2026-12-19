@@ -1,4 +1,5 @@
 import { SITE_CONFIG, type Language } from '../config/siteConfig';
+import { getStoredUtmParams, type UtmParams } from './analytics';
 
 export const PROSPECT_WEBHOOK_URL: string = SITE_CONFIG.prospectWebhookUrl;
 export const MAKE_WEBHOOK_URL: string = PROSPECT_WEBHOOK_URL;
@@ -496,4 +497,275 @@ export async function submitProspectToMakeWebhook(
     throw new Error(result.reason || 'Webhook error');
   }
   return result;
+}
+
+export const LAUNCH_CANTONS = [
+  'Genève',
+  'Vaud',
+  'Neuchâtel',
+  'Valais',
+  'Fribourg',
+  'Jura',
+  'Berne',
+  'Autre',
+] as const;
+
+export type LaunchCanton = (typeof LAUNCH_CANTONS)[number];
+
+export interface LaunchFormInput {
+  commerce: string;
+  commune: string;
+  canton: LaunchCanton | '';
+  email: string;
+  rgpdConsent: boolean;
+}
+
+export interface LaunchValidationErrors {
+  commerce?: string;
+  commune?: string;
+  canton?: string;
+  email?: string;
+  rgpdConsent?: string;
+}
+
+export interface LaunchWebhookPayload extends ProspectWebhookPayload {
+  commune: string;
+  canton: string;
+  formulaire: 'lancement_suisse_30j';
+  utm_source: string;
+  utm_medium: string;
+  utm_campaign: string;
+  utm_content: string;
+}
+
+export interface LaunchSubmissionResult {
+  status: 'sent' | 'fallback';
+  ok: boolean;
+  webhookUrl: string;
+  payload: LaunchWebhookPayload;
+  savedLocally: boolean;
+  mailtoUrl: string;
+  reason?: string;
+}
+
+export const EMPTY_LAUNCH_FORM: LaunchFormInput = {
+  commerce: '',
+  commune: '',
+  canton: '',
+  email: '',
+  rgpdConsent: false,
+};
+
+const LAUNCH_VALIDATION_MESSAGES: Record<
+  Language,
+  {
+    commerce: string;
+    commune: string;
+    canton: string;
+    emailEmpty: string;
+    emailInvalid: string;
+    consent: string;
+  }
+> = {
+  fr: {
+    commerce: 'Indiquez le nom de votre commerce.',
+    commune: 'Indiquez votre commune (ex. Carouge, Nyon, Lausanne).',
+    canton: 'Sélectionnez votre canton.',
+    emailEmpty: 'Indiquez votre adresse e-mail.',
+    emailInvalid: 'Vérifiez le format de votre adresse e-mail.',
+    consent:
+      'Veuillez cocher cette case pour autoriser Komero à vous recontacter au sujet de votre réservation (nLPD & RGPD).',
+  },
+  de: {
+    commerce: 'Bitte geben Sie den Namen Ihres Geschäfts an.',
+    commune: 'Bitte geben Sie Ihre Gemeinde an (z. B. Genf, Lausanne, Bern).',
+    canton: 'Bitte wählen Sie Ihren Kanton aus.',
+    emailEmpty: 'Bitte geben Sie Ihre E-Mail-Adresse an.',
+    emailInvalid: 'Bitte prüfen Sie das Format Ihrer E-Mail-Adresse.',
+    consent:
+      'Bitte setzen Sie das Häkchen, damit Komero Sie bezüglich Ihrer Reservierung kontaktieren darf (revDSG & DSGVO).',
+  },
+  en: {
+    commerce: 'Please enter your shop name.',
+    commune: 'Please enter your municipality (e.g. Geneva, Nyon, Lausanne).',
+    canton: 'Please select your canton.',
+    emailEmpty: 'Please enter your email address.',
+    emailInvalid: 'Please check your email address format.',
+    consent:
+      'Please check this box to allow Komero to contact you regarding your launch spot (Swiss FADP & GDPR).',
+  },
+};
+
+export function validateLaunchForm(
+  input: LaunchFormInput,
+  lang: Language = 'fr'
+): LaunchValidationErrors {
+  const msg = LAUNCH_VALIDATION_MESSAGES[lang];
+  const errors: LaunchValidationErrors = {};
+
+  if (input.commerce.trim().length < 2) {
+    errors.commerce = msg.commerce;
+  }
+
+  if (input.commune.trim().length < 2) {
+    errors.commune = msg.commune;
+  }
+
+  if (!input.canton || !LAUNCH_CANTONS.includes(input.canton)) {
+    errors.canton = msg.canton;
+  }
+
+  if (!input.email.trim()) {
+    errors.email = msg.emailEmpty;
+  } else if (!isValidEmail(input.email)) {
+    errors.email = msg.emailInvalid;
+  }
+
+  if (!input.rgpdConsent) {
+    errors.rgpdConsent = msg.consent;
+  }
+
+  return errors;
+}
+
+export function buildLaunchPayload(
+  input: LaunchFormInput,
+  now: Date = new Date(),
+  lang: Language = 'fr',
+  utms?: UtmParams
+): LaunchWebhookPayload {
+  const resolvedUtms = utms ?? getStoredUtmParams();
+  const commerce = input.commerce.trim();
+  const commune = input.commune.trim();
+  const canton = input.canton.trim();
+  const email = input.email.trim();
+  const besoin = 'Offre lancement Suisse — 30 jours offerts (5 premiers commerces)';
+  const utmSummary = [
+    resolvedUtms.utm_source ? `source=${resolvedUtms.utm_source}` : '',
+    resolvedUtms.utm_medium ? `medium=${resolvedUtms.utm_medium}` : '',
+    resolvedUtms.utm_campaign ? `campaign=${resolvedUtms.utm_campaign}` : '',
+    resolvedUtms.utm_content ? `content=${resolvedUtms.utm_content}` : '',
+  ]
+    .filter(Boolean)
+    .join(' | ');
+
+  return {
+    horodatage: now.toISOString(),
+    date_fr: formatFrenchTimestamp(now),
+    source: 'komero.ch',
+    langue: lang,
+    formulaire: 'lancement_suisse_30j',
+    besoin,
+    nom: commerce,
+    commerce,
+    code_postal: `${commune} (${canton})`,
+    commune,
+    canton,
+    email,
+    tel: '',
+    metier: 'Offre lancement 30 jours',
+    message: utmSummary
+      ? `[${besoin}] ${commune}, ${canton} — UTM: ${utmSummary}`
+      : `[${besoin}] ${commune}, ${canton}`,
+    rgpd_consent: Boolean(input.rgpdConsent),
+    utm_source: resolvedUtms.utm_source ?? '',
+    utm_medium: resolvedUtms.utm_medium ?? '',
+    utm_campaign: resolvedUtms.utm_campaign ?? '',
+    utm_content: resolvedUtms.utm_content ?? '',
+  };
+}
+
+export function buildLaunchMailtoUrl(
+  payload: LaunchWebhookPayload,
+  recipientEmail: string = SITE_CONFIG.contactEmail
+): string {
+  const subject = encodeURIComponent(
+    `[Komero CH — Offre 30 jours] Réservation — ${payload.commerce} (${payload.commune}, ${payload.canton})`
+  );
+  const lines = [
+    'Bonjour Komero Suisse,',
+    '',
+    'Je souhaite réserver l’une des 5 places de l’offre de lancement (30 jours offerts, sans carte bancaire) :',
+    `- Nom du commerce : ${payload.commerce}`,
+    `- Commune : ${payload.commune}`,
+    `- Canton : ${payload.canton}`,
+    `- E-mail : ${payload.email}`,
+    `- Horodatage : ${payload.date_fr}`,
+    `- Source : ${payload.source}/lancement`,
+  ];
+  return `mailto:${recipientEmail}?subject=${subject}&body=${encodeURIComponent(lines.join('\n'))}`;
+}
+
+export async function submitLaunchReservation(
+  input: LaunchFormInput,
+  options?: {
+    webhookUrl?: string;
+    fetchImpl?: typeof fetch;
+    storage?: StorageLike | null;
+    now?: Date;
+    lang?: Language;
+    utms?: UtmParams;
+  }
+): Promise<LaunchSubmissionResult> {
+  const webhookUrl = options?.webhookUrl ?? PROSPECT_WEBHOOK_URL;
+  const fetchImpl = options?.fetchImpl ?? fetch;
+  const lang = options?.lang ?? 'fr';
+  const payload = buildLaunchPayload(input, options?.now, lang, options?.utms);
+  const mailtoUrl = buildLaunchMailtoUrl(payload);
+
+  if (!isConfiguredWebhookUrl(webhookUrl)) {
+    const savedLocally = saveProspectLocally(payload, options?.storage);
+    return {
+      status: 'fallback',
+      ok: false,
+      webhookUrl,
+      payload,
+      savedLocally,
+      mailtoUrl,
+      reason: 'webhook_unconfigured',
+    };
+  }
+
+  try {
+    const response = await fetchImpl(webhookUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+      const savedLocally = saveProspectLocally(payload, options?.storage);
+      return {
+        status: 'fallback',
+        ok: false,
+        webhookUrl,
+        payload,
+        savedLocally,
+        mailtoUrl,
+        reason: `Webhook HTTP ${response.status}`,
+      };
+    }
+
+    return {
+      status: 'sent',
+      ok: true,
+      webhookUrl,
+      payload,
+      savedLocally: false,
+      mailtoUrl,
+    };
+  } catch (err) {
+    const savedLocally = saveProspectLocally(payload, options?.storage);
+    return {
+      status: 'fallback',
+      ok: false,
+      webhookUrl,
+      payload,
+      savedLocally,
+      mailtoUrl,
+      reason: err instanceof Error ? err.message : 'network_error',
+    };
+  }
 }

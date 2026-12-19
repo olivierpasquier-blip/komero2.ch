@@ -5,20 +5,21 @@ import { RouterProvider, useRouter } from './components/Router';
 import { SeoHead } from './components/SeoHead';
 import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
 import type { Language } from './config/siteConfig';
-import { trackPageView } from './lib/analytics';
+import { captureUtmParams, trackPageView } from './lib/analytics';
 import { getCanonicalUrl, getPageSeo, type RoutePath } from './lib/seo';
-import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { GoogleProfilePage } from './pages/GoogleProfilePage';
 import { GoogleReviewsPage } from './pages/GoogleReviewsPage';
 import { HomePage } from './pages/HomePage';
 import { IndustryPage } from './pages/IndustryPage';
+import { LaunchPage } from './pages/LaunchPage';
 import { LegalPage } from './pages/LegalPage';
 import { MarketWatchPage } from './pages/MarketWatchPage';
 import { PricingPage } from './pages/PricingPage';
 import { SmsFlashPage } from './pages/SmsFlashPage';
 import { SmsResponderPage } from './pages/SmsResponderPage';
 import { SocialMediaPage } from './pages/SocialMediaPage';
+import { TeamPage } from './pages/TeamPage';
 
 function PageContent() {
   const { path } = useRouter();
@@ -43,12 +44,14 @@ function PageContent() {
     case '/metiers/caviste-epicerie-fine':
     case '/metiers/boutique-independante':
       return <IndustryPage path={path} />;
+    case '/lancement':
+      return <LaunchPage />;
     case '/tarifs':
       return <PricingPage />;
     case '/contact':
       return <ContactPage />;
-    case '/a-propos':
-      return <AboutPage />;
+    case '/qui-sommes-nous':
+      return <TeamPage />;
     case '/mentions-legales':
     case '/informations-legales':
       return <LegalPage docType="mentions-legales" />;
@@ -63,8 +66,12 @@ function PageContent() {
 }
 
 function AppShell() {
-  const { path } = useRouter();
+  const { path, search } = useRouter();
   const { language } = useLanguage();
+
+  useEffect(() => {
+    captureUtmParams(search);
+  }, [search]);
 
   useEffect(() => {
     const meta = getPageSeo(path, language);

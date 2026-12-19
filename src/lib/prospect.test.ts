@@ -3,8 +3,11 @@ import assert from 'node:assert/strict';
 import {
   BUSINESS_ACTIVITIES,
   CONTACT_SUBJECTS,
+  LAUNCH_CANTONS,
   LOCAL_LEADS_STORAGE_KEY,
   PROSPECT_WEBHOOK_URL,
+  buildLaunchMailtoUrl,
+  buildLaunchPayload,
   buildProspectMailtoUrl,
   buildProspectPayload,
   formatFrenchPhone,
@@ -16,8 +19,10 @@ import {
   isValidSwissOrEuropeanPhone,
   isValidSwissPostalCode,
   normalizeFrenchPhone,
+  submitLaunchReservation,
   submitProspectLead,
   submitProspectToMakeWebhook,
+  validateLaunchForm,
   validateProspectForm,
   type StorageLike,
 } from './prospect';
@@ -220,4 +225,84 @@ test('computeSmsCampaignMetrics enforces 145-char budget with STOP compliance', 
   assert.equal(metrics.isWithinLimit, true);
   assert.equal(metrics.segmentCount, 1);
   assert.equal(metrics.estimatedOpens, 171);
+});
+
+test('/lancement reservation validates fields, attaches UTMs to Make.com webhook payload, and falls back gracefully', async () => {
+  assert.deepEqual(LAUNCH_CANTONS, [
+    'Genève',
+    'Vaud',
+    'Neuchâtel',
+    'Valais',
+    'Fribourg',
+    'Jura',
+    'Berne',
+    'Autre',
+  ]);
+
+  const invalidErrors = validateLaunchForm(
+    { commerce: '', commune: '', canton: '', email: 'pas-un-email', rgpdConsent: false },
+    'fr'
+  );
+  assert.ok(invalidErrors.commerce);
+  assert.ok(invalidErrors.commune);
+  assert.ok(invalidErrors.canton);
+  assert.ok(invalidErrors.email);
+  assert.ok(invalidErrors.rgpdConsent);
+
+  const validInput = {
+    commerce: 'Boulangerie de Vésenaz',
+    commune: 'Vésenaz',
+    canton: 'Genève' as const,
+    email: 'bonjour@boulangerie-vesenaz.ch',
+    rgpdConsent: true,
+  };
+  assert.deepEqual(validateLaunchForm(validInput, 'fr'), {});
+
+  const fixedDate = new Date('2026-12-19T10:00:00.000Z');
+  const utms = {
+    utm_source: 'linkedin',
+    utm_medium: 'social',
+    utm_campaign: 'lancement_suisse',
+    utm_content: 'post_1',
+  };
+  const payload = buildLaunchPayload(validInput, fixedDate, 'fr', utms);
+  assert.equal(payload.formulaire, 'lancement_suisse_30j');
+  assert.equal(payload.commerce, 'Boulangerie de Vésenaz');
+  assert.equal(payload.commune, 'Vésenaz');
+  assert.equal(payload.canton, 'Genève');
+  assert.equal(payload.email, 'bonjour@boulangerie-vesenaz.ch');
+  assert.equal(payload.utm_source, 'linkedin');
+  assert.equal(payload.utm_campaign, 'lancement_suisse');
+  assert.equal(payload.rgpd_consent, true);
+
+  const mailto = buildLaunchMailtoUrl(payload);
+  assert.ok(mailto.startsWith('mailto:contact@komero.fr?subject='));
+  assert.ok(decodeURIComponent(mailto).includes('Boulangerie de Vésenaz'));
+
+  let postedBody = '';
+  const mockFetch = (async (_url: string | URL | Request, init?: RequestInit) => {
+    postedBody = String(init?.body ?? '');
+    return new Response('Accepted', { status: 200 });
+  }) as typeof fetch;
+
+  const sent = await submitLaunchReservation(validInput, {
+    fetchImpl: mockFetch,
+    now: fixedDate,
+    utms,
+  });
+  assert.equal(sent.status, 'sent');
+  assert.equal(sent.ok, true);
+  assert.deepEqual(JSON.parse(postedBody), payload);
+
+  const storage = createMemoryStorage();
+  const failingFetch = (async () => new Response('Error', { status: 503 })) as typeof fetch;
+  const fallback = await submitLaunchReservation(validInput, {
+    fetchImpl: failingFetch,
+    storage,
+    now: fixedDate,
+    utms,
+  });
+  assert.equal(fallback.status, 'fallback');
+  assert.equal(fallback.savedLocally, true);
+  assert.ok(fallback.mailtoUrl.startsWith('mailto:contact@komero.fr'));
 });

@@ -14,6 +14,7 @@ import { ASSETS, getFeaturesOverview } from '../data/komeroContent';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getIndustryList, isIndustryRoutePath } from '../i18n/industryTranslations';
 import { TRANSLATIONS } from '../i18n/translations';
+import { trackReserveSpotClick } from '../lib/analytics';
 import { getPageSeo, type FeatureRoutePath, type RoutePath } from '../lib/seo';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { Link, useRouter } from './Router';
@@ -89,6 +90,7 @@ export function Breadcrumb({ path }: { path: RoutePath }) {
 export function Layout({ children }: { children: React.ReactNode }) {
   const { path } = useRouter();
   const { language } = useLanguage();
+  const [bannerVisible, setBannerVisible] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [featuresMenuOpen, setFeaturesMenuOpen] = useState(false);
   const [industriesMenuOpen, setIndustriesMenuOpen] = useState(false);
@@ -96,6 +98,26 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const industriesDropdownRef = useRef<HTMLDivElement>(null);
 
   const t = TRANSLATIONS[language];
+  const launchBannerText =
+    language === 'de'
+      ? 'Startangebot in der Westschweiz: 30 Tage gratis für die ersten 5 Geschäfte. Ohne Kreditkarte, automatisches Ende.'
+      : language === 'en'
+        ? 'Switzerland launch offer: 30 days free for the first 5 shops. No credit card, stops automatically.'
+        : 'Offre de lancement en Suisse romande : 30 jours offerts aux 5 premiers commerces. Sans carte bancaire, arrêt automatique.';
+  const launchBannerCta =
+    language === 'de'
+      ? 'Platz reservieren'
+      : language === 'en'
+        ? 'Reserve my spot'
+        : 'Je réserve ma place';
+  const launchBannerDismissAria =
+    language === 'de'
+      ? 'Startangebot-Banner schliessen'
+      : language === 'en'
+        ? 'Dismiss launch offer banner'
+        : 'Fermer le bandeau d’offre de lancement';
+  const aboutLabel =
+    language === 'de' ? 'Über uns' : language === 'en' ? 'About us' : 'Qui sommes-nous';
   const featuresOverview = getFeaturesOverview(language);
   const industriesList = getIndustryList(language);
   const isFeatureRoute = FEATURE_PATHS.has(path as FeatureRoutePath);
@@ -148,7 +170,39 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#1E293B]">
-      {/* Sticky Header: Brand | 4-entry Navigation | Primary CTA + SVG Flag Switcher */}
+      {/* Top Dismissible Launch Offer Banner (all pages) */}
+      {bannerVisible && (
+        <div
+          role="region"
+          aria-label={launchBannerCta}
+          data-testid="launch-offer-banner"
+          className="bg-[#11223E] text-white border-b border-slate-700/80 print:hidden"
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-2 flex-1 min-w-0 text-xs sm:text-sm">
+              <p className="font-medium text-slate-100 leading-snug">{launchBannerText}</p>
+              <Link
+                to="/lancement"
+                onClick={() => trackReserveSpotClick('top_banner')}
+                className="inline-flex items-center justify-center px-3 py-1 rounded-md bg-[#10B981] hover:bg-[#059669] text-white text-xs font-bold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                {launchBannerCta}
+              </Link>
+            </div>
+            <button
+              type="button"
+              onClick={() => setBannerVisible(false)}
+              aria-label={launchBannerDismissAria}
+              data-testid="dismiss-launch-banner"
+              className="inline-flex items-center justify-center w-7 h-7 rounded-md text-slate-300 hover:text-white hover:bg-slate-700/70 transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              <X className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Sticky Header: Brand | Navigation | Primary CTA + SVG Flag Switcher */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 print:hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3 sm:gap-5">
           {/* Left: Official Transparent Komero Logo */}
@@ -326,6 +380,18 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </Link>
 
             <Link
+              to="/qui-sommes-nous"
+              aria-current={path === '/qui-sommes-nous' ? 'page' : undefined}
+              className={`whitespace-nowrap shrink-0 py-1 transition-colors border-b-2 ${
+                path === '/qui-sommes-nous'
+                  ? 'text-[#1E293B] font-semibold border-[#2563EB]'
+                  : 'border-transparent hover:text-[#1E293B] hover:border-slate-300'
+              }`}
+            >
+              {aboutLabel}
+            </Link>
+
+            <Link
               to="/contact"
               aria-current={path === '/contact' ? 'page' : undefined}
               className={`whitespace-nowrap shrink-0 py-1 transition-colors border-b-2 ${
@@ -341,7 +407,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
           {/* Right: Primary Subscribe CTA + Vector SVG Flag Switcher + Mobile Burger */}
           <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
             <Link
-              to="/tarifs"
+              to="/lancement"
+              onClick={() => trackReserveSpotClick('header')}
               className="hidden md:inline-flex items-center justify-center px-3.5 xl:px-4 py-2 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs xl:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#2563EB]"
             >
               {t.nav.primaryCta}
@@ -451,6 +518,18 @@ export function Layout({ children }: { children: React.ReactNode }) {
               </Link>
 
               <Link
+                to="/qui-sommes-nous"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`px-3 py-2.5 rounded-lg text-base font-medium ${
+                  path === '/qui-sommes-nous'
+                    ? 'bg-blue-50 text-[#2563EB]'
+                    : 'text-[#1E293B] hover:bg-slate-50'
+                }`}
+              >
+                {aboutLabel}
+              </Link>
+
+              <Link
                 to="/contact"
                 onClick={() => setMobileMenuOpen(false)}
                 className={`px-3 py-2.5 rounded-lg text-base font-medium ${
@@ -465,8 +544,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
             <div className="mt-4 pt-4 border-t border-slate-200 flex flex-col gap-2.5">
               <Link
-                to="/tarifs"
-                onClick={() => setMobileMenuOpen(false)}
+                to="/lancement"
+                onClick={() => {
+                  trackReserveSpotClick('mobile_menu');
+                  setMobileMenuOpen(false);
+                }}
                 className="w-full inline-flex items-center justify-center px-4 py-3 rounded-lg bg-[#2563EB] text-white text-sm font-semibold"
               >
                 {t.nav.primaryCta}
@@ -570,8 +652,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   </Link>
                 </li>
                 <li>
-                  <Link to="/a-propos" className="hover:text-white transition-colors">
-                    {language === 'de' ? 'Über uns' : language === 'en' ? 'About' : 'À propos'}
+                  <Link to="/qui-sommes-nous" className="hover:text-white transition-colors">
+                    {aboutLabel}
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/lancement" className="hover:text-white transition-colors">
+                    {language === 'de'
+                      ? 'Startangebot (30 Tage gratis)'
+                      : language === 'en'
+                        ? 'Launch offer (30 days free)'
+                        : 'Offre de lancement (30 jours offerts)'}
                   </Link>
                 </li>
                 <li>
@@ -634,8 +725,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 © 2026 {SITE_CONFIG.brandName} — {t.footer.copyrightSuffix}
               </p>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-                <Link to="/a-propos" className="hover:text-white transition-colors">
-                  {language === 'de' ? 'Über uns' : language === 'en' ? 'About' : 'À propos'}
+                <Link to="/qui-sommes-nous" className="hover:text-white transition-colors">
+                  {aboutLabel}
                 </Link>
                 <span aria-hidden="true">·</span>
                 <Link to="/mentions-legales" className="hover:text-white transition-colors">

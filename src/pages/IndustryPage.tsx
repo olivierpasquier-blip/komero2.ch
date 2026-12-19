@@ -26,6 +26,7 @@ import {
 } from '../i18n/industryTranslations';
 import { useLanguage } from '../i18n/LanguageContext';
 import { TRANSLATIONS } from '../i18n/translations';
+import { trackReserveSpotClick } from '../lib/analytics';
 
 const INDUSTRY_ICONS: Record<IndustryIconId, typeof Croissant> = {
   bakery: Croissant,
@@ -110,7 +111,8 @@ export function IndustryPage({ path }: { path: IndustryRoutePath }) {
                 </Link>
 
                 <Link
-                  to="/tarifs"
+                  to="/lancement"
+                  onClick={() => trackReserveSpotClick(`industry_hero_${copy.icon}`)}
                   className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl border border-[#1E293B] hover:bg-slate-50 bg-white text-[#1E293B] text-sm sm:text-base font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#1E293B]"
                 >
                   <span>{ui.startCta}</span>
@@ -192,9 +194,20 @@ export function IndustryPage({ path }: { path: IndustryRoutePath }) {
                     {/* Customer Event Box */}
                     <div className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-3.5 space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-[11px] font-bold text-[#1E293B]">
-                          {activeAction.customerName}
-                        </span>
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="text-[11px] font-bold text-[#1E293B]">
+                            {activeAction.customerName}
+                          </span>
+                          {activeAction.id === 'review-reply' && (
+                            <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-white border border-slate-200 text-[10px] font-semibold text-slate-600">
+                              {language === 'fr'
+                                ? 'Exemple d’avis'
+                                : language === 'de'
+                                  ? 'Beispielbewertung'
+                                  : 'Sample review'}
+                            </span>
+                          )}
+                        </div>
                         <span className="text-[10px] font-semibold text-slate-500 inline-flex items-center gap-1">
                           <Clock className="w-3 h-3 text-[#2563EB]" aria-hidden="true" />
                           {activeAction.timestamp}
@@ -366,7 +379,8 @@ export function IndustryPage({ path }: { path: IndustryRoutePath }) {
                     <span>{ui.radarCta}</span>
                   </Link>
                   <Link
-                    to="/tarifs"
+                    to="/lancement"
+                    onClick={() => trackReserveSpotClick(`industry_offer_${copy.icon}`)}
                     className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl border border-[#1E293B] bg-white hover:bg-slate-50 text-[#1E293B] text-sm font-semibold transition-colors"
                   >
                     <span>{ui.startCta}</span>

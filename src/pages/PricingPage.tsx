@@ -17,6 +17,7 @@ import {
 } from '../data/komeroContent';
 import { useLanguage } from '../i18n/LanguageContext';
 import { TRANSLATIONS } from '../i18n/translations';
+import { trackReserveSpotClick } from '../lib/analytics';
 import { Link } from '../components/Router';
 
 export function PricingPage() {
@@ -53,9 +54,25 @@ export function PricingPage() {
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed">{copy.subtitle}</p>
           </div>
 
-          <div className="max-w-3xl mx-auto mt-8 rounded-xl border border-emerald-200 bg-emerald-50/90 px-5 py-4 flex items-center justify-center gap-3 text-center sm:text-left">
-            <Sparkles className="w-5 h-5 text-[#10B981] shrink-0" aria-hidden="true" />
-            <p className="text-sm sm:text-base font-bold text-[#065F46]">{copy.launchBanner}</p>
+          <div className="max-w-4xl mx-auto mt-8 rounded-xl border border-emerald-200 bg-emerald-50/90 px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div className="flex items-center gap-3">
+              <Sparkles className="w-5 h-5 text-[#10B981] shrink-0" aria-hidden="true" />
+              <p className="text-sm sm:text-base font-bold text-[#065F46]">{copy.launchBanner}</p>
+            </div>
+            <Link
+              to="/lancement"
+              onClick={() => trackReserveSpotClick('pricing_banner')}
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#10B981] hover:bg-[#059669] text-white text-xs sm:text-sm font-bold transition-colors whitespace-nowrap shrink-0"
+            >
+              <span>
+                {language === 'de'
+                  ? 'Platz reservieren'
+                  : language === 'en'
+                    ? 'Reserve my spot'
+                    : 'Réserver ma place'}
+              </span>
+              <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>

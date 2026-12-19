@@ -76,7 +76,7 @@ export function buildLegalContent(
           heading: 'Artikel 3 — Preise in CHF & Zahlungsbedingungen',
           paragraphs: [
             `Die Preise werden in Schweizer Franken (CHF) angegeben: Paket Basis zu 19,90 CHF/Monat und Paket Premium zu 49,90 CHF/Monat (oder 39,90 CHF/Monat bei jährlicher Zahlung). ${config.legalVatMention}.`,
-            'Die Zahlung erfolgt monatlich in CHF per Kreditkarte über den sicheren Zahlungsdienst Stripe. Bei der Anmeldung wird eine Karte hinterlegt; der Kunde erhält 7 Tage gratis Testphase (0 CHF Belastung während 7 Tagen), die erste Abbuchung erfolgt automatisch ab dem 8. Tag, sofern nicht vor Ablauf der 7 Tage gekündigt wird.',
+            'Im Rahmen des Schweizer Startangebots erhalten die ersten 5 Schweizer Geschäfte 30 Tage gratis Testphase ohne Kreditkarte und mit automatischem Ende nach 30 Tagen. Danach erfolgt bei freiwilliger Weiterführung die monatliche Zahlung in CHF per Kreditkarte über den sicheren Zahlungsdienst Stripe.',
             'Nach jeder Zahlung wird automatisch eine Geschäftsrechnung in CHF per E-Mail versendet.',
           ],
         },
@@ -222,7 +222,7 @@ export function buildLegalContent(
           heading: 'Article 3 — CHF Pricing & Payment Terms',
           paragraphs: [
             `Prices are displayed in Swiss Francs (CHF): Essential Plan at 19.90 CHF/month and Premium Plan at 49.90 CHF/month (or 39.90 CHF/month billed annually). ${config.legalVatMention}.`,
-            'Payments are billed monthly in CHF by credit card via Stripe. A card verification is recorded at sign-up; the Client receives a 7-day free trial (CHF 0 charged during the first 7 days), with the first monthly charge occurring automatically on day 8 unless canceled before the end of day 7.',
+            'Under the Switzerland launch offer, the first 5 Swiss shops receive 30 days free with no credit card required and automatic termination after 30 days. Afterwards, if the Client chooses to continue, payments are billed monthly in CHF by credit card via Stripe.',
             'A professional business invoice in CHF is automatically emailed after each payment.',
           ],
         },
@@ -367,7 +367,7 @@ export function buildLegalContent(
         heading: 'Article 3 — Tarifs en CHF et modalités de paiement',
         paragraphs: [
           `Les tarifs sont indiqués en francs suisses (CHF) : Formule Essentiel à 19,90 CHF/mois et Formule Premium à 49,90 CHF/mois (ou 39,90 CHF/mois en facturation annuelle). ${config.legalVatMention}.`,
-          'Le paiement s’effectue mensuellement en francs suisses (CHF) par carte bancaire via la plateforme de paiement sécurisée Stripe. Une empreinte bancaire est enregistrée à la souscription ; le Client bénéficie de 7 jours d’essai gratuit (0 CHF débité pendant 7 jours), le premier prélèvement intervenant automatiquement au 8e jour sauf résiliation avant la fin des 7 jours.',
+          'Dans le cadre de l’offre de lancement, les 5 premiers commerces suisses bénéficient de 30 jours offerts, sans carte bancaire, avec arrêt automatique à la fin des 30 jours. Ensuite, si le Client choisit librement de continuer, le paiement s’effectue mensuellement en francs suisses (CHF) par carte bancaire via la plateforme de paiement sécurisée Stripe.',
           'Une facture professionnelle en CHF est transmise automatiquement par email après chaque échéance.',
         ],
       },

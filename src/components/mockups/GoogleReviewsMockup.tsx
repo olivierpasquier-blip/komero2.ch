@@ -4,9 +4,16 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import { MOCKUP_TRANSLATIONS } from '../../i18n/mockupTranslations';
 import { DesktopFrame, MobileFrame } from '../DeviceFrames';
 
+const SAMPLE_REVIEW_LABEL = {
+  fr: 'Exemple d’avis',
+  de: 'Beispielbewertung',
+  en: 'Sample review',
+} as const;
+
 export function GoogleReviewsMockup() {
   const { language } = useLanguage();
   const copy = MOCKUP_TRANSLATIONS[language].googleReviews;
+  const sampleLabel = SAMPLE_REVIEW_LABEL[language];
 
   const [selectedId, setSelectedId] = useState<'camille' | 'lukas' | 'elena'>('camille');
   const [publishedIds, setPublishedIds] = useState<Record<string, boolean>>({ camille: true });
@@ -63,7 +70,12 @@ export function GoogleReviewsMockup() {
 
               <div className="rounded-xl bg-[#F8FAFC] border border-slate-200/80 p-4 space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-semibold text-[#1E293B]">{scenario.author}</span>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-sm font-semibold text-[#1E293B]">{scenario.author}</span>
+                    <span className="inline-flex items-center px-2 py-0.5 rounded bg-white border border-slate-200 text-[10px] font-semibold text-slate-600">
+                      {sampleLabel}
+                    </span>
+                  </div>
                   <span className="text-xs text-slate-500">{scenario.dateLabel}</span>
                 </div>
                 <div className="flex items-center gap-0.5" aria-label={copy.ratingAria(scenario.rating)}>
@@ -151,9 +163,16 @@ export function GoogleReviewsMockup() {
 
               <div className="p-4 space-y-3 min-h-[295px]">
                 <div className="space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-[#1E293B]">{scenario.author}</span>
-                    <span className="text-[10px] text-slate-400">{scenario.dateLabel}</span>
+                  <div className="flex items-center justify-between gap-1.5">
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <span className="text-xs font-bold text-[#1E293B] truncate">
+                        {scenario.author}
+                      </span>
+                      <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-[9px] font-semibold text-slate-600 whitespace-nowrap shrink-0">
+                        {sampleLabel}
+                      </span>
+                    </div>
+                    <span className="text-[10px] text-slate-400 shrink-0">{scenario.dateLabel}</span>
                   </div>
                   <div className="flex items-center gap-0.5" aria-hidden="true">
                     {Array.from({ length: 5 }).map((_, idx) => (

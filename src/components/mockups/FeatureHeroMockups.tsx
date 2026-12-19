@@ -37,6 +37,7 @@ const REVIEWS_HERO_COPY: Record<
   {
     browserTitle: string;
     previewLabel: string;
+    sampleReviewLabel: string;
     headerBrand: string;
     headerStat: string;
     reviewSelectorAria: string;
@@ -55,6 +56,7 @@ const REVIEWS_HERO_COPY: Record<
   fr: {
     browserTitle: 'app.komero.ch/avis-google',
     previewLabel: 'Aperçu de l’interface',
+    sampleReviewLabel: 'Exemple d’avis',
     headerBrand: 'Komero · Avis Google IA',
     headerStat: 'Avis suivis',
     reviewSelectorAria: 'Choisir un avis client exemple',
@@ -106,6 +108,7 @@ const REVIEWS_HERO_COPY: Record<
   de: {
     browserTitle: 'app.komero.ch/bewertungen',
     previewLabel: 'Vorschau',
+    sampleReviewLabel: 'Beispielbewertung',
     headerBrand: 'Komero · Google-Bewertungen KI',
     headerStat: 'Bewertungen gepflegt',
     reviewSelectorAria: 'Beispielbewertung auswählen',
@@ -157,6 +160,7 @@ const REVIEWS_HERO_COPY: Record<
   en: {
     browserTitle: 'app.komero.ch/google-reviews',
     previewLabel: 'Interface preview',
+    sampleReviewLabel: 'Sample review',
     headerBrand: 'Komero · Google Reviews AI',
     headerStat: 'Reviews managed',
     reviewSelectorAria: 'Choose a sample customer review',
@@ -302,9 +306,14 @@ export function GoogleReviewsHeroVisual() {
                     {currentReview.initials}
                   </span>
                   <div className="min-w-0">
-                    <p className="text-xs font-bold text-[#1E293B] truncate">
-                      {currentReview.author}
-                    </p>
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <p className="text-xs font-bold text-[#1E293B] truncate">
+                        {currentReview.author}
+                      </p>
+                      <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-white border border-slate-200 text-[9px] font-semibold text-slate-600 whitespace-nowrap">
+                        {c.sampleReviewLabel}
+                      </span>
+                    </div>
                     <p className="text-[10px] text-slate-500 truncate">{currentReview.meta}</p>
                   </div>
                 </div>
@@ -408,11 +417,16 @@ export function GoogleReviewsHeroVisual() {
                 {/* Published Komero reply preview */}
                 <div className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-2 space-y-1">
                   <div className="flex items-center justify-between gap-1">
-                    <span className="text-[10px] font-bold text-[#1E293B]">
-                      {currentReview.author}
-                    </span>
+                    <div className="flex items-center gap-1 min-w-0">
+                      <span className="text-[10px] font-bold text-[#1E293B] truncate">
+                        {currentReview.author}
+                      </span>
+                      <span className="text-[8px] font-semibold text-slate-500 bg-white border border-slate-200 px-1 rounded whitespace-nowrap">
+                        {c.sampleReviewLabel}
+                      </span>
+                    </div>
                     <span
-                      className={`text-[9px] font-bold px-1.5 py-0.5 rounded ${
+                      className={`text-[9px] font-bold px-1.5 py-0.5 rounded shrink-0 ${
                         published
                           ? 'bg-emerald-100 text-[#047857]'
                           : 'bg-amber-100 text-amber-800'
@@ -471,7 +485,7 @@ const SOCIAL_HERO_COPY: Record<
       'Fraîchement installé sur notre comptoir ! Passez découvrir nos créations artisanales et notre pause café du jour. ☕✨',
     ],
     hashtags: '#CommerceLocal #Artisanat #BoutiqueDeQuartier',
-    publishBtn: 'Publier en 1 clic',
+    publishBtn: 'Valider et publier',
     publishedBtn: 'Publié sur FB & Insta',
   },
   de: {
@@ -486,7 +500,7 @@ const SOCIAL_HERO_COPY: Record<
       'Frisch an unserer Theke eingetroffen! Schauen Sie vorbei für unsere handverlesene Auswahl & einen Kaffee. ☕✨',
     ],
     hashtags: '#LokalesGewerbe #Handwerk #Quartierladen',
-    publishBtn: 'Mit 1 Klick posten',
+    publishBtn: 'Freigeben & posten',
     publishedBtn: 'Auf FB & Insta live',
   },
   en: {
@@ -501,7 +515,7 @@ const SOCIAL_HERO_COPY: Record<
       'Fresh on our counter today! Stop by for our handpicked artisan selection and a warm coffee break. ☕✨',
     ],
     hashtags: '#LocalShop #ArtisanCraft #NeighborhoodStore',
-    publishBtn: 'Publish in 1 click',
+    publishBtn: 'Approve & publish',
     publishedBtn: 'Published on FB & Insta',
   },
 };

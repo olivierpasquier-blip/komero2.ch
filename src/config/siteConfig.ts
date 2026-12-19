@@ -39,6 +39,8 @@ export interface SiteConfig {
   legalHostName: string;
   legalHostAddress: string;
   legalHostWebsite: string;
+  launchOfferTotalSpots: number;
+  launchOfferRemainingSpots: number;
 }
 
 type EnvRecord = Record<string, string | undefined>;
@@ -136,6 +138,24 @@ function readSanitizedEntityName(source: EnvRecord): string {
   return raw;
 }
 
+/**
+ * Offre de lancement en Suisse : 30 jours offerts aux 5 premiers commerces.
+ * Pour mettre à jour le nombre de places restantes, modifiez DEFAULT_LAUNCH_REMAINING_SPOTS
+ * ci-dessous (ou définissez VITE_LAUNCH_SPOTS_REMAINING dans Vercel).
+ */
+export const DEFAULT_LAUNCH_TOTAL_SPOTS = 5;
+export const DEFAULT_LAUNCH_REMAINING_SPOTS = 5;
+
+function readLaunchRemainingSpots(source: EnvRecord): number {
+  const raw = readEnv(source, 'VITE_LAUNCH_SPOTS_REMAINING');
+  if (!raw) return DEFAULT_LAUNCH_REMAINING_SPOTS;
+  const parsed = Number.parseInt(raw, 10);
+  if (Number.isNaN(parsed) || parsed < 0 || parsed > DEFAULT_LAUNCH_TOTAL_SPOTS) {
+    return DEFAULT_LAUNCH_REMAINING_SPOTS;
+  }
+  return parsed;
+}
+
 export function buildSiteConfig(envOverrides?: EnvRecord): SiteConfig {
   const source: EnvRecord = envOverrides ? { ...runtimeEnv, ...envOverrides } : runtimeEnv;
   const portalCandidate =
@@ -183,6 +203,8 @@ export function buildSiteConfig(envOverrides?: EnvRecord): SiteConfig {
     legalHostName: 'OVH SAS',
     legalHostAddress: '2 rue Kellermann, 59100 Roubaix, France',
     legalHostWebsite: 'https://www.ovhcloud.com',
+    launchOfferTotalSpots: DEFAULT_LAUNCH_TOTAL_SPOTS,
+    launchOfferRemainingSpots: readLaunchRemainingSpots(source),
   };
 }
 

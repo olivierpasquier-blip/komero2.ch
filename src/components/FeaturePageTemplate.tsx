@@ -4,6 +4,7 @@ import { getAdjacentFeatures } from '../data/komeroContent';
 import { useLanguage } from '../i18n/LanguageContext';
 import { TRANSLATIONS } from '../i18n/translations';
 import type { FeatureRoutePath } from '../lib/seo';
+import { trackReserveSpotClick } from '../lib/analytics';
 import { Link } from './Router';
 
 export interface FeaturePageTemplateProps {
@@ -57,20 +58,20 @@ export function FeaturePageTemplate({
               </h1>
               <p className="text-base sm:text-lg text-slate-600 leading-relaxed">{subtitle}</p>
 
-              {/* Strict CTA Color Rule: Blue = /tarifs (Subscribe) | Outline Midnight = /contact (Demo) */}
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link
-                  to="/tarifs"
+                  to="/lancement"
+                  onClick={() => trackReserveSpotClick(`feature_hero_${currentPath}`)}
                   className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm sm:text-base font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#2563EB]"
                 >
-                  {homeCopy.primaryCta}
+                  {homeCopy.secondaryCta}
                   <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                 </Link>
                 <Link
                   to="/contact"
                   className="inline-flex items-center justify-center px-5 py-3.5 rounded-xl border border-[#1E293B] bg-white hover:bg-slate-50 text-sm sm:text-base font-semibold text-[#1E293B] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#1E293B]"
                 >
-                  {homeCopy.secondaryCta}
+                  {t.finalCtaDemo}
                 </Link>
               </div>
             </div>
@@ -227,7 +228,8 @@ export function FeaturePageTemplate({
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <Link
-                to="/tarifs"
+                to="/lancement"
+                onClick={() => trackReserveSpotClick(`feature_bottom_${currentPath}`)}
                 className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-semibold transition-colors whitespace-nowrap"
               >
                 {t.finalCtaPricing}

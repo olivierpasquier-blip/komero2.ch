@@ -95,8 +95,7 @@ export function StarterPackVisual() {
                   <div className="w-7 h-7 rounded-md bg-white p-0.5 shadow-xs border border-slate-200 flex items-center justify-center">
                     <img
                       src={ASSETS.logoIcon}
-                      alt=""
-                      aria-hidden="true"
+                      alt="Logo Komero au centre du QR code"
                       loading="lazy"
                       decoding="async"
                       className="w-full h-full object-contain rounded-sm"

@@ -19,10 +19,48 @@ import {
 import { getStarterPackSteps } from '../data/komeroContent';
 import { useLanguage } from '../i18n/LanguageContext';
 import { TRANSLATIONS } from '../i18n/translations';
+import { trackReserveSpotClick } from '../lib/analytics';
 import { Link } from '../components/Router';
 import { StarterPackVisual } from '../components/StarterPackVisual';
+import { TeamAvatar } from '../components/TeamAvatar';
 import { GoogleProfileShowcase } from '../components/mockups/GoogleProfileShowcase';
 import { HeroCompositeMockup } from '../components/mockups/HeroCompositeMockup';
+
+const HOME_TEAM_COPY = {
+  fr: {
+    kicker: 'L’équipe',
+    heading: 'Fait par des gens du terrain, pour les commerçants',
+    summary:
+      'Un ancien responsable de commerces à Genève et à Vésenaz et un directeur technique basé à Lyon, à votre écoute.',
+    olivierRole: 'Fondateur',
+    olivierAlt: 'Olivier Pasquier, fondateur de Komero',
+    mathieuRole: 'Directeur technique',
+    mathieuAlt: 'Mathieu Guillemot, directeur technique de Komero',
+    cta: 'Découvrir qui sommes-nous',
+  },
+  de: {
+    kicker: 'Das Team',
+    heading: 'Von Menschen aus der Praxis, für Ladeninhaber gemacht',
+    summary:
+      'Ein ehemaliger Ladenverantwortlicher in Genf und Vésenaz und ein technischer Leiter mit Sitz in Lyon — persönlich für Sie da.',
+    olivierRole: 'Gründer',
+    olivierAlt: 'Olivier Pasquier, Gründer von Komero',
+    mathieuRole: 'Technischer Leiter',
+    mathieuAlt: 'Mathieu Guillemot, technischer Leiter von Komero',
+    cta: 'Mehr über uns erfahren',
+  },
+  en: {
+    kicker: 'The team',
+    heading: 'Built by field practitioners, for independent shopkeepers',
+    summary:
+      'A former retail manager in Geneva and Vésenaz and a Lyon-based CTO, working side by side for independent shops.',
+    olivierRole: 'Founder',
+    olivierAlt: 'Olivier Pasquier, founder of Komero',
+    mathieuRole: 'Chief Technology Officer',
+    mathieuAlt: 'Mathieu Guillemot, Chief Technology Officer of Komero',
+    cta: 'Meet the team',
+  },
+} as const;
 
 const STEP_ICONS = [QrCode, UserPlus, MessageSquare] as const;
 
@@ -86,7 +124,8 @@ export function HomePage() {
                 </Link>
 
                 <Link
-                  to="/tarifs"
+                  to="/lancement"
+                  onClick={() => trackReserveSpotClick('home_hero')}
                   className="inline-flex items-center justify-center px-5 py-3.5 rounded-xl border border-[#1E293B] hover:bg-slate-50 bg-white text-[#1E293B] text-sm sm:text-base font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#1E293B]"
                 >
                   {copy.secondaryCta}
@@ -357,14 +396,15 @@ export function HomePage() {
             ))}
           </div>
 
-          {/* Encart démarrage immédiat : essai gratuit 7 jours ou démo 5 minutes */}
+          {/* Encart offre de lancement 30 jours offerts ou démo 5 minutes */}
           <div className="mt-8 rounded-2xl border border-slate-200 bg-[#F8FAFC] px-5 py-4 sm:px-6 sm:py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <p className="text-sm font-medium text-[#1E293B] leading-relaxed">
               {copy.readyPrompt}
             </p>
             <div className="flex flex-wrap items-center gap-2.5 shrink-0">
               <Link
-                to="/tarifs"
+                to="/lancement"
+                onClick={() => trackReserveSpotClick('home_field_cases')}
                 className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
               >
                 {copy.readyTrialCta}
@@ -377,6 +417,69 @@ export function HomePage() {
                 {copy.readyDemoCta}
                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
               </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3bis. BLOC COMPACT L'ÉQUIPE */}
+      <section
+        aria-label={HOME_TEAM_COPY[language].kicker}
+        className="bg-[#F8FAFC] border-b border-slate-100 py-14 lg:py-16"
+      >
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 lg:p-10 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div className="space-y-3 max-w-xl">
+              <p className="text-xs sm:text-sm font-semibold text-[#2563EB]">
+                {HOME_TEAM_COPY[language].kicker}
+              </p>
+              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#1E293B]">
+                {HOME_TEAM_COPY[language].heading}
+              </h2>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                {HOME_TEAM_COPY[language].summary}
+              </p>
+              <div className="pt-1">
+                <Link
+                  to="/qui-sommes-nous"
+                  className="inline-flex items-center gap-1.5 text-sm font-bold text-[#2563EB] hover:text-[#1D4ED8] transition-colors"
+                >
+                  {HOME_TEAM_COPY[language].cta}
+                  <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-7 shrink-0">
+              <div className="flex items-center gap-3.5">
+                <TeamAvatar
+                  src="/images/olivier-pasquier.jpg"
+                  webpSrc="/images/olivier-pasquier.webp"
+                  alt={HOME_TEAM_COPY[language].olivierAlt}
+                  size="sm"
+                />
+                <div>
+                  <p className="text-sm font-bold text-[#1E293B]">Olivier Pasquier</p>
+                  <p className="text-xs font-medium text-slate-600">
+                    {HOME_TEAM_COPY[language].olivierRole}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3.5">
+                <TeamAvatar
+                  src="/images/mathieu-guillemot.jpg"
+                  webpSrc="/images/mathieu-guillemot.webp"
+                  alt={HOME_TEAM_COPY[language].mathieuAlt}
+                  size="sm"
+                />
+                <div>
+                  <p className="text-sm font-bold text-[#1E293B]">Mathieu Guillemot</p>
+                  <p className="text-xs font-medium text-slate-600">
+                    {HOME_TEAM_COPY[language].mathieuRole}
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -412,7 +515,8 @@ export function HomePage() {
               </div>
               <div>
                 <Link
-                  to="/tarifs"
+                  to="/lancement"
+                  onClick={() => trackReserveSpotClick('home_bottom')}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm sm:text-base font-semibold transition-colors whitespace-nowrap"
                 >
                   {copy.buyCta}

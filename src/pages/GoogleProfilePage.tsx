@@ -14,6 +14,7 @@ import {
 import { getAdjacentFeatures } from '../data/komeroContent';
 import { useLanguage } from '../i18n/LanguageContext';
 import { TRANSLATIONS } from '../i18n/translations';
+import { trackReserveSpotClick } from '../lib/analytics';
 import { Link } from '../components/Router';
 import { GoogleProfileShowcase } from '../components/mockups/GoogleProfileShowcase';
 
@@ -56,7 +57,8 @@ export function GoogleProfilePage() {
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link
-                  to="/tarifs"
+                  to="/lancement"
+                  onClick={() => trackReserveSpotClick('google_profile_hero')}
                   className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm sm:text-base font-semibold transition-colors whitespace-nowrap shrink-0"
                 >
                   {c.primaryCta}
@@ -321,7 +323,8 @@ export function GoogleProfilePage() {
 
             <div className="flex flex-wrap gap-3 pt-1">
               <Link
-                to="/tarifs"
+                to="/lancement"
+                onClick={() => trackReserveSpotClick('google_profile_offer')}
                 className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-semibold transition-colors whitespace-nowrap"
               >
                 {c.primaryCta}

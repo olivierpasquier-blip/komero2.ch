@@ -20,7 +20,19 @@ import { TRANSLATIONS } from '../../i18n/translations';
 
 type HeroViewMode = 'composite' | 'desktop' | 'mobile';
 
-function KomeroDesktopDashboardScreen({ copy }: { copy: HeroMockupCopy }) {
+const SAMPLE_REVIEW_LABEL = {
+  fr: 'Exemple d’avis',
+  de: 'Beispielbewertung',
+  en: 'Sample review',
+} as const;
+
+function KomeroDesktopDashboardScreen({
+  copy,
+  sampleReviewLabel,
+}: {
+  copy: HeroMockupCopy;
+  sampleReviewLabel: string;
+}) {
   return (
     <div
       role="img"
@@ -33,8 +45,7 @@ function KomeroDesktopDashboardScreen({ copy }: { copy: HeroMockupCopy }) {
           <div className="flex items-center gap-2">
             <img
               src={ASSETS.logoIcon}
-              alt=""
-              aria-hidden="true"
+              alt="Icône Komero"
               loading="eager"
               decoding="async"
               className="w-6 h-6 rounded-md object-contain shrink-0"
@@ -131,9 +142,14 @@ function KomeroDesktopDashboardScreen({ copy }: { copy: HeroMockupCopy }) {
 
           <div className="flex items-center justify-between gap-2 py-1.5 border-b border-slate-100">
             <div className="min-w-0">
-              <p className="text-[10px] sm:text-xs font-semibold text-[#1E293B] truncate">
-                {copy.reviewTitle}
-              </p>
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <p className="text-[10px] sm:text-xs font-semibold text-[#1E293B] truncate">
+                  {copy.reviewTitle}
+                </p>
+                <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-[8.5px] font-semibold text-slate-600 whitespace-nowrap shrink-0">
+                  {sampleReviewLabel}
+                </span>
+              </div>
               <p className="text-[9px] sm:text-[10px] text-slate-500 truncate">{copy.reviewSub}</p>
             </div>
             <span className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#2563EB] text-white text-[9px] sm:text-[10px] font-semibold whitespace-nowrap shrink-0">
@@ -177,8 +193,7 @@ function KomeroMobilePwaScreen({
           <div className="flex items-center gap-1.5">
             <img
               src={ASSETS.logoIcon}
-              alt=""
-              aria-hidden="true"
+              alt="Icône Komero mobile"
               loading="eager"
               decoding="async"
               className="w-5 h-5 rounded-md object-contain shrink-0"
@@ -337,7 +352,10 @@ export function HeroCompositeMockup() {
                 {copy.previewBadge}
               </span>
             </div>
-            <KomeroDesktopDashboardScreen copy={copy} />
+            <KomeroDesktopDashboardScreen
+              copy={copy}
+              sampleReviewLabel={SAMPLE_REVIEW_LABEL[language]}
+            />
           </figure>
 
           <figure
@@ -367,7 +385,10 @@ export function HeroCompositeMockup() {
             <span className="text-[11px] font-medium text-slate-500">{copy.pcUrl}</span>
             <span className="text-[11px] text-slate-400">{frameCopy.pcLabel}</span>
           </div>
-          <KomeroDesktopDashboardScreen copy={copy} />
+          <KomeroDesktopDashboardScreen
+            copy={copy}
+            sampleReviewLabel={SAMPLE_REVIEW_LABEL[language]}
+          />
           <figcaption className="px-4 py-2.5 bg-slate-50 border-t border-slate-200 text-xs text-slate-500 flex items-center justify-between">
             <span>{copy.shopName}</span>
             <span className="text-[11px] text-slate-400">{frameCopy.pcCaptionTag}</span>

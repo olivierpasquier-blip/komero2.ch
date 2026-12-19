@@ -42,6 +42,16 @@
       "source": "/offres",
       "destination": "/tarifs",
       "statusCode": 301
+    },
+    {
+      "source": "/a-propos",
+      "destination": "/qui-sommes-nous",
+      "statusCode": 301
+    },
+    {
+      "source": "/qui-suis-je",
+      "destination": "/qui-sommes-nous",
+      "statusCode": 301
     }
   ],
   "headers": [

@@ -38,14 +38,18 @@ import { TRANSLATIONS } from '../i18n/translations';
 import { INDUSTRY_ROUTE_PATHS } from '../i18n/industryTranslations';
 import { MOCKUP_TRANSLATIONS } from '../i18n/mockupTranslations';
 
-test('all 20 routes across FR, DE, and EN have clean metadata, canonical https://komero.ch, and optimized /assets/ paths', () => {
+test('all 21 routes across FR, DE, and EN have clean metadata, canonical https://komero.ch, and optimized /assets/ paths', () => {
   const routes = Object.keys(PAGE_SEO) as RoutePath[];
-  assert.equal(routes.length, 20);
+  assert.equal(routes.length, 21);
   assert.equal(SITE_ORIGIN, 'https://komero.ch');
 
   assert.equal(
     PAGE_SEO['/'].title,
-    'Komero : avis Google, réseaux et SMS pour commerçants'
+    'Komero : avis Google, réseaux et SMS pour commerçants suisses — 30 jours offerts'
+  );
+  assert.equal(
+    PAGE_SEO['/'].description,
+    'Komero prépare vos réponses aux avis Google, vos posts et vos SMS d’appels manqués. Vous validez. 30 jours offerts aux 5 premiers commerces suisses, sans carte bancaire.'
   );
   assert.equal(
     PAGE_SEO['/avis-google-ia'].title,
@@ -54,7 +58,7 @@ test('all 20 routes across FR, DE, and EN have clean metadata, canonical https:/
 
   for (const lang of SUPPORTED_LANGUAGES) {
     const seoMap = PAGE_SEO_BY_LANG[lang];
-    assert.equal(Object.keys(seoMap).length, 20);
+    assert.equal(Object.keys(seoMap).length, 21);
 
     for (const route of routes) {
       const meta = seoMap[route];
@@ -89,7 +93,10 @@ test('normalizeRoutePath resolves canonical routes, redirects wheel aliases to /
   assert.equal(normalizeRoutePath('/roue-de-la-chance/'), '/tarifs');
   assert.equal(normalizeRoutePath('/roue-de-la-fortune'), '/tarifs');
   assert.equal(normalizeRoutePath('/roue-chance'), '/tarifs');
-  assert.equal(normalizeRoutePath('/a-propos/'), '/a-propos');
+  assert.equal(normalizeRoutePath('/lancement/'), '/lancement');
+  assert.equal(normalizeRoutePath('/qui-sommes-nous/'), '/qui-sommes-nous');
+  assert.equal(normalizeRoutePath('/a-propos/'), '/qui-sommes-nous');
+  assert.equal(normalizeRoutePath('/qui-suis-je'), '/qui-sommes-nous');
   assert.equal(normalizeRoutePath('/informations-legales'), '/informations-legales');
   assert.equal(normalizeRoutePath('/mentions-legales'), '/mentions-legales');
   assert.equal(normalizeRoutePath('/cgv'), '/cgv');
@@ -165,12 +172,14 @@ test('Organization JSON-LD, EI legal identity, SIRET sanitization, and CHF CGV s
   assert.ok(mentionsText.includes('2 rue Kellermann, 59100 Roubaix'));
   assert.ok(!/\bRCS\b/i.test(mentionsText));
 
-  // Verify CGV preserves legal 7-day / pricing / VAT clauses without RCS or info@komero
+  // Verify CGV reflects the single 30-day no-card launch offer + pricing / VAT clauses without RCS or info@komero
   assert.equal(CGV_ARTICLES.length, 8);
   const cgvText = JSON.stringify(CGV_ARTICLES);
   assert.ok(cgvText.includes('19,90 CHF'));
   assert.ok(cgvText.includes('49,90 CHF'));
-  assert.ok(cgvText.includes('7 jours d’essai gratuit'));
+  assert.ok(cgvText.includes('les 5 premiers commerces suisses bénéficient de 30 jours offerts'));
+  assert.ok(cgvText.includes('sans carte bancaire'));
+  assert.ok(cgvText.includes('arrêt automatique à la fin des 30 jours'));
   assert.ok(cgvText.includes('TVA non applicable, art. 293 B du CGI'));
   assert.ok(cgvText.includes('droit applicable au siège de Komero'));
   assert.ok(!/\bRCS\b/i.test(cgvText));
@@ -245,8 +254,10 @@ test('FAQPage and BreadcrumbList JSON-LD build valid structured items with https
 });
 
 test('SSG prerendering scopes SoftwareApplication to /, FAQPage to /tarifs & /metiers/*, omits hreflang, and marks legal routes noindex', () => {
-  assert.equal(PRERENDER_ROUTES.length, 18);
-  assert.ok(PRERENDER_ROUTES.some((r) => r.urlPath === '/a-propos'));
+  assert.equal(PRERENDER_ROUTES.length, 19);
+  assert.ok(PRERENDER_ROUTES.some((r) => r.urlPath === '/lancement'));
+  assert.ok(PRERENDER_ROUTES.some((r) => r.urlPath === '/qui-sommes-nous'));
+  assert.ok(!PRERENDER_ROUTES.some((r) => r.urlPath === '/a-propos'));
   assert.ok(PRERENDER_ROUTES.some((r) => r.urlPath === '/repondeur-sms-whatsapp'));
   assert.ok(!PRERENDER_ROUTES.some((r) => r.urlPath.includes('roue')));
 
@@ -277,11 +288,15 @@ test('SSG prerendering scopes SoftwareApplication to /, FAQPage to /tarifs & /me
   assert.ok(!pricingHead.includes('"@type":"SoftwareApplication"'));
   assert.ok(!pricingHead.includes('hreflang='));
 
-  const aboutHead = buildRouteHeadTags('/a-propos', 'fr');
-  assert.ok(aboutHead.includes('https://komero.ch/a-propos'));
-  assert.ok(aboutHead.includes('<meta name="robots" content="index, follow" />'));
-  assert.ok(!aboutHead.includes('"@type":"SoftwareApplication"'));
-  assert.ok(!aboutHead.includes('"@type":"FAQPage"'));
+  const teamHead = buildRouteHeadTags('/qui-sommes-nous', 'fr');
+  assert.ok(teamHead.includes('https://komero.ch/qui-sommes-nous'));
+  assert.ok(teamHead.includes('<meta name="robots" content="index, follow" />'));
+  assert.ok(!teamHead.includes('"@type":"SoftwareApplication"'));
+  assert.ok(!teamHead.includes('"@type":"FAQPage"'));
+
+  const launchHead = buildRouteHeadTags('/lancement', 'fr');
+  assert.ok(launchHead.includes('https://komero.ch/lancement'));
+  assert.ok(launchHead.includes('<meta name="robots" content="index, follow" />'));
 
   const legalHead = buildRouteHeadTags('/mentions-legales', 'fr');
   assert.ok(legalHead.includes('<meta name="robots" content="noindex, follow" />'));
@@ -316,8 +331,14 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
     /en 12 secondes/i,
     /rembourse/i,
     /\b7 jours\b/i,
+    /\b14 jours\b/i,
     /\b7 Tage\b/i,
+    /\b14 Tage\b/i,
     /\b7 days\b/i,
+    /\b14 days\b/i,
+    /empreinte/i,
+    /8e jour|15e jour/i,
+    /\b0 CHF\b|\bCHF 0\b/i,
     /pilote\s+suisse/i,
     /commerçant\s+pilote/i,
     /bêta-?test/i,
@@ -381,6 +402,7 @@ test('public/sitemap.xml, public/llms.txt, public/robots.txt, and vercel.json ma
 
   const expectedSitemapUrls = [
     'https://komero.ch/',
+    'https://komero.ch/lancement',
     'https://komero.ch/tarifs',
     'https://komero.ch/gestion-fiche-google',
     'https://komero.ch/avis-google-ia',
@@ -393,8 +415,8 @@ test('public/sitemap.xml, public/llms.txt, public/robots.txt, and vercel.json ma
     'https://komero.ch/metiers/restaurant-cafe',
     'https://komero.ch/metiers/caviste-epicerie-fine',
     'https://komero.ch/metiers/boutique-independante',
+    'https://komero.ch/qui-sommes-nous',
     'https://komero.ch/contact',
-    'https://komero.ch/a-propos',
   ];
 
   const locMatches = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
@@ -403,13 +425,15 @@ test('public/sitemap.xml, public/llms.txt, public/robots.txt, and vercel.json ma
   assert.ok(!sitemapXml.includes('/cgv'));
   assert.ok(!sitemapXml.includes('/confidentialite'));
   assert.ok(!sitemapXml.includes('/roue-de-la-chance'));
+  assert.ok(!sitemapXml.includes('/a-propos'));
 
   assert.ok(robotsTxt.includes('Sitemap: https://komero.ch/sitemap.xml'));
   assert.ok(!robotsTxt.includes('www.komero.ch'));
 
   assert.ok(llmsTxt.includes('contact@komero.fr'));
   assert.ok(llmsTxt.includes('+33 7 68 49 66 26'));
-  assert.ok(llmsTxt.includes('https://komero.ch/a-propos'));
+  assert.ok(llmsTxt.includes('https://komero.ch/lancement'));
+  assert.ok(llmsTxt.includes('https://komero.ch/qui-sommes-nous'));
   assert.ok(!/info@komero|roue de la chance|roue de la fortune|\bRCS\b|www\.komero\.ch/i.test(llmsTxt));
 
   const wheelRedirects = vercelJson.redirects.filter(
@@ -419,6 +443,13 @@ test('public/sitemap.xml, public/llms.txt, public/robots.txt, and vercel.json ma
       r.statusCode === 301
   );
   assert.equal(wheelRedirects.length, 3);
+  const teamRedirects = vercelJson.redirects.filter(
+    (r) =>
+      ['/a-propos', '/qui-suis-je'].includes(r.source) &&
+      r.destination === '/qui-sommes-nous' &&
+      r.statusCode === 301
+  );
+  assert.equal(teamRedirects.length, 2);
   assert.ok(
     !vercelJson.redirects.some((r) => r.source === '/repondeur-sms-whatsapp'),
     'Sitemap URL /repondeur-sms-whatsapp must stay preserved'
