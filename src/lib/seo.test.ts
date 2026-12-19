@@ -2,6 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import React from 'react';
+import { renderToString } from 'react-dom/server';
+import { App } from '../App';
 import {
   SUPPORTED_LANGUAGES,
   buildSiteConfig,
@@ -50,15 +53,15 @@ test('all 21 routes across FR, DE, and EN have clean metadata, canonical https:/
 
   assert.equal(
     PAGE_SEO['/'].title,
-    'Komero : avis Google, réseaux et SMS pour commerçants suisses — 30 jours offerts'
+    'Komero : avis Google, réseaux et SMS en Suisse romande'
   );
   assert.equal(
     PAGE_SEO['/'].description,
-    'Komero prépare vos réponses aux avis Google, vos posts et vos SMS d’appels manqués. Vous validez. 30 jours offerts aux 5 premiers commerces suisses, sans carte bancaire.'
+    "Komero prépare vos réponses aux avis Google, vos posts et vos SMS d'appels manqués. Vous validez. 30 jours offerts aux 5 premiers commerces suisses."
   );
   assert.equal(
     PAGE_SEO['/avis-google-ia'].title,
-    'Avis Google IA & visibilité locale | Komero'
+    'Réponses aux avis Google pour commerçants suisses | Komero'
   );
 
   for (const lang of SUPPORTED_LANGUAGES) {
@@ -67,8 +70,23 @@ test('all 21 routes across FR, DE, and EN have clean metadata, canonical https:/
 
     for (const route of routes) {
       const meta = seoMap[route];
-      assert.ok(meta.title.length >= 15, `Empty/short title for [${lang}] ${route}`);
-      assert.ok(meta.description.length >= 60, `Empty/short description for [${lang}] ${route}`);
+      assert.ok(meta.title.length >= 15, `Empty/short title for [${lang}] ${route}: (${meta.title.length}) ${meta.title}`);
+      assert.ok(
+        meta.title.length <= 60,
+        `Title exceeds 60 chars for [${lang}] ${route}: (${meta.title.length}) "${meta.title}"`
+      );
+      assert.ok(
+        meta.description.length <= 155,
+        `Description exceeds 155 chars for [${lang}] ${route}: (${meta.description.length}) "${meta.description}"`
+      );
+      if (isLegalRoutePath(route)) {
+        assert.ok(meta.description.length >= 60, `Empty/short legal description for [${lang}] ${route}`);
+      } else {
+        assert.ok(
+          meta.description.length >= 120,
+          `Public description under 120 chars for [${lang}] ${route}: (${meta.description.length}) "${meta.description}"`
+        );
+      }
       assert.equal(
         meta.robots,
         isLegalRoutePath(route) ? 'noindex, follow' : 'index, follow',
@@ -436,10 +454,18 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
     );
   }
 
-  // /avis-google-ia H1
+  // Key H1 assertions (Swiss-differentiated + unchanged homepage H1)
+  assert.equal(
+    TRANSLATIONS.fr.home.h1,
+    'Vos avis Google. Vos réseaux. Vos appels manqués. Gérés en 2 minutes par jour.'
+  );
+  assert.equal(
+    TRANSLATIONS.fr.googleProfile.h1,
+    'Votre fiche Google à jour, jours fériés suisses compris'
+  );
   assert.equal(
     TRANSLATIONS.fr.featurePages['/avis-google-ia'].headline,
-    'Réponses aux Avis Google & suivi de votre visibilité locale'
+    'Répondez à vos avis Google en plusieurs langues, avec un suivi de votre visibilité locale'
   );
 
   // Standardized 6 feature names in FR levers
@@ -452,6 +478,43 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
     'Campagnes Promo Flash SMS',
     'Visibilité IA & Bilan mensuel',
   ]);
+});
+
+test('every prerendered route renders exactly one H1 across FR, DE, and EN, and homepage keeps its exact H1', () => {
+  for (const lang of SUPPORTED_LANGUAGES) {
+    for (const entry of PRERENDER_ROUTES) {
+      const html = renderToString(
+        React.createElement(App, {
+          initialPath: entry.routePath,
+          initialLanguage: lang,
+        })
+      );
+      const h1Matches = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
+      assert.equal(
+        h1Matches.length,
+        1,
+        `Expected exactly 1 <h1> on [${lang}] ${entry.urlPath}, found ${h1Matches.length}`
+      );
+      const plainH1 = h1Matches[0][1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      assert.ok(plainH1.length >= 8, `Empty/short rendered H1 on [${lang}] ${entry.urlPath}: "${plainH1}"`);
+
+      if (lang === 'fr' && entry.routePath === '/') {
+        assert.equal(
+          plainH1,
+          'Vos avis Google. Vos réseaux. Vos appels manqués. Gérés en 2 minutes par jour.'
+        );
+      }
+      if (lang === 'fr' && entry.routePath === '/gestion-fiche-google') {
+        assert.equal(plainH1, 'Votre fiche Google à jour, jours fériés suisses compris');
+      }
+      if (lang === 'fr' && entry.routePath === '/avis-google-ia') {
+        assert.equal(
+          plainH1,
+          'Répondez à vos avis Google en plusieurs langues, avec un suivi de votre visibilité locale'
+        );
+      }
+    }
+  }
 });
 
 test('public/sitemap.xml, public/llms.txt, public/robots.txt, and vercel.json match https://www.komero.ch SEO requirements', () => {

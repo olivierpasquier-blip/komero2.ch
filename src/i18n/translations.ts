@@ -624,7 +624,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  moduleNumber: '01',
  tierLabel: 'Essentiel',
  tierNote: 'Visibilité locale & synergie Starter Pack QR Code',
- headline: 'Réponses aux Avis Google & suivi de votre visibilité locale',
+ headline: 'Répondez à vos avis Google en plusieurs langues, avec un suivi de votre visibilité locale',
  subtitle:
  'Répondez à 100 % de vos avis Google simplement sur PC ou mobile avec anonymisation nLPD & RGPD, mots-clés locaux et gestion apaisée des avis négatifs.',
  problemTitle: 'Pourquoi des avis sans réponse vous coûtent des clients',
@@ -672,7 +672,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  moduleNumber: '02',
  tierLabel: 'Essentiel',
  tierNote: 'Instagram & Facebook en 15 secondes',
- headline: 'Réseaux sociaux commerçants : d’une photo au post prêt en 15 secondes',
+ headline: 'Réseaux sociaux en Suisse romande : d’une photo au post prêt en 15 secondes',
  subtitle:
  'Prenez une photo en boutique sur votre smartphone : Komero rédige une légende accrocheuse avec hashtags locaux et publie simultanément sur Instagram et Facebook.',
  problemTitle: 'Pourquoi vos pages Instagram et Facebook restent en pause',
@@ -714,7 +714,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  moduleNumber: '03',
  tierLabel: 'Premium',
  tierNote: 'Numéro pro & SMS automatique sur appel manqué',
- headline: 'Un appel manqué en plein rush ? Komero répond instantanément par SMS',
+ headline: 'Un appel manqué en plein rush ? Komero répond par SMS sur les numéros suisses',
  subtitle:
  'Dès qu’un appel est manqué pendant le coup de feu en boutique, Komero envoie automatiquement un SMS d’accueil chaleureux et prépare vos réponses aux questions fréquentes.',
  problemTitle: 'Ce qui se passe quand le téléphone sonne en plein rush',
@@ -763,7 +763,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  moduleNumber: '04',
  tierLabel: 'Premium',
  tierNote: '145 caractères max + mention STOP incluse',
- headline: 'Campagnes Promo Flash SMS : remplissez vos créneaux creux rapidement',
+ headline: 'Campagnes Promo Flash SMS en Suisse : remplissez vos créneaux creux en conformité nLPD',
  subtitle:
  'Exploitez votre fichier client SMS constitué au comptoir grâce au Starter Pack Contacts & Avis Google offert : un SMS court avec mention STOP déclenche du passage immédiat en boutique.',
  problemTitle: 'Pourquoi les heures creuses et invendus pèsent sur votre marge',
@@ -811,7 +811,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  moduleNumber: '05',
  tierLabel: 'Premium',
  tierNote: 'Analyse hebdomadaire du quartier & idées prêtes',
- headline: 'Veille concurrence locale : gardez un temps d’avance sur votre quartier',
+ headline: 'Veille locale et bilan mensuel en CHF : gardez un temps d’avance sur votre quartier en Suisse',
  subtitle:
  'Chaque semaine, Komero analyse les commerces de votre zone, repère les tendances saisonnières locales et vous livre des idées de posts prêtes à tourner.',
  problemTitle: 'Pourquoi il est difficile de suivre son marché local seul',
@@ -1099,7 +1099,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  },
  googleProfile: {
  badge: 'Incluse dès la formule Essentiel (24 CHF / mois) · Suisse',
- h1: 'Votre fiche Google toujours à jour simplement, sans jamais vous perdre dans les réglages Google.',
+ h1: 'Votre fiche Google à jour, jours fériés suisses compris',
  subtitle:
  'Synchronisez vos horaires exceptionnels suisses, optimisez votre description locale par l’IA et publiez vos actualités boutique sur Google Maps en 2 minutes par semaine.',
  primaryCta: 'Réserver ma place (30 jours offerts)',
@@ -1415,7 +1415,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  moduleNumber: '01',
  tierLabel: 'Basis',
  tierNote: 'Lokale Sichtbarkeit & QR-Starter-Pack',
- headline: 'Antworten auf Google-Bewertungen & lokale Sichtbarkeit',
+ headline: 'Beantworten Sie Google-Bewertungen mehrsprachig und verfolgen Sie Ihre lokale Sichtbarkeit in der Schweiz',
  subtitle:
  'Beantworten Sie 100 % Ihrer Google-Bewertungen direkt auf PC oder Smartphone — revDSG- & DSGVO-konform, mit lokalen Stichwörtern und ruhigem Ton bei Kritik.',
  problemTitle: 'Warum unbeantwortete Bewertungen Kundschaft kosten',
@@ -1463,7 +1463,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  moduleNumber: '02',
  tierLabel: 'Basis',
  tierNote: 'Instagram & Facebook in 15 Sekunden',
- headline: 'Social Media für Geschäfte: Vom Handyfoto zum fertigen Beitrag in 15 Sekunden',
+ headline: 'Social Media für Schweizer Geschäfte: vom Handyfoto zum fertigen Beitrag in 15 Sekunden',
  subtitle:
  'Machen Sie im Laden ein Foto mit dem Smartphone: Komero schreibt den passenden Text mit lokalen Hashtags und veröffentlicht gleichzeitig auf Instagram und Facebook.',
  problemTitle: 'Warum Instagram und Facebook im Ladenalltag oft liegen bleiben',
@@ -1504,7 +1504,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  moduleNumber: '03',
  tierLabel: 'Premium',
  tierNote: 'Geschäftsnummer & automatische SMS bei verpasstem Anruf',
- headline: 'Anruf im Stress verpasst? Komero antwortet sofort freundlich per SMS',
+ headline: 'Anruf im Stress verpasst? Komero antwortet sofort per SMS an Schweizer Nummern',
  subtitle:
  'Wenn das Telefon während der Stosszeit klingelt, sendet Komero automatisch eine herzliche Begrüssungs-SMS und bereitet Antworten auf häufige Fragen vor.',
  problemTitle: 'Was passiert, wenn das Telefon im Kundenandrang klingelt',
@@ -1553,7 +1553,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  moduleNumber: '04',
  tierLabel: 'Premium',
  tierNote: 'Max. 145 Zeichen + STOP inklusive',
- headline: 'SMS-Flash-Aktionen: Füllen Sie ruhige Stunden rasch per SMS',
+ headline: 'Flash-SMS-Aktionen in der Schweiz: füllen Sie ruhige Stunden revDSG-konform',
  subtitle:
  'Nutzen Sie Ihre an der Theke aufgebaute SMS-Kundenliste aus dem gratis Starter Pack: Eine kurze SMS mit STOP-Hinweis bringt sofort Kundschaft ins Geschäft.',
  problemTitle: 'Warum ruhige Nachmittage und Restbestände Ihre Marge drücken',
@@ -1601,7 +1601,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  moduleNumber: '05',
  tierLabel: 'Premium',
  tierNote: 'Wöchentliche Quartier-Analyse & fertige Post-Ideen',
- headline: 'Lokale Marktbeobachtung: Immer einen Schritt voraus in Ihrem Quartier',
+ headline: 'Quartier-Beobachtung & Monatsbericht in CHF: immer einen Schritt voraus in der Schweiz',
  subtitle:
  'Jede Woche analysiert Komero die Geschäfte in Ihrer Umgebung, erkennt saisonale Trends vor Ort und liefert fertige Ideen für Ihre nächsten Beiträge.',
  problemTitle: 'Warum es allein kaum möglich ist, den lokalen Markt im Blick zu behalten',
@@ -1888,7 +1888,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  },
  googleProfile: {
  badge: 'Bereits im Paket Basis (24 CHF / Monat) enthalten · Schweiz',
- h1: 'Ihr Google-Unternehmensprofil direkt aktuell – ganz ohne komplizierte Google-Einstellungen.',
+ h1: 'Ihr Google-Profil stets aktuell, Schweizer Feiertage inklusive',
  subtitle:
  'Pflegen Sie Schweizer Feiertage und Sonderöffnungszeiten, optimieren Sie Ihre lokale Beschreibung mit KI und veröffentlichen Sie Laden-Neuigkeiten in 2 Minuten pro Woche auf Google Maps.',
  primaryCta: 'Platz reservieren (30 Tage gratis)',
@@ -2204,7 +2204,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  moduleNumber: '01',
  tierLabel: 'Essential',
  tierNote: 'Local visibility & QR Starter Pack synergy',
- headline: 'AI Google Review Replies & local visibility tracking',
+ headline: 'Reply to Google reviews in multiple languages and track your local visibility in Switzerland',
  subtitle:
  'Reply to 100% of your Google reviews effortlessly on desktop or mobile with FADP & GDPR anonymization, local keywords, and calm negative-review handling.',
  problemTitle: 'Why unanswered Google reviews cost you walk-in customers',
@@ -2252,7 +2252,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  moduleNumber: '02',
  tierLabel: 'Essential',
  tierNote: 'Instagram & Facebook ready in 15 seconds',
- headline: 'Local Shop Social Media: from a phone photo to a ready post in 15 seconds',
+ headline: 'Social media for Swiss shops: from a store photo to a ready post in 15 seconds',
  subtitle:
  'Snap a photo in your shop on your phone: Komero writes an engaging caption with local hashtags and publishes to both Instagram and Facebook.',
  problemTitle: 'Why your Instagram and Facebook pages stay quiet',
@@ -2293,7 +2293,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  moduleNumber: '03',
  tierLabel: 'Premium',
  tierNote: 'Dedicated business number & instant missed-call SMS',
- headline: 'Missed a call during the rush? Komero replies instantly by SMS',
+ headline: 'Missed a call during peak hours? Komero replies instantly by SMS to Swiss numbers',
  subtitle:
  'Whenever a call goes unanswered while you serve customers, Komero sends a warm welcome SMS automatically and prepares smart replies to common questions.',
  problemTitle: 'What happens when the phone rings during peak hours',
@@ -2341,7 +2341,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  moduleNumber: '04',
  tierLabel: 'Premium',
  tierNote: '145 chars max + STOP included',
- headline: 'Flash SMS Campaigns: fill quiet hours quickly by SMS',
+ headline: 'Flash SMS campaigns in Switzerland: fill quiet hours with full Swiss FADP compliance',
  subtitle:
  'Use the customer SMS list built automatically at your counter with the free Starter Pack: one short SMS with STOP compliance drives immediate foot traffic.',
  problemTitle: 'Why slow afternoons and end-of-day stock hurt your margin',
@@ -2388,7 +2388,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  moduleNumber: '05',
  tierLabel: 'Premium',
  tierNote: 'Weekly neighborhood insights & ready post ideas',
- headline: 'Local Market Watch: stay one step ahead in your neighborhood',
+ headline: 'Local market watch & monthly CHF report: stay one step ahead in your Swiss neighborhood',
  subtitle:
  'Every week, Komero reviews nearby shops, spots local seasonal trends, and delivers ready-to-publish post and promo ideas.',
  problemTitle: 'Why tracking your local market alone takes too much time',
@@ -2675,7 +2675,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  },
  googleProfile: {
  badge: 'Included starting with Essential (24 CHF / month) · Switzerland',
- h1: 'Keep your Google Business Profile up to date effortlessly, without getting lost in Google settings.',
+ h1: 'Your Google Business Profile up to date, Swiss public holidays included',
  subtitle:
  'Sync Swiss public holidays and special hours, optimize your local description with AI, and publish fresh shop updates to Google Maps in 2 minutes a week.',
  primaryCta: 'Reserve my spot (30 days free)',
