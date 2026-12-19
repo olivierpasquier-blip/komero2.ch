@@ -445,7 +445,6 @@ export interface PricingPlan {
  objective: string;
  price: string;
  period: string;
- annualNote?: string;
  popular: boolean;
  badgeLabel: string;
  bonusTitle: string;
@@ -522,12 +521,6 @@ export function getPricingComparisonRows(lang: Language = 'fr'): PricingComparis
  premium: true,
  },
  {
- id: 'nfc-kit',
- label: 'Physisches NFC-Schild & QR-Aufsteller gratis (bei Jahresabo 39,90 CHF/Mt.)',
- essentiel: false,
- premium: 'Bei Jahresabo gratis',
- },
- {
  id: 'pwa',
  label: 'Zugang auf PC & Smartphone (PWA) · revDSG & DSGVO konform',
  essentiel: true,
@@ -591,12 +584,6 @@ export function getPricingComparisonRows(lang: Language = 'fr'): PricingComparis
  label: 'Monthly revenue report in CHF sent on the 1st of every month',
  essentiel: false,
  premium: true,
- },
- {
- id: 'nfc-kit',
- label: 'Physical NFC Plaque & QR Stand included (annual plan at 39.90 CHF/mo)',
- essentiel: false,
- premium: 'Free on annual',
  },
  {
  id: 'pwa',
@@ -663,12 +650,6 @@ export function getPricingComparisonRows(lang: Language = 'fr'): PricingComparis
  premium: true,
  },
  {
- id: 'nfc-kit',
- label: 'Kit physique Plaque NFC & Chevalet QR offert (en annuel à 39,90 CHF/mois)',
- essentiel: false,
- premium: 'Offert en annuel',
- },
- {
  id: 'pwa',
  label: 'Accès PC & Mobile (PWA) · Conforme nLPD (Suisse) & RGPD',
  essentiel: true,
@@ -684,14 +665,14 @@ export function getPricingPlans(lang: Language = 'fr'): PricingPlan[] {
  id: 'essentiel',
  name: 'Paket Basis',
  objective: 'Google-Bewertungen & lokale Sichtbarkeit',
- price: '19,90 CHF',
+ price: '24 CHF',
  period: '/ Monat',
  popular: false,
  badgeLabel: '',
  bonusTitle: 'GRATIS: Starter Pack Kontakte & Express-Bewertungen',
  bonusDetail:
  'QR-Code-Aufsteller für die Theke, um mehr 5★-Google-Bewertungen und freiwillige Kundenkontakte (revDSG-konform) zu sammeln',
- ctaLabel: 'Abonnement Basis wählen (19,90 CHF/Mt.)',
+ ctaLabel: 'Abonnement Basis wählen (24 CHF/Mt.)',
  stripeUrl: SITE_CONFIG.stripeLinkEssentiel,
  features: [
  'Antworten auf Google-Bewertungen (bis 100/Monat, 1-Klick-Freigabe, revDSG/DSGVO-Anonymisierung)',
@@ -709,16 +690,14 @@ export function getPricingPlans(lang: Language = 'fr'): PricingPlan[] {
  id: 'premium',
  name: 'Paket Premium',
  objective: 'Kundengewinnung, lokale Sichtbarkeit & Stammkunden',
- price: '49,90 CHF',
+ price: '59 CHF',
  period: '/ Monat',
- annualNote:
- 'oder 39,90 CHF / Monat bei Jahreszahlung (2 Monate gratis + physisches NFC-Schild & QR-Aufsteller gratis)',
  popular: true,
  badgeLabel: 'Das umfassendste',
  bonusTitle: 'Komplettes Basis-Paket + Starter Pack gratis inklusive',
  bonusDetail:
- 'Bei jährlicher Zahlung (39,90 CHF/Mt.): 2 Monate gratis + Ihr physisches Kit mit NFC-Schild & QR-Aufsteller inklusive',
- ctaLabel: 'Abonnement Premium wählen (49,90 CHF/Mt.)',
+ 'QR-Code-Aufsteller für die Theke gratis + verpasste Anrufe per SMS, 150 SMS/Monat und KI-Sichtbarkeit inklusive',
+ ctaLabel: 'Abonnement Premium wählen (59 CHF/Mt.)',
  stripeUrl: SITE_CONFIG.stripeLinkPremium,
  features: [
  'Komplettes Basis-Paket inklusive (Antworten auf Google-Bewertungen, Google-Profil, Social Media Express & Starter Pack)',
@@ -742,14 +721,14 @@ export function getPricingPlans(lang: Language = 'fr'): PricingPlan[] {
  id: 'essentiel',
  name: 'Essential Plan',
  objective: 'Google Reviews & Local Visibility',
- price: '19.90 CHF',
+ price: '24 CHF',
  period: '/ month',
  popular: false,
  badgeLabel: '',
  bonusTitle: 'FREE: Contacts & Express Reviews Starter Pack',
  bonusDetail:
  'Countertop QR code stand to collect more 5★ Google reviews and voluntary customer contacts (Swiss FADP compliant)',
- ctaLabel: 'Choose Essential (19.90 CHF/mo)',
+ ctaLabel: 'Choose Essential (24 CHF/mo)',
  stripeUrl: SITE_CONFIG.stripeLinkEssentiel,
  features: [
  'Google Review Replies (up to 100/month, human approval, FADP/GDPR anonymization)',
@@ -767,16 +746,14 @@ export function getPricingPlans(lang: Language = 'fr'): PricingPlan[] {
  id: 'premium',
  name: 'Premium Plan',
  objective: 'Acquisition, Local Visibility & Repeat Visits',
- price: '49.90 CHF',
+ price: '59 CHF',
  period: '/ month',
- annualNote:
- 'or 39.90 CHF / month billed annually (2 months free + physical NFC plaque & QR stand included)',
  popular: true,
  badgeLabel: 'Most complete',
  bonusTitle: 'Full Essential Plan + Free Starter Pack included',
  bonusDetail:
- 'Choose annual billing (39.90 CHF/mo) to get 2 months free plus the physical NFC Plaque & QR Stand kit included',
- ctaLabel: 'Choose Premium (49.90 CHF/mo)',
+ 'Free countertop QR code stand + Missed-Call Recovery SMS, 150 SMS/month, and AI Visibility included',
+ ctaLabel: 'Choose Premium (59 CHF/mo)',
  stripeUrl: SITE_CONFIG.stripeLinkPremium,
  features: [
  'Full Essential plan included (Google Review Replies, Google Business Profile, Express Social Media & Starter Pack)',
@@ -799,14 +776,14 @@ export function getPricingPlans(lang: Language = 'fr'): PricingPlan[] {
  id: 'essentiel',
  name: 'Formule Essentiel',
  objective: 'Avis Google & Visibilité locale',
- price: '19,90 CHF',
+ price: '24 CHF',
  period: '/ mois',
  popular: false,
  badgeLabel: '',
  bonusTitle: 'OFFERT : Starter Pack Contacts & Avis Express',
  bonusDetail:
  'Chevalet QR code de comptoir pour récolter davantage d’avis Google 5★ et enregistrer vos contacts clients volontaires (conforme nLPD)',
- ctaLabel: 'Souscrire Essentiel (19,90 CHF/mois)',
+ ctaLabel: 'Souscrire Essentiel (24 CHF/mois)',
  stripeUrl: SITE_CONFIG.stripeLinkEssentiel,
  features: [
  'Réponses aux Avis Google (jusqu’à 100/mois, validation avant publication, anonymisation nLPD/RGPD)',
@@ -824,16 +801,14 @@ export function getPricingPlans(lang: Language = 'fr'): PricingPlan[] {
  id: 'premium',
  name: 'Formule Premium',
  objective: 'Acquisition, Visibilité locale & Fidélisation',
- price: '49,90 CHF',
+ price: '59 CHF',
  period: '/ mois',
- annualNote:
- 'ou 39,90 CHF / mois en annuel (2 mois offerts + Kit physique Plaque NFC & Chevalet QR offert)',
  popular: true,
  badgeLabel: 'La plus complète',
  bonusTitle: 'Tout le pack Essentiel inclus + Starter Pack offert',
  bonusDetail:
- 'En formule annuelle (39,90 CHF/mois) : 2 mois offerts + Kit physique Plaque NFC & Chevalet QR offert',
- ctaLabel: 'Souscrire Premium (49,90 CHF/mois)',
+ 'Chevalet QR code de comptoir offert + Rattrapage d’appels manqués par SMS, 150 SMS/mois et Visibilité IA inclus',
+ ctaLabel: 'Souscrire Premium (59 CHF/mois)',
  stripeUrl: SITE_CONFIG.stripeLinkPremium,
  features: [
  'Tout le pack Essentiel inclus (Réponses aux Avis Google, Gestion de votre Fiche Google, Réseaux Sociaux Express et Starter Pack)',

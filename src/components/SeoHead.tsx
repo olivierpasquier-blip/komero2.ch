@@ -7,7 +7,9 @@ import {
   buildFaqPageJsonLd,
   buildOrganizationJsonLd,
   buildSoftwareApplicationJsonLd,
+  buildTeamPersonsJsonLd,
   getCanonicalUrl,
+  getHreflangAlternates,
   getPageSeo,
   OG_IMAGE_URL,
 } from '../lib/seo';
@@ -55,6 +57,7 @@ export function SeoHead() {
   useEffect(() => {
     const meta = getPageSeo(path, language);
     const canonicalUrl = getCanonicalUrl(path);
+    const hreflangAlternates = getHreflangAlternates(path);
     const htmlLang = language === 'de' ? 'de-CH' : language === 'en' ? 'en-CH' : 'fr-CH';
     const ogLocale = language === 'de' ? 'de_CH' : language === 'en' ? 'en_CH' : 'fr_CH';
 
@@ -74,27 +77,40 @@ export function SeoHead() {
     upsertMeta('property', 'og:image', OG_IMAGE_URL);
 
     upsertMeta('name', 'twitter:card', 'summary_large_image');
+    upsertMeta('name', 'twitter:url', canonicalUrl);
     upsertMeta('name', 'twitter:title', meta.title);
     upsertMeta('name', 'twitter:description', meta.description);
     upsertMeta('name', 'twitter:image', OG_IMAGE_URL);
 
     upsertLink('canonical', canonicalUrl);
 
-    // Clean up any stale hreflang tags (omitted until komero.fr parity is confirmed)
+    // Refresh hreflang alternates (fr-CH -> www.komero.ch, fr-FR & x-default -> www.komero.fr)
     document.head
       .querySelectorAll('link[rel="alternate"][hreflang]')
       .forEach((node) => node.remove());
+    for (const alt of hreflangAlternates) {
+      const link = document.createElement('link');
+      link.setAttribute('rel', 'alternate');
+      link.setAttribute('hreflang', alt.hrefLang);
+      link.setAttribute('href', alt.href);
+      document.head.appendChild(link);
+    }
 
     // Strict JSON-LD structured data:
     // - Organization on all pages
-    // - SoftwareApplication ONLY on homepage (/)
+    // - BreadcrumbList on interior pages (path !== '/')
+    // - SoftwareApplication on homepage (/) and /tarifs
     // - FAQPage ONLY on pages displaying an FAQ (/tarifs and the 5 /metiers/* pages)
+    // - Person (@graph for Olivier Pasquier & Mathieu Guillemot) on /qui-sommes-nous
     upsertJsonLd('komero-ld-org', buildOrganizationJsonLd());
     upsertJsonLd(
-      'komero-ld-software',
-      path === '/' ? buildSoftwareApplicationJsonLd(language) : null
+      'komero-ld-breadcrumb',
+      path !== '/' ? buildBreadcrumbJsonLd(path, language) : null
     );
-    upsertJsonLd('komero-ld-breadcrumb', buildBreadcrumbJsonLd(path, language));
+    upsertJsonLd(
+      'komero-ld-software',
+      path === '/' || path === '/tarifs' ? buildSoftwareApplicationJsonLd(language) : null
+    );
 
     if (path === '/tarifs') {
       upsertJsonLd('komero-ld-faq', buildFaqPageJsonLd(getPricingFaq(language)));
@@ -103,6 +119,11 @@ export function SeoHead() {
     } else {
       upsertJsonLd('komero-ld-faq', null);
     }
+
+    upsertJsonLd(
+      'komero-ld-team',
+      path === '/qui-sommes-nous' ? buildTeamPersonsJsonLd(language) : null
+    );
   }, [path, language]);
 
   return null;

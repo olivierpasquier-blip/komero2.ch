@@ -9,34 +9,34 @@
 
 ## Offres et tarifs / Preise / Pricing (CHF)
 - Offre de lancement Suisse : 30 jours offerts aux 5 premiers commerces suisses, sans carte bancaire, arrêt automatique à la fin des 30 jours (mise en route accompagnée en 10 minutes).
-- Formule Essentiel / Basis / Essential : 19,90 CHF / mois (sans engagement). Inclut : Réponses aux Avis Google (jusqu'à 100/mois, anonymisation nLPD/RGPD), Gestion de votre Fiche Google (horaires exceptionnels, jours fériés et description IA), Réseaux Sociaux Express (30 posts/mois Instagram & Facebook), accès PC & Mobile PWA, et Starter Pack Contacts & Avis Express offert (chevalet QR code de comptoir).
-- Formule Premium : 49,90 CHF / mois (ou 39,90 CHF / mois en annuel avec 2 mois offerts + Kit physique Plaque NFC & Chevalet QR offert ; sans engagement). Inclut tout le pack Essentiel + Rattrapage d'appels manqués par SMS automatique, Campagnes Promo Flash SMS (150 SMS/mois inclus plafonnés par défaut, zéro hors-forfait surprise, mention STOP), Visibilité IA & Bilan mensuel en CHF envoyé chaque 1er du mois.
+- Formule Essentiel / Basis / Essential : 24 CHF / mois (sans engagement). Inclut : Réponses aux Avis Google (jusqu'à 100/mois, anonymisation nLPD/RGPD), Gestion de votre Fiche Google (horaires exceptionnels, jours fériés et description IA), Réseaux Sociaux Express (30 posts/mois Instagram & Facebook), accès PC & Mobile PWA, et Starter Pack Contacts & Avis Express offert (chevalet QR code de comptoir).
+- Formule Premium : 59 CHF / mois (sans engagement). Inclut tout le pack Essentiel + Rattrapage d'appels manqués par SMS automatique, Campagnes Promo Flash SMS (150 SMS/mois inclus plafonnés par défaut, zéro hors-forfait surprise, mention STOP), Visibilité IA & Bilan mensuel en CHF envoyé chaque 1er du mois.
 
 ## Pages principales / Hauptseiten / Main Pages
-- Accueil & Radar Quartier : [https://komero.ch/](https://komero.ch/)
-- Offre de lancement (30 jours offerts) : [https://komero.ch/lancement](https://komero.ch/lancement)
-- Tarifs / Preise / Pricing : [https://komero.ch/tarifs](https://komero.ch/tarifs)
-- Gestion de votre Fiche Google : [https://komero.ch/gestion-fiche-google](https://komero.ch/gestion-fiche-google)
-- Réponses aux Avis Google : [https://komero.ch/avis-google-ia](https://komero.ch/avis-google-ia)
-- Réseaux Sociaux Express : [https://komero.ch/reseaux-sociaux](https://komero.ch/reseaux-sociaux)
-- Rattrapage d'appels manqués : [https://komero.ch/repondeur-sms-whatsapp](https://komero.ch/repondeur-sms-whatsapp)
-- Campagnes Promo Flash SMS : [https://komero.ch/campagnes-sms-flash](https://komero.ch/campagnes-sms-flash)
-- Visibilité IA & Bilan mensuel : [https://komero.ch/veille-concurrence](https://komero.ch/veille-concurrence)
-- Qui sommes-nous : [https://komero.ch/qui-sommes-nous](https://komero.ch/qui-sommes-nous)
-- Contact : [https://komero.ch/contact](https://komero.ch/contact)
+- Accueil & Radar Quartier : [https://www.komero.ch/](https://www.komero.ch/)
+- Offre de lancement (30 jours offerts) : [https://www.komero.ch/lancement](https://www.komero.ch/lancement)
+- Tarifs / Preise / Pricing : [https://www.komero.ch/tarifs](https://www.komero.ch/tarifs)
+- Gestion de votre Fiche Google : [https://www.komero.ch/gestion-fiche-google](https://www.komero.ch/gestion-fiche-google)
+- Réponses aux Avis Google : [https://www.komero.ch/avis-google-ia](https://www.komero.ch/avis-google-ia)
+- Réseaux Sociaux Express : [https://www.komero.ch/reseaux-sociaux](https://www.komero.ch/reseaux-sociaux)
+- Rattrapage d'appels manqués : [https://www.komero.ch/repondeur-sms-whatsapp](https://www.komero.ch/repondeur-sms-whatsapp)
+- Campagnes Promo Flash SMS : [https://www.komero.ch/campagnes-sms-flash](https://www.komero.ch/campagnes-sms-flash)
+- Visibilité IA & Bilan mensuel : [https://www.komero.ch/veille-concurrence](https://www.komero.ch/veille-concurrence)
+- Qui sommes-nous : [https://www.komero.ch/qui-sommes-nous](https://www.komero.ch/qui-sommes-nous)
+- Contact : [https://www.komero.ch/contact](https://www.komero.ch/contact)
 
 ## Solutions par métier / Branchen / Industries
-- Boulangerie & Pâtisserie / Bäckerei & Konditorei : [https://komero.ch/metiers/boulangerie-patisserie](https://komero.ch/metiers/boulangerie-patisserie)
-- Salon de Coiffure & Beauté / Coiffeur & Kosmetikstudio : [https://komero.ch/metiers/salon-coiffure-beaute](https://komero.ch/metiers/salon-coiffure-beaute)
-- Restaurant & Café : [https://komero.ch/metiers/restaurant-cafe](https://komero.ch/metiers/restaurant-cafe)
-- Caviste & Épicerie Fine / Weinhandlung & Feinkost : [https://komero.ch/metiers/caviste-epicerie-fine](https://komero.ch/metiers/caviste-epicerie-fine)
-- Boutique Indépendante / Einzelhandel & Boutique : [https://komero.ch/metiers/boutique-independante](https://komero.ch/metiers/boutique-independante)
+- Boulangerie & Pâtisserie / Bäckerei & Konditorei : [https://www.komero.ch/metiers/boulangerie-patisserie](https://www.komero.ch/metiers/boulangerie-patisserie)
+- Salon de Coiffure & Beauté / Coiffeur & Kosmetikstudio : [https://www.komero.ch/metiers/salon-coiffure-beaute](https://www.komero.ch/metiers/salon-coiffure-beaute)
+- Restaurant & Café : [https://www.komero.ch/metiers/restaurant-cafe](https://www.komero.ch/metiers/restaurant-cafe)
+- Caviste & Épicerie Fine / Weinhandlung & Feinkost : [https://www.komero.ch/metiers/caviste-epicerie-fine](https://www.komero.ch/metiers/caviste-epicerie-fine)
+- Boutique Indépendante / Einzelhandel & Boutique : [https://www.komero.ch/metiers/boutique-independante](https://www.komero.ch/metiers/boutique-independante)
 
 ## Informations légales et contact
 - Marque : Komero
 - Email : contact@komero.fr
 - Téléphone : +33 7 68 49 66 26
 - Conformité : nLPD / revDSG / FADP & RGPD
-- Mentions légales : [https://komero.ch/mentions-legales](https://komero.ch/mentions-legales)
-- CGV : [https://komero.ch/cgv](https://komero.ch/cgv)
-- Confidentialité : [https://komero.ch/confidentialite](https://komero.ch/confidentialite)
+- Mentions légales : [https://www.komero.ch/mentions-legales](https://www.komero.ch/mentions-legales)
+- CGV : [https://www.komero.ch/cgv](https://www.komero.ch/cgv)
+- Confidentialité : [https://www.komero.ch/confidentialite](https://www.komero.ch/confidentialite)

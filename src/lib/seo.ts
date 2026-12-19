@@ -40,8 +40,14 @@ export interface FaqEntry {
 }
 
 export const SITE_ORIGIN = SITE_CONFIG.siteUrl;
+export const FR_SITE_ORIGIN = 'https://www.komero.fr';
 export const OG_IMAGE_URL = `${SITE_ORIGIN}/assets/komero-og-1200x630.png`;
 export const LOGO_IMAGE_URL = `${SITE_ORIGIN}/assets/komero-logo-header.png`;
+
+export interface HreflangAlternate {
+  hrefLang: 'fr-CH' | 'fr-FR' | 'x-default';
+  href: string;
+}
 
 const LEGAL_ROUTES = new Set<RoutePath>([
  '/informations-legales',
@@ -74,7 +80,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/gestion-fiche-google',
  title: 'Gestion de votre Fiche Google en Suisse | Komero',
  description:
- 'Horaires exceptionnels, jours fériés suisses, description IA et actualités synchronisées sur Google Maps simplement. Inclus dès 19,90 CHF/mois.',
+ 'Horaires exceptionnels, jours fériés suisses, description IA et actualités synchronisées sur Google Maps simplement. Inclus dès 24 CHF/mois.',
  breadcrumbLabel: 'Gestion de votre Fiche Google',
  robots: 'index, follow',
  keywords: [
@@ -160,7 +166,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/metiers/boulangerie-patisserie',
  title: 'Komero pour Boulangerie & Pâtisserie en Suisse',
  description:
- 'Rattrapez vos appels au rush par SMS, vendez vos invendus du soir par SMS Flash (STOP) et soignez votre visibilité locale en Suisse. Dès 19,90 CHF.',
+ 'Rattrapez vos appels au rush par SMS, vendez vos invendus du soir par SMS Flash (STOP) et soignez votre visibilité locale en Suisse. Dès 24 CHF.',
  breadcrumbLabel: 'Boulangerie & Pâtisserie',
  robots: 'index, follow',
  keywords: ['assistant IA boulangerie Suisse', 'SMS invendus boulangerie'],
@@ -178,7 +184,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/metiers/restaurant-cafe',
  title: 'Komero pour Restaurant & Café en Suisse',
  description:
- 'Publiez votre plat du jour sur Instagram et Facebook, rattrapez les réservations par SMS et soignez vos avis Google en Suisse. Dès 19,90 CHF.',
+ 'Publiez votre plat du jour sur Instagram et Facebook, rattrapez les réservations par SMS et soignez vos avis Google en Suisse. Dès 24 CHF.',
  breadcrumbLabel: 'Restaurant & Café',
  robots: 'index, follow',
  keywords: ['avis Google restaurant Suisse', 'SMS réservation restaurant'],
@@ -205,10 +211,10 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/tarifs',
  title: 'Tarifs Komero Suisse en CHF — 30 jours offerts aux 5 premiers commerces',
  description:
- '30 jours offerts aux 5 premiers commerces suisses, sans carte bancaire et arrêt automatique. Ensuite, Essentiel 19,90 CHF/mois ou Premium 49,90 CHF/mois.',
+ '30 jours offerts aux 5 premiers commerces suisses, sans carte bancaire et arrêt automatique. Ensuite, Essentiel 24 CHF/mois ou Premium 59 CHF/mois.',
  breadcrumbLabel: 'Tarifs',
  robots: 'index, follow',
- keywords: ['tarifs Komero Suisse CHF', 'abonnement 19,90 CHF', 'abonnement 49,90 CHF'],
+ keywords: ['tarifs Komero Suisse CHF', 'abonnement 24 CHF', 'abonnement 59 CHF'],
  },
  '/lancement': {
  path: '/lancement',
@@ -259,7 +265,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/cgv',
  title: 'Conditions Générales de Vente (CGV) | Komero',
  description:
-        'CGV B2B en 8 articles des abonnements Komero Suisse en CHF (19,90 et 49,90 CHF), paiement Stripe et résiliation 1 clic.',
+        'CGV B2B en 8 articles des abonnements Komero Suisse en CHF (24 et 59 CHF), paiement Stripe et résiliation 1 clic.',
  breadcrumbLabel: 'CGV',
  robots: 'noindex, follow',
  keywords: ['CGV Komero Suisse'],
@@ -288,7 +294,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/gestion-fiche-google',
  title: 'Pflege Ihres Google-Unternehmensprofils | Komero',
  description:
- 'Sonderöffnungszeiten, Schweizer Feiertage, KI-Beschreibung und Beiträge auf Google Maps direkt. Ab 19,90 CHF/Monat.',
+ 'Sonderöffnungszeiten, Schweizer Feiertage, KI-Beschreibung und Beiträge auf Google Maps direkt. Ab 24 CHF/Monat.',
  breadcrumbLabel: 'Google-Profil pflegen',
  robots: 'index, follow',
  keywords: ['Google Unternehmensprofil Schweiz', 'Google Maps Öffnungszeiten'],
@@ -351,7 +357,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/metiers/boulangerie-patisserie',
  title: 'Komero für Bäckerei & Konditorei in der Schweiz',
  description:
- 'Verpasste Anrufe per SMS auffangen, Abend-Restbestände per Flash-SMS (STOP) verkaufen und lokale Sichtbarkeit stärken. Ab 19,90 CHF.',
+ 'Verpasste Anrufe per SMS auffangen, Abend-Restbestände per Flash-SMS (STOP) verkaufen und lokale Sichtbarkeit stärken. Ab 24 CHF.',
  breadcrumbLabel: 'Bäckerei & Konditorei',
  robots: 'index, follow',
  keywords: ['Bäckerei Marketing Schweiz'],
@@ -369,7 +375,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/metiers/restaurant-cafe',
  title: 'Komero für Restaurant & Café in der Schweiz',
  description:
- 'Tagesmenü auf Instagram & Facebook posten, verpasste Tischreservationen per SMS auffangen und Google-Bewertungen pflegen. Ab 19,90 CHF.',
+ 'Tagesmenü auf Instagram & Facebook posten, verpasste Tischreservationen per SMS auffangen und Google-Bewertungen pflegen. Ab 24 CHF.',
  breadcrumbLabel: 'Restaurant & Café',
  robots: 'index, follow',
  keywords: ['Restaurant Google Bewertungen Schweiz'],
@@ -396,7 +402,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/tarifs',
  title: 'Preise Komero Schweiz in CHF — 30 Tage gratis für die ersten 5 Geschäfte',
  description:
- '30 Tage gratis für die ersten 5 Schweizer Geschäfte ohne Kreditkarte mit automatischem Ende. Danach Basis 19,90 CHF/Mt. oder Premium 49,90 CHF/Mt.',
+ '30 Tage gratis für die ersten 5 Schweizer Geschäfte ohne Kreditkarte mit automatischem Ende. Danach Basis 24 CHF/Mt. oder Premium 59 CHF/Mt.',
  breadcrumbLabel: 'Preise',
  robots: 'index, follow',
  keywords: ['Komero Preise Schweiz CHF'],
@@ -450,7 +456,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/cgv',
  title: 'Allgemeine Geschäftsbedingungen (AGB) | Komero',
  description:
- 'AGB in 8 Artikeln für Komero-Abos in CHF (19,90 & 49,90 CHF), Stripe-Zahlung und 1-Klick-Kündigung.',
+ 'AGB in 8 Artikeln für Komero-Abos in CHF (24 & 59 CHF), Stripe-Zahlung und 1-Klick-Kündigung.',
  breadcrumbLabel: 'AGB',
  robots: 'noindex, follow',
  keywords: ['AGB Komero Schweiz'],
@@ -479,7 +485,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/gestion-fiche-google',
  title: 'Google Business Profile Management | Komero',
  description:
- 'Special hours, Swiss public holidays, AI description, and updates synced to Google Maps effortlessly. Included from 19.90 CHF/month.',
+ 'Special hours, Swiss public holidays, AI description, and updates synced to Google Maps effortlessly. Included from 24 CHF/month.',
  breadcrumbLabel: 'Google Business Profile',
  robots: 'index, follow',
  keywords: ['Google Business Profile Switzerland'],
@@ -542,7 +548,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/metiers/boulangerie-patisserie',
  title: 'Komero for Bakeries & Pastry Shops in Switzerland',
  description:
- 'Auto-text missed rush callers, sell unsold evening bags via Flash SMS (STOP), and boost local visibility in Switzerland. From 19.90 CHF.',
+ 'Auto-text missed rush callers, sell unsold evening bags via Flash SMS (STOP), and boost local visibility in Switzerland. From 24 CHF.',
  breadcrumbLabel: 'Bakery & Pastry Shop',
  robots: 'index, follow',
  keywords: ['bakery marketing Switzerland'],
@@ -560,7 +566,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/metiers/restaurant-cafe',
  title: 'Komero for Restaurants & Cafés in Switzerland',
  description:
- 'Post your daily special on Instagram & Facebook, save missed booking calls via SMS, and manage Google reviews in Switzerland. From 19.90 CHF.',
+ 'Post your daily special on Instagram & Facebook, save missed booking calls via SMS, and manage Google reviews in Switzerland. From 24 CHF.',
  breadcrumbLabel: 'Restaurant & Café',
  robots: 'index, follow',
  keywords: ['restaurant Google reviews Switzerland'],
@@ -587,7 +593,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/tarifs',
  title: 'Komero Switzerland Pricing in CHF — 30 Days Free for the First 5 Shops',
  description:
- '30 days free for the first 5 Swiss shops with no credit card and automatic stop. Then Essential 19.90 CHF/mo or Premium 49.90 CHF/mo.',
+ '30 days free for the first 5 Swiss shops with no credit card and automatic stop. Then Essential 24 CHF/mo or Premium 59 CHF/mo.',
  breadcrumbLabel: 'Pricing',
  robots: 'index, follow',
  keywords: ['Komero Switzerland pricing CHF'],
@@ -641,7 +647,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/cgv',
       title: 'Terms of Sale (B2B CHF) | Komero',
  description:
-        '8-article B2B Terms of Sale for Komero Switzerland CHF subscriptions (19.90 & 49.90 CHF), Stripe billing, and 1-click cancellation.',
+        '8-article B2B Terms of Sale for Komero Switzerland CHF subscriptions (24 & 59 CHF), Stripe billing, and 1-click cancellation.',
       breadcrumbLabel: 'Terms of Sale',
  robots: 'noindex, follow',
       keywords: ['Komero Terms of Sale'],
@@ -698,15 +704,32 @@ export function getCanonicalUrl(path: RoutePath): string {
  return canonicalPath === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${canonicalPath}`;
 }
 
+export function getHreflangAlternates(path: RoutePath): HreflangAlternate[] {
+ if (isLegalRoutePath(path)) {
+ return [];
+ }
+ const canonicalPath =
+ path === '/repondeur-sms' ? '/repondeur-sms-whatsapp' : path;
+ const suffix = canonicalPath === '/' ? '/' : canonicalPath;
+ const chUrl = `${SITE_ORIGIN}${suffix}`;
+ const frUrl = `${FR_SITE_ORIGIN}${suffix}`;
+ return [
+ { hrefLang: 'fr-CH', href: chUrl },
+ { hrefLang: 'fr-FR', href: frUrl },
+ { hrefLang: 'x-default', href: frUrl },
+ ];
+}
+
 export function buildOrganizationJsonLd(): Record<string, unknown> {
  return {
  '@context': 'https://schema.org',
  '@type': 'Organization',
  name: 'Komero',
  legalName: 'Olivier PASQUIER, entrepreneur individuel',
- url: SITE_ORIGIN,
- email: 'contact@komero.fr',
- telephone: '+33768496626',
+ url: `${SITE_ORIGIN}/`,
+ logo: LOGO_IMAGE_URL,
+ email: SITE_CONFIG.contactEmail,
+ telephone: SITE_CONFIG.contactPhoneE164,
  address: {
  '@type': 'PostalAddress',
  streetAddress: '34 chemin des Balmes',
@@ -728,32 +751,32 @@ export function buildSoftwareApplicationJsonLd(lang: Language = 'fr'): Record<st
  lang === 'de'
  ? {
  description:
- 'KI-Assistent für unabhängige Geschäfte und Handwerker in der Schweiz: Antworten auf Google-Bewertungen, Google-Unternehmensprofil, Social Media Express, verpasste Anrufe per SMS und Flash-SMS-Aktionen.',
- essentielName: 'Komero Paket Basis (Monatlich CHF)',
+ 'KI-Assistent für unabhängige Geschäfte und Handwerker in der Schweiz: Antworten auf Google-Bewertungen, Google-Unternehmensprofil, Social Media Express, verpasste Anrufe per SMS und Flash-SMS-Aktionen. Startangebot: 30 Tage gratis für die ersten 5 Schweizer Geschäfte, ohne Kreditkarte.',
+ essentielName: 'Komero Paket Basis (24 CHF/Monat)',
  essentielDesc:
  'Antworten auf Google-Bewertungen + Pflege Ihres Google-Unternehmensprofils + Social Media Express + Starter Pack Kontakte inklusive.',
- premiumName: 'Komero Paket Premium (Monatlich CHF)',
+ premiumName: 'Komero Paket Premium (59 CHF/Monat)',
  premiumDesc:
  'Komplettes Basis-Paket + automatische SMS bei verpasstem Anruf + Flash-SMS-Aktionen + KI-Sichtbarkeit & Monatsbericht in CHF.',
  }
  : lang === 'en'
  ? {
  description:
- 'AI assistant for independent shops and artisans in Switzerland: Google Review Replies, Google Business Profile management, Express Social Media, Missed-Call Recovery by SMS, and Flash SMS Campaigns.',
- essentielName: 'Komero Essential Plan (Monthly CHF)',
+ 'AI assistant for independent shops and artisans in Switzerland: Google Review Replies, Google Business Profile management, Express Social Media, Missed-Call Recovery by SMS, and Flash SMS Campaigns. Launch offer: 30 days free for the first 5 Swiss shops, no credit card required.',
+ essentielName: 'Komero Essential Plan (24 CHF/month)',
  essentielDesc:
  'Google Review Replies + Google Business Profile management + Express Social Media + Contacts Starter Pack included.',
- premiumName: 'Komero Premium Plan (Monthly CHF)',
+ premiumName: 'Komero Premium Plan (59 CHF/month)',
  premiumDesc:
  'Full Essential Plan + automatic missed-call SMS + Flash SMS Campaigns + AI Visibility & Monthly Report in CHF.',
  }
  : {
  description:
- 'Assistant IA pour commerçants et artisans indépendants en Suisse : Réponses aux Avis Google, Gestion de votre Fiche Google, Réseaux Sociaux Express, Rattrapage d’appels manqués et Campagnes Promo Flash SMS.',
- essentielName: 'Komero Formule Essentiel (Mensuel CHF)',
+ 'Assistant IA pour commerçants et artisans indépendants en Suisse : Réponses aux Avis Google, Gestion de votre Fiche Google, Réseaux Sociaux Express, Rattrapage d’appels manqués et Campagnes Promo Flash SMS. Offre de lancement : 30 jours offerts aux 5 premiers commerces suisses, sans carte bancaire.',
+ essentielName: 'Komero Formule Essentiel (24 CHF/mois)',
  essentielDesc:
  'Réponses aux Avis Google + Gestion de votre Fiche Google + Réseaux Sociaux Express + Starter Pack Contacts offert.',
- premiumName: 'Komero Formule Premium (Mensuel CHF)',
+ premiumName: 'Komero Formule Premium (59 CHF/mois)',
  premiumDesc:
  'Tout le pack Essentiel + Rattrapage d’appels manqués par SMS + Campagnes Promo Flash SMS + Visibilité IA & Bilan mensuel en CHF.',
  };
@@ -764,13 +787,13 @@ export function buildSoftwareApplicationJsonLd(lang: Language = 'fr'): Record<st
  name: 'Komero',
  applicationCategory: 'BusinessApplication',
  operatingSystem: 'Web, iOS, Android',
- url: SITE_ORIGIN,
+ url: `${SITE_ORIGIN}/`,
  description: copy.description,
  offers: [
  {
  '@type': 'Offer',
  name: copy.essentielName,
- price: '19.90',
+ price: SITE_CONFIG.priceEssentielValue,
  priceCurrency: 'CHF',
  url: `${SITE_ORIGIN}/tarifs`,
  description: copy.essentielDesc,
@@ -778,12 +801,49 @@ export function buildSoftwareApplicationJsonLd(lang: Language = 'fr'): Record<st
  {
  '@type': 'Offer',
  name: copy.premiumName,
- price: '49.90',
+ price: SITE_CONFIG.pricePremiumValue,
  priceCurrency: 'CHF',
  url: `${SITE_ORIGIN}/tarifs`,
  description: copy.premiumDesc,
  },
  ],
+ };
+}
+
+export function buildTeamPersonsJsonLd(
+ lang: Language = 'fr',
+ mathieuLinkedInUrl: string = SITE_CONFIG.mathieuLinkedInUrl
+): Record<string, unknown> {
+ const roles =
+ lang === 'de'
+ ? { olivier: 'Gründer', mathieu: 'Technischer Leiter' }
+ : lang === 'en'
+ ? { olivier: 'Founder', mathieu: 'Chief Technology Officer' }
+ : { olivier: 'Fondateur', mathieu: 'Directeur technique' };
+
+ const olivierPerson: Record<string, unknown> = {
+ '@type': 'Person',
+ name: 'Olivier Pasquier',
+ jobTitle: roles.olivier,
+ url: `${SITE_ORIGIN}/qui-sommes-nous`,
+ image: `${SITE_ORIGIN}/images/olivier-pasquier.jpg`,
+ };
+
+ const mathieuPerson: Record<string, unknown> = {
+ '@type': 'Person',
+ name: 'Mathieu Guillemot',
+ jobTitle: roles.mathieu,
+ url: `${SITE_ORIGIN}/qui-sommes-nous`,
+ image: `${SITE_ORIGIN}/images/mathieu-guillemot.jpg`,
+ };
+
+ if (mathieuLinkedInUrl && /^https?:\/\//i.test(mathieuLinkedInUrl)) {
+ mathieuPerson.sameAs = [mathieuLinkedInUrl];
+ }
+
+ return {
+ '@context': 'https://schema.org',
+ '@graph': [olivierPerson, mathieuPerson],
  };
 }
 

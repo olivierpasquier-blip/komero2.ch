@@ -439,7 +439,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  reassuranceItems: [
  '30 jours offerts aux 5 premiers commerces suisses',
  'Sans carte bancaire · Arrêt automatique',
- '19,90 ou 49,90 CHF/mois ensuite, sans engagement',
+ '24 ou 59 CHF/mois ensuite, sans engagement',
  'Conforme nLPD & RGPD',
  ],
  leversKicker: '6 leviers IA · Google Maps, ChatGPT & fidélisation',
@@ -454,7 +454,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  number: '01',
  icon: 'reviews',
  tierId: 'essentiel',
- tierLabel: 'Essentiel · 19,90 CHF',
+ tierLabel: 'Essentiel · 24 CHF',
  title: 'Réponses aux Avis Google',
  description:
  'Réponses personnalisées préparées automatiquement pour chaque avis (positif ou négatif), à valider simplement pour rassurer vos clients et renforcer votre visibilité locale.',
@@ -466,7 +466,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  number: '02',
  icon: 'gbp',
  tierId: 'essentiel',
- tierLabel: 'Essentiel · 19,90 CHF',
+ tierLabel: 'Essentiel · 24 CHF',
  title: 'Gestion de votre Fiche Google',
  description:
  'Horaires exceptionnels, jours fériés, description optimisée et actus mis à jour simplement pour garder une vitrine impeccable.',
@@ -478,7 +478,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  number: '03',
  icon: 'missedCalls',
  tierId: 'premium',
- tierLabel: 'Premium · 49,90 CHF',
+ tierLabel: 'Premium · 59 CHF',
  title: 'Rattrapage d’appels manqués',
  description:
  'Mains occupées en boutique ou au salon ? Un SMS chaleureux part automatiquement dès qu’un appel est manqué pour garder le lien avec vos clients.',
@@ -490,7 +490,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  number: '04',
  icon: 'social',
  tierId: 'essentiel',
- tierLabel: 'Essentiel · 19,90 CHF',
+ tierLabel: 'Essentiel · 24 CHF',
  title: 'Réseaux Sociaux Express',
  description:
  'Prenez une photo en boutique : Komero rédige le texte et les hashtags locaux et publie sur Instagram et Facebook.',
@@ -502,7 +502,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  number: '05',
  icon: 'smsFlash',
  tierId: 'premium',
- tierLabel: 'Premium · 49,90 CHF',
+ tierLabel: 'Premium · 59 CHF',
  title: 'Campagnes Promo Flash SMS',
  description:
  'Écoulez vos invendus ou remplissez un créneau calme grâce à des SMS ciblés envoyés rapidement à vos clients.',
@@ -514,7 +514,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  number: '06',
  icon: 'marketWatch',
  tierId: 'premium',
- tierLabel: 'Premium · 49,90 CHF',
+ tierLabel: 'Premium · 59 CHF',
  title: 'Visibilité IA & Bilan mensuel',
  description:
  'Suivez votre visibilité locale sur Google et les moteurs IA, et recevez chaque 1er du mois votre Bilan mensuel clair et structuré.',
@@ -527,7 +527,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  starterSubtitle:
  'Un chevalet QR code sobre prêt à poser en caisse pour récolter davantage d’avis Google 5★ et enregistrer les contacts de vos clients volontaires (conforme nLPD / revDSG / FADP).',
  starterBanner:
- 'Inclus gratuitement dans Essentiel (19,90 CHF/mois) et Premium (49,90 CHF/mois) • 30 jours offerts sans carte bancaire',
+ 'Inclus gratuitement dans Essentiel (24 CHF/mois) et Premium (59 CHF/mois) • 30 jours offerts sans carte bancaire',
  starterLinkWheel: 'Découvrir le Starter Pack Contacts & Avis Express',
  starterLinkPricing: 'Voir les formules en CHF',
  starterVisualAria:
@@ -587,7 +587,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  buyTagline: '30 jours offerts aux 5 premiers commerces suisses · Sans carte bancaire · Arrêt automatique',
  buyTitle: 'Profiter des 30 jours offerts sans carte bancaire',
  buyBody:
- 'Offre de lancement en Suisse : 30 jours offerts aux 5 premiers commerces suisses, sans carte bancaire, arrêt automatique à la fin des 30 jours. Ensuite, choisissez Essentiel (19,90 CHF/mois) ou Premium (49,90 CHF/mois, ou 39,90 CHF/mois en annuel) sans engagement, avec mise en route en 10 minutes.',
+ 'Offre de lancement en Suisse : 30 jours offerts aux 5 premiers commerces suisses, sans carte bancaire, arrêt automatique à la fin des 30 jours. Ensuite, choisissez Essentiel (24 CHF/mois) ou Premium (59 CHF/mois) sans engagement, avec mise en route en 10 minutes.',
  buyCta: 'Réserver ma place',
  demoTagline: 'Diagnostic gratuit Google Maps & ChatGPT · Réalisé par L’équipe Komero',
  demoTitle: 'Recevez votre Radar Quartier gratuit',
@@ -942,7 +942,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  kicker: 'Tarifs Suisse en CHF · Paiement sécurisé Stripe',
  h1: 'Des tarifs simples en CHF, transparents et sans engagement',
  subtitle:
- 'Réponses aux Avis Google dès 19,90 CHF/mois, ou visibilité locale complète et rattrapage d’appels manqués en Premium. Starter Pack Contacts & Avis Express offert dans les deux formules.',
+ 'Réponses aux Avis Google dès 24 CHF/mois, ou visibilité locale complète et rattrapage d’appels manqués en Premium. Starter Pack Contacts & Avis Express offert dans les deux formules.',
  launchBanner:
  'Offre de lancement : 30 jours offerts aux 5 premiers commerces suisses, sans carte bancaire, arrêt automatique à la fin des 30 jours.',
  cgvPrefix: 'J’accepte les',
@@ -959,8 +959,8 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  comparisonKicker: 'Comparatif détaillé',
  comparisonH2: 'Essentiel vs Premium : comparez chaque outil inclus',
  comparisonFeatureCol: 'Fonctionnalité incluse',
- comparisonEssentielCol: 'Essentiel · 19,90 CHF',
- comparisonPremiumCol: 'Premium · 49,90 CHF',
+ comparisonEssentielCol: 'Essentiel · 24 CHF',
+ comparisonPremiumCol: 'Premium · 59 CHF',
  comparisonIncluded: 'Inclus',
  comparisonNotIncluded: 'Non inclus',
  faqKicker: 'Questions fréquentes',
@@ -1098,14 +1098,14 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  pcCaptionTag: 'Aperçu de l’interface',
  },
  googleProfile: {
- badge: 'Incluse dès la formule Essentiel (19,90 CHF / mois) · Suisse',
+ badge: 'Incluse dès la formule Essentiel (24 CHF / mois) · Suisse',
  h1: 'Votre fiche Google toujours à jour simplement, sans jamais vous perdre dans les réglages Google.',
  subtitle:
  'Synchronisez vos horaires exceptionnels suisses, optimisez votre description locale par l’IA et publiez vos actualités boutique sur Google Maps en 2 minutes par semaine.',
  primaryCta: 'Réserver ma place (30 jours offerts)',
  secondaryCta: 'Demander une démo de 5 min',
  trustLine:
- '30 jours offerts aux 5 premiers commerces suisses, sans carte bancaire, arrêt automatique · Puis 19,90 ou 49,90 CHF/mois',
+ '30 jours offerts aux 5 premiers commerces suisses, sans carte bancaire, arrêt automatique · Puis 24 ou 59 CHF/mois',
  heroCard: {
  browserUrl: 'app.komero.ch/fiche-google',
  previewLabel: 'Aperçu de l’interface',
@@ -1131,7 +1131,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  pillarsH2: 'Tout ce que Google Maps attend d’un commerce actif, géré simplement',
  pillars: [
  {
- badge: 'Essentiel · 19,90 CHF',
+ badge: 'Essentiel · 24 CHF',
  title: 'Horaires réguliers & fermetures exceptionnelles simplement',
  body: 'Jours fériés suisses (Ascension, Pentecôte, 1er Août), congés ou fermetures imprévues : mettez à jour vos horaires simplement pour éviter qu’un client ne trouve porte close.',
  },
@@ -1156,13 +1156,13 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  'Starter Pack Contacts & Avis Google offert + anonymisation conforme nLPD & RGPD',
  ],
  offerKicker: 'Inclus dès la formule Essentiel · Sans engagement',
- offerTitle: 'Gestion de votre Fiche Google incluse dès 19,90 CHF / mois',
+ offerTitle: 'Gestion de votre Fiche Google incluse dès 24 CHF / mois',
  offerBody:
  '30 jours offerts aux 5 premiers commerces suisses, sans carte bancaire, arrêt automatique à la fin des 30 jours. Conforme à la nLPD suisse et au RGPD.',
  offerEssentielLine:
- 'Essentiel (19,90 CHF / mois) : horaires exceptionnels, jours fériés, description IA 750 car., Avis Google IA, Réseaux Sociaux & Starter Pack offert.',
+ 'Essentiel (24 CHF / mois) : horaires exceptionnels, jours fériés, description IA 750 car., Avis Google IA, Réseaux Sociaux & Starter Pack offert.',
  offerPremiumLine:
- 'Premium (49,90 CHF / mois) : tout Essentiel + audit de complétude avancé, actualités Google Posts avec vos réseaux, SMS appels manqués, Promos Flash & Veille.',
+ 'Premium (59 CHF / mois) : tout Essentiel + audit de complétude avancé, actualités Google Posts avec vos réseaux, SMS appels manqués, Promos Flash & Veille.',
  offerFoot: 'Résiliable simplement · Hébergement Europe · Conforme nLPD & RGPD',
  },
  industries: INDUSTRY_TRANSLATIONS.fr,
@@ -1230,7 +1230,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  reassuranceItems: [
  '30 Tage gratis für die ersten 5 Schweizer Geschäfte',
  'Ohne Kreditkarte · Automatischer Stopp',
- 'Danach 19,90 oder 49,90 CHF/Mt., ohne Vertragsbindung',
+ 'Danach 24 oder 59 CHF/Mt., ohne Vertragsbindung',
  'revDSG- & DSGVO-konform',
  ],
  leversKicker: '6 KI-Hebel · Google Maps, ChatGPT & Stammkunden',
@@ -1245,7 +1245,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  number: '01',
  icon: 'reviews',
  tierId: 'essentiel',
- tierLabel: 'Basis · 19,90 CHF',
+ tierLabel: 'Basis · 24 CHF',
  title: 'Antworten auf Google-Bewertungen',
  description:
  'Personalisierte Antworten für jede Bewertung (positiv oder kritisch), per 1-Klick freigegeben, um Kunden zu überzeugen und Ihre lokale Sichtbarkeit zu stärken.',
@@ -1257,7 +1257,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  number: '02',
  icon: 'gbp',
  tierId: 'essentiel',
- tierLabel: 'Basis · 19,90 CHF',
+ tierLabel: 'Basis · 24 CHF',
  title: 'Pflege Ihres Google-Unternehmensprofils',
  description:
  'Sonderöffnungszeiten, Feiertage, optimierte Beschreibung und Neuigkeiten direkt aktualisiert.',
@@ -1269,7 +1269,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  number: '03',
  icon: 'missedCalls',
  tierId: 'premium',
- tierLabel: 'Premium · 49,90 CHF',
+ tierLabel: 'Premium · 59 CHF',
  title: 'Verpasste Anrufe auffangen',
  description:
  'Hände voll im Geschäft oder Salon? Bei verpassten Anrufen geht sofort eine freundliche SMS raus, damit Sie direkt mit Ihren Kunden in Kontakt bleiben.',
@@ -1281,7 +1281,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  number: '04',
  icon: 'social',
  tierId: 'essentiel',
- tierLabel: 'Basis · 19,90 CHF',
+ tierLabel: 'Basis · 24 CHF',
  title: 'Social Media Express',
  description:
  'Foto im Geschäft aufnehmen: Komero schreibt Text und lokale Hashtags und veröffentlicht auf Instagram & Facebook.',
@@ -1293,7 +1293,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  number: '05',
  icon: 'smsFlash',
  tierId: 'premium',
- tierLabel: 'Premium · 49,90 CHF',
+ tierLabel: 'Premium · 59 CHF',
  title: 'Flash-SMS-Aktionen',
  description:
  'Unverkaufte Ware abbauen oder ruhige Zeiten rasch füllen mit gezielten Flash-SMS an Ihre Stammkunden.',
@@ -1305,7 +1305,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  number: '06',
  icon: 'marketWatch',
  tierId: 'premium',
- tierLabel: 'Premium · 49,90 CHF',
+ tierLabel: 'Premium · 59 CHF',
  title: 'KI-Sichtbarkeit & Monats-Report',
  description:
  'Verfolgen Sie Ihre lokale Sichtbarkeit auf Google und KI-Diensten und erhalten Sie am 1. jedes Monats Ihren übersichtlichen Monats-Report.',
@@ -1318,7 +1318,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  starterSubtitle:
  'Ein schlichter QR-Code-Aufsteller für die Kasse, mit dem Sie mehr 5★-Google-Bewertungen sammeln und freiwillige Kundenkontakte erfassen (revDSG / nLPD / FADP-konform).',
  starterBanner:
- 'Gratis enthalten in Basis (19,90 CHF/Monat) & Premium (49,90 CHF/Monat) • 30 Tage gratis ohne Kreditkarte',
+ 'Gratis enthalten in Basis (24 CHF/Monat) & Premium (59 CHF/Monat) • 30 Tage gratis ohne Kreditkarte',
  starterLinkWheel: 'Starter Pack Kontakte & Express-Bewertungen entdecken',
  starterLinkPricing: 'Preise in CHF ansehen',
  starterVisualAria:
@@ -1378,7 +1378,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  buyTagline: '30 Tage gratis für die ersten 5 Schweizer Geschäfte · Ohne Kreditkarte · Automatischer Stopp',
  buyTitle: '30 Tage gratis ohne Kreditkarte testen',
  buyBody:
- 'Startangebot für die ersten 5 Schweizer Geschäfte: 30 Tage gratis, ohne Kreditkarte, automatischer Stopp nach 30 Tagen. Danach Basis (19,90 CHF/Monat) oder Premium (49,90 CHF/Monat, bzw. 39,90 CHF/Monat jährlich) ohne Vertragsbindung — eingerichtet in 10 Minuten.',
+ 'Startangebot für die ersten 5 Schweizer Geschäfte: 30 Tage gratis, ohne Kreditkarte, automatischer Stopp nach 30 Tagen. Danach Basis (24 CHF/Monat) oder Premium (59 CHF/Monat) ohne Vertragsbindung — eingerichtet in 10 Minuten.',
  buyCta: 'Platz reservieren',
  demoTagline: 'Kostenlose Analyse · Durch Das Komero-Team',
  demoTitle: 'Kostenlosen Quartier-Radar erhalten',
@@ -1732,7 +1732,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  kicker: 'Preise Schweiz in CHF · Sichere Zahlung via Stripe',
  h1: 'Klare Preise in CHF — transparent und ohne Vertragsbindung',
  subtitle:
- 'Antworten auf Google-Bewertungen ab 19,90 CHF/Monat oder volle lokale Sichtbarkeit & verpasste Anrufe per SMS in Premium. Starter Pack Kontakte & Express-Bewertungen in beiden Paketen gratis enthalten.',
+ 'Antworten auf Google-Bewertungen ab 24 CHF/Monat oder volle lokale Sichtbarkeit & verpasste Anrufe per SMS in Premium. Starter Pack Kontakte & Express-Bewertungen in beiden Paketen gratis enthalten.',
  launchBanner:
  'Startangebot: 30 Tage gratis für die ersten 5 Schweizer Geschäfte, ohne Kreditkarte, automatischer Stopp nach 30 Tagen.',
  cgvPrefix: 'Ich akzeptiere die',
@@ -1749,8 +1749,8 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  comparisonKicker: 'Detailvergleich',
  comparisonH2: 'Basis vs. Premium: alle enthaltenen Tools im Überblick',
  comparisonFeatureCol: 'Enthaltene Funktion',
- comparisonEssentielCol: 'Basis · 19,90 CHF',
- comparisonPremiumCol: 'Premium · 49,90 CHF',
+ comparisonEssentielCol: 'Basis · 24 CHF',
+ comparisonPremiumCol: 'Premium · 59 CHF',
  comparisonIncluded: 'Enthalten',
  comparisonNotIncluded: 'Nicht enthalten',
  faqKicker: 'Häufige Fragen',
@@ -1887,14 +1887,14 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  pcCaptionTag: 'Vorschau',
  },
  googleProfile: {
- badge: 'Bereits im Paket Basis (19,90 CHF / Monat) enthalten · Schweiz',
+ badge: 'Bereits im Paket Basis (24 CHF / Monat) enthalten · Schweiz',
  h1: 'Ihr Google-Unternehmensprofil direkt aktuell – ganz ohne komplizierte Google-Einstellungen.',
  subtitle:
  'Pflegen Sie Schweizer Feiertage und Sonderöffnungszeiten, optimieren Sie Ihre lokale Beschreibung mit KI und veröffentlichen Sie Laden-Neuigkeiten in 2 Minuten pro Woche auf Google Maps.',
  primaryCta: 'Platz reservieren (30 Tage gratis)',
  secondaryCta: '5-Min.-Demo anfragen',
  trustLine:
- '30 Tage gratis für die ersten 5 Schweizer Geschäfte, ohne Kreditkarte, automatischer Stopp · Danach 19,90 oder 49,90 CHF/Monat',
+ '30 Tage gratis für die ersten 5 Schweizer Geschäfte, ohne Kreditkarte, automatischer Stopp · Danach 24 oder 59 CHF/Monat',
  heroCard: {
  browserUrl: 'app.komero.ch/google-profil',
  previewLabel: 'Vorschau',
@@ -1920,7 +1920,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  pillarsH2: 'Alles, was Google Maps von einem aktiven Geschäft erwartet – direkt',
  pillars: [
  {
- badge: 'Basis · 19,90 CHF',
+ badge: 'Basis · 24 CHF',
  title: 'Reguläre Öffnungszeiten & Sonderzeiten direkt',
  body: 'Schweizer Feiertage (Auffahrt, Pfingsten, 1. August), Betriebsferien oder kurzfristige Schliessungen: Direkt aktuell, damit kein Kunde vor verschlossener Tür steht.',
  },
@@ -1945,13 +1945,13 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  'Gratis Starter Pack Kontakte & Google-Bewertungen + revDSG- & DSGVO-konform',
  ],
  offerKicker: 'Ab Paket Basis inklusive · Ohne Vertragsbindung',
- offerTitle: 'Google-Profilpflege bereits ab 19,90 CHF / Monat enthalten',
+ offerTitle: 'Google-Profilpflege bereits ab 24 CHF / Monat enthalten',
  offerBody:
  '30 Tage gratis für die ersten 5 Schweizer Geschäfte, ohne Kreditkarte, automatischer Stopp nach 30 Tagen — revDSG- & DSGVO-konform.',
  offerEssentielLine:
- 'Basis (19,90 CHF / Monat): Sonderöffnungszeiten, Feiertage, KI-Beschreibung (750 Zeichen), Google-Bewertungen KI, Social Media & gratis Starter Pack.',
+ 'Basis (24 CHF / Monat): Sonderöffnungszeiten, Feiertage, KI-Beschreibung (750 Zeichen), Google-Bewertungen KI, Social Media & gratis Starter Pack.',
  offerPremiumLine:
- 'Premium (49,90 CHF / Monat): alles aus Basis + Vollständigkeits-Audit, Google-Beiträge parallel zu Social Media, Auto-SMS, SMS-Flash & Marktbeobachtung.',
+ 'Premium (59 CHF / Monat): alles aus Basis + Vollständigkeits-Audit, Google-Beiträge parallel zu Social Media, Auto-SMS, SMS-Flash & Marktbeobachtung.',
  offerFoot: 'Jederzeit einfach kündbar · Hosting in Europa · revDSG- & DSGVO-konform',
  },
  industries: INDUSTRY_TRANSLATIONS.de,
@@ -2019,7 +2019,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  reassuranceItems: [
  '30 days free for the first 5 Swiss shops',
  'No credit card · Automatic stop',
- 'Then 19.90 or 49.90 CHF/mo, no commitment',
+ 'Then 24 or 59 CHF/mo, no commitment',
  'Swiss FADP & GDPR compliant',
  ],
  leversKicker: '6 AI levers · Google Maps, ChatGPT & customer retention',
@@ -2034,7 +2034,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  number: '01',
  icon: 'reviews',
  tierId: 'essentiel',
- tierLabel: 'Essential · 19.90 CHF',
+ tierLabel: 'Essential · 24 CHF',
  title: 'AI Google Review Replies',
  description:
  'Personalized replies prepared automatically for every review (positive or negative), approved effortlessly to build trust and strengthen local visibility.',
@@ -2046,7 +2046,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  number: '02',
  icon: 'gbp',
  tierId: 'essentiel',
- tierLabel: 'Essential · 19.90 CHF',
+ tierLabel: 'Essential · 24 CHF',
  title: 'Google Business Profile Management',
  description:
  'Special hours, public holidays, optimized description, and updates published effortlessly.',
@@ -2058,7 +2058,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  number: '03',
  icon: 'missedCalls',
  tierId: 'premium',
- tierLabel: 'Premium · 49.90 CHF',
+ tierLabel: 'Premium · 59 CHF',
  title: 'Missed-Call Recovery',
  description:
  'Hands busy in the shop or salon? A warm SMS goes out automatically when a call is missed so you stay connected with your customers.',
@@ -2070,7 +2070,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  number: '04',
  icon: 'social',
  tierId: 'essentiel',
- tierLabel: 'Essential · 19.90 CHF',
+ tierLabel: 'Essential · 24 CHF',
  title: 'Express Social Media',
  description:
  'Snap a photo in your shop: Komero writes the caption and local hashtags and posts to Instagram and Facebook.',
@@ -2082,7 +2082,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  number: '05',
  icon: 'smsFlash',
  tierId: 'premium',
- tierLabel: 'Premium · 49.90 CHF',
+ tierLabel: 'Premium · 59 CHF',
  title: 'Flash SMS Promo Campaigns',
  description:
  'Clear daily surplus or fill a quiet slot quickly with targeted Flash SMS sent to your regulars.',
@@ -2094,7 +2094,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  number: '06',
  icon: 'marketWatch',
  tierId: 'premium',
- tierLabel: 'Premium · 49.90 CHF',
+ tierLabel: 'Premium · 59 CHF',
  title: 'AI Visibility & Monthly Report',
  description:
  'Track your local visibility on Google and AI services, and receive a clear monthly summary on the 1st of every month.',
@@ -2107,7 +2107,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  starterSubtitle:
  'A clean countertop QR code stand to collect more 5★ Google reviews and register voluntary customer contacts (Swiss FADP / nLPD / revDSG compliant).',
  starterBanner:
- 'Included free in Essential (19.90 CHF/mo) and Premium (49.90 CHF/mo) • 30 days free, no credit card',
+ 'Included free in Essential (24 CHF/mo) and Premium (59 CHF/mo) • 30 days free, no credit card',
  starterLinkWheel: 'Discover the Contacts & Express Reviews Starter Pack',
  starterLinkPricing: 'View CHF plans',
  starterVisualAria:
@@ -2167,7 +2167,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  buyTagline: '30 days free for the first 5 Swiss shops · No credit card · Automatic stop',
  buyTitle: 'Enjoy 30 days free with no credit card',
  buyBody:
- 'Launch offer for the first 5 Swiss shops: 30 days free, no credit card, automatic stop after 30 days. Afterwards, choose Essential (19.90 CHF/month) or Premium (49.90 CHF/month, or 39.90 CHF/month billed annually) with no commitment — live in 10 minutes.',
+ 'Launch offer for the first 5 Swiss shops: 30 days free, no credit card, automatic stop after 30 days. Afterwards, choose Essential (24 CHF/month) or Premium (59 CHF/month) with no commitment — live in 10 minutes.',
  buyCta: 'Reserve my spot',
  demoTagline: 'Free local visibility check · Prepared by The Komero team',
  demoTitle: 'Get your free Neighborhood Radar',
@@ -2519,7 +2519,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  kicker: 'Switzerland CHF Pricing · Secure Stripe Checkout',
  h1: 'Simple, transparent CHF pricing with no commitment',
  subtitle:
- 'AI Google Review Replies from 19.90 CHF/month, or full local visibility & missed-call SMS in Premium. Contacts & Express Reviews Starter Pack included free in both plans.',
+ 'AI Google Review Replies from 24 CHF/month, or full local visibility & missed-call SMS in Premium. Contacts & Express Reviews Starter Pack included free in both plans.',
  launchBanner:
  'Launch offer: 30 days free for the first 5 Swiss shops, no credit card, automatic stop after 30 days.',
  cgvPrefix: 'I accept the',
@@ -2536,8 +2536,8 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  comparisonKicker: 'Side-by-side comparison',
  comparisonH2: 'Essential vs. Premium: compare every included tool',
  comparisonFeatureCol: 'Included feature',
- comparisonEssentielCol: 'Essential · 19.90 CHF',
- comparisonPremiumCol: 'Premium · 49.90 CHF',
+ comparisonEssentielCol: 'Essential · 24 CHF',
+ comparisonPremiumCol: 'Premium · 59 CHF',
  comparisonIncluded: 'Included',
  comparisonNotIncluded: 'Not included',
  faqKicker: 'Frequently asked questions',
@@ -2674,14 +2674,14 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  pcCaptionTag: 'Interface preview',
  },
  googleProfile: {
- badge: 'Included starting with Essential (19.90 CHF / month) · Switzerland',
+ badge: 'Included starting with Essential (24 CHF / month) · Switzerland',
  h1: 'Keep your Google Business Profile up to date effortlessly, without getting lost in Google settings.',
  subtitle:
  'Sync Swiss public holidays and special hours, optimize your local description with AI, and publish fresh shop updates to Google Maps in 2 minutes a week.',
  primaryCta: 'Reserve my spot (30 days free)',
  secondaryCta: 'Request a 5-min demo',
  trustLine:
- '30 days free for the first 5 Swiss shops, no credit card, automatic stop · Then 19.90 or 49.90 CHF/month',
+ '30 days free for the first 5 Swiss shops, no credit card, automatic stop · Then 24 or 59 CHF/month',
  heroCard: {
  browserUrl: 'app.komero.ch/google-profile',
  previewLabel: 'Interface preview',
@@ -2707,7 +2707,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  pillarsH2: 'Everything Google Maps rewards in an active local shop, handled effortlessly',
  pillars: [
  {
- badge: 'Essential · 19.90 CHF',
+ badge: 'Essential · 24 CHF',
  title: 'Regular hours & special closures effortlessly',
  body: 'Swiss public holidays (Ascension, Whit Monday, August 1), vacations, or unexpected closures: update hours effortlessly so no customer ever arrives to a locked door.',
  },
@@ -2732,13 +2732,13 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  'Free Contacts & Google Reviews Starter Pack + Swiss FADP & GDPR compliance',
  ],
  offerKicker: 'Included from Essential · No commitment',
- offerTitle: 'Google Business Profile management included from 19.90 CHF / month',
+ offerTitle: 'Google Business Profile management included from 24 CHF / month',
  offerBody:
  '30 days free for the first 5 Swiss shops, no credit card, automatic stop after 30 days — fully compliant with Swiss FADP & GDPR.',
  offerEssentielLine:
- 'Essential (19.90 CHF / month): special hours, holidays, 750-char AI description, AI Google Reviews, Express Social Media & free Starter Pack.',
+ 'Essential (24 CHF / month): special hours, holidays, 750-char AI description, AI Google Reviews, Express Social Media & free Starter Pack.',
  offerPremiumLine:
- 'Premium (49.90 CHF / month): everything in Essential + completeness audit, Google Posts synced with social media, missed-call SMS, Flash SMS & Market Watch.',
+ 'Premium (59 CHF / month): everything in Essential + completeness audit, Google Posts synced with social media, missed-call SMS, Flash SMS & Market Watch.',
  offerFoot: 'Cancel anytime · Hosted in Europe · Swiss FADP & GDPR compliant',
  },
  industries: INDUSTRY_TRANSLATIONS.en,

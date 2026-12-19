@@ -107,7 +107,7 @@ const LAUNCH_COPY: Record<Language, LaunchCopy> = {
     fallbackCallBtn: 'Appeler le',
     backPricingLink: 'Voir le détail des formules en CHF',
     pricingReminder:
-      'Ensuite, si vous choisissez librement de continuer : Essentiel 19,90 CHF/mois ou Premium 49,90 CHF/mois, sans engagement.',
+      'Ensuite, si vous choisissez librement de continuer : Essentiel 24 CHF/mois ou Premium 59 CHF/mois, sans engagement.',
   },
   de: {
     kicker: 'Startangebot in der Schweiz',
@@ -154,7 +154,7 @@ const LAUNCH_COPY: Record<Language, LaunchCopy> = {
     fallbackCallBtn: 'Anrufen:',
     backPricingLink: 'Pakete in CHF ansehen',
     pricingReminder:
-      'Danach nur auf Ihren Wunsch: Basis 19,90 CHF/Monat oder Premium 49,90 CHF/Monat, ohne Vertragsbindung.',
+      'Danach nur auf Ihren Wunsch: Basis 24 CHF/Monat oder Premium 59 CHF/Monat, ohne Vertragsbindung.',
   },
   en: {
     kicker: 'Switzerland launch offer',
@@ -201,7 +201,7 @@ const LAUNCH_COPY: Record<Language, LaunchCopy> = {
     fallbackCallBtn: 'Call',
     backPricingLink: 'View CHF plans',
     pricingReminder:
-      'Afterwards, only if you choose to continue: Essential 19.90 CHF/month or Premium 49.90 CHF/month, no commitment.',
+      'Afterwards, only if you choose to continue: Essential 24 CHF/month or Premium 59 CHF/month, no commitment.',
   },
 };
 

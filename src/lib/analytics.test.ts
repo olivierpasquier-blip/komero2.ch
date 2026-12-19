@@ -23,14 +23,14 @@ test('GTM container ID, Swiss CHF Stripe links, pricing plans, and contact coord
   assert.equal(GTM_CONTAINER_ID, 'GTM-NH87K4J4');
   assert.equal(STRIPE_LINKS.essentiel, 'https://buy.stripe.com/4gMaEY01Q5RG5VidGb6Ri04');
   assert.equal(STRIPE_LINKS.premium, 'https://buy.stripe.com/8x2dRa15Ucg44Re7hN6Ri07');
-  assert.equal(SITE_CONFIG.siteUrl, 'https://komero.ch');
+  assert.equal(SITE_CONFIG.siteUrl, 'https://www.komero.ch');
   assert.equal(SITE_CONFIG.contactEmail, 'contact@komero.fr');
   assert.equal(SITE_CONFIG.subscriptionEmail, 'contact@komero.fr');
   assert.equal(SITE_CONFIG.contactPhoneDisplay, '+33 7 68 49 66 26');
   assert.equal(SITE_CONFIG.contactPhoneE164, '+33768496626');
   assert.equal(SITE_CONFIG.currency, 'CHF');
-  assert.equal(SITE_CONFIG.priceEssentielValue, '19.90');
-  assert.equal(SITE_CONFIG.pricePremiumValue, '49.90');
+  assert.equal(SITE_CONFIG.priceEssentielValue, '24');
+  assert.equal(SITE_CONFIG.pricePremiumValue, '59');
 
   const upgradedFromOldEnv = buildSiteConfig({
     VITE_STRIPE_LINK_ESSENTIEL: 'https://buy.stripe.com/4gM4gA15Udk82J6dGb6Ri02',
@@ -60,31 +60,29 @@ test('GTM container ID, Swiss CHF Stripe links, pricing plans, and contact coord
 
   const essentielFr = PRICING_PLANS.find((p) => p.id === 'essentiel');
   const premiumFr = PRICING_PLANS.find((p) => p.id === 'premium');
-  assert.equal(essentielFr?.price, '19,90 CHF');
-  assert.equal(premiumFr?.price, '49,90 CHF');
+  assert.equal(essentielFr?.price, '24 CHF');
+  assert.equal(premiumFr?.price, '59 CHF');
   assert.equal(premiumFr?.badgeLabel, 'La plus complète');
-  assert.ok(premiumFr?.annualNote?.includes('39,90 CHF'));
-  assert.ok(premiumFr?.annualNote?.includes('NFC'));
   assert.equal(essentielFr?.stripeUrl, STRIPE_LINKS.essentiel);
   assert.equal(premiumFr?.stripeUrl, STRIPE_LINKS.premium);
-  assert.equal(essentielFr?.ctaLabel, 'Souscrire Essentiel (19,90 CHF/mois)');
-  assert.equal(premiumFr?.ctaLabel, 'Souscrire Premium (49,90 CHF/mois)');
+  assert.equal(essentielFr?.ctaLabel, 'Souscrire Essentiel (24 CHF/mois)');
+  assert.equal(premiumFr?.ctaLabel, 'Souscrire Premium (59 CHF/mois)');
 
   const plansDe = getPricingPlans('de');
   assert.equal(plansDe[0].name, 'Paket Basis');
-  assert.equal(plansDe[0].price, '19,90 CHF');
-  assert.equal(plansDe[0].ctaLabel, 'Abonnement Basis wählen (19,90 CHF/Mt.)');
-  assert.equal(plansDe[1].price, '49,90 CHF');
+  assert.equal(plansDe[0].price, '24 CHF');
+  assert.equal(plansDe[0].ctaLabel, 'Abonnement Basis wählen (24 CHF/Mt.)');
+  assert.equal(plansDe[1].price, '59 CHF');
+  assert.equal(plansDe[1].ctaLabel, 'Abonnement Premium wählen (59 CHF/Mt.)');
   assert.equal(plansDe[1].badgeLabel, 'Das umfassendste');
-  assert.ok(plansDe[1].annualNote?.includes('39,90 CHF'));
 
   const plansEn = getPricingPlans('en');
   assert.equal(plansEn[0].name, 'Essential Plan');
-  assert.equal(plansEn[0].price, '19.90 CHF');
-  assert.equal(plansEn[0].ctaLabel, 'Choose Essential (19.90 CHF/mo)');
-  assert.equal(plansEn[1].price, '49.90 CHF');
+  assert.equal(plansEn[0].price, '24 CHF');
+  assert.equal(plansEn[0].ctaLabel, 'Choose Essential (24 CHF/mo)');
+  assert.equal(plansEn[1].price, '59 CHF');
+  assert.equal(plansEn[1].ctaLabel, 'Choose Premium (59 CHF/mo)');
   assert.equal(plansEn[1].badgeLabel, 'Most complete');
-  assert.ok(plansEn[1].annualNote?.includes('39.90 CHF'));
 
   // Exact 7 FAQ accordion items in FR, DE, and EN
   assert.equal(PRICING_FAQ.length, 7);
@@ -128,7 +126,8 @@ test('GTM container ID, Swiss CHF Stripe links, pricing plans, and contact coord
       )
     );
     assert.ok(
-      rows.some((r) => r.id === 'nfc-kit' && r.essentiel === false && Boolean(r.premium))
+      !rows.some((r) => r.id === 'nfc-kit'),
+      `Annual NFC promo row must not exist on komero.ch (${lang})`
     );
   }
 });
@@ -141,7 +140,7 @@ test('trackPageView pushes page_view events to dataLayer on route change and ded
     {
       pagePath: '/',
       pageTitle: 'Komero : avis Google, réseaux et SMS pour commerçants',
-      pageLocation: 'https://komero.ch/',
+      pageLocation: 'https://www.komero.ch/',
     },
     dataLayer
   );
@@ -151,14 +150,14 @@ test('trackPageView pushes page_view events to dataLayer on route change and ded
     event: 'page_view',
     page_path: '/',
     page_title: 'Komero : avis Google, réseaux et SMS pour commerçants',
-    page_location: 'https://komero.ch/',
+    page_location: 'https://www.komero.ch/',
   });
 
   const duplicate = trackPageView(
     {
       pagePath: '/',
       pageTitle: 'Komero : avis Google, réseaux et SMS pour commerçants',
-      pageLocation: 'https://komero.ch/',
+      pageLocation: 'https://www.komero.ch/',
     },
     dataLayer
   );
@@ -169,7 +168,7 @@ test('trackPageView pushes page_view events to dataLayer on route change and ded
     {
       pagePath: '/contact',
       pageTitle: 'Contact & Démo 5 min — Komero Suisse',
-      pageLocation: 'https://komero.ch/contact',
+      pageLocation: 'https://www.komero.ch/contact',
     },
     dataLayer
   );

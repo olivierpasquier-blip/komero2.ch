@@ -9,6 +9,8 @@ import {
   SITE_CONFIG,
 } from '../config/siteConfig';
 import {
+  FR_SITE_ORIGIN,
+  LOGO_IMAGE_URL,
   PAGE_SEO,
   PAGE_SEO_BY_LANG,
   SITE_ORIGIN,
@@ -16,7 +18,9 @@ import {
   buildFaqPageJsonLd,
   buildOrganizationJsonLd,
   buildSoftwareApplicationJsonLd,
+  buildTeamPersonsJsonLd,
   getCanonicalUrl,
+  getHreflangAlternates,
   getPageSeo,
   isLegalRoutePath,
   normalizeRoutePath,
@@ -38,10 +42,11 @@ import { TRANSLATIONS } from '../i18n/translations';
 import { INDUSTRY_ROUTE_PATHS } from '../i18n/industryTranslations';
 import { MOCKUP_TRANSLATIONS } from '../i18n/mockupTranslations';
 
-test('all 21 routes across FR, DE, and EN have clean metadata, canonical https://komero.ch, and optimized /assets/ paths', () => {
+test('all 21 routes across FR, DE, and EN have clean metadata, canonical https://www.komero.ch, and optimized /assets/ paths', () => {
   const routes = Object.keys(PAGE_SEO) as RoutePath[];
   assert.equal(routes.length, 21);
-  assert.equal(SITE_ORIGIN, 'https://komero.ch');
+  assert.equal(SITE_ORIGIN, 'https://www.komero.ch');
+  assert.equal(FR_SITE_ORIGIN, 'https://www.komero.fr');
 
   assert.equal(
     PAGE_SEO['/'].title,
@@ -108,26 +113,32 @@ test('normalizeRoutePath resolves canonical routes, redirects wheel aliases to /
   assert.equal(normalizeRoutePath('/inexistant'), '/');
 });
 
-test('SoftwareApplication JSON-LD contains 19.90 and 49.90 CHF plans on https://komero.ch', () => {
+test('SoftwareApplication JSON-LD contains 24 and 59 CHF plans, launch offer description, and no ratings/reviews on https://www.komero.ch', () => {
   for (const lang of SUPPORTED_LANGUAGES) {
     const schema = buildSoftwareApplicationJsonLd(lang) as {
       '@type': string;
       name: string;
       applicationCategory: string;
       url: string;
+      description: string;
+      aggregateRating?: unknown;
+      review?: unknown;
       offers: Array<{ price: string; priceCurrency: string; url: string }>;
     };
     assert.equal(schema['@type'], 'SoftwareApplication');
     assert.equal(schema.name, 'Komero');
     assert.equal(schema.applicationCategory, 'BusinessApplication');
-    assert.equal(schema.url, 'https://komero.ch');
+    assert.equal(schema.url, 'https://www.komero.ch/');
+    assert.ok(/30 (jours|Tage|days)/i.test(schema.description));
+    assert.equal(schema.aggregateRating, undefined);
+    assert.equal(schema.review, undefined);
     assert.equal(schema.offers.length, 2);
-    assert.equal(schema.offers[0].price, '19.90');
+    assert.equal(schema.offers[0].price, '24');
     assert.equal(schema.offers[0].priceCurrency, 'CHF');
-    assert.equal(schema.offers[1].price, '49.90');
+    assert.equal(schema.offers[1].price, '59');
     assert.equal(schema.offers[1].priceCurrency, 'CHF');
-    assert.equal(schema.offers[0].url, 'https://komero.ch/tarifs');
-    assert.equal(schema.offers[1].url, 'https://komero.ch/tarifs');
+    assert.equal(schema.offers[0].url, 'https://www.komero.ch/tarifs');
+    assert.equal(schema.offers[1].url, 'https://www.komero.ch/tarifs');
     assert.ok(!JSON.stringify(schema).toLowerCase().includes('whatsapp'));
     assert.ok(!JSON.stringify(schema).toLowerCase().includes('roue de la chance'));
   }
@@ -139,6 +150,7 @@ test('Organization JSON-LD, EI legal identity, SIRET sanitization, and CHF CGV s
     name: string;
     legalName: string;
     url: string;
+    logo: string;
     email: string;
     telephone: string;
     areaServed: string;
@@ -149,7 +161,9 @@ test('Organization JSON-LD, EI legal identity, SIRET sanitization, and CHF CGV s
   assert.equal(org['@type'], 'Organization');
   assert.equal(org.name, 'Komero');
   assert.equal(org.legalName, 'Olivier PASQUIER, entrepreneur individuel');
-  assert.equal(org.url, 'https://komero.ch');
+  assert.equal(org.url, 'https://www.komero.ch/');
+  assert.equal(org.logo, LOGO_IMAGE_URL);
+  assert.equal(org.logo, 'https://www.komero.ch/assets/komero-logo-header.png');
   assert.equal(org.email, 'contact@komero.fr');
   assert.equal(org.telephone, '+33768496626');
   assert.equal(org.areaServed, 'CH');
@@ -172,11 +186,12 @@ test('Organization JSON-LD, EI legal identity, SIRET sanitization, and CHF CGV s
   assert.ok(mentionsText.includes('2 rue Kellermann, 59100 Roubaix'));
   assert.ok(!/\bRCS\b/i.test(mentionsText));
 
-  // Verify CGV reflects the single 30-day no-card launch offer + pricing / VAT clauses without RCS or info@komero
+  // Verify CGV reflects the single 30-day no-card launch offer + pricing / VAT clauses without RCS, annual billing, or info@komero
   assert.equal(CGV_ARTICLES.length, 8);
   const cgvText = JSON.stringify(CGV_ARTICLES);
-  assert.ok(cgvText.includes('19,90 CHF'));
-  assert.ok(cgvText.includes('49,90 CHF'));
+  assert.ok(cgvText.includes('24 CHF'));
+  assert.ok(cgvText.includes('59 CHF'));
+  assert.ok(!/19[,.]90|49[,.]90|39[,.]90|facturation annuelle/i.test(cgvText));
   assert.ok(cgvText.includes('les 5 premiers commerces suisses bénéficient de 30 jours offerts'));
   assert.ok(cgvText.includes('sans carte bancaire'));
   assert.ok(cgvText.includes('arrêt automatique à la fin des 30 jours'));
@@ -192,13 +207,17 @@ test('Organization JSON-LD, EI legal identity, SIRET sanitization, and CHF CGV s
   // Verify DE and EN legal docs
   const legalDe = buildLegalContent(SITE_CONFIG, 'de');
   assert.equal(legalDe.cgvArticles.length, 8);
-  assert.ok(legalDe.cgvArticles[2].paragraphs.join(' ').includes('19,90 CHF'));
+  assert.ok(legalDe.cgvArticles[2].paragraphs.join(' ').includes('24 CHF'));
+  assert.ok(legalDe.cgvArticles[2].paragraphs.join(' ').includes('59 CHF'));
+  assert.ok(!/19[,.]90|49[,.]90|39[,.]90|jährlicher Zahlung/i.test(JSON.stringify(legalDe)));
   assert.ok(legalDe.confidentialite.some((s) => s.paragraphs.join(' ').includes('revDSG')));
   assert.ok(!/\bRCS\b/i.test(JSON.stringify(legalDe)));
 
   const legalEn = buildLegalContent(SITE_CONFIG, 'en');
   assert.equal(legalEn.cgvArticles.length, 8);
-  assert.ok(legalEn.cgvArticles[2].paragraphs.join(' ').includes('19.90 CHF'));
+  assert.ok(legalEn.cgvArticles[2].paragraphs.join(' ').includes('24 CHF'));
+  assert.ok(legalEn.cgvArticles[2].paragraphs.join(' ').includes('59 CHF'));
+  assert.ok(!/19[,.]90|49[,.]90|39[,.]90|billed annually/i.test(JSON.stringify(legalEn)));
   assert.ok(legalEn.confidentialite.some((s) => s.paragraphs.join(' ').includes('FADP')));
   assert.ok(!/\bRCS\b/i.test(JSON.stringify(legalEn)));
 
@@ -236,7 +255,7 @@ test('getAdjacentFeatures cycles cleanly through all 6 feature pages in all lang
   }
 });
 
-test('FAQPage and BreadcrumbList JSON-LD build valid structured items with https://komero.ch', () => {
+test('FAQPage, BreadcrumbList, Person (/qui-sommes-nous), and hreflang build valid structured items with https://www.komero.ch', () => {
   const faq = buildFaqPageJsonLd([
     { id: 'q1', question: 'Est-ce sans engagement ?', answer: 'Oui, résiliable en 1 clic.' },
   ]) as { '@type': string; mainEntity: unknown[] };
@@ -248,12 +267,39 @@ test('FAQPage and BreadcrumbList JSON-LD build valid structured items with https
   };
   assert.equal(crumb.itemListElement.length, 2);
   assert.equal(crumb.itemListElement[0].name, 'Startseite');
-  assert.equal(crumb.itemListElement[0].item, 'https://komero.ch/');
+  assert.equal(crumb.itemListElement[0].item, 'https://www.komero.ch/');
   assert.equal(crumb.itemListElement[1].name, getPageSeo('/tarifs', 'de').breadcrumbLabel);
   assert.equal(crumb.itemListElement[1].item, getCanonicalUrl('/tarifs'));
+
+  const teamGraph = buildTeamPersonsJsonLd('fr') as {
+    '@context': string;
+    '@graph': Array<{ '@type': string; name: string; jobTitle: string; worksFor?: unknown; sameAs?: string[] }>;
+  };
+  assert.equal(teamGraph['@context'], 'https://schema.org');
+  assert.equal(teamGraph['@graph'].length, 2);
+  assert.equal(teamGraph['@graph'][0]['@type'], 'Person');
+  assert.equal(teamGraph['@graph'][0].name, 'Olivier Pasquier');
+  assert.equal(teamGraph['@graph'][0].jobTitle, 'Fondateur');
+  assert.equal(teamGraph['@graph'][0].worksFor, undefined);
+  assert.equal(teamGraph['@graph'][1]['@type'], 'Person');
+  assert.equal(teamGraph['@graph'][1].name, 'Mathieu Guillemot');
+  assert.equal(teamGraph['@graph'][1].jobTitle, 'Directeur technique');
+  assert.equal(teamGraph['@graph'][1].worksFor, undefined);
+
+  assert.deepEqual(getHreflangAlternates('/'), [
+    { hrefLang: 'fr-CH', href: 'https://www.komero.ch/' },
+    { hrefLang: 'fr-FR', href: 'https://www.komero.fr/' },
+    { hrefLang: 'x-default', href: 'https://www.komero.fr/' },
+  ]);
+  assert.deepEqual(getHreflangAlternates('/tarifs'), [
+    { hrefLang: 'fr-CH', href: 'https://www.komero.ch/tarifs' },
+    { hrefLang: 'fr-FR', href: 'https://www.komero.fr/tarifs' },
+    { hrefLang: 'x-default', href: 'https://www.komero.fr/tarifs' },
+  ]);
+  assert.deepEqual(getHreflangAlternates('/mentions-legales'), []);
 });
 
-test('SSG prerendering scopes SoftwareApplication to /, FAQPage to /tarifs & /metiers/*, omits hreflang, and marks legal routes noindex', () => {
+test('SSG prerendering emits www.komero.ch canonicals, hreflang, twitter:url, scoped JSON-LD, and marks legal routes noindex', () => {
   assert.equal(PRERENDER_ROUTES.length, 19);
   assert.ok(PRERENDER_ROUTES.some((r) => r.urlPath === '/lancement'));
   assert.ok(PRERENDER_ROUTES.some((r) => r.urlPath === '/qui-sommes-nous'));
@@ -266,7 +312,7 @@ test('SSG prerendering scopes SoftwareApplication to /, FAQPage to /tarifs & /me
   <head>
     <title>Default</title>
     <meta name="description" content="Default desc" />
-    <link rel="canonical" href="https://komero.ch/" />
+    <link rel="canonical" href="https://www.komero.ch/" />
   </head>
   <body>
     <div id="root"></div>
@@ -275,38 +321,57 @@ test('SSG prerendering scopes SoftwareApplication to /, FAQPage to /tarifs & /me
 
   const homeHtml = injectPrerenderedPage(baseTemplate, '/', '<main><h1>Komero</h1></main>', 'fr');
   assert.ok(homeHtml.includes('<html lang="fr-CH">'));
-  assert.ok(homeHtml.includes('<link rel="canonical" href="https://komero.ch/" />'));
-  assert.ok(!homeHtml.includes('hreflang='));
+  assert.ok(homeHtml.includes('<link rel="canonical" href="https://www.komero.ch/" />'));
+  assert.ok(homeHtml.includes('<link rel="alternate" hreflang="fr-CH" href="https://www.komero.ch/" />'));
+  assert.ok(homeHtml.includes('<link rel="alternate" hreflang="fr-FR" href="https://www.komero.fr/" />'));
+  assert.ok(homeHtml.includes('<link rel="alternate" hreflang="x-default" href="https://www.komero.fr/" />'));
+  assert.ok(homeHtml.includes('<meta name="twitter:url" content="https://www.komero.ch/" />'));
   assert.ok(homeHtml.includes('"@type":"Organization"'));
   assert.ok(homeHtml.includes('"@type":"SoftwareApplication"'));
+  assert.ok(!homeHtml.includes('"@type":"BreadcrumbList"'));
   assert.ok(!homeHtml.includes('"@type":"FAQPage"'));
+  assert.ok(!homeHtml.includes('"@type":"Person"'));
+  assert.ok(!homeHtml.includes('https://komero.ch'));
   assert.ok(homeHtml.includes('<div id="root"><main><h1>Komero</h1></main></div>'));
 
   const pricingHead = buildRouteHeadTags('/tarifs', 'fr');
-  assert.ok(pricingHead.includes('https://komero.ch/tarifs'));
+  assert.ok(pricingHead.includes('<link rel="canonical" href="https://www.komero.ch/tarifs" />'));
+  assert.ok(pricingHead.includes('<meta name="twitter:url" content="https://www.komero.ch/tarifs" />'));
+  assert.ok(pricingHead.includes('hreflang="fr-CH" href="https://www.komero.ch/tarifs"'));
+  assert.ok(pricingHead.includes('hreflang="fr-FR" href="https://www.komero.fr/tarifs"'));
+  assert.ok(pricingHead.includes('hreflang="x-default" href="https://www.komero.fr/tarifs"'));
+  assert.ok(pricingHead.includes('"@type":"Organization"'));
+  assert.ok(pricingHead.includes('"@type":"BreadcrumbList"'));
+  assert.ok(pricingHead.includes('"@type":"SoftwareApplication"'));
   assert.ok(pricingHead.includes('"@type":"FAQPage"'));
-  assert.ok(!pricingHead.includes('"@type":"SoftwareApplication"'));
-  assert.ok(!pricingHead.includes('hreflang='));
+  assert.ok(!pricingHead.includes('https://komero.ch'));
 
   const teamHead = buildRouteHeadTags('/qui-sommes-nous', 'fr');
-  assert.ok(teamHead.includes('https://komero.ch/qui-sommes-nous'));
+  assert.ok(teamHead.includes('https://www.komero.ch/qui-sommes-nous'));
   assert.ok(teamHead.includes('<meta name="robots" content="index, follow" />'));
+  assert.ok(teamHead.includes('"@type":"BreadcrumbList"'));
+  assert.ok(teamHead.includes('"@type":"Person"'));
+  assert.ok(teamHead.includes('Olivier Pasquier'));
+  assert.ok(teamHead.includes('Mathieu Guillemot'));
   assert.ok(!teamHead.includes('"@type":"SoftwareApplication"'));
   assert.ok(!teamHead.includes('"@type":"FAQPage"'));
 
   const launchHead = buildRouteHeadTags('/lancement', 'fr');
-  assert.ok(launchHead.includes('https://komero.ch/lancement'));
+  assert.ok(launchHead.includes('https://www.komero.ch/lancement'));
+  assert.ok(launchHead.includes('hreflang="fr-FR" href="https://www.komero.fr/lancement"'));
   assert.ok(launchHead.includes('<meta name="robots" content="index, follow" />'));
 
   const legalHead = buildRouteHeadTags('/mentions-legales', 'fr');
   assert.ok(legalHead.includes('<meta name="robots" content="noindex, follow" />'));
+  assert.ok(!legalHead.includes('hreflang='));
 
   for (const industryPath of INDUSTRY_ROUTE_PATHS) {
     const head = buildRouteHeadTags(industryPath, 'fr');
-    assert.ok(head.includes(`https://komero.ch${industryPath}`));
+    assert.ok(head.includes(`https://www.komero.ch${industryPath}`));
+    assert.ok(head.includes(`hreflang="fr-FR" href="https://www.komero.fr${industryPath}"`));
+    assert.ok(head.includes('"@type":"BreadcrumbList"'));
     assert.ok(head.includes('"@type":"FAQPage"'));
     assert.ok(!head.includes('"@type":"SoftwareApplication"'));
-    assert.ok(!head.includes('hreflang='));
   }
 });
 
@@ -344,6 +409,10 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
     /bêta-?test/i,
     /jean\s+d\./i,
     /voyant/i,
+    /19[,.]90/,
+    /49[,.]90/,
+    /39[,.]90/,
+    /en annuel|bei Jahreszahlung|billed annually|2 mois offerts|2 Monate gratis|2 months free/i,
   ];
 
   // Strip the preserved route URL /repondeur-sms-whatsapp before scanning for WhatsApp
@@ -385,38 +454,38 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
   ]);
 });
 
-test('public/sitemap.xml, public/llms.txt, public/robots.txt, and vercel.json match https://komero.ch SEO requirements', () => {
+test('public/sitemap.xml, public/llms.txt, public/robots.txt, and vercel.json match https://www.komero.ch SEO requirements', () => {
   const rootDir = process.cwd();
   const sitemapXml = fs.readFileSync(path.join(rootDir, 'public/sitemap.xml'), 'utf8');
   const llmsTxt = fs.readFileSync(path.join(rootDir, 'public/llms.txt'), 'utf8');
   const robotsTxt = fs.readFileSync(path.join(rootDir, 'public/robots.txt'), 'utf8');
   const vercelJson = JSON.parse(fs.readFileSync(path.join(rootDir, 'vercel.json'), 'utf8')) as {
-    redirects: Array<{ source: string; destination: string; statusCode: number }>;
+    redirects: Array<{ source: string; destination: string; statusCode?: number; permanent?: boolean }>;
     headers: Array<{ source: string; headers: Array<{ key: string; value: string }> }>;
     rewrites: Array<{ source: string; destination: string }>;
   };
 
   assert.ok(sitemapXml.startsWith('<?xml version="1.0" encoding="UTF-8"?>'));
   assert.ok(sitemapXml.includes('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'));
-  assert.ok(!sitemapXml.includes('www.komero.ch'));
+  assert.ok(!sitemapXml.includes('https://komero.ch'));
 
   const expectedSitemapUrls = [
-    'https://komero.ch/',
-    'https://komero.ch/lancement',
-    'https://komero.ch/tarifs',
-    'https://komero.ch/gestion-fiche-google',
-    'https://komero.ch/avis-google-ia',
-    'https://komero.ch/reseaux-sociaux',
-    'https://komero.ch/repondeur-sms-whatsapp',
-    'https://komero.ch/campagnes-sms-flash',
-    'https://komero.ch/veille-concurrence',
-    'https://komero.ch/metiers/boulangerie-patisserie',
-    'https://komero.ch/metiers/salon-coiffure-beaute',
-    'https://komero.ch/metiers/restaurant-cafe',
-    'https://komero.ch/metiers/caviste-epicerie-fine',
-    'https://komero.ch/metiers/boutique-independante',
-    'https://komero.ch/qui-sommes-nous',
-    'https://komero.ch/contact',
+    'https://www.komero.ch/',
+    'https://www.komero.ch/lancement',
+    'https://www.komero.ch/tarifs',
+    'https://www.komero.ch/gestion-fiche-google',
+    'https://www.komero.ch/avis-google-ia',
+    'https://www.komero.ch/reseaux-sociaux',
+    'https://www.komero.ch/repondeur-sms-whatsapp',
+    'https://www.komero.ch/campagnes-sms-flash',
+    'https://www.komero.ch/veille-concurrence',
+    'https://www.komero.ch/metiers/boulangerie-patisserie',
+    'https://www.komero.ch/metiers/salon-coiffure-beaute',
+    'https://www.komero.ch/metiers/restaurant-cafe',
+    'https://www.komero.ch/metiers/caviste-epicerie-fine',
+    'https://www.komero.ch/metiers/boutique-independante',
+    'https://www.komero.ch/qui-sommes-nous',
+    'https://www.komero.ch/contact',
   ];
 
   const locMatches = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
@@ -427,14 +496,24 @@ test('public/sitemap.xml, public/llms.txt, public/robots.txt, and vercel.json ma
   assert.ok(!sitemapXml.includes('/roue-de-la-chance'));
   assert.ok(!sitemapXml.includes('/a-propos'));
 
-  assert.ok(robotsTxt.includes('Sitemap: https://komero.ch/sitemap.xml'));
-  assert.ok(!robotsTxt.includes('www.komero.ch'));
+  assert.ok(robotsTxt.includes('Sitemap: https://www.komero.ch/sitemap.xml'));
+  assert.ok(!robotsTxt.includes('https://komero.ch'));
+  assert.ok(!/Disallow:/i.test(robotsTxt));
 
   assert.ok(llmsTxt.includes('contact@komero.fr'));
   assert.ok(llmsTxt.includes('+33 7 68 49 66 26'));
-  assert.ok(llmsTxt.includes('https://komero.ch/lancement'));
-  assert.ok(llmsTxt.includes('https://komero.ch/qui-sommes-nous'));
-  assert.ok(!/info@komero|roue de la chance|roue de la fortune|\bRCS\b|www\.komero\.ch/i.test(llmsTxt));
+  assert.ok(llmsTxt.includes('https://www.komero.ch/lancement'));
+  assert.ok(llmsTxt.includes('https://www.komero.ch/qui-sommes-nous'));
+  assert.ok(llmsTxt.includes('24 CHF / mois'));
+  assert.ok(llmsTxt.includes('59 CHF / mois'));
+  assert.ok(!/19[,.]90|49[,.]90|39[,.]90|en annuel|2 mois offerts|info@komero|roue de la chance|roue de la fortune|\bRCS\b|https:\/\/komero\.ch/i.test(llmsTxt));
+
+  assert.ok(
+    vercelJson.redirects.some(
+      (r) => r.destination === 'https://www.komero.ch/:path*' && r.permanent === true
+    )
+  );
+  assert.ok(!JSON.stringify(vercelJson).includes('https://komero.ch'));
 
   const wheelRedirects = vercelJson.redirects.filter(
     (r) =>

@@ -106,13 +106,13 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  beforeLabel: 'Avant Komero',
  afterLabel: 'Avec Komero (2 min/jour)',
  offerKicker: 'Offre de lancement Suisse · 30 jours offerts sans carte bancaire',
- offerTitle: 'Essentiel 19,90 CHF/mois ou Premium 49,90 CHF/mois — 30 jours offerts',
+ offerTitle: 'Essentiel 24 CHF/mois ou Premium 59 CHF/mois — 30 jours offerts',
  offerBody:
  '30 jours offerts aux 5 premiers commerces suisses, sans carte bancaire, arrêt automatique à la fin des 30 jours. Conforme à la nLPD suisse et au RGPD européen.',
  offerEssentielLine:
- 'Essentiel (19,90 CHF / mois) : Gestion de votre Fiche Google & jours fériés, Réponses aux Avis Google, Réseaux Sociaux Express & Starter Pack Contacts & Avis Google offert.',
+ 'Essentiel (24 CHF / mois) : Gestion de votre Fiche Google & jours fériés, Réponses aux Avis Google, Réseaux Sociaux Express & Starter Pack Contacts & Avis Google offert.',
  offerPremiumLine:
- 'Premium (49,90 CHF / mois) : tout Essentiel + Rattrapage d’appels manqués par SMS, Campagnes Promo Flash SMS (STOP inclus) & Visibilité IA & Bilan mensuel.',
+ 'Premium (59 CHF / mois) : tout Essentiel + Rattrapage d’appels manqués par SMS, Campagnes Promo Flash SMS (STOP inclus) & Visibilité IA & Bilan mensuel.',
  offerRadarNote:
  'Vous voulez d’abord voir où vous vous situez face aux commerces de votre NPA ? Demandez votre Radar Quartier gratuit.',
  offerFoot: 'Sans engagement · Résiliable simplement · Hébergement Europe · Conforme nLPD & RGPD',
@@ -138,7 +138,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  'Starter Pack Contacts & Avis Google offert',
  ],
  trustLine:
- '19,90 ou 49,90 CHF/mois · 30 jours offerts sans carte bancaire · Arrêt automatique · Conforme nLPD & RGPD',
+ '24 ou 59 CHF/mois · 30 jours offerts sans carte bancaire · Arrêt automatique · Conforme nLPD & RGPD',
  mockup: {
  browserUrl: 'app.komero.ch/boulangerie',
  shopName: 'Boulangerie du Lac · 1003 Lausanne',
@@ -219,7 +219,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  id: 'bakery-faq-1',
  question: 'Comment constituer ma liste SMS clients sans ralentir la file au comptoir ?',
  answer:
- 'Le Starter Pack Contacts & Avis Google est offert dès votre inscription (Essentiel 19,90 CHF/mois ou Premium 49,90 CHF/mois). Vos clients scannent le chevalet QR code au comptoir en 15 secondes, laissent leur prénom, leur numéro (opt-in conforme nLPD) et sont guidés vers un avis Google 5★.',
+ 'Le Starter Pack Contacts & Avis Google est offert dès votre inscription (Essentiel 24 CHF/mois ou Premium 59 CHF/mois). Vos clients scannent le chevalet QR code au comptoir en 15 secondes, laissent leur prénom, leur numéro (opt-in conforme nLPD) et sont guidés vers un avis Google 5★.',
  },
  {
  id: 'bakery-faq-2',
@@ -231,7 +231,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  id: 'bakery-faq-3',
  question: 'Puis-je mettre à jour mes horaires d’ouverture pour les jours fériés cantonaux ?',
  answer:
- 'Oui, dès la formule Essentiel à 19,90 CHF/mois : vous activez ou ajustez vos horaires pour le 1er Août, le Jeûne fédéral, l’Ascension ou vos vacances annuelles simplement depuis votre téléphone, sans ouvrir la console complexe de Google.',
+ 'Oui, dès la formule Essentiel à 24 CHF/mois : vous activez ou ajustez vos horaires pour le 1er Août, le Jeûne fédéral, l’Ascension ou vos vacances annuelles simplement depuis votre téléphone, sans ouvrir la console complexe de Google.',
  },
  ],
  },
@@ -251,7 +251,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  'Avant/après publié en 15 s sur IG, FB & Google',
  ],
  trustLine:
- '19,90 ou 49,90 CHF/mois · 30 jours offerts sans carte bancaire · Arrêt automatique · Conforme nLPD & RGPD',
+ '24 ou 59 CHF/mois · 30 jours offerts sans carte bancaire · Arrêt automatique · Conforme nLPD & RGPD',
  mockup: {
  browserUrl: 'app.komero.ch/coiffure',
  shopName: 'Salon Atelier Lumière · 1205 Genève',
@@ -344,7 +344,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  id: 'salon-faq-3',
  question: 'Combien coûte Komero pour un salon indépendant en Suisse ?',
  answer:
- 'Deux formules transparentes sans engagement, avec 30 jours offerts aux 5 premiers commerces suisses (sans carte bancaire, arrêt automatique) : Essentiel à 19,90 CHF/mois (Gestion de votre Fiche Google, Réponses aux Avis Google, Réseaux Sociaux Express & Starter Pack) ou Premium à 49,90 CHF/mois (avec Rattrapage d’appels manqués par SMS, Campagnes Promo Flash SMS et Visibilité IA & Bilan mensuel).',
+ 'Deux formules transparentes sans engagement, avec 30 jours offerts aux 5 premiers commerces suisses (sans carte bancaire, arrêt automatique) : Essentiel à 24 CHF/mois (Gestion de votre Fiche Google, Réponses aux Avis Google, Réseaux Sociaux Express & Starter Pack) ou Premium à 59 CHF/mois (avec Rattrapage d’appels manqués par SMS, Campagnes Promo Flash SMS et Visibilité IA & Bilan mensuel).',
  },
  ],
  },
@@ -364,7 +364,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  'Visibilité locale Google Maps renforcée',
  ],
  trustLine:
- '19,90 ou 49,90 CHF/mois · 30 jours offerts sans carte bancaire · Arrêt automatique · Conforme nLPD & RGPD',
+ '24 ou 59 CHF/mois · 30 jours offerts sans carte bancaire · Arrêt automatique · Conforme nLPD & RGPD',
  mockup: {
  browserUrl: 'app.komero.ch/restaurant',
  shopName: 'Bistrot du Marché · 1004 Lausanne',
@@ -477,7 +477,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  'Invitations dégustation envoyées par SMS',
  ],
  trustLine:
- '19,90 ou 49,90 CHF/mois · 30 jours offerts sans carte bancaire · Arrêt automatique · Conforme nLPD & RGPD',
+ '24 ou 59 CHF/mois · 30 jours offerts sans carte bancaire · Arrêt automatique · Conforme nLPD & RGPD',
  mockup: {
  browserUrl: 'app.komero.ch/caviste',
  shopName: 'Cave & Épicerie du Vignoble · 1800 Vevey',
@@ -570,7 +570,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  id: 'wine-faq-3',
  question: 'Que se passe-t-il si un client appelle pendant que je conseille en boutique ?',
  answer:
- 'Avec la formule Premium (49,90 CHF/mois), Komero envoie un SMS automatique pour indiquer que vous êtes en conseil client et lui permettre de demander la disponibilité d’un vin ou d’un panier garni.',
+ 'Avec la formule Premium (59 CHF/mois), Komero envoie un SMS automatique pour indiquer que vous êtes en conseil client et lui permettre de demander la disponibilité d’un vin ou d’un panier garni.',
  },
  ],
  },
@@ -590,7 +590,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  'Relance clients fidèles par SMS (STOP & nLPD)',
  ],
  trustLine:
- '19,90 ou 49,90 CHF/mois · 30 jours offerts sans carte bancaire · Arrêt automatique · Conforme nLPD & RGPD',
+ '24 ou 59 CHF/mois · 30 jours offerts sans carte bancaire · Arrêt automatique · Conforme nLPD & RGPD',
  mockup: {
  browserUrl: 'app.komero.ch/boutique',
  shopName: 'Boutique L’Atelier · 2000 Neuchâtel',
@@ -681,9 +681,9 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  },
  {
  id: 'retail-faq-3',
- question: 'Puis-je commencer par Essentiel à 19,90 CHF/mois puis passer à Premium ?',
+ question: 'Puis-je commencer par Essentiel à 24 CHF/mois puis passer à Premium ?',
  answer:
- 'Oui, sans engagement. Vous profitez de 30 jours offerts aux 5 premiers commerces suisses (sans carte bancaire, arrêt automatique à la fin des 30 jours), puis choisissez Essentiel à 19,90 CHF/mois ou Premium à 49,90 CHF/mois, modifiable ou résiliable à tout moment.',
+ 'Oui, sans engagement. Vous profitez de 30 jours offerts aux 5 premiers commerces suisses (sans carte bancaire, arrêt automatique à la fin des 30 jours), puis choisissez Essentiel à 24 CHF/mois ou Premium à 59 CHF/mois, modifiable ou résiliable à tout moment.',
  },
  ],
  },
@@ -702,13 +702,13 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  beforeLabel: 'Ohne Komero',
  afterLabel: 'Mit Komero (2 Min./Tag)',
  offerKicker: 'Startangebot Schweiz · 30 Tage gratis ohne Kreditkarte',
- offerTitle: 'Basis 19,90 CHF/Monat oder Premium 49,90 CHF/Monat — 30 Tage gratis',
+ offerTitle: 'Basis 24 CHF/Monat oder Premium 59 CHF/Monat — 30 Tage gratis',
  offerBody:
  '30 Tage gratis für die ersten 5 Schweizer Geschäfte, ohne Kreditkarte, automatischer Stopp nach 30 Tagen — revDSG- und DSGVO-konform.',
  offerEssentielLine:
- 'Basis (19,90 CHF / Monat): Pflege Google-Unternehmensprofil & Feiertage, Antworten auf Google-Bewertungen, Social Media Express & gratis Starter Pack Kontakte & Google-Bewertungen.',
+ 'Basis (24 CHF / Monat): Pflege Google-Unternehmensprofil & Feiertage, Antworten auf Google-Bewertungen, Social Media Express & gratis Starter Pack Kontakte & Google-Bewertungen.',
  offerPremiumLine:
- 'Premium (49,90 CHF / Monat): alles aus Basis + automatische SMS bei verpasstem Anruf, Flash-SMS-Aktionen (inkl. STOP) & KI-Sichtbarkeit & Monats-Report.',
+ 'Premium (59 CHF / Monat): alles aus Basis + automatische SMS bei verpasstem Anruf, Flash-SMS-Aktionen (inkl. STOP) & KI-Sichtbarkeit & Monats-Report.',
  offerRadarNote:
  'Möchten Sie zuerst sehen, wo Ihr Geschäft in Ihrer PLZ gegenüber der Nachbarschaft steht? Fordern Sie Ihren kostenlosen Quartier-Radar an.',
  offerFoot: 'Ohne Vertragsbindung · Jederzeit einfach kündbar · Hosting Europa · revDSG- & DSGVO-konform',
@@ -734,7 +734,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  'Gratis Starter Pack Kontakte & Google-Bewertungen',
  ],
  trustLine:
- '19,90 oder 49,90 CHF/Monat · 30 Tage gratis ohne Kreditkarte · Automatischer Stopp · revDSG- & DSGVO-konform',
+ '24 oder 59 CHF/Monat · 30 Tage gratis ohne Kreditkarte · Automatischer Stopp · revDSG- & DSGVO-konform',
  mockup: {
  browserUrl: 'app.komero.ch/baeckerei',
  shopName: 'Bäckerei Sonnenschein · 8008 Zürich',
@@ -815,7 +815,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  id: 'bakery-faq-1',
  question: 'Wie baue ich meine SMS-Kundenliste auf, ohne die Schlange an der Theke aufzuhalten?',
  answer:
- 'Das Starter Pack Kontakte & Google-Bewertungen ist bei jedem Abo gratis dabei (Basis 19,90 CHF/Mt. oder Premium 49,90 CHF/Mt.). Kunden scannen den QR-Aufsteller an der Theke in 15 Sekunden, tragen sich revDSG-konform ein und werden direkt zu einer Google-Bewertung geführt.',
+ 'Das Starter Pack Kontakte & Google-Bewertungen ist bei jedem Abo gratis dabei (Basis 24 CHF/Mt. oder Premium 59 CHF/Mt.). Kunden scannen den QR-Aufsteller an der Theke in 15 Sekunden, tragen sich revDSG-konform ein und werden direkt zu einer Google-Bewertung geführt.',
  },
  {
  id: 'bakery-faq-2',
@@ -827,7 +827,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  id: 'bakery-faq-3',
  question: 'Kann ich kantonale Feiertage und Betriebsferien direkt am Handy anpassen?',
  answer:
- 'Ja, bereits ab dem Basis-Paket für 19,90 CHF/Monat: Aktualisieren Sie 1. August, Auffahrt, Pfingstmontag oder Ferien direkt — ganz ohne komplizierte Google-Menüs.',
+ 'Ja, bereits ab dem Basis-Paket für 24 CHF/Monat: Aktualisieren Sie 1. August, Auffahrt, Pfingstmontag oder Ferien direkt — ganz ohne komplizierte Google-Menüs.',
  },
  ],
  },
@@ -847,7 +847,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  'Vorher/Nachher in 15 Sek. auf IG, FB & Google',
  ],
  trustLine:
- '19,90 oder 49,90 CHF/Monat · 30 Tage gratis ohne Kreditkarte · Automatischer Stopp · revDSG- & DSGVO-konform',
+ '24 oder 59 CHF/Monat · 30 Tage gratis ohne Kreditkarte · Automatischer Stopp · revDSG- & DSGVO-konform',
  mockup: {
  browserUrl: 'app.komero.ch/coiffeur',
  shopName: 'Coiffeur Atelier Seefeld · 8008 Zürich',
@@ -940,7 +940,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  id: 'salon-faq-3',
  question: 'Was kostet Komero für einen Schweizer Coiffeur oder ein Kosmetikstudio?',
  answer:
- 'Zwei transparente Pakete ohne Vertragsbindung, mit 30 Tagen gratis für die ersten 5 Schweizer Geschäfte (ohne Kreditkarte, automatischer Stopp): Basis für 19,90 CHF/Monat (Google-Profil, Antworten auf Google-Bewertungen, Social Media Express & Starter Pack) oder Premium für 49,90 CHF/Monat (inkl. Auto-SMS bei verpasstem Anruf, Flash-SMS & Monats-Report).',
+ 'Zwei transparente Pakete ohne Vertragsbindung, mit 30 Tagen gratis für die ersten 5 Schweizer Geschäfte (ohne Kreditkarte, automatischer Stopp): Basis für 24 CHF/Monat (Google-Profil, Antworten auf Google-Bewertungen, Social Media Express & Starter Pack) oder Premium für 59 CHF/Monat (inkl. Auto-SMS bei verpasstem Anruf, Flash-SMS & Monats-Report).',
  },
  ],
  },
@@ -960,7 +960,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  'Starke lokale Sichtbarkeit auf Google Maps',
  ],
  trustLine:
- '19,90 oder 49,90 CHF/Monat · 30 Tage gratis ohne Kreditkarte · Automatischer Stopp · revDSG- & DSGVO-konform',
+ '24 oder 59 CHF/Monat · 30 Tage gratis ohne Kreditkarte · Automatischer Stopp · revDSG- & DSGVO-konform',
  mockup: {
  browserUrl: 'app.komero.ch/restaurant',
  shopName: 'Bistro am Marktplatz · 4001 Basel',
@@ -1073,7 +1073,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  'Degustations-Einladungen per SMS-Flash',
  ],
  trustLine:
- '19,90 oder 49,90 CHF/Monat · 30 Tage gratis ohne Kreditkarte · Automatischer Stopp · revDSG- & DSGVO-konform',
+ '24 oder 59 CHF/Monat · 30 Tage gratis ohne Kreditkarte · Automatischer Stopp · revDSG- & DSGVO-konform',
  mockup: {
  browserUrl: 'app.komero.ch/weinhandlung',
  shopName: 'Wein & Feinkost Rebberg · 3011 Bern',
@@ -1166,7 +1166,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  id: 'wine-faq-3',
  question: 'Was passiert bei Anrufen während einer intensiven Kundenberatung?',
  answer:
- 'Im Premium-Paket (49,90 CHF/Monat) sendet Komero automatisch eine höfliche SMS, damit Kunden ihren Weinwunsch oder Geschenkkorb direkt schriftlich anfragen können.',
+ 'Im Premium-Paket (59 CHF/Monat) sendet Komero automatisch eine höfliche SMS, damit Kunden ihren Weinwunsch oder Geschenkkorb direkt schriftlich anfragen können.',
  },
  ],
  },
@@ -1186,7 +1186,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  'Stammkunden-SMS (STOP & revDSG-konform)',
  ],
  trustLine:
- '19,90 oder 49,90 CHF/Monat · 30 Tage gratis ohne Kreditkarte · Automatischer Stopp · revDSG- & DSGVO-konform',
+ '24 oder 59 CHF/Monat · 30 Tage gratis ohne Kreditkarte · Automatischer Stopp · revDSG- & DSGVO-konform',
  mockup: {
  browserUrl: 'app.komero.ch/boutique',
  shopName: 'Boutique Werkstatthaus · 6003 Luzern',
@@ -1277,9 +1277,9 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  },
  {
  id: 'retail-faq-3',
- question: 'Kann ich mit Basis (19,90 CHF/Monat) starten und später auf Premium wechseln?',
+ question: 'Kann ich mit Basis (24 CHF/Monat) starten und später auf Premium wechseln?',
  answer:
- 'Ja, jederzeit und ohne Vertragsbindung. Sie starten mit 30 Tagen gratis für die ersten 5 Schweizer Geschäfte (ohne Kreditkarte, automatischer Stopp) und wählen danach Basis (19,90 CHF/Mt.) oder Premium (49,90 CHF/Mt.).',
+ 'Ja, jederzeit und ohne Vertragsbindung. Sie starten mit 30 Tagen gratis für die ersten 5 Schweizer Geschäfte (ohne Kreditkarte, automatischer Stopp) und wählen danach Basis (24 CHF/Mt.) oder Premium (59 CHF/Mt.).',
  },
  ],
  },
@@ -1298,13 +1298,13 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  beforeLabel: 'Before Komero',
  afterLabel: 'With Komero (2 min/day)',
  offerKicker: 'Switzerland launch offer · 30 days free, no credit card',
- offerTitle: 'Essential 19.90 CHF/month or Premium 49.90 CHF/month — 30 days free',
+ offerTitle: 'Essential 24 CHF/month or Premium 59 CHF/month — 30 days free',
  offerBody:
  '30 days free for the first 5 Swiss shops, no credit card, automatic stop after 30 days — fully compliant with Swiss FADP and European GDPR.',
  offerEssentielLine:
- 'Essential (19.90 CHF / month): Google Business Profile & Swiss holidays, AI Google Review Replies, Express Social Media & free Contacts & Google Reviews Starter Pack.',
+ 'Essential (24 CHF / month): Google Business Profile & Swiss holidays, AI Google Review Replies, Express Social Media & free Contacts & Google Reviews Starter Pack.',
  offerPremiumLine:
- 'Premium (49.90 CHF / month): everything in Essential + automatic missed-call SMS, Flash SMS campaigns (STOP included) & AI Visibility & Monthly Report.',
+ 'Premium (59 CHF / month): everything in Essential + automatic missed-call SMS, Flash SMS campaigns (STOP included) & AI Visibility & Monthly Report.',
  offerRadarNote:
  'Want to see how your shop ranks against nearby competitors in your Swiss postal code first? Request your free Neighborhood Radar.',
  offerFoot: 'No commitment · simple cancel · Hosted in Europe · Swiss FADP & GDPR compliant',
@@ -1330,7 +1330,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  'Free Contacts & Google Reviews Starter Pack',
  ],
  trustLine:
- '19.90 or 49.90 CHF/month · 30 days free, no credit card · Automatic stop · Swiss FADP & GDPR compliant',
+ '24 or 59 CHF/month · 30 days free, no credit card · Automatic stop · Swiss FADP & GDPR compliant',
  mockup: {
  browserUrl: 'app.komero.ch/bakery',
  shopName: 'Boulangerie du Lac · 1003 Lausanne',
@@ -1411,7 +1411,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  id: 'bakery-faq-1',
  question: 'How do I build an SMS customer list without slowing down the checkout line?',
  answer:
- 'The free Contacts & Google Reviews Starter Pack is included in both Essential (19.90 CHF/mo) and Premium (49.90 CHF/mo). Customers scan the countertop QR stand in 15 seconds, opt in under Swiss FADP, and are guided straight to leave a 5★ Google review.',
+ 'The free Contacts & Google Reviews Starter Pack is included in both Essential (24 CHF/mo) and Premium (59 CHF/mo). Customers scan the countertop QR stand in 15 seconds, opt in under Swiss FADP, and are guided straight to leave a 5★ Google review.',
  },
  {
  id: 'bakery-faq-2',
@@ -1423,7 +1423,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  id: 'bakery-faq-3',
  question: 'Can I update cantonal public holiday hours right from my phone?',
  answer:
- 'Yes, starting from the Essential plan at 19.90 CHF/month: toggle August 1, Ascension, Whit Monday, or annual vacation hours effortlessly without touching complex Google dashboards.',
+ 'Yes, starting from the Essential plan at 24 CHF/month: toggle August 1, Ascension, Whit Monday, or annual vacation hours effortlessly without touching complex Google dashboards.',
  },
  ],
  },
@@ -1443,7 +1443,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  'Before/after posted in 15 s on IG, FB & Google',
  ],
  trustLine:
- '19.90 or 49.90 CHF/month · 30 days free, no credit card · Automatic stop · Swiss FADP & GDPR compliant',
+ '24 or 59 CHF/month · 30 days free, no credit card · Automatic stop · Swiss FADP & GDPR compliant',
  mockup: {
  browserUrl: 'app.komero.ch/salon',
  shopName: 'Atelier Lumière Salon · 1205 Geneva',
@@ -1536,7 +1536,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  id: 'salon-faq-3',
  question: 'How much does Komero cost for an independent Swiss salon?',
  answer:
- 'Two transparent plans with no commitment, starting with 30 days free for the first 5 Swiss shops (no credit card, automatic stop): Essential at 19.90 CHF/month (Google Profile, AI Reviews, Express Social & Starter Pack) or Premium at 49.90 CHF/month (adds automatic missed-call SMS, Flash SMS & AI Visibility & Monthly Report).',
+ 'Two transparent plans with no commitment, starting with 30 days free for the first 5 Swiss shops (no credit card, automatic stop): Essential at 24 CHF/month (Google Profile, AI Reviews, Express Social & Starter Pack) or Premium at 59 CHF/month (adds automatic missed-call SMS, Flash SMS & AI Visibility & Monthly Report).',
  },
  ],
  },
@@ -1556,7 +1556,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  'Strong local visibility on Google Maps',
  ],
  trustLine:
- '19.90 or 49.90 CHF/month · 30 days free, no credit card · Automatic stop · Swiss FADP & GDPR compliant',
+ '24 or 59 CHF/month · 30 days free, no credit card · Automatic stop · Swiss FADP & GDPR compliant',
  mockup: {
  browserUrl: 'app.komero.ch/restaurant',
  shopName: 'Bistrot du Marché · 1004 Lausanne',
@@ -1669,7 +1669,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  'Tasting invitations sent via Flash SMS',
  ],
  trustLine:
- '19.90 or 49.90 CHF/month · 30 days free, no credit card · Automatic stop · Swiss FADP & GDPR compliant',
+ '24 or 59 CHF/month · 30 days free, no credit card · Automatic stop · Swiss FADP & GDPR compliant',
  mockup: {
  browserUrl: 'app.komero.ch/wineshop',
  shopName: 'Cave & Épicerie du Vignoble · 1800 Vevey',
@@ -1762,7 +1762,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  id: 'wine-faq-3',
  question: 'What happens if a customer calls while I am advising someone in-store?',
  answer:
- 'On the Premium plan (49.90 CHF/month), Komero sends an automatic SMS letting the caller know you are assisting a shopper and inviting them to text their bottle or gift-hamper request.',
+ 'On the Premium plan (59 CHF/month), Komero sends an automatic SMS letting the caller know you are assisting a shopper and inviting them to text their bottle or gift-hamper request.',
  },
  ],
  },
@@ -1782,7 +1782,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  'Loyal shopper SMS follow-up (STOP & FADP)',
  ],
  trustLine:
- '19.90 or 49.90 CHF/month · 30 days free, no credit card · Automatic stop · Swiss FADP & GDPR compliant',
+ '24 or 59 CHF/month · 30 days free, no credit card · Automatic stop · Swiss FADP & GDPR compliant',
  mockup: {
  browserUrl: 'app.komero.ch/boutique',
  shopName: 'Boutique L’Atelier · 2000 Neuchâtel',
@@ -1873,9 +1873,9 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  },
  {
  id: 'retail-faq-3',
- question: 'Can I start on Essential (19.90 CHF/month) and upgrade to Premium anytime?',
+ question: 'Can I start on Essential (24 CHF/month) and upgrade to Premium anytime?',
  answer:
- 'Yes, with zero commitment. Start with 30 days free for the first 5 Swiss shops (no credit card, automatic stop after 30 days), then pick Essential (19.90 CHF/month) or Premium (49.90 CHF/month) whenever you choose.',
+ 'Yes, with zero commitment. Start with 30 days free for the first 5 Swiss shops (no credit card, automatic stop after 30 days), then pick Essential (24 CHF/month) or Premium (59 CHF/month) whenever you choose.',
  },
  ],
  },

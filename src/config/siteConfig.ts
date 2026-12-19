@@ -41,6 +41,7 @@ export interface SiteConfig {
   legalHostWebsite: string;
   launchOfferTotalSpots: number;
   launchOfferRemainingSpots: number;
+  mathieuLinkedInUrl: string;
 }
 
 type EnvRecord = Record<string, string | undefined>;
@@ -99,10 +100,10 @@ function readStripeLink(
   return fallbackUrl;
 }
 
-/** Lien Stripe Suisse Formule Essentiel (19,90 CHF / mois) */
+/** Lien Stripe Suisse Formule Essentiel (24 CHF / mois) */
 const DEFAULT_STRIPE_ESSENTIEL_URL = 'https://buy.stripe.com/4gMaEY01Q5RG5VidGb6Ri04';
 
-/** Lien Stripe Suisse Formule Premium (49,90 CHF / mois) */
+/** Lien Stripe Suisse Formule Premium (59 CHF / mois) */
 const DEFAULT_STRIPE_PREMIUM_URL = 'https://buy.stripe.com/8x2dRa15Ucg44Re7hN6Ri07';
 
 /** Identité légale complète — Entrepreneur individuel (EI) */
@@ -165,13 +166,14 @@ export function buildSiteConfig(envOverrides?: EnvRecord): SiteConfig {
     readEnv(source, 'VITE_PROSPECT_WEBHOOK_URL') || DEFAULT_PROSPECT_WEBHOOK_URL;
   const plausibleScriptCandidate = readEnv(source, 'VITE_PLAUSIBLE_SCRIPT_URL');
   const vatCandidate = readEnv(source, 'VITE_VAT_MENTION') || readEnv(source, 'VITE_LEGAL_VAT_MENTION');
+  const mathieuLinkedInCandidate = readEnv(source, 'VITE_MATHIEU_LINKEDIN_URL');
 
   return {
-    siteUrl: 'https://komero.ch',
+    siteUrl: 'https://www.komero.ch',
     brandName: 'Komero',
     currency: 'CHF',
-    priceEssentielValue: '19.90',
-    pricePremiumValue: '49.90',
+    priceEssentielValue: '24',
+    pricePremiumValue: '59',
     contactEmail: 'contact@komero.fr',
     contactPhoneDisplay: '+33 7 68 49 66 26',
     contactPhoneE164: '+33768496626',
@@ -205,6 +207,7 @@ export function buildSiteConfig(envOverrides?: EnvRecord): SiteConfig {
     legalHostWebsite: 'https://www.ovhcloud.com',
     launchOfferTotalSpots: DEFAULT_LAUNCH_TOTAL_SPOTS,
     launchOfferRemainingSpots: readLaunchRemainingSpots(source),
+    mathieuLinkedInUrl: isValidHttpUrl(mathieuLinkedInCandidate) ? mathieuLinkedInCandidate : '',
   };
 }
 

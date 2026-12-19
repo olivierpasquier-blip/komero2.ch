@@ -6,7 +6,9 @@ import {
   buildFaqPageJsonLd,
   buildOrganizationJsonLd,
   buildSoftwareApplicationJsonLd,
+  buildTeamPersonsJsonLd,
   getCanonicalUrl,
+  getHreflangAlternates,
   getPageSeo,
   OG_IMAGE_URL,
   type RoutePath,
@@ -59,14 +61,21 @@ export function buildRouteHeadTags(
 ): string {
   const meta = getPageSeo(routePath, lang);
   const canonicalUrl = getCanonicalUrl(routePath);
+  const hreflangAlternates = getHreflangAlternates(routePath);
   const ogLocale = lang === 'de' ? 'de_CH' : lang === 'en' ? 'en_CH' : 'fr_CH';
 
   const jsonLdScripts: Array<{ id: string; payload: Record<string, unknown> }> = [
     { id: 'komero-ld-org', payload: buildOrganizationJsonLd() },
-    { id: 'komero-ld-breadcrumb', payload: buildBreadcrumbJsonLd(routePath, lang) },
   ];
 
-  if (routePath === '/') {
+  if (routePath !== '/') {
+    jsonLdScripts.push({
+      id: 'komero-ld-breadcrumb',
+      payload: buildBreadcrumbJsonLd(routePath, lang),
+    });
+  }
+
+  if (routePath === '/' || routePath === '/tarifs') {
     jsonLdScripts.push({
       id: 'komero-ld-software',
       payload: buildSoftwareApplicationJsonLd(lang),
@@ -85,12 +94,23 @@ export function buildRouteHeadTags(
     });
   }
 
+  if (routePath === '/qui-sommes-nous') {
+    jsonLdScripts.push({
+      id: 'komero-ld-team',
+      payload: buildTeamPersonsJsonLd(lang),
+    });
+  }
+
   const lines = [
     `<title>${escapeHtmlAttr(meta.title)}</title>`,
     `<meta name="description" content="${escapeHtmlAttr(meta.description)}" />`,
     `<meta name="keywords" content="${escapeHtmlAttr(meta.keywords.join(', '))}" />`,
     `<meta name="robots" content="${escapeHtmlAttr(meta.robots)}" />`,
     `<link rel="canonical" href="${escapeHtmlAttr(canonicalUrl)}" />`,
+    ...hreflangAlternates.map(
+      (alt) =>
+        `<link rel="alternate" hreflang="${escapeHtmlAttr(alt.hrefLang)}" href="${escapeHtmlAttr(alt.href)}" />`
+    ),
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="Komero" />`,
     `<meta property="og:locale" content="${ogLocale}" />`,
@@ -99,6 +119,7 @@ export function buildRouteHeadTags(
     `<meta property="og:description" content="${escapeHtmlAttr(meta.description)}" />`,
     `<meta property="og:image" content="${escapeHtmlAttr(OG_IMAGE_URL)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta name="twitter:url" content="${escapeHtmlAttr(canonicalUrl)}" />`,
     `<meta name="twitter:title" content="${escapeHtmlAttr(meta.title)}" />`,
     `<meta name="twitter:description" content="${escapeHtmlAttr(meta.description)}" />`,
     `<meta name="twitter:image" content="${escapeHtmlAttr(OG_IMAGE_URL)}" />`,

@@ -7,10 +7,10 @@
       "has": [
         {
           "type": "host",
-          "value": "www.komero.ch"
+          "value": "komero.ch"
         }
       ],
-      "destination": "https://komero.ch/:path*",
+      "destination": "https://www.komero.ch/:path*",
       "permanent": true
     },
     {
