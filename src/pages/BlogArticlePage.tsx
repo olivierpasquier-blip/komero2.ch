@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
 import {
+  formatIsoDateToFrNumeric,
   getBlogArticle,
   getRelatedBlogArticles,
   type BlogArticlePath,
@@ -57,14 +58,28 @@ export function BlogArticlePage({ path }: { path: BlogArticlePath }) {
               <span aria-hidden="true">·</span>
               <span>{article.city}</span>
               <span aria-hidden="true">·</span>
-              <time dateTime={article.datePublished}>Publié le {article.dateLabelFr}</time>
-              <span aria-hidden="true">·</span>
               <span className="tabular-nums">{article.readingTimeMinutes} min de lecture</span>
             </div>
 
             <h1 className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-[#1E293B] leading-[1.18] [text-wrap:balance]">
               {article.h1}
             </h1>
+
+            <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm text-slate-500 tabular-nums">
+              <span>
+                Publié le{' '}
+                <time dateTime={article.datePublished}>
+                  {formatIsoDateToFrNumeric(article.datePublished)}
+                </time>
+              </span>
+              <span aria-hidden="true">·</span>
+              <span>
+                Mis à jour le{' '}
+                <time dateTime={article.dateModified}>
+                  {formatIsoDateToFrNumeric(article.dateModified)}
+                </time>
+              </span>
+            </p>
           </header>
 
           {/* Priority 16/9 Header Illustration */}

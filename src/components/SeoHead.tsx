@@ -136,6 +136,12 @@ export function SeoHead() {
       upsertJsonLd('komero-ld-faq', buildFaqPageJsonLd(getPricingFaq(language)));
     } else if (isIndustryRoutePath(path)) {
       upsertJsonLd('komero-ld-faq', buildFaqPageJsonLd(getIndustryFaq(path, language)));
+    } else if (isBlogArticlePath(path)) {
+      const article = getBlogArticle(path);
+      upsertJsonLd(
+        'komero-ld-faq',
+        article.faq && article.faq.length > 0 ? buildFaqPageJsonLd(article.faq) : null
+      );
     } else {
       upsertJsonLd('komero-ld-faq', null);
     }

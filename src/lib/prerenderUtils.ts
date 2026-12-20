@@ -111,6 +111,11 @@ export function buildRouteHeadTags(
       id: 'komero-ld-faq',
       payload: buildFaqPageJsonLd(getIndustryFaq(routePath, lang)),
     });
+  } else if (blogArticle?.faq && blogArticle.faq.length > 0) {
+    jsonLdScripts.push({
+      id: 'komero-ld-faq',
+      payload: buildFaqPageJsonLd(blogArticle.faq),
+    });
   }
 
   if (routePath === '/qui-sommes-nous') {

@@ -47,6 +47,12 @@ export interface BlogArticleSection {
   optionalStorefrontImage?: OptionalStorefrontImage;
 }
 
+export interface BlogFaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
 export interface BlogArticle {
   path: BlogArticlePath;
   slug: string;
@@ -64,9 +70,20 @@ export interface BlogArticle {
   headerImage: BlogImageAsset;
   intro: string;
   sections: BlogArticleSection[];
+  faq?: BlogFaqItem[];
 }
 
 export const BLOG_INDEX_PATH: BlogRoutePath = '/blog';
+
+/**
+ * Formats an ISO 8601 date (YYYY-MM-DD) into French numeric DD/MM/YYYY format
+ * so visible article dates always stay strictly identical to JSON-LD dates.
+ */
+export function formatIsoDateToFrNumeric(isoDate: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate.trim());
+  if (!match) return isoDate;
+  return `${match[3]}/${match[2]}/${match[1]}`;
+}
 
 export const BLOG_ARTICLES: readonly BlogArticle[] = [
   {
@@ -87,7 +104,7 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
     excerpt:
       'Jeûne genevois, 31 décembre, Vendredi saint : les neuf jours fériés du canton de Genève et une méthode en trois temps pour garder des horaires Google exacts.',
     datePublished: '2026-12-19',
-    dateModified: '2026-12-19',
+    dateModified: '2026-12-20',
     dateLabelFr: '19 décembre 2026',
     readingTimeMinutes: 3,
     headerImage: {
@@ -190,7 +207,7 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
     excerpt:
       'Une méthode courte en quatre étapes et trois modèles prêts à adapter pour répondre aux avis Google positifs, critiques ou mitigés sans y passer vos soirées.',
     datePublished: '2026-11-18',
-    dateModified: '2026-11-18',
+    dateModified: '2026-12-20',
     dateLabelFr: '18 novembre 2026',
     readingTimeMinutes: 3,
     headerImage: {
@@ -289,7 +306,7 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
     excerpt:
       'La règle d’or pour répondre aux avis Google et publier sur Instagram et Facebook en français et en allemand à Fribourg, sans doubler votre charge de travail.',
     datePublished: '2026-10-15',
-    dateModified: '2026-10-15',
+    dateModified: '2026-12-20',
     dateLabelFr: '15 octobre 2026',
     readingTimeMinutes: 3,
     headerImage: {

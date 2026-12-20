@@ -32,7 +32,11 @@ import {
   normalizeRoutePath,
   type RoutePath,
 } from './seo';
-import { BLOG_ARTICLES, BLOG_ARTICLE_PATHS } from '../data/blogArticles';
+import {
+  BLOG_ARTICLES,
+  BLOG_ARTICLE_PATHS,
+  formatIsoDateToFrNumeric,
+} from '../data/blogArticles';
 import {
   PRERENDER_ROUTES,
   buildRouteHeadTags,
@@ -313,17 +317,21 @@ test('FAQPage, BreadcrumbList, Person (/qui-sommes-nous), and hreflang build val
   assert.equal(teamGraph['@graph'][1].worksFor, undefined);
 
   assert.deepEqual(getHreflangAlternates('/'), [
-    { hrefLang: 'fr-CH', href: 'https://www.komero.ch/' },
     { hrefLang: 'fr-FR', href: 'https://www.komero.fr/' },
+    { hrefLang: 'fr-CH', href: 'https://www.komero.ch/' },
     { hrefLang: 'x-default', href: 'https://www.komero.fr/' },
   ]);
   assert.deepEqual(getHreflangAlternates('/tarifs'), [
-    { hrefLang: 'fr-CH', href: 'https://www.komero.ch/tarifs' },
     { hrefLang: 'fr-FR', href: 'https://www.komero.fr/tarifs' },
+    { hrefLang: 'fr-CH', href: 'https://www.komero.ch/tarifs' },
     { hrefLang: 'x-default', href: 'https://www.komero.fr/tarifs' },
   ]);
+  assert.deepEqual(getHreflangAlternates('/blog'), [
+    { hrefLang: 'fr-FR', href: 'https://www.komero.fr/blog' },
+    { hrefLang: 'fr-CH', href: 'https://www.komero.ch/blog' },
+    { hrefLang: 'x-default', href: 'https://www.komero.fr/blog' },
+  ]);
   assert.deepEqual(getHreflangAlternates('/mentions-legales'), []);
-  assert.deepEqual(getHreflangAlternates('/blog'), []);
   for (const blogPath of BLOG_ARTICLE_PATHS) {
     assert.deepEqual(getHreflangAlternates(blogPath), []);
   }
@@ -535,10 +543,12 @@ test('every prerendered route renders exactly one H1 across FR, DE, and EN, and 
   }
 });
 
-test('blog index and 3 Romandie articles emit Article + 3-level BreadcrumbList JSON-LD, header OG image, zero hreflang, and hide missing storefront photos', () => {
+test('blog index has hreflang and 3 Romandie articles emit Person author Article + H1 BreadcrumbList JSON-LD, matching DD/MM/YYYY dates, and zero hreflang', () => {
   const blogIndexHead = buildRouteHeadTags('/blog', 'fr');
   assert.ok(blogIndexHead.includes('<link rel="canonical" href="https://www.komero.ch/blog" />'));
-  assert.ok(!blogIndexHead.includes('hreflang='));
+  assert.ok(blogIndexHead.includes('<link rel="alternate" hreflang="fr-FR" href="https://www.komero.fr/blog" />'));
+  assert.ok(blogIndexHead.includes('<link rel="alternate" hreflang="fr-CH" href="https://www.komero.ch/blog" />'));
+  assert.ok(blogIndexHead.includes('<link rel="alternate" hreflang="x-default" href="https://www.komero.fr/blog" />'));
   assert.ok(!blogIndexHead.includes('"@type":"Article"'));
   assert.ok(!blogIndexHead.includes('"@type":"FAQPage"'));
 
@@ -575,10 +585,12 @@ test('blog index and 3 Romandie articles emit Article + 3-level BreadcrumbList J
     assert.equal(articleJsonLd.headline, article.h1);
     assert.equal(articleJsonLd.description, article.seoDescription);
     assert.equal(articleJsonLd.image, `https://www.komero.ch${article.headerImage.src}`);
+    assert.match(articleJsonLd.datePublished, /^\d{4}-\d{2}-\d{2}$/);
+    assert.match(articleJsonLd.dateModified, /^\d{4}-\d{2}-\d{2}$/);
     assert.equal(articleJsonLd.datePublished, article.datePublished);
     assert.equal(articleJsonLd.dateModified, article.dateModified);
-    assert.equal(articleJsonLd.author['@type'], 'Organization');
-    assert.equal(articleJsonLd.author.name, 'Komero');
+    assert.equal(articleJsonLd.author['@type'], 'Person');
+    assert.equal(articleJsonLd.author.name, 'Olivier Pasquier');
     assert.equal(articleJsonLd.publisher['@type'], 'Organization');
     assert.equal(articleJsonLd.publisher.name, 'Komero');
 
@@ -595,12 +607,22 @@ test('blog index and 3 Romandie articles emit Article + 3-level BreadcrumbList J
     assert.equal(crumb.itemListElement[0].name, 'Accueil');
     assert.equal(crumb.itemListElement[1].name, 'Blog');
     assert.equal(crumb.itemListElement[1].item, 'https://www.komero.ch/blog');
+    assert.equal(crumb.itemListElement[2].name, article.h1);
     assert.equal(crumb.itemListElement[2].item, `https://www.komero.ch${article.path}`);
 
     const html = renderToString(
       React.createElement(App, { initialPath: article.path, initialLanguage: 'fr' })
     );
+    const plainHtml = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
     assert.ok(html.includes(article.h1));
+    assert.ok(
+      plainHtml.includes(`Publié le ${formatIsoDateToFrNumeric(article.datePublished)}`),
+      `Missing visible Publié le date on ${article.path}`
+    );
+    assert.ok(
+      plainHtml.includes(`Mis à jour le ${formatIsoDateToFrNumeric(article.dateModified)}`),
+      `Missing visible Mis à jour le date on ${article.path}`
+    );
     assert.ok(html.includes('30 jours offerts aux 5 premiers commerces suisses, sans carte bancaire'));
     assert.ok(html.includes('href="/lancement"'));
     assert.ok(html.includes('href="/tarifs"'));

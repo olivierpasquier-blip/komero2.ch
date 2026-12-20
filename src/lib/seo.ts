@@ -3,7 +3,6 @@ import {
   BLOG_ARTICLES,
   getBlogArticle,
   isBlogArticlePath,
-  isBlogRoutePath,
   type BlogArticlePath,
   type BlogRoutePath,
 } from '../data/blogArticles';
@@ -256,7 +255,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/blog/jours-feries-geneve-horaires-google',
  title: BLOG_ARTICLES[0].seoTitle,
  description: BLOG_ARTICLES[0].seoDescription,
- breadcrumbLabel: BLOG_ARTICLES[0].seoTitle,
+ breadcrumbLabel: BLOG_ARTICLES[0].h1,
  robots: 'index, follow',
  keywords: BLOG_ARTICLES[0].keywords,
  },
@@ -264,7 +263,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/blog/repondre-avis-google-lausanne',
  title: BLOG_ARTICLES[1].seoTitle,
  description: BLOG_ARTICLES[1].seoDescription,
- breadcrumbLabel: BLOG_ARTICLES[1].seoTitle,
+ breadcrumbLabel: BLOG_ARTICLES[1].h1,
  robots: 'index, follow',
  keywords: BLOG_ARTICLES[1].keywords,
  },
@@ -272,7 +271,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/blog/commerce-fribourg-francais-allemand',
  title: BLOG_ARTICLES[2].seoTitle,
  description: BLOG_ARTICLES[2].seoDescription,
- breadcrumbLabel: BLOG_ARTICLES[2].seoTitle,
+ breadcrumbLabel: BLOG_ARTICLES[2].h1,
  robots: 'index, follow',
  keywords: BLOG_ARTICLES[2].keywords,
  },
@@ -480,7 +479,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/blog/jours-feries-geneve-horaires-google',
  title: BLOG_ARTICLES[0].seoTitle,
  description: BLOG_ARTICLES[0].seoDescription,
- breadcrumbLabel: BLOG_ARTICLES[0].seoTitle,
+ breadcrumbLabel: BLOG_ARTICLES[0].h1,
  robots: 'index, follow',
  keywords: BLOG_ARTICLES[0].keywords,
  },
@@ -488,7 +487,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/blog/repondre-avis-google-lausanne',
  title: BLOG_ARTICLES[1].seoTitle,
  description: BLOG_ARTICLES[1].seoDescription,
- breadcrumbLabel: BLOG_ARTICLES[1].seoTitle,
+ breadcrumbLabel: BLOG_ARTICLES[1].h1,
  robots: 'index, follow',
  keywords: BLOG_ARTICLES[1].keywords,
  },
@@ -496,7 +495,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/blog/commerce-fribourg-francais-allemand',
  title: BLOG_ARTICLES[2].seoTitle,
  description: BLOG_ARTICLES[2].seoDescription,
- breadcrumbLabel: BLOG_ARTICLES[2].seoTitle,
+ breadcrumbLabel: BLOG_ARTICLES[2].h1,
  robots: 'index, follow',
  keywords: BLOG_ARTICLES[2].keywords,
  },
@@ -704,7 +703,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/blog/jours-feries-geneve-horaires-google',
  title: BLOG_ARTICLES[0].seoTitle,
  description: BLOG_ARTICLES[0].seoDescription,
- breadcrumbLabel: BLOG_ARTICLES[0].seoTitle,
+ breadcrumbLabel: BLOG_ARTICLES[0].h1,
  robots: 'index, follow',
  keywords: BLOG_ARTICLES[0].keywords,
  },
@@ -712,7 +711,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/blog/repondre-avis-google-lausanne',
  title: BLOG_ARTICLES[1].seoTitle,
  description: BLOG_ARTICLES[1].seoDescription,
- breadcrumbLabel: BLOG_ARTICLES[1].seoTitle,
+ breadcrumbLabel: BLOG_ARTICLES[1].h1,
  robots: 'index, follow',
  keywords: BLOG_ARTICLES[1].keywords,
  },
@@ -720,7 +719,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/blog/commerce-fribourg-francais-allemand',
  title: BLOG_ARTICLES[2].seoTitle,
  description: BLOG_ARTICLES[2].seoDescription,
- breadcrumbLabel: BLOG_ARTICLES[2].seoTitle,
+ breadcrumbLabel: BLOG_ARTICLES[2].h1,
  robots: 'index, follow',
  keywords: BLOG_ARTICLES[2].keywords,
  },
@@ -825,7 +824,7 @@ export function getPageOgType(path: RoutePath): 'article' | 'website' {
 }
 
 export function getHreflangAlternates(path: RoutePath): HreflangAlternate[] {
- if (isLegalRoutePath(path) || isBlogRoutePath(path)) {
+ if (isLegalRoutePath(path) || isBlogArticlePath(path)) {
  return [];
  }
  const canonicalPath =
@@ -834,8 +833,8 @@ export function getHreflangAlternates(path: RoutePath): HreflangAlternate[] {
  const chUrl = `${SITE_ORIGIN}${suffix}`;
  const frUrl = `${FR_SITE_ORIGIN}${suffix}`;
  return [
- { hrefLang: 'fr-CH', href: chUrl },
  { hrefLang: 'fr-FR', href: frUrl },
+ { hrefLang: 'fr-CH', href: chUrl },
  { hrefLang: 'x-default', href: frUrl },
  ];
 }
@@ -996,9 +995,9 @@ export function buildArticleJsonLd(path: BlogArticlePath): Record<string, unknow
  '@id': getCanonicalUrl(path),
  },
  author: {
- '@type': 'Organization',
- name: 'Komero',
- url: `${SITE_ORIGIN}/`,
+ '@type': 'Person',
+ name: 'Olivier Pasquier',
+ url: `${SITE_ORIGIN}/qui-sommes-nous`,
  },
  publisher: {
  '@type': 'Organization',
