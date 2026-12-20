@@ -21,6 +21,8 @@ export interface FeaturePageTemplateProps {
   heroVisual: React.ReactNode;
   mockup: React.ReactNode;
   children?: React.ReactNode;
+  /** Contenu affiché juste sous l'en-tête (avant le bloc problème / solution). */
+  afterHero?: React.ReactNode;
 }
 
 export function FeaturePageTemplate({
@@ -37,6 +39,7 @@ export function FeaturePageTemplate({
   heroVisual,
   mockup,
   children,
+  afterHero,
 }: FeaturePageTemplateProps) {
   const { language } = useLanguage();
   const t = TRANSLATIONS[language].featureTemplate;
@@ -80,6 +83,8 @@ export function FeaturePageTemplate({
           </div>
         </div>
       </section>
+
+      {afterHero}
 
       {/* 2. BLOC PROBLÈME / SOLUTION */}
       <section

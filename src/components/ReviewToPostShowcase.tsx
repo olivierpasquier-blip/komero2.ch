@@ -193,3 +193,49 @@ export function ReviewToPostShowcase({
     </section>
   );
 }
+
+export interface ReviewToPostBannerCopy {
+ badge: string;
+ text: string;
+ linkLabel: string;
+}
+
+export const REVIEW_TO_POST_BANNER_COPY: Record<Language, ReviewToPostBannerCopy> = {
+ fr: {
+  badge: 'Nouveau',
+  text: 'Vos avis Google 5 étoiles deviennent des posts Instagram et Facebook, publiés seulement après votre OUI.',
+  linkLabel: 'Voir comment',
+ },
+ de: {
+  badge: 'Neu',
+  text: 'Ihre 5-Sterne-Google-Bewertungen werden zu Instagram- und Facebook-Posts, veröffentlicht erst nach Ihrem JA.',
+  linkLabel: 'So funktioniert es',
+ },
+ en: {
+  badge: 'New',
+  text: 'Your 5-star Google reviews become Instagram and Facebook posts, published only after your YES.',
+  linkLabel: 'See how',
+ },
+};
+
+export function ReviewToPostBanner({ href = '/avis-google-ia' }: { href?: string }) {
+ const { language } = useLanguage();
+ const copy = REVIEW_TO_POST_BANNER_COPY[language] ?? REVIEW_TO_POST_BANNER_COPY.fr;
+ return (
+  <aside aria-label={copy.badge} className="bg-[#121D39] text-white">
+   <Link
+    to={href}
+    className="group max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-sm sm:text-[15px] font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0CAD77]"
+   >
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0CAD77] px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide">
+     <Star className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+     {copy.badge}
+    </span>
+    <span>{copy.text}</span>
+    <span className="font-semibold text-[#6EE7B7] underline-offset-4 group-hover:underline">
+     {copy.linkLabel} →
+    </span>
+   </Link>
+  </aside>
+ );
+}
