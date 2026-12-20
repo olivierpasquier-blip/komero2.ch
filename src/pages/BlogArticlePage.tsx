@@ -371,7 +371,7 @@ export function BlogArticlePage({ path }: { path: BlogArticlePath }) {
         aria-labelledby="related-articles-heading"
         className="bg-[#F8FAFC] border-t border-slate-200/80 py-14"
       >
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-baseline justify-between gap-4">
             <h2
               id="related-articles-heading"
@@ -388,7 +388,7 @@ export function BlogArticlePage({ path }: { path: BlogArticlePath }) {
             </Link>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
             {relatedArticles.map((related) => (
               <article
                 key={related.path}
@@ -424,17 +424,19 @@ export function BlogArticlePage({ path }: { path: BlogArticlePath }) {
                       {related.h1}
                     </Link>
                   </h3>
-                  <p className="mt-2 text-sm text-slate-600 leading-relaxed line-clamp-2 flex-1">
+                  <p className="mt-2 text-sm text-slate-600 leading-relaxed line-clamp-2">
                     {related.excerpt}
                   </p>
-                  <div className="mt-4 pt-3 border-t border-slate-100">
-                    <Link
-                      to={related.path}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-sm"
-                    >
-                      <span>Lire l&apos;article</span>
-                      <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    </Link>
+                  <div className="mt-auto pt-4">
+                    <div className="pt-3 border-t border-slate-100">
+                      <Link
+                        to={related.path}
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-sm"
+                      >
+                        <span>Lire l&apos;article</span>
+                        <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      </Link>
+                    </div>
                   </div>
                 </div>
               </article>

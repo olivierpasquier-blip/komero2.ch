@@ -701,10 +701,12 @@ test('blog index has hreflang and all 6 Romandie articles emit Person author Art
       assert.ok(!/\bphoto\b/i.test(caption), `Caption must not contain "photo": ${caption}`);
     }
 
-    // Verify related articles are linked in "À lire aussi"
+    // Verify 3 distinct related articles are linked in "À lire aussi"
     const relatedArticles = getRelatedBlogArticles(article.path);
-    assert.equal(relatedArticles.length, 2);
+    assert.equal(relatedArticles.length, 3);
+    assert.equal(new Set(relatedArticles.map((item) => item.path)).size, 3);
     for (const related of relatedArticles) {
+      assert.notEqual(related.path, article.path);
       assert.ok(
         html.includes(`href="${related.path}"`),
         `Missing related article link ${related.path} on ${article.path}`
@@ -717,6 +719,47 @@ test('blog index has hreflang and all 6 Romandie articles emit Person author Art
     for (const href of internalHrefs) {
       assert.ok(validRoutes.has(href), `Broken internal link "${href}" inside ${article.path}`);
     }
+  }
+});
+
+test('internal linking adds Nos derniers guides on /, 3 related links per blog article, Nos guides pratiques on /metiers/*, and Blog in footer everywhere', () => {
+  // 1) Home page: "Nos derniers guides" section before footer with 3 specific blog cards + "Voir tous les articles" -> /blog
+  const homeHtml = renderToString(
+    React.createElement(App, { initialPath: '/', initialLanguage: 'fr' })
+  );
+  const guidesIndex = homeHtml.indexOf('Nos derniers guides');
+  const footerIndex = homeHtml.indexOf('<footer');
+  assert.ok(guidesIndex > 0, 'Missing "Nos derniers guides" section on homepage');
+  assert.ok(footerIndex > guidesIndex, '"Nos derniers guides" must appear before <footer>');
+  assert.ok(homeHtml.includes('Voir tous les articles'));
+  assert.ok(homeHtml.includes('href="/blog"'));
+  assert.ok(homeHtml.includes('href="/blog/referencement-google-maps-lausanne"'));
+  assert.ok(homeHtml.includes('href="/blog/avis-google-valais-commerces-bilingues"'));
+  assert.ok(homeHtml.includes('href="/blog/recolter-avis-google-suisse-romande"'));
+
+  // 2) Every /metiers/* page: "Nos guides pratiques" linking to /blog
+  for (const industryPath of INDUSTRY_ROUTE_PATHS) {
+    const html = renderToString(
+      React.createElement(App, { initialPath: industryPath, initialLanguage: 'fr' })
+    );
+    assert.ok(
+      html.includes('Nos guides pratiques'),
+      `Missing "Nos guides pratiques" link on ${industryPath}`
+    );
+    const guidesLinkMatch = html.match(/<a[^>]*href="\/blog"[^>]*>[\s\S]*?Nos guides pratiques[\s\S]*?<\/a>/);
+    assert.ok(guidesLinkMatch, `Expected <a href="/blog">Nos guides pratiques</a> on ${industryPath}`);
+  }
+
+  // 3) Footer on every prerendered route contains a real <a href="/blog">Blog</a> link
+  for (const entry of PRERENDER_ROUTES) {
+    const html = renderToString(
+      React.createElement(App, { initialPath: entry.routePath, initialLanguage: 'fr' })
+    );
+    const footerHtml = html.match(/<footer\b[\s\S]*?<\/footer>/i)?.[0] ?? '';
+    assert.ok(
+      /<a[^>]*href="\/blog"[^>]*>Blog<\/a>/.test(footerHtml),
+      `Missing footer <a href="/blog">Blog</a> link on ${entry.urlPath}`
+    );
   }
 });
 

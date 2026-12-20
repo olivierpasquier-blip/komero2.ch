@@ -731,9 +731,52 @@ export function getBlogArticle(path: BlogArticlePath): BlogArticle {
   return BLOG_ARTICLE_BY_PATH[path];
 }
 
+export const FEATURED_LATEST_BLOG_PATHS: readonly BlogArticlePath[] = [
+  '/blog/referencement-google-maps-lausanne',
+  '/blog/avis-google-valais-commerces-bilingues',
+  '/blog/recolter-avis-google-suisse-romande',
+];
+
+const RELATED_BLOG_ARTICLE_PATHS: Record<
+  BlogArticlePath,
+  readonly [BlogArticlePath, BlogArticlePath, BlogArticlePath]
+> = {
+  '/blog/referencement-google-maps-lausanne': [
+    '/blog/jours-feries-geneve-horaires-google',
+    '/blog/repondre-avis-google-lausanne',
+    '/blog/recolter-avis-google-suisse-romande',
+  ],
+  '/blog/avis-google-valais-commerces-bilingues': [
+    '/blog/commerce-fribourg-francais-allemand',
+    '/blog/repondre-avis-google-lausanne',
+    '/blog/recolter-avis-google-suisse-romande',
+  ],
+  '/blog/recolter-avis-google-suisse-romande': [
+    '/blog/repondre-avis-google-lausanne',
+    '/blog/referencement-google-maps-lausanne',
+    '/blog/avis-google-valais-commerces-bilingues',
+  ],
+  '/blog/jours-feries-geneve-horaires-google': [
+    '/blog/referencement-google-maps-lausanne',
+    '/blog/recolter-avis-google-suisse-romande',
+    '/blog/commerce-fribourg-francais-allemand',
+  ],
+  '/blog/repondre-avis-google-lausanne': [
+    '/blog/recolter-avis-google-suisse-romande',
+    '/blog/referencement-google-maps-lausanne',
+    '/blog/avis-google-valais-commerces-bilingues',
+  ],
+  '/blog/commerce-fribourg-francais-allemand': [
+    '/blog/avis-google-valais-commerces-bilingues',
+    '/blog/jours-feries-geneve-horaires-google',
+    '/blog/recolter-avis-google-suisse-romande',
+  ],
+};
+
+export function getFeaturedLatestBlogArticles(): BlogArticle[] {
+  return FEATURED_LATEST_BLOG_PATHS.map((articlePath) => BLOG_ARTICLE_BY_PATH[articlePath]);
+}
+
 export function getRelatedBlogArticles(path: BlogArticlePath): BlogArticle[] {
-  const index = BLOG_ARTICLES.findIndex((article) => article.path === path);
-  if (index === -1) return BLOG_ARTICLES.slice(0, 2);
-  const rotated = [...BLOG_ARTICLES.slice(index + 1), ...BLOG_ARTICLES.slice(0, index)];
-  return rotated.slice(0, 2);
+  return RELATED_BLOG_ARTICLE_PATHS[path].map((relatedPath) => BLOG_ARTICLE_BY_PATH[relatedPath]);
 }

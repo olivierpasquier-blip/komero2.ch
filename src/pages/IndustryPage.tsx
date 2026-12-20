@@ -450,11 +450,26 @@ export function IndustryPage({ path }: { path: IndustryRoutePath }) {
       {/* 5. AUTRES MÉTIERS EN SUISSE (MAILLAGE INTERNE SEO) */}
       <section className="bg-white py-14 lg:py-18">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="space-y-2 mb-8">
-            <p className="text-sm font-semibold text-[#047857]">{ui.otherIndustriesKicker}</p>
-            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#1E293B]">
-              {ui.otherIndustriesHeading}
-            </h2>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div className="space-y-2">
+              <p className="text-sm font-semibold text-[#047857]">{ui.otherIndustriesKicker}</p>
+              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#1E293B]">
+                {ui.otherIndustriesHeading}
+              </h2>
+            </div>
+            <Link
+              to="/blog"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:underline"
+            >
+              <span>
+                {language === 'de'
+                  ? 'Unsere Praxisratgeber'
+                  : language === 'en'
+                    ? 'Our practical guides'
+                    : 'Nos guides pratiques'}
+              </span>
+              <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+            </Link>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

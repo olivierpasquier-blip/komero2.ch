@@ -16,6 +16,7 @@ import {
   UserPlus,
   Zap,
 } from 'lucide-react';
+import { getFeaturedLatestBlogArticles } from '../data/blogArticles';
 import { getStarterPackSteps } from '../data/komeroContent';
 import { useLanguage } from '../i18n/LanguageContext';
 import { TRANSLATIONS } from '../i18n/translations';
@@ -62,6 +63,24 @@ const HOME_TEAM_COPY = {
   },
 } as const;
 
+const HOME_GUIDES_COPY = {
+  fr: {
+    heading: 'Nos derniers guides',
+    viewAll: 'Voir tous les articles',
+    readArticle: "Lire l'article",
+  },
+  de: {
+    heading: 'Unsere neuesten Ratgeber',
+    viewAll: 'Alle Artikel ansehen',
+    readArticle: 'Artikel lesen',
+  },
+  en: {
+    heading: 'Our latest guides',
+    viewAll: 'View all articles',
+    readArticle: 'Read article',
+  },
+} as const;
+
 const STEP_ICONS = [QrCode, UserPlus, MessageSquare] as const;
 
 const LEVER_ICONS = {
@@ -77,6 +96,8 @@ export function HomePage() {
   const { language } = useLanguage();
   const copy = TRANSLATIONS[language].home;
   const starterSteps = getStarterPackSteps(language);
+  const latestGuides = getFeaturedLatestBlogArticles();
+  const guidesCopy = HOME_GUIDES_COPY[language];
 
   return (
     <div>
@@ -548,6 +569,90 @@ export function HomePage() {
                 </Link>
               </div>
             </article>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. NOS DERNIERS GUIDES (MAILLAGE INTERNE BLOG) */}
+      <section
+        aria-labelledby="home-latest-guides-heading"
+        className="bg-[#F8FAFC] border-t border-slate-200/80 py-16 lg:py-20"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <h2
+              id="home-latest-guides-heading"
+              className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E293B]"
+            >
+              {guidesCopy.heading}
+            </h2>
+            <Link
+              to="/blog"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:underline"
+            >
+              <span>{guidesCopy.viewAll}</span>
+              <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+            {latestGuides.map((article) => (
+              <article
+                key={article.path}
+                className="flex flex-col rounded-2xl border border-slate-200 bg-white overflow-hidden transition-colors hover:border-slate-300"
+              >
+                <Link
+                  to={article.path}
+                  className="block aspect-[16/9] bg-[#F8FAFC] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2563EB]"
+                >
+                  <img
+                    src={article.headerImage.src}
+                    alt={article.headerImage.alt}
+                    width={article.headerImage.width}
+                    height={article.headerImage.height}
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover block"
+                  />
+                </Link>
+
+                <div className="flex flex-col flex-1 p-6">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+                    <span className="font-medium text-[#2563EB]">{article.category}</span>
+                    <span aria-hidden="true">·</span>
+                    <time dateTime={article.datePublished}>{article.dateLabelFr}</time>
+                    <span aria-hidden="true">·</span>
+                    <span className="tabular-nums">{article.readingTimeMinutes} min</span>
+                  </div>
+
+                  <h3 className="mt-3 text-lg font-bold text-[#1E293B] leading-snug">
+                    <Link
+                      to={article.path}
+                      className="hover:text-[#2563EB] transition-colors focus-visible:outline-none focus-visible:underline"
+                    >
+                      {article.h1}
+                    </Link>
+                  </h3>
+
+                  <p className="mt-2.5 text-sm text-slate-600 leading-relaxed line-clamp-2">
+                    {article.excerpt}
+                  </p>
+
+                  <div className="mt-auto pt-5">
+                    <div className="pt-4 border-t border-slate-100">
+                      <Link
+                        to={article.path}
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-sm"
+                      >
+                        <span>{guidesCopy.readArticle}</span>
+                        <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
