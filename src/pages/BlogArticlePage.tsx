@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
 import {
@@ -10,6 +10,41 @@ import {
 } from '../data/blogArticles';
 import { trackReserveSpotClick } from '../lib/analytics';
 import { Link } from '../components/Router';
+
+function renderInlineLinks(text: string): React.ReactNode {
+  const linkPattern = /\[([^\]]+)\]\((\/[^)]+)\)/g;
+  if (!linkPattern.test(text)) {
+    return text;
+  }
+  linkPattern.lastIndex = 0;
+  const parts: React.ReactNode[] = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+  let keyIndex = 0;
+
+  while ((match = linkPattern.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(text.slice(lastIndex, match.index));
+    }
+    const [, label, href] = match;
+    parts.push(
+      <Link
+        key={`link-${keyIndex++}`}
+        to={href}
+        className="text-[#2563EB] font-medium underline underline-offset-2 decoration-[#2563EB]/40 hover:text-[#1D4ED8] hover:decoration-[#1D4ED8] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-sm"
+      >
+        {label}
+      </Link>
+    );
+    lastIndex = match.index + match[0].length;
+  }
+
+  if (lastIndex < text.length) {
+    parts.push(text.slice(lastIndex));
+  }
+
+  return parts;
+}
 
 function OptionalStorefrontFigure({ image }: { image?: OptionalStorefrontImage }) {
   const [hidden, setHidden] = useState(false);
@@ -66,6 +101,8 @@ export function BlogArticlePage({ path }: { path: BlogArticlePath }) {
             </h1>
 
             <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm text-slate-500 tabular-nums">
+              <span>Par Olivier Pasquier</span>
+              <span aria-hidden="true">·</span>
               <span>
                 Publié le{' '}
                 <time dateTime={article.datePublished}>
@@ -104,8 +141,14 @@ export function BlogArticlePage({ path }: { path: BlogArticlePath }) {
 
           {/* Editorial Body (~70ch measure) */}
           <div className="mt-10 max-w-[70ch] mx-auto">
+            {article.transparencyNotice && (
+              <p className="mb-6 rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 py-3 text-sm text-slate-600">
+                {article.transparencyNotice}
+              </p>
+            )}
+
             <p className="text-base sm:text-[18px] text-slate-700 leading-[1.75]">
-              {article.intro}
+              {renderInlineLinks(article.intro)}
             </p>
 
             {/* Clickable Table of Contents */}
@@ -125,6 +168,16 @@ export function BlogArticlePage({ path }: { path: BlogArticlePath }) {
                     </a>
                   </li>
                 ))}
+                {article.faq && article.faq.length > 0 && (
+                  <li className="leading-snug">
+                    <a
+                      href="#faq"
+                      className="text-slate-700 hover:text-[#2563EB] hover:underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-sm"
+                    >
+                      FAQ
+                    </a>
+                  </li>
+                )}
               </ol>
             </nav>
 
@@ -145,7 +198,7 @@ export function BlogArticlePage({ path }: { path: BlogArticlePath }) {
                       key={pIdx}
                       className="text-base sm:text-[17px] text-slate-700 leading-[1.75]"
                     >
-                      {paragraph}
+                      {renderInlineLinks(paragraph)}
                     </p>
                   ))}
 
@@ -189,7 +242,7 @@ export function BlogArticlePage({ path }: { path: BlogArticlePath }) {
                       key={pIdx}
                       className="text-base sm:text-[17px] text-slate-700 leading-[1.75]"
                     >
-                      {paragraph}
+                      {renderInlineLinks(paragraph)}
                     </p>
                   ))}
 
@@ -198,7 +251,7 @@ export function BlogArticlePage({ path }: { path: BlogArticlePath }) {
                       <ol className="space-y-3 pl-5 list-decimal text-base sm:text-[17px] text-slate-700 leading-[1.75]">
                         {section.listItems.map((item, idx) => (
                           <li key={idx} className="pl-1">
-                            {item}
+                            {renderInlineLinks(item)}
                           </li>
                         ))}
                       </ol>
@@ -206,7 +259,7 @@ export function BlogArticlePage({ path }: { path: BlogArticlePath }) {
                       <ul className="space-y-3 pl-5 list-disc text-base sm:text-[17px] text-slate-700 leading-[1.75]">
                         {section.listItems.map((item, idx) => (
                           <li key={idx} className="pl-1">
-                            {item}
+                            {renderInlineLinks(item)}
                           </li>
                         ))}
                       </ul>
@@ -223,7 +276,7 @@ export function BlogArticlePage({ path }: { path: BlogArticlePath }) {
                             {model.heading}
                           </h3>
                           <p className="text-base text-slate-700 leading-[1.7]">
-                            {model.text}
+                            {renderInlineLinks(model.text)}
                           </p>
                         </div>
                       ))}
@@ -253,6 +306,29 @@ export function BlogArticlePage({ path }: { path: BlogArticlePath }) {
                   <OptionalStorefrontFigure image={section.optionalStorefrontImage} />
                 </section>
               ))}
+
+              {article.faq && article.faq.length > 0 && (
+                <section id="faq" className="scroll-mt-24 space-y-5">
+                  <h2 className="text-2xl font-bold tracking-tight text-[#1E293B] leading-snug">
+                    FAQ
+                  </h2>
+                  <div className="space-y-4">
+                    {article.faq.map((item) => (
+                      <div
+                        key={item.id}
+                        className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-5 space-y-2"
+                      >
+                        <h3 className="text-base font-semibold text-[#1E293B]">
+                          {item.question}
+                        </h3>
+                        <p className="text-base text-slate-700 leading-[1.7]">
+                          {item.answer}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
             </div>
 
             {/* Unified End-of-Article CTA (identical across all 3 articles) */}

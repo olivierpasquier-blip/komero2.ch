@@ -45,6 +45,18 @@ export const PRERENDER_ROUTES: readonly PrerenderRouteEntry[] = [
   { urlPath: '/lancement', routePath: '/lancement' },
   { urlPath: '/blog', routePath: '/blog' },
   {
+    urlPath: '/blog/referencement-google-maps-lausanne',
+    routePath: '/blog/referencement-google-maps-lausanne',
+  },
+  {
+    urlPath: '/blog/avis-google-valais-commerces-bilingues',
+    routePath: '/blog/avis-google-valais-commerces-bilingues',
+  },
+  {
+    urlPath: '/blog/recolter-avis-google-suisse-romande',
+    routePath: '/blog/recolter-avis-google-suisse-romande',
+  },
+  {
     urlPath: '/blog/jours-feries-geneve-horaires-google',
     routePath: '/blog/jours-feries-geneve-horaires-google',
   },

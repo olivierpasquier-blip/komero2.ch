@@ -52,6 +52,9 @@ function PageContent() {
       return <PricingPage />;
     case '/blog':
       return <BlogIndexPage />;
+    case '/blog/referencement-google-maps-lausanne':
+    case '/blog/avis-google-valais-commerces-bilingues':
+    case '/blog/recolter-avis-google-suisse-romande':
     case '/blog/jours-feries-geneve-horaires-google':
     case '/blog/repondre-avis-google-lausanne':
     case '/blog/commerce-fribourg-francais-allemand':

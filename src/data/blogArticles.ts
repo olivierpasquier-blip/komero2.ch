@@ -1,4 +1,7 @@
 export type BlogArticlePath =
+  | '/blog/referencement-google-maps-lausanne'
+  | '/blog/avis-google-valais-commerces-bilingues'
+  | '/blog/recolter-avis-google-suisse-romande'
   | '/blog/jours-feries-geneve-horaires-google'
   | '/blog/repondre-avis-google-lausanne'
   | '/blog/commerce-fribourg-francais-allemand';
@@ -68,6 +71,7 @@ export interface BlogArticle {
   dateLabelFr: string;
   readingTimeMinutes: number;
   headerImage: BlogImageAsset;
+  transparencyNotice?: string;
   intro: string;
   sections: BlogArticleSection[];
   faq?: BlogFaqItem[];
@@ -76,16 +80,331 @@ export interface BlogArticle {
 export const BLOG_INDEX_PATH: BlogRoutePath = '/blog';
 
 /**
- * Formats an ISO 8601 date (YYYY-MM-DD) into French numeric DD/MM/YYYY format
- * so visible article dates always stay strictly identical to JSON-LD dates.
+ * Formats an ISO 8601 date or datetime (YYYY-MM-DD or YYYY-MM-DDTHH:mm:ss+01:00)
+ * into French numeric DD/MM/YYYY format so visible article dates stay identical to JSON-LD.
  */
 export function formatIsoDateToFrNumeric(isoDate: string): string {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate.trim());
+  const match = /^(\d{4})-(\d{2})-(\d{2})(?:T.*)?$/.exec(isoDate.trim());
   if (!match) return isoDate;
   return `${match[3]}/${match[2]}/${match[1]}`;
 }
 
 export const BLOG_ARTICLES: readonly BlogArticle[] = [
+  {
+    path: '/blog/referencement-google-maps-lausanne',
+    slug: 'referencement-google-maps-lausanne',
+    city: 'Lausanne',
+    category: 'Fiche Google',
+    seoTitle: 'Google Maps à Lausanne : 7 actions pour mieux ressortir | Komero',
+    seoDescription:
+      'Commerçant à Lausanne ? 7 actions concrètes pour optimiser votre fiche Google et apparaître plus souvent dans Google Maps.',
+    keywords: [
+      'Google Maps Lausanne',
+      'référencement local Lausanne',
+      'fiche Google commerçant Lausanne',
+      'visibilité Google Maps Suisse romande',
+    ],
+    h1: 'Google Maps à Lausanne : 7 actions pour que votre commerce ressorte',
+    excerpt:
+      'Commerçant à Lausanne ? 7 actions concrètes, dans l’ordre, pour optimiser votre fiche Google Business Profile et apparaître plus souvent dans Google Maps.',
+    datePublished: '2026-12-20T09:00:00+01:00',
+    dateModified: '2026-12-20T09:00:00+01:00',
+    dateLabelFr: '20 décembre 2026',
+    readingTimeMinutes: 4,
+    headerImage: {
+      src: '/images/blog/lausanne-google-maps-commerce.jpg',
+      alt: 'Illustration d’une rue commerçante de Lausanne avec la cathédrale, le lac Léman et un repère Google Maps',
+      caption: 'Lausanne : 7 actions concrètes pour votre fiche Google Maps',
+      width: 1376,
+      height: 768,
+    },
+    transparencyNotice: "Transparence : Komero publie l'un des outils évoqués.",
+    intro:
+      "Quand un client cherche « boulangerie », « coiffeur » ou « restaurant » à Lausanne, Google Maps affiche quelques fiches seulement. Personne ne peut promettre une place précise, mais certaines habitudes aident vraiment votre fiche à être choisie. Voici les 7 actions à faire, dans l'ordre.",
+    sections: [
+      {
+        id: 'completez-votre-fiche-google-a-100',
+        heading: '1. Complétez votre fiche Google à 100 %',
+        paragraphs: [
+          "Nom exact de l'enseigne, adresse précise, numéro de téléphone, site, catégorie principale bien choisie, catégories secondaires, description claire de votre activité. Une fiche complète est plus facile à comprendre pour Google et plus rassurante pour le client.",
+        ],
+      },
+      {
+        id: 'gardez-vos-horaires-toujours-justes',
+        heading: '2. Gardez vos horaires toujours justes',
+        paragraphs: [
+          "Horaires habituels, mais aussi horaires de jours fériés et de vacances. Un client qui trouve porte close à cause d'un horaire erroné laisse rarement un bon avis. Voir notre guide [jours fériés et horaires Google à Genève](/blog/jours-feries-geneve-horaires-google), valable aussi pour les autres cantons romands.",
+        ],
+      },
+      {
+        id: 'ajoutez-regulierement-de-vraies-photos',
+        heading: '3. Ajoutez régulièrement de vraies photos',
+        paragraphs: [
+          "Devanture, intérieur, produits, équipe. Quelques nouvelles photos par mois montrent que le commerce est actif. Évitez les images de banque d'images.",
+        ],
+      },
+      {
+        id: 'recoltez-des-avis-et-repondez-a-chacun',
+        heading: '4. Récoltez des avis et répondez à chacun',
+        paragraphs: [
+          "Les avis sont l'un des signaux de visibilité locale. Demandez-les à tous vos clients sans contrepartie et répondez à chaque avis. Voir [répondre aux avis Google à Lausanne](/blog/repondre-avis-google-lausanne).",
+        ],
+      },
+      {
+        id: 'soyez-coherent-partout-sur-le-web',
+        heading: '5. Soyez cohérent partout sur le web',
+        paragraphs: [
+          'Nom, adresse et téléphone doivent être identiques sur votre site, votre fiche Google et les annuaires suisses comme local.ch ou search.ch. Les incohérences brouillent les signaux.',
+        ],
+      },
+      {
+        id: 'publiez-des-actualites-sur-votre-fiche',
+        heading: '6. Publiez des actualités sur votre fiche',
+        paragraphs: [
+          'Nouveauté, événement de quartier, offre de saison : une courte publication Google montre que votre fiche vit.',
+        ],
+      },
+      {
+        id: 'mesurez-ce-qui-se-passe',
+        heading: '7. Mesurez ce qui se passe',
+        paragraphs: [
+          "Dans Google Business Profile, regardez les appels, les demandes d'itinéraire et les clics vers votre site. Notez-les chaque mois pour voir ce qui progresse.",
+        ],
+      },
+      {
+        id: 'comment-komero-vous-aide',
+        heading: 'Comment Komero vous aide',
+        paragraphs: [
+          'Komero prépare chaque matin des brouillons de réponses à vos avis Google, que vous validez avant publication, et vous aide à garder votre fiche à jour. Voir [la gestion de la fiche Google](/gestion-fiche-google), [les avis Google](/avis-google-ia) et [les tarifs](/tarifs).',
+        ],
+      },
+    ],
+    faq: [
+      {
+        id: 'combien-de-temps-google-maps',
+        question: 'Combien de temps pour mieux ressortir sur Google Maps ?',
+        answer:
+          'Cela dépend de la concurrence de votre quartier. Une fiche complète et des avis réguliers donnent généralement des effets visibles en quelques semaines, sans garantie de position.',
+      },
+      {
+        id: 'faut-il-payer-google-maps',
+        question: 'Faut-il payer pour apparaître dans Google Maps ?',
+        answer:
+          'Non. La fiche Google Business Profile est gratuite. Seule la publicité Google Ads est payante.',
+      },
+      {
+        id: 'fiche-google-en-double',
+        question: 'Que faire si ma fiche est en double ?',
+        answer:
+          'Demandez la fusion ou la suppression du doublon depuis Google Business Profile, pour éviter de diviser vos avis.',
+      },
+    ],
+  },
+  {
+    path: '/blog/avis-google-valais-commerces-bilingues',
+    slug: 'avis-google-valais-commerces-bilingues',
+    city: 'Valais',
+    category: 'Avis Google',
+    seoTitle: 'Avis Google en Valais : répondre en français et en allemand | Komero',
+    seoDescription:
+      'Commerçant en Valais ? Comment répondre à vos avis Google en français et en allemand, avec des modèles prêts à adapter.',
+    keywords: [
+      'avis Google Valais',
+      'commerce bilingue Valais',
+      'répondre avis Google français allemand',
+      'modèles réponses avis Google Valais',
+    ],
+    h1: 'Avis Google en Valais : répondre à vos clients en français et en allemand',
+    excerpt:
+      'Commerçant en Valais ? Comment répondre aux avis Google en français et en allemand, avec quatre modèles prêts à adapter et les bonnes pratiques saisonnières.',
+    datePublished: '2026-12-20T09:00:00+01:00',
+    dateModified: '2026-12-20T09:00:00+01:00',
+    dateLabelFr: '20 décembre 2026',
+    readingTimeMinutes: 4,
+    headerImage: {
+      src: '/images/blog/valais-commerces-bilingues.jpg',
+      alt: 'Illustration du canton du Valais avec les collines de Valère et Tourbillon, le vignoble et des commerces locaux',
+      caption: 'Valais / Wallis : accueillir et répondre dans les deux langues',
+      width: 1376,
+      height: 768,
+    },
+    transparencyNotice: "Transparence : Komero publie l'un des outils évoqués.",
+    intro:
+      'Le Valais est un canton bilingue, et vos clients, locaux comme touristes, écrivent leurs avis dans la langue qui leur vient. Répondre dans la bonne langue montre du respect et rassure les prochains visiteurs. Voici comment faire sans y passer des heures.',
+    sections: [
+      {
+        id: 'repondez-dans-la-langue-de-lavis',
+        heading: "Répondez dans la langue de l'avis",
+        paragraphs: [
+          'Un avis en allemand reçoit une réponse en allemand, un avis en français une réponse en français. Pour un avis dans une autre langue, répondez simplement en français ou en anglais, en restant court.',
+        ],
+      },
+      {
+        id: 'modeles-de-reponse-a-adapter',
+        heading: 'Modèles de réponse à adapter',
+        models: [
+          {
+            heading: 'Avis positif en français',
+            text: '« Merci beaucoup pour votre retour, ravis de vous avoir accueillis. À très bientôt ! »',
+          },
+          {
+            heading: 'Avis positif en allemand',
+            text: '« Vielen Dank für Ihre Bewertung! Es freut uns, dass es Ihnen gefallen hat. Wir freuen uns auf Ihren nächsten Besuch. »',
+          },
+          {
+            heading: 'Avis négatif en français',
+            text: "« Merci d'avoir pris le temps de nous écrire. Nous sommes désolés que votre expérience n'ait pas été à la hauteur. Contactez-nous directement pour que nous trouvions une solution. »",
+          },
+          {
+            heading: 'Avis négatif en allemand',
+            text: '« Vielen Dank für Ihre Rückmeldung. Es tut uns leid, dass Ihr Besuch nicht Ihren Erwartungen entsprochen hat. Bitte kontaktieren Sie uns direkt, damit wir eine Lösung finden. »',
+          },
+        ],
+      },
+      {
+        id: 'commerces-saisonniers-horaires-a-jour',
+        heading: 'Commerces saisonniers : gardez vos horaires à jour',
+        paragraphs: [
+          "Si votre commerce change d'horaires selon la saison, mettez à jour la fiche Google avant chaque période. Un client qui arrive devant une porte fermée laisse souvent un avis négatif qu'on aurait pu éviter.",
+        ],
+      },
+      {
+        id: 'demandez-des-avis-dans-les-deux-langues',
+        heading: 'Demandez des avis dans les deux langues',
+        paragraphs: [
+          'Un QR code au comptoir avec une phrase en français et en allemand facilite la démarche pour tous les clients. Respectez les règles de Google : aucune contrepartie, demandez à tous. Voir [récolter des avis Google](/blog/recolter-avis-google-suisse-romande) et [répondre aux avis en plusieurs langues à Fribourg](/blog/commerce-fribourg-francais-allemand).',
+        ],
+      },
+      {
+        id: 'comment-komero-vous-aide',
+        heading: 'Comment Komero vous aide',
+        paragraphs: [
+          'Komero prépare des brouillons de réponses que vous validez avant publication. Voir [les avis Google](/avis-google-ia) et [les tarifs](/tarifs).',
+        ],
+      },
+    ],
+    faq: [
+      {
+        id: 'repondre-tous-les-avis-allemand',
+        question: 'Faut-il répondre à tous les avis, même en allemand ?',
+        answer:
+          'Oui, dans la mesure du possible. Une réponse courte dans la langue du client suffit.',
+      },
+      {
+        id: 'repondre-francais-avis-allemand',
+        question: 'Peut-on répondre en français à un avis en allemand ?',
+        answer:
+          "C'est possible, mais répondre dans la langue de l'avis est mieux perçu et plus rassurant pour les futurs clients.",
+      },
+      {
+        id: 'traducteur-automatique-suffisant',
+        question: 'Un traducteur automatique est-il suffisant ?',
+        answer:
+          'Pour une réponse simple, oui, à condition de relire le résultat. Évitez les tournures trop littérales.',
+      },
+    ],
+  },
+  {
+    path: '/blog/recolter-avis-google-suisse-romande',
+    slug: 'recolter-avis-google-suisse-romande',
+    city: 'Suisse romande',
+    category: 'Avis Google',
+    seoTitle: 'Récolter des avis Google en Suisse romande : guide pratique | Komero',
+    seoDescription:
+      'Comment demander des avis Google à vos clients en Suisse romande : lien, QR code, bon moment et règles de Google.',
+    keywords: [
+      'récolter avis Google Suisse romande',
+      'demander avis Google QR code',
+      'lien avis Google commerçant',
+      'règles Google avis clients',
+    ],
+    h1: 'Récolter des avis Google en Suisse romande : le guide pour commerçants',
+    excerpt:
+      'Lien direct, QR code au comptoir, bon moment pour demander et règles de Google : la méthode simple pour récolter des avis Google en Suisse romande.',
+    datePublished: '2026-12-20T09:00:00+01:00',
+    dateModified: '2026-12-20T09:00:00+01:00',
+    dateLabelFr: '20 décembre 2026',
+    readingTimeMinutes: 3,
+    headerImage: {
+      src: '/images/blog/suisse-romande-recolter-avis.jpg',
+      alt: 'Illustration d’une place commerçante de Suisse romande au bord du lac avec cinq étoiles dorées',
+      caption: 'Récolter des avis Google simplement au comptoir en Suisse romande',
+      width: 1376,
+      height: 768,
+    },
+    transparencyNotice: "Transparence : Komero publie l'un des outils évoqués.",
+    intro:
+      'Les clients regardent les avis Google avant de pousser votre porte, en Suisse comme ailleurs. Une méthode simple suffit pour en récolter régulièrement.',
+    sections: [
+      {
+        id: 'creez-votre-lien-davis',
+        heading: "1. Créez votre lien d'avis",
+        paragraphs: [
+          "Depuis Google Business Profile, copiez le lien direct qui ouvre la fenêtre d'avis et testez-le sur votre téléphone.",
+        ],
+      },
+      {
+        id: 'affichez-un-qr-code-a-la-caisse',
+        heading: '2. Affichez un QR code à la caisse',
+        paragraphs: [
+          'Imprimez le QR code et placez-le près de la caisse, sur le comptoir ou sur le ticket, avec une phrase courte. Si vous avez une clientèle de touristes ou de frontaliers, ajoutez la phrase en deux langues.',
+        ],
+      },
+      {
+        id: 'demandez-au-bon-moment',
+        heading: '3. Demandez au bon moment',
+        paragraphs: [
+          "Après un bon conseil, un compliment, un remerciement. Pas pendant la file d'attente.",
+        ],
+      },
+      {
+        id: 'respectez-les-regles-de-google',
+        heading: '4. Respectez les règles de Google',
+        paragraphs: [
+          "Aucune réduction ni cadeau en échange d'un avis, demandez à tous vos clients, ne filtrez pas les avis négatifs.",
+        ],
+      },
+      {
+        id: 'repondez-a-chaque-avis',
+        heading: '5. Répondez à chaque avis',
+        paragraphs: [
+          'Remerciez, citez un détail, restez calme. Voir [répondre aux avis Google à Lausanne](/blog/repondre-avis-google-lausanne).',
+        ],
+      },
+      {
+        id: 'par-type-de-commerce',
+        heading: 'Par type de commerce',
+        paragraphs: [
+          'Exemples pour la [boulangerie](/metiers/boulangerie-patisserie), le [salon de coiffure](/metiers/salon-coiffure-beaute), le [restaurant](/metiers/restaurant-cafe), le [caviste](/metiers/caviste-epicerie-fine) et la [boutique indépendante](/metiers/boutique-independante).',
+        ],
+      },
+      {
+        id: 'comment-komero-vous-aide',
+        heading: 'Comment Komero vous aide',
+        paragraphs: [
+          'Le Starter Pack fournit un QR code à imprimer et un lien pour le comptoir, et Komero prépare des brouillons de réponses que vous validez avant publication. Voir [les avis Google](/avis-google-ia) et [les tarifs](/tarifs).',
+        ],
+      },
+    ],
+    faq: [
+      {
+        id: 'offrir-rabais-echange-avis',
+        question: "Peut-on offrir un rabais en échange d'un avis ?",
+        answer: "Non, Google l'interdit et les avis concernés peuvent être supprimés.",
+      },
+      {
+        id: 'demander-a-tous-les-clients',
+        question: 'Faut-il demander à tous les clients ?',
+        answer: 'Oui, à tous, pas seulement aux plus satisfaits.',
+      },
+      {
+        id: 'avis-aident-ressortir-google-maps',
+        question: 'Les avis aident-ils à ressortir dans Google Maps ?',
+        answer:
+          "Ils font partie des signaux de visibilité locale, parmi d'autres. Aucun résultat précis ne peut être garanti.",
+      },
+    ],
+  },
   {
     path: '/blog/jours-feries-geneve-horaires-google',
     slug: 'jours-feries-geneve-horaires-google',
@@ -392,9 +711,12 @@ export const BLOG_ROUTE_PATHS: readonly BlogRoutePath[] = [
 ];
 
 const BLOG_ARTICLE_BY_PATH: Record<BlogArticlePath, BlogArticle> = {
-  '/blog/jours-feries-geneve-horaires-google': BLOG_ARTICLES[0],
-  '/blog/repondre-avis-google-lausanne': BLOG_ARTICLES[1],
-  '/blog/commerce-fribourg-francais-allemand': BLOG_ARTICLES[2],
+  '/blog/referencement-google-maps-lausanne': BLOG_ARTICLES[0],
+  '/blog/avis-google-valais-commerces-bilingues': BLOG_ARTICLES[1],
+  '/blog/recolter-avis-google-suisse-romande': BLOG_ARTICLES[2],
+  '/blog/jours-feries-geneve-horaires-google': BLOG_ARTICLES[3],
+  '/blog/repondre-avis-google-lausanne': BLOG_ARTICLES[4],
+  '/blog/commerce-fribourg-francais-allemand': BLOG_ARTICLES[5],
 };
 
 export function isBlogArticlePath(path: string): path is BlogArticlePath {
@@ -410,5 +732,8 @@ export function getBlogArticle(path: BlogArticlePath): BlogArticle {
 }
 
 export function getRelatedBlogArticles(path: BlogArticlePath): BlogArticle[] {
-  return BLOG_ARTICLES.filter((article) => article.path !== path);
+  const index = BLOG_ARTICLES.findIndex((article) => article.path === path);
+  if (index === -1) return BLOG_ARTICLES.slice(0, 2);
+  const rotated = [...BLOG_ARTICLES.slice(index + 1), ...BLOG_ARTICLES.slice(0, index)];
+  return rotated.slice(0, 2);
 }

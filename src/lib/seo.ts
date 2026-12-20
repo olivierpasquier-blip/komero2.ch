@@ -68,6 +68,20 @@ export function isLegalRoutePath(path: RoutePath): boolean {
  return LEGAL_ROUTES.has(path);
 }
 
+const BLOG_ARTICLE_SEO_ENTRIES = Object.fromEntries(
+ BLOG_ARTICLES.map((article) => [
+ article.path,
+ {
+ path: article.path,
+ title: article.seoTitle,
+ description: article.seoDescription,
+ breadcrumbLabel: article.h1,
+ robots: 'index, follow',
+ keywords: article.keywords,
+ },
+ ])
+) as Record<BlogArticlePath, PageSeoMeta>;
+
 export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> = {
  fr: {
  '/': {
@@ -251,30 +265,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  robots: 'index, follow',
  keywords: ['blog Komero Suisse romande', 'avis Google Suisse', 'visibilité locale Romandie'],
  },
- '/blog/jours-feries-geneve-horaires-google': {
- path: '/blog/jours-feries-geneve-horaires-google',
- title: BLOG_ARTICLES[0].seoTitle,
- description: BLOG_ARTICLES[0].seoDescription,
- breadcrumbLabel: BLOG_ARTICLES[0].h1,
- robots: 'index, follow',
- keywords: BLOG_ARTICLES[0].keywords,
- },
- '/blog/repondre-avis-google-lausanne': {
- path: '/blog/repondre-avis-google-lausanne',
- title: BLOG_ARTICLES[1].seoTitle,
- description: BLOG_ARTICLES[1].seoDescription,
- breadcrumbLabel: BLOG_ARTICLES[1].h1,
- robots: 'index, follow',
- keywords: BLOG_ARTICLES[1].keywords,
- },
- '/blog/commerce-fribourg-francais-allemand': {
- path: '/blog/commerce-fribourg-francais-allemand',
- title: BLOG_ARTICLES[2].seoTitle,
- description: BLOG_ARTICLES[2].seoDescription,
- breadcrumbLabel: BLOG_ARTICLES[2].h1,
- robots: 'index, follow',
- keywords: BLOG_ARTICLES[2].keywords,
- },
+ ...BLOG_ARTICLE_SEO_ENTRIES,
  '/contact': {
  path: '/contact',
  title: 'Contact et démo de 5 minutes | Komero Suisse',
@@ -475,30 +466,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  robots: 'index, follow',
  keywords: ['Komero Blog Schweiz', 'Google-Bewertungen Schweiz'],
  },
- '/blog/jours-feries-geneve-horaires-google': {
- path: '/blog/jours-feries-geneve-horaires-google',
- title: BLOG_ARTICLES[0].seoTitle,
- description: BLOG_ARTICLES[0].seoDescription,
- breadcrumbLabel: BLOG_ARTICLES[0].h1,
- robots: 'index, follow',
- keywords: BLOG_ARTICLES[0].keywords,
- },
- '/blog/repondre-avis-google-lausanne': {
- path: '/blog/repondre-avis-google-lausanne',
- title: BLOG_ARTICLES[1].seoTitle,
- description: BLOG_ARTICLES[1].seoDescription,
- breadcrumbLabel: BLOG_ARTICLES[1].h1,
- robots: 'index, follow',
- keywords: BLOG_ARTICLES[1].keywords,
- },
- '/blog/commerce-fribourg-francais-allemand': {
- path: '/blog/commerce-fribourg-francais-allemand',
- title: BLOG_ARTICLES[2].seoTitle,
- description: BLOG_ARTICLES[2].seoDescription,
- breadcrumbLabel: BLOG_ARTICLES[2].h1,
- robots: 'index, follow',
- keywords: BLOG_ARTICLES[2].keywords,
- },
+ ...BLOG_ARTICLE_SEO_ENTRIES,
  '/contact': {
  path: '/contact',
  title: 'Kontakt & 5-Minuten-Demo | Komero Schweiz',
@@ -699,30 +667,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  robots: 'index, follow',
  keywords: ['Komero blog Switzerland', 'Google reviews Switzerland'],
  },
- '/blog/jours-feries-geneve-horaires-google': {
- path: '/blog/jours-feries-geneve-horaires-google',
- title: BLOG_ARTICLES[0].seoTitle,
- description: BLOG_ARTICLES[0].seoDescription,
- breadcrumbLabel: BLOG_ARTICLES[0].h1,
- robots: 'index, follow',
- keywords: BLOG_ARTICLES[0].keywords,
- },
- '/blog/repondre-avis-google-lausanne': {
- path: '/blog/repondre-avis-google-lausanne',
- title: BLOG_ARTICLES[1].seoTitle,
- description: BLOG_ARTICLES[1].seoDescription,
- breadcrumbLabel: BLOG_ARTICLES[1].h1,
- robots: 'index, follow',
- keywords: BLOG_ARTICLES[1].keywords,
- },
- '/blog/commerce-fribourg-francais-allemand': {
- path: '/blog/commerce-fribourg-francais-allemand',
- title: BLOG_ARTICLES[2].seoTitle,
- description: BLOG_ARTICLES[2].seoDescription,
- breadcrumbLabel: BLOG_ARTICLES[2].h1,
- robots: 'index, follow',
- keywords: BLOG_ARTICLES[2].keywords,
- },
+ ...BLOG_ARTICLE_SEO_ENTRIES,
  '/contact': {
  path: '/contact',
  title: 'Contact & 5-Minute Demo | Komero Switzerland',

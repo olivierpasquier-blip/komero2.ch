@@ -98,9 +98,27 @@
   </url>
   <url>
     <loc>https://www.komero.ch/blog</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.komero.ch/blog/referencement-google-maps-lausanne</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.komero.ch/blog/avis-google-valais-commerces-bilingues</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.komero.ch/blog/recolter-avis-google-suisse-romande</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.komero.ch/blog/jours-feries-geneve-horaires-google</loc>

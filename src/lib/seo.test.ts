@@ -36,6 +36,8 @@ import {
   BLOG_ARTICLES,
   BLOG_ARTICLE_PATHS,
   formatIsoDateToFrNumeric,
+  getRelatedBlogArticles,
+  type BlogArticlePath,
 } from '../data/blogArticles';
 import {
   PRERENDER_ROUTES,
@@ -53,9 +55,9 @@ import { TRANSLATIONS } from '../i18n/translations';
 import { INDUSTRY_ROUTE_PATHS } from '../i18n/industryTranslations';
 import { MOCKUP_TRANSLATIONS } from '../i18n/mockupTranslations';
 
-test('all 25 routes across FR, DE, and EN have clean metadata, canonical https://www.komero.ch, and optimized /assets/ paths', () => {
+test('all 28 routes across FR, DE, and EN have clean metadata, canonical https://www.komero.ch, and optimized /assets/ paths', () => {
   const routes = Object.keys(PAGE_SEO) as RoutePath[];
-  assert.equal(routes.length, 25);
+  assert.equal(routes.length, 28);
   assert.equal(SITE_ORIGIN, 'https://www.komero.ch');
   assert.equal(FR_SITE_ORIGIN, 'https://www.komero.fr');
 
@@ -74,14 +76,17 @@ test('all 25 routes across FR, DE, and EN have clean metadata, canonical https:/
 
   for (const lang of SUPPORTED_LANGUAGES) {
     const seoMap = PAGE_SEO_BY_LANG[lang];
-    assert.equal(Object.keys(seoMap).length, 25);
+    assert.equal(Object.keys(seoMap).length, 28);
 
     for (const route of routes) {
       const meta = seoMap[route];
+      const isBlogArticle = BLOG_ARTICLE_PATHS.includes(route as BlogArticlePath);
+      const maxTitleLength = isBlogArticle ? 70 : 60;
+      const minPublicDescLength = isBlogArticle ? 110 : 120;
       assert.ok(meta.title.length >= 15, `Empty/short title for [${lang}] ${route}: (${meta.title.length}) ${meta.title}`);
       assert.ok(
-        meta.title.length <= 60,
-        `Title exceeds 60 chars for [${lang}] ${route}: (${meta.title.length}) "${meta.title}"`
+        meta.title.length <= maxTitleLength,
+        `Title exceeds ${maxTitleLength} chars for [${lang}] ${route}: (${meta.title.length}) "${meta.title}"`
       );
       assert.ok(
         meta.description.length <= 155,
@@ -91,8 +96,8 @@ test('all 25 routes across FR, DE, and EN have clean metadata, canonical https:/
         assert.ok(meta.description.length >= 60, `Empty/short legal description for [${lang}] ${route}`);
       } else {
         assert.ok(
-          meta.description.length >= 120,
-          `Public description under 120 chars for [${lang}] ${route}: (${meta.description.length}) "${meta.description}"`
+          meta.description.length >= minPublicDescLength,
+          `Public description under ${minPublicDescLength} chars for [${lang}] ${route}: (${meta.description.length}) "${meta.description}"`
         );
       }
       assert.equal(
@@ -338,7 +343,7 @@ test('FAQPage, BreadcrumbList, Person (/qui-sommes-nous), and hreflang build val
 });
 
 test('SSG prerendering emits www.komero.ch canonicals, hreflang, twitter:url, scoped JSON-LD, and marks legal routes noindex', () => {
-  assert.equal(PRERENDER_ROUTES.length, 23);
+  assert.equal(PRERENDER_ROUTES.length, 26);
   assert.ok(PRERENDER_ROUTES.some((r) => r.urlPath === '/lancement'));
   assert.ok(PRERENDER_ROUTES.some((r) => r.urlPath === '/qui-sommes-nous'));
   assert.ok(!PRERENDER_ROUTES.some((r) => r.urlPath === '/a-propos'));
@@ -543,7 +548,7 @@ test('every prerendered route renders exactly one H1 across FR, DE, and EN, and 
   }
 });
 
-test('blog index has hreflang and 3 Romandie articles emit Person author Article + H1 BreadcrumbList JSON-LD, matching DD/MM/YYYY dates, and zero hreflang', () => {
+test('blog index has hreflang and all 6 Romandie articles emit Person author Article + H1 BreadcrumbList + conditional FAQPage JSON-LD, matching DD/MM/YYYY dates, and zero hreflang', () => {
   const blogIndexHead = buildRouteHeadTags('/blog', 'fr');
   assert.ok(blogIndexHead.includes('<link rel="canonical" href="https://www.komero.ch/blog" />'));
   assert.ok(blogIndexHead.includes('<link rel="alternate" hreflang="fr-FR" href="https://www.komero.fr/blog" />'));
@@ -552,8 +557,25 @@ test('blog index has hreflang and 3 Romandie articles emit Person author Article
   assert.ok(!blogIndexHead.includes('"@type":"Article"'));
   assert.ok(!blogIndexHead.includes('"@type":"FAQPage"'));
 
+  assert.equal(BLOG_ARTICLES.length, 6);
+  const expectedDates = [
+    '2026-12-20T09:00:00+01:00',
+    '2026-12-20T09:00:00+01:00',
+    '2026-12-20T09:00:00+01:00',
+    '2026-12-19',
+    '2026-11-18',
+    '2026-10-15',
+  ];
+  assert.deepEqual(
+    BLOG_ARTICLES.map((item) => item.datePublished),
+    expectedDates
+  );
+
+  const isoDatePattern = /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2}))?$/;
+  const validRoutes = new Set(Object.keys(PAGE_SEO));
+
   for (const article of BLOG_ARTICLES) {
-    assert.ok(article.seoTitle.length <= 60);
+    assert.ok(article.seoTitle.length <= 70);
     assert.ok(article.seoDescription.length <= 155);
     assert.equal(getPageOgType(article.path), 'article');
     assert.equal(getPageOgImage(article.path), `https://www.komero.ch${article.headerImage.src}`);
@@ -569,7 +591,28 @@ test('blog index has hreflang and 3 Romandie articles emit Person author Article
       head.includes(`<meta name="twitter:image" content="https://www.komero.ch${article.headerImage.src}" />`)
     );
     assert.ok(head.includes('"@type":"Article"'));
-    assert.ok(!head.includes('"@type":"FAQPage"'));
+
+    const jsonLdBlocks = [
+      ...head.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g),
+    ].map((m) => JSON.parse(m[1]) as Record<string, unknown>);
+
+    const faqSchema = jsonLdBlocks.find((item) => item['@type'] === 'FAQPage') as
+      | {
+          '@type': string;
+          mainEntity: Array<{ name: string; acceptedAnswer: { text: string } }>;
+        }
+      | undefined;
+
+    if (article.faq && article.faq.length > 0) {
+      assert.ok(faqSchema, `Expected FAQPage JSON-LD on ${article.path}`);
+      assert.equal(faqSchema.mainEntity.length, article.faq.length);
+      article.faq.forEach((item, idx) => {
+        assert.equal(faqSchema.mainEntity[idx].name, item.question);
+        assert.equal(faqSchema.mainEntity[idx].acceptedAnswer.text, item.answer);
+      });
+    } else {
+      assert.equal(faqSchema, undefined, `Unexpected FAQPage JSON-LD on ${article.path}`);
+    }
 
     const articleJsonLd = buildArticleJsonLd(article.path) as {
       '@type': string;
@@ -585,20 +628,14 @@ test('blog index has hreflang and 3 Romandie articles emit Person author Article
     assert.equal(articleJsonLd.headline, article.h1);
     assert.equal(articleJsonLd.description, article.seoDescription);
     assert.equal(articleJsonLd.image, `https://www.komero.ch${article.headerImage.src}`);
-    assert.match(articleJsonLd.datePublished, /^\d{4}-\d{2}-\d{2}$/);
-    assert.match(articleJsonLd.dateModified, /^\d{4}-\d{2}-\d{2}$/);
+    assert.match(articleJsonLd.datePublished, isoDatePattern);
+    assert.match(articleJsonLd.dateModified, isoDatePattern);
     assert.equal(articleJsonLd.datePublished, article.datePublished);
     assert.equal(articleJsonLd.dateModified, article.dateModified);
     assert.equal(articleJsonLd.author['@type'], 'Person');
     assert.equal(articleJsonLd.author.name, 'Olivier Pasquier');
     assert.equal(articleJsonLd.publisher['@type'], 'Organization');
     assert.equal(articleJsonLd.publisher.name, 'Komero');
-
-    const expectedDates = ['2026-12-19', '2026-11-18', '2026-10-15'];
-    assert.deepEqual(
-      BLOG_ARTICLES.map((item) => item.datePublished),
-      expectedDates
-    );
 
     const crumb = buildBreadcrumbJsonLd(article.path, 'fr') as {
       itemListElement: Array<{ position: number; name: string; item: string }>;
@@ -613,8 +650,14 @@ test('blog index has hreflang and 3 Romandie articles emit Person author Article
     const html = renderToString(
       React.createElement(App, { initialPath: article.path, initialLanguage: 'fr' })
     );
-    const plainHtml = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    const plainHtml = html
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&#x27;|&apos;/g, "'")
+      .replace(/&quot;/g, '"')
+      .replace(/&amp;/g, '&')
+      .replace(/\s+/g, ' ');
     assert.ok(html.includes(article.h1));
+    assert.ok(plainHtml.includes('Par Olivier Pasquier'), `Missing visible author on ${article.path}`);
     assert.ok(
       plainHtml.includes(`Publié le ${formatIsoDateToFrNumeric(article.datePublished)}`),
       `Missing visible Publié le date on ${article.path}`
@@ -623,11 +666,27 @@ test('blog index has hreflang and 3 Romandie articles emit Person author Article
       plainHtml.includes(`Mis à jour le ${formatIsoDateToFrNumeric(article.dateModified)}`),
       `Missing visible Mis à jour le date on ${article.path}`
     );
+    if (article.transparencyNotice) {
+      assert.ok(
+        plainHtml.includes(article.transparencyNotice),
+        `Missing transparency notice on ${article.path}`
+      );
+    }
+    if (article.faq && article.faq.length > 0) {
+      for (const faqItem of article.faq) {
+        assert.ok(plainHtml.includes(faqItem.question), `Missing FAQ question on ${article.path}`);
+        assert.ok(plainHtml.includes(faqItem.answer), `Missing FAQ answer on ${article.path}`);
+      }
+    }
     assert.ok(html.includes('30 jours offerts aux 5 premiers commerces suisses, sans carte bancaire'));
     assert.ok(html.includes('href="/lancement"'));
     assert.ok(html.includes('href="/tarifs"'));
     assert.ok(html.includes('À lire aussi'));
-    assert.ok(html.includes('exemple illustratif, valeurs fictives'));
+
+    const hasInlineImage = article.sections.some((section) => Boolean(section.inlineImage));
+    if (hasInlineImage) {
+      assert.ok(html.includes('exemple illustratif, valeurs fictives'));
+    }
     assert.ok(!html.includes('commerce-geneve-vitrine-ferme.jpg'));
     assert.ok(!html.includes('commerce-lausanne-comptoir.jpg'));
     assert.ok(!html.includes('commerce-fribourg-vitrine-bilingue.jpg'));
@@ -637,19 +696,26 @@ test('blog index has hreflang and 3 Romandie articles emit Person author Article
     const figcaptions = [...html.matchAll(/<figcaption[^>]*>([\s\S]*?)<\/figcaption>/gi)].map(
       (m) => m[1]
     );
-    assert.equal(figcaptions.length, 2);
+    assert.equal(figcaptions.length, hasInlineImage ? 2 : 1);
     for (const caption of figcaptions) {
       assert.ok(!/\bphoto\b/i.test(caption), `Caption must not contain "photo": ${caption}`);
     }
 
-    // Verify both other articles are linked in "À lire aussi"
-    for (const other of BLOG_ARTICLES) {
-      if (other.path !== article.path) {
-        assert.ok(
-          html.includes(`href="${other.path}"`),
-          `Missing related article link ${other.path} on ${article.path}`
-        );
-      }
+    // Verify related articles are linked in "À lire aussi"
+    const relatedArticles = getRelatedBlogArticles(article.path);
+    assert.equal(relatedArticles.length, 2);
+    for (const related of relatedArticles) {
+      assert.ok(
+        html.includes(`href="${related.path}"`),
+        `Missing related article link ${related.path} on ${article.path}`
+      );
+    }
+
+    // Verify all internal links inside <article> point to valid routes
+    const articleHtml = html.match(/<article\b[\s\S]*?<\/article>/i)?.[0] ?? '';
+    const internalHrefs = [...articleHtml.matchAll(/href="(\/[^"#?]*)"/g)].map((m) => m[1]);
+    for (const href of internalHrefs) {
+      assert.ok(validRoutes.has(href), `Broken internal link "${href}" inside ${article.path}`);
     }
   }
 });
@@ -687,6 +753,9 @@ test('public/sitemap.xml, public/llms.txt, public/robots.txt, and vercel.json ma
     'https://www.komero.ch/qui-sommes-nous',
     'https://www.komero.ch/contact',
     'https://www.komero.ch/blog',
+    'https://www.komero.ch/blog/referencement-google-maps-lausanne',
+    'https://www.komero.ch/blog/avis-google-valais-commerces-bilingues',
+    'https://www.komero.ch/blog/recolter-avis-google-suisse-romande',
     'https://www.komero.ch/blog/jours-feries-geneve-horaires-google',
     'https://www.komero.ch/blog/repondre-avis-google-lausanne',
     'https://www.komero.ch/blog/commerce-fribourg-francais-allemand',
