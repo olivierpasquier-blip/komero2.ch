@@ -21,8 +21,8 @@ export interface FeaturePageTemplateProps {
   heroVisual: React.ReactNode;
   mockup: React.ReactNode;
   children?: React.ReactNode;
-  /** Contenu affiché juste sous l'en-tête (avant le bloc problème / solution). */
-  afterHero?: React.ReactNode;
+  /** Contenu affiché tout en haut de la page, avant l'en-tête de la fonction. */
+  beforeHero?: React.ReactNode;
 }
 
 export function FeaturePageTemplate({
@@ -39,7 +39,7 @@ export function FeaturePageTemplate({
   heroVisual,
   mockup,
   children,
-  afterHero,
+  beforeHero,
 }: FeaturePageTemplateProps) {
   const { language } = useLanguage();
   const t = TRANSLATIONS[language].featureTemplate;
@@ -48,6 +48,8 @@ export function FeaturePageTemplate({
 
   return (
     <div>
+      {beforeHero}
+
       {/* 1. HERO BENEFICE CLIENT + VISUEL INTERACTIF DOUBLE ÉCRAN */}
       <section className="bg-white pt-10 pb-12 lg:pt-14 lg:pb-16 overflow-x-clip">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -83,8 +85,6 @@ export function FeaturePageTemplate({
           </div>
         </div>
       </section>
-
-      {afterHero}
 
       {/* 2. BLOC PROBLÈME / SOLUTION */}
       <section
