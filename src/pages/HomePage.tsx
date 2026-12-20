@@ -23,6 +23,7 @@ import { TRANSLATIONS } from '../i18n/translations';
 import { trackReserveSpotClick } from '../lib/analytics';
 import { Link } from '../components/Router';
 import { StarterPackVisual } from '../components/StarterPackVisual';
+import { ReviewToPostShowcase } from '../components/ReviewToPostShowcase';
 import { TeamAvatar } from '../components/TeamAvatar';
 import { GoogleProfileShowcase } from '../components/mockups/GoogleProfileShowcase';
 import { HeroCompositeMockup } from '../components/mockups/HeroCompositeMockup';
@@ -283,6 +284,9 @@ export function HomePage() {
           <GoogleProfileShowcase />
         </div>
       </section>
+
+      {/* 2bis. AVIS 5 ÉTOILES → POSTS (#avis-en-post) */}
+      <ReviewToPostShowcase ctaHref="/avis-google-ia" className="bg-white py-16 lg:py-20 border-b border-slate-200/80" />
 
       {/* 3. SECTION STARTER PACK CONTACTS & AVIS GOOGLE */}
       <section
