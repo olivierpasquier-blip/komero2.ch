@@ -28,7 +28,7 @@ export function GoogleReviewsPage() {
       solutionPoints={copy.solutionPoints}
       heroVisual={<GoogleReviewsHeroVisual />}
       mockup={<GoogleReviewsMockup />}
-      afterHero={<ReviewToPostShowcase className="bg-[#F8FAFC] py-16 lg:py-20 border-y border-slate-200/80" />}
+      beforeHero={<ReviewToPostShowcase className="bg-[#F8FAFC] py-16 lg:py-20 border-y border-slate-200/80" />}
     >
       <section className="bg-white py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
