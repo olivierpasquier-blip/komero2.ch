@@ -6,6 +6,7 @@ import { ResilientImage } from '../components/DeviceFrames';
 import { FeaturePageTemplate } from '../components/FeaturePageTemplate';
 import { GoogleReviewsHeroVisual } from '../components/mockups/FeatureHeroMockups';
 import { GoogleReviewsMockup } from '../components/mockups/GoogleReviewsMockup';
+import { ReviewToPostShowcase } from '../components/ReviewToPostShowcase';
 
 const BULLET_ICONS = [MapPin, QrCode, Star, ShieldCheck] as const;
 
@@ -28,6 +29,7 @@ export function GoogleReviewsPage() {
       heroVisual={<GoogleReviewsHeroVisual />}
       mockup={<GoogleReviewsMockup />}
     >
+      <ReviewToPostShowcase className="bg-[#F8FAFC] py-16 lg:py-20 border-y border-slate-200/80" />
       <section className="bg-white py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">

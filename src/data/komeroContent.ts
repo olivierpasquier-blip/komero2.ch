@@ -488,6 +488,13 @@ export function getPricingComparisonRows(lang: Language = 'fr'): PricingComparis
  premium: true,
  },
  {
+ id: 'review-posts',
+ label: 'Ihre 5-Sterne-Bewertungen werden zu Beiträgen für Instagram, Facebook & Google (Freigabe vor Veröffentlichung)',
+ path: '/avis-google-ia',
+ essentiel: true,
+ premium: true,
+ },
+ {
  id: 'starter-pack',
  label: 'Starter Pack Kontakte & Express-Bewertungen (QR-Aufsteller für die Theke)',
  essentiel: 'Gratis inklusive',
@@ -549,6 +556,13 @@ export function getPricingComparisonRows(lang: Language = 'fr'): PricingComparis
  id: 'social',
  label: 'Express Social Media (30 Instagram & Facebook posts/month)',
  path: '/reseaux-sociaux',
+ essentiel: true,
+ premium: true,
+ },
+ {
+ id: 'review-posts',
+ label: 'Your 5-star Google reviews turned into Instagram, Facebook & Google posts (approval before publishing)',
+ path: '/avis-google-ia',
  essentiel: true,
  premium: true,
  },
@@ -617,6 +631,13 @@ export function getPricingComparisonRows(lang: Language = 'fr'): PricingComparis
  premium: true,
  },
  {
+ id: 'review-posts',
+ label: 'Vos avis 5 étoiles transformés en posts Instagram, Facebook & Google (validation avant publication)',
+ path: '/avis-google-ia',
+ essentiel: true,
+ premium: true,
+ },
+ {
  id: 'starter-pack',
  label: 'Starter Pack Contacts & Avis Express offert (chevalet QR code de comptoir)',
  essentiel: 'Offert',
@@ -678,12 +699,14 @@ export function getPricingPlans(lang: Language = 'fr'): PricingPlan[] {
  'Antworten auf Google-Bewertungen (bis 100/Monat, 1-Klick-Freigabe, revDSG/DSGVO-Anonymisierung)',
  'Pflege Ihres Google-Unternehmensprofils (Sonderöffnungszeiten, Feiertage, KI-Beschreibung)',
  'Social Media Express (30 Posts/Monat auf Instagram & Facebook)',
+ '5-Sterne-Bewertungen automatisch als Beitrag vorbereitet (zählen zu den 30 Beiträgen, Freigabe vor Veröffentlichung)',
  'Starter Pack Kontakte & Express-Bewertungen gratis (QR-Code-Aufsteller für die Theke)',
  ],
  featureLinks: {
  0: '/avis-google-ia',
  1: '/gestion-fiche-google',
  2: '/reseaux-sociaux',
+ 3: '/avis-google-ia',
  },
  },
  {
@@ -734,12 +757,14 @@ export function getPricingPlans(lang: Language = 'fr'): PricingPlan[] {
  'Google Review Replies (up to 100/month, human approval, FADP/GDPR anonymization)',
  'Google Business Profile management (special hours, public holidays, AI description)',
  'Express Social Media (30 Instagram & Facebook posts/month)',
+ '5-star reviews automatically turned into posts (counted in the 30 posts, approval before publishing)',
  'Free Contacts & Express Reviews Starter Pack (countertop QR code stand)',
  ],
  featureLinks: {
  0: '/avis-google-ia',
  1: '/gestion-fiche-google',
  2: '/reseaux-sociaux',
+ 3: '/avis-google-ia',
  },
  },
  {
@@ -789,12 +814,14 @@ export function getPricingPlans(lang: Language = 'fr'): PricingPlan[] {
  'Réponses aux Avis Google (jusqu’à 100/mois, validation avant publication, anonymisation nLPD/RGPD)',
  'Gestion de votre Fiche Google (horaires exceptionnels, jours fériés, description IA)',
  'Réseaux Sociaux Express (30 posts/mois Instagram & Facebook)',
+ 'Vos avis 5 étoiles transformés en posts (dans les 30 publications, validation avant publication)',
  'Starter Pack Contacts & Avis Express offert (chevalet QR code de comptoir)',
  ],
  featureLinks: {
  0: '/avis-google-ia',
  1: '/gestion-fiche-google',
  2: '/reseaux-sociaux',
+ 3: '/avis-google-ia',
  },
  },
  {
