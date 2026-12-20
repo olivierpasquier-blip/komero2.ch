@@ -175,7 +175,7 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
         id: 'comment-komero-vous-aide',
         heading: 'Comment Komero vous aide',
         paragraphs: [
-          'Komero prépare chaque matin des brouillons de réponses à vos avis Google, que vous validez avant publication, et vous aide à garder votre fiche à jour. Voir [la gestion de la fiche Google](/gestion-fiche-google), [les avis Google](/avis-google-ia) et [les tarifs](/tarifs).',
+          'Komero vérifie vos avis Google toutes les heures et prépare dès qu’un avis arrive un brouillon de réponse, que vous validez avant publication, et vous aide à garder votre fiche à jour. Voir [la gestion de la fiche Google](/gestion-fiche-google), [les avis Google](/avis-google-ia) et [les tarifs](/tarifs).',
         ],
       },
     ],

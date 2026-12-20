@@ -23,7 +23,7 @@ import { TRANSLATIONS } from '../i18n/translations';
 import { trackReserveSpotClick } from '../lib/analytics';
 import { Link } from '../components/Router';
 import { StarterPackVisual } from '../components/StarterPackVisual';
-import { ReviewToPostShowcase } from '../components/ReviewToPostShowcase';
+import { ReviewToPostBanner, ReviewToPostShowcase } from '../components/ReviewToPostShowcase';
 import { TeamAvatar } from '../components/TeamAvatar';
 import { GoogleProfileShowcase } from '../components/mockups/GoogleProfileShowcase';
 import { HeroCompositeMockup } from '../components/mockups/HeroCompositeMockup';
@@ -102,6 +102,8 @@ export function HomePage() {
 
   return (
     <div>
+      <ReviewToPostBanner />
+
       {/* 1. HERO SECTION — COMPRÉHENSION EN 5 SECONDES */}
       <section className="bg-white pt-10 pb-14 lg:pt-14 lg:pb-18 overflow-x-clip">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
