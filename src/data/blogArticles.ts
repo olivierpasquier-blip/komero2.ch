@@ -410,20 +410,22 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
     slug: 'jours-feries-geneve-horaires-google',
     city: 'Genève',
     category: 'Fiche Google',
-    seoTitle: 'Jours fériés à Genève : horaires Google à jour',
+    seoTitle: '31 décembre à Genève : jour férié ? Dates 2027 | Komero',
     seoDescription:
-      'Jeûne genevois, 31 décembre, Vendredi saint : les jours fériés des commerces genevois et comment garder vos horaires Google justes toute l’année.',
+      'Oui, le 31 décembre est férié à Genève. Ouverture des magasins, neuf jours fériés du canton, dates 2027 et horaires Google à jour pour votre commerce.',
     keywords: [
+      '31 décembre Genève jour férié',
+      'jours fériés Genève 2027',
       'jours fériés Genève commerces',
       'horaires Google Genève',
       'Jeûne genevois fiche Google',
       'Restauration de la République 31 décembre',
     ],
-    h1: 'Jours fériés à Genève : gardez vos horaires Google justes toute l’année',
+    h1: 'Jours fériés à Genève : le 31 décembre, les dates 2027 et vos horaires Google',
     excerpt:
-      'Jeûne genevois, 31 décembre, Vendredi saint : les neuf jours fériés du canton de Genève et une méthode en trois temps pour garder des horaires Google exacts.',
+      'Le 31 décembre est férié à Genève. Ce que cela change pour votre commerce, les neuf jours fériés du canton, les dates 2027 et une méthode pour garder des horaires Google exacts.',
     datePublished: '2026-12-19',
-    dateModified: '2026-12-20',
+    dateModified: '2026-12-22',
     dateLabelFr: '19 décembre 2026',
     readingTimeMinutes: 3,
     headerImage: {
@@ -434,8 +436,16 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
       height: 900,
     },
     intro:
-      'Un client qui se déplace pour trouver une porte fermée alors que Google annonçait « ouvert » ne revient pas toujours. À Genève, le risque est plus grand qu’ailleurs en Suisse : le canton a deux jours fériés qu’on ne trouve pas chez ses voisins, le Jeûne genevois et le 31 décembre. Cet article fait le tour des jours fériés qui comptent pour un commerce genevois et d’une méthode simple pour que votre fiche Google ne vous trahisse pas.',
+      'Oui, le 31 décembre est un jour férié officiel dans le canton de Genève : on y célèbre la Restauration de la République. Les magasins ont tout de même le droit d’ouvrir ce jour-là, jusqu’à 17 h. Pour un commerçant, le piège est ailleurs : un client qui se déplace pour trouver une porte fermée alors que Google annonçait « ouvert » ne revient pas toujours. À Genève, le risque est plus grand qu’ailleurs en Suisse : le canton a deux jours fériés qu’on ne trouve pas chez ses voisins, le Jeûne genevois et le 31 décembre. Cet article fait le tour des jours fériés qui comptent pour un commerce genevois et d’une méthode simple pour que votre fiche Google ne vous trahisse pas.',
     sections: [
+      {
+        id: 'le-31-decembre-a-geneve',
+        heading: 'Le 31 décembre à Genève : ouvert ou fermé ?',
+        paragraphs: [
+          'En règle générale, les magasins genevois restent fermés les jours fériés. Le 31 décembre fait exception : la loi cantonale sur les heures d’ouverture des magasins autorise l’ouverture jusqu’à 17 h. Rien ne vous y oblige, c’est à vous de décider.',
+          'Dans les deux cas, indiquez-le sur votre fiche Google avec un horaire exceptionnel : « fermé », ou votre heure de fermeture réelle. Si vous faites travailler du personnel ce jour-là, vérifiez les conditions auprès de l’inspection cantonale du travail (OCIRT).',
+        ],
+      },
       {
         id: 'les-neuf-jours-feries-du-canton-de-geneve',
         heading: 'Les neuf jours fériés du canton de Genève',
@@ -444,7 +454,7 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
         ],
         listItems: [
           'Le Jeûne genevois tombe le jeudi qui suit le premier dimanche de septembre. Il ne concerne que le canton de Genève. Les autres cantons romands ont un autre repère en septembre, le Jeûne fédéral.',
-          'La Restauration de la République se fête le 31 décembre, le même jour que la Saint-Sylvestre, et c’est un jour férié à Genève. Beaucoup de commerçants pensent à Noël et au 1er janvier, et oublient que la veille est aussi fermée pour les employés.',
+          'La Restauration de la République se fête le 31 décembre, le même jour que la Saint-Sylvestre, et c’est un jour férié à Genève. Beaucoup de commerçants pensent à Noël et au 1er janvier, et oublient que la veille est fériée elle aussi.',
         ],
       },
       {
@@ -505,6 +515,32 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
         paragraphs: [
           'Komero tient un calendrier cantonal et vous alerte à l’avance pour confirmer vos horaires Google en un clic. Rien n’est publié sans votre validation. Vous gardez la main, et l’oubli du Jeûne genevois ne se produit plus.',
         ],
+      },
+    ],
+    faq: [
+      {
+        id: 'le-31-decembre-est-il-ferie-a-geneve',
+        question: 'Le 31 décembre est-il férié à Genève ?',
+        answer:
+          'Oui. Le canton de Genève célèbre ce jour-là la Restauration de la République. C’est l’un de ses neuf jours fériés officiels.',
+      },
+      {
+        id: 'magasins-ouverts-31-decembre-geneve',
+        question: 'Les magasins sont-ils ouverts le 31 décembre à Genève ?',
+        answer:
+          'Ils peuvent ouvrir jusqu’à 17 h, mais chaque commerce choisit. Vérifiez l’horaire du magasin avant de vous déplacer.',
+      },
+      {
+        id: 'date-jeune-genevois-2027',
+        question: 'Quelle est la date du Jeûne genevois en 2027 ?',
+        answer:
+          'Le jeudi 9 septembre 2027. Il tombe chaque année le jeudi qui suit le premier dimanche de septembre.',
+      },
+      {
+        id: 'indiquer-jour-ferie-fiche-google',
+        question: 'Comment indiquer un jour férié sur sa fiche Google ?',
+        answer:
+          'Ouvrez votre fiche Google, modifiez les horaires, puis ajoutez un horaire exceptionnel à la date voulue : fermé ou horaires réduits.',
       },
     ],
   },
