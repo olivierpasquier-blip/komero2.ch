@@ -72,6 +72,16 @@
       "source": "/blog/conformite-nlpd-lcd-campagnes-sms-suisse",
       "destination": "/campagnes-sms-flash",
       "statusCode": 301
+    },
+    {
+      "source": "/repondeur-sms",
+      "destination": "/repondeur-sms-whatsapp",
+      "statusCode": 301
+    },
+    {
+      "source": "/radar-quartier",
+      "destination": "/veille-concurrence",
+      "statusCode": 301
     }
   ],
   "headers": [
