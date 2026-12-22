@@ -52,6 +52,26 @@
       "source": "/qui-suis-je",
       "destination": "/qui-sommes-nous",
       "statusCode": 301
+    },
+    {
+      "source": "/blog/salon-coiffure-suisse-appels-manques-sms",
+      "destination": "/repondeur-sms-whatsapp",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/repondre-avis-google-multilingues-suisse",
+      "destination": "/blog/avis-google-valais-commerces-bilingues",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/jours-feries-cantonaux-fiche-google",
+      "destination": "/blog/jours-feries-geneve-horaires-google",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/conformite-nlpd-lcd-campagnes-sms-suisse",
+      "destination": "/campagnes-sms-flash",
+      "statusCode": 301
     }
   ],
   "headers": [
