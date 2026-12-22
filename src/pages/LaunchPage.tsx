@@ -84,7 +84,7 @@ const LAUNCH_COPY: Record<Language, LaunchCopy> = {
     ],
     spotsText: (remaining, total) =>
       `Il reste ${remaining} ${remaining > 1 ? 'places' : 'place'} sur ${total}`,
-    trustLine: 'Créé par un ancien responsable de commerces à Genève et à Vésenaz.',
+    trustLine: 'Pensé pour le comptoir, pas pour le bureau. Vous validez entre deux clients.',
     trustLinkLabel: 'Découvrir qui sommes-nous',
     formTitle: 'Réservez votre place pour les 30 jours offerts',
     formSubtitle:
@@ -140,7 +140,7 @@ const LAUNCH_COPY: Record<Language, LaunchCopy> = {
     ],
     spotsText: (remaining, total) =>
       `Noch ${remaining} von ${total} ${remaining > 1 ? 'Plätzen' : 'Platz'} frei`,
-    trustLine: 'Entwickelt von einem ehemaligen Geschäftsleiter in Genf und Vésenaz.',
+    trustLine: 'Für die Ladentheke gemacht, nicht fürs Büro. Sie geben zwischen zwei Kunden frei.',
     trustLinkLabel: 'Mehr über uns erfahren',
     formTitle: 'Reservieren Sie Ihren Platz für 30 Tage gratis',
     formSubtitle:
@@ -196,7 +196,7 @@ const LAUNCH_COPY: Record<Language, LaunchCopy> = {
     ],
     spotsText: (remaining, total) =>
       `${remaining} ${remaining > 1 ? 'spots' : 'spot'} left out of ${total}`,
-    trustLine: 'Built by a former retail manager in Geneva and Vésenaz.',
+    trustLine: 'Built for the shop counter, not the office. You approve between two customers.',
     trustLinkLabel: 'Meet the team',
     formTitle: 'Reserve your 30-day free spot',
     formSubtitle:

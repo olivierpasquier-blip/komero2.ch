@@ -571,7 +571,7 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
     )
   );
   assert.ok(
-    homeHtmlFr.includes('Créé par Olivier, 15 ans de commerce spécialisé, dont Genève et Vésenaz')
+    homeHtmlFr.includes('Pensé pour le comptoir, pas pour le bureau. Vous validez entre deux clients.')
   );
   assert.ok(homeHtmlFr.includes('/images/olivier-pasquier.webp'));
   // Primary free-trial CTA appears before secondary Radar CTA in hero

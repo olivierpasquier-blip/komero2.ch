@@ -441,7 +441,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  secondaryCta: 'Voir ma position face à mes voisins',
  heroOfferLine:
  '30 jours de Premium offerts aux 5 premiers commerces suisses · Sans carte bancaire · Ensuite dès 24 CHF / mois, sans engagement',
- heroFounderLine: 'Créé par Olivier, 15 ans de commerce spécialisé, dont Genève et Vésenaz',
+ heroFounderLine: 'Pensé pour le comptoir, pas pour le bureau. Vous validez entre deux clients.',
  sectorsLine:
  'Boulangers · Coiffeurs · Restaurateurs · Cavistes · Boutiques · Artisans de quartier en Suisse',
  reassuranceAria: 'Engagements Komero Suisse',
@@ -1240,7 +1240,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  secondaryCta: 'Meine Position gegenüber Nachbarn sehen',
  heroOfferLine:
  '30 Tage Premium gratis für die ersten 5 Schweizer Geschäfte · Ohne Kreditkarte · Danach ab 24 CHF / Monat, ohne Vertragsbindung',
- heroFounderLine: 'Entwickelt von Olivier, 15 Jahre Fachhandel, davon Genf und Vésenaz',
+ heroFounderLine: 'Für die Ladentheke gemacht, nicht fürs Büro. Sie geben zwischen zwei Kunden frei.',
  sectorsLine:
  'Bäckereien · Coiffeursalons · Restaurants · Weinhandlungen · Boutiquen · Quartierläden in der Schweiz',
  reassuranceAria: 'Komero Schweiz Versprechen',
@@ -2037,7 +2037,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  secondaryCta: 'See my position vs. neighbors',
  heroOfferLine:
  '30 days of Premium free for the first 5 Swiss shops · No credit card · Then from 24 CHF / month, no commitment',
- heroFounderLine: 'Created by Olivier, 15 years in specialty retail, including Geneva and Vésenaz',
+ heroFounderLine: 'Built for the shop counter, not the office. You approve between two customers.',
  sectorsLine:
  'Bakeries · Hair Salons · Restaurants · Wine Shops · Boutiques · Local Artisans in Switzerland',
  reassuranceAria: 'Komero Switzerland commitments',

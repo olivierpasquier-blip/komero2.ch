@@ -141,23 +141,9 @@ export function HomePage() {
                 {copy.heroOfferLine}
               </p>
 
-              <div className="flex items-center gap-3 pt-1">
-                <div className="relative w-11 h-11 rounded-full overflow-hidden shrink-0 ring-2 ring-slate-100 border border-slate-200 bg-slate-100">
-                  <picture>
-                    <source srcSet="/images/olivier-pasquier.webp" type="image/webp" />
-                    <img
-                      src="/images/olivier-pasquier.jpg"
-                      alt={HOME_TEAM_COPY[language].olivierAlt}
-                      loading="eager"
-                      decoding="async"
-                      className="w-full h-full object-cover object-center"
-                    />
-                  </picture>
-                </div>
-                <p className="text-xs sm:text-sm font-medium text-[#1E293B] leading-snug">
-                  {copy.heroFounderLine}
-                </p>
-              </div>
+              <p className="pt-4 border-t border-slate-200 text-base sm:text-lg font-bold text-[#1E293B] leading-snug">
+                {copy.heroFounderLine}
+              </p>
             </div>
 
             <div className="lg:col-span-6">
