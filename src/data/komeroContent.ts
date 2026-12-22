@@ -34,7 +34,7 @@ const STARTER_PACK_STEPS_BY_LANG: Record<Language, StarterPackStep[]> = {
  fr: [
  {
  step: '1',
- title: 'Votre client scanne le chevalet QR au comptoir',
+ title: 'Votre client scanne le QR code posé au comptoir',
  description:
  'Un simple scan au passage en caisse, sans aucune application à télécharger, pour accéder directement à votre page dédiée.',
  },
@@ -54,7 +54,7 @@ const STARTER_PACK_STEPS_BY_LANG: Record<Language, StarterPackStep[]> = {
  de: [
  {
  step: '1',
- title: 'Ihr Kunde scannt den QR-Aufsteller an der Theke',
+ title: 'Ihr Kunde scannt den QR-Code an der Theke',
  description:
  'Ein kurzer Scan an der Kasse – ganz ohne App-Download – führt direkt auf Ihre persönliche Shop-Seite.',
  },
@@ -74,7 +74,7 @@ const STARTER_PACK_STEPS_BY_LANG: Record<Language, StarterPackStep[]> = {
  en: [
  {
  step: '1',
- title: 'Your customer scans the countertop QR stand',
+ title: 'Your customer scans the QR code on your counter',
  description:
  'One quick scan at checkout—no app download needed—opens your shop’s dedicated page in seconds.',
  },
@@ -171,7 +171,7 @@ const FEATURES_OVERVIEW_BY_LANG: Record<Language, FeatureOverviewItem[]> = {
  path: '/repondeur-sms-whatsapp',
  shortTitle: 'Rattrapage d’appels manqués',
  title: 'Rattrapage d’appels manqués',
- subtitle: 'Numéro pro & SMS automatique immédiat',
+ subtitle: 'Votre numéro & SMS automatique sur appel manqué',
  hook: 'Un appel manqué en plein rush ? Le client reçoit aussitôt un SMS chaleureux.',
  description:
  'Dès qu’un appel est manqué en boutique, Komero envoie automatiquement un SMS d’accueil et prépare vos réponses par SMS aux questions fréquentes.',
@@ -269,7 +269,7 @@ const FEATURES_OVERVIEW_BY_LANG: Record<Language, FeatureOverviewItem[]> = {
  path: '/repondeur-sms-whatsapp',
  shortTitle: 'Verpasste Anrufe per SMS',
  title: 'Verpasste Anrufe auffangen',
- subtitle: 'Geschäftsnummer & automatische SMS',
+ subtitle: 'Ihre Nummer & automatische SMS',
  hook: 'Anruf im Stress verpasst? Ihr Kunde erhält sofort eine herzliche Begrüssungs-SMS.',
  description:
  'Bei jedem verpassten Anruf schickt Komero automatisch eine freundliche SMS und bereitet passende Antworten auf häufige Fragen vor.',
@@ -367,7 +367,7 @@ const FEATURES_OVERVIEW_BY_LANG: Record<Language, FeatureOverviewItem[]> = {
  path: '/repondeur-sms-whatsapp',
  shortTitle: 'Missed-Call Recovery',
  title: 'Missed-Call Recovery',
- subtitle: 'Shop number & automatic SMS reply',
+ subtitle: 'Your number & automatic SMS reply',
  hook: 'Missed a call during the rush? Your caller gets a warm SMS automatically.',
  description:
  'Whenever a call goes unanswered, Komero sends a friendly welcome SMS and drafts smart answers to common customer questions.',
@@ -445,6 +445,7 @@ export interface PricingPlan {
  objective: string;
  price: string;
  period: string;
+ dailyPriceNote?: string;
  popular: boolean;
  badgeLabel: string;
  bonusTitle: string;
@@ -496,7 +497,7 @@ export function getPricingComparisonRows(lang: Language = 'fr'): PricingComparis
  },
  {
  id: 'starter-pack',
- label: 'Starter Pack Kontakte & Express-Bewertungen (QR-Aufsteller für die Theke)',
+ label: 'Starter Pack Kontakte & Express-Bewertungen (QR-Code zum Ausdrucken und Aufstellen an der Theke)',
  essentiel: 'Gratis inklusive',
  premium: 'Gratis inklusive',
  },
@@ -523,7 +524,7 @@ export function getPricingComparisonRows(lang: Language = 'fr'): PricingComparis
  },
  {
  id: 'monthly-report',
- label: 'Monatlicher Kassen-Report in CHF (am 1. jedes Monats)',
+ label: 'Monatlicher Aktivitätsbericht in CHF (am 1. jedes Monats)',
  essentiel: false,
  premium: true,
  },
@@ -568,7 +569,7 @@ export function getPricingComparisonRows(lang: Language = 'fr'): PricingComparis
  },
  {
  id: 'starter-pack',
- label: 'Contacts & Express Reviews Starter Pack (countertop QR stand)',
+ label: 'Contacts & Express Reviews Starter Pack (printable QR code to place on your counter)',
  essentiel: 'Included free',
  premium: 'Included free',
  },
@@ -595,7 +596,7 @@ export function getPricingComparisonRows(lang: Language = 'fr'): PricingComparis
  },
  {
  id: 'monthly-report',
- label: 'Monthly revenue report in CHF sent on the 1st of every month',
+ label: 'Monthly activity report in CHF sent on the 1st of every month',
  essentiel: false,
  premium: true,
  },
@@ -639,7 +640,7 @@ export function getPricingComparisonRows(lang: Language = 'fr'): PricingComparis
  },
  {
  id: 'starter-pack',
- label: 'Starter Pack Contacts & Avis Express offert (chevalet QR code de comptoir)',
+ label: 'Starter Pack Contacts & Avis Express offert (QR code à imprimer et à poser au comptoir)',
  essentiel: 'Offert',
  premium: 'Offert',
  },
@@ -666,7 +667,7 @@ export function getPricingComparisonRows(lang: Language = 'fr'): PricingComparis
  },
  {
  id: 'monthly-report',
- label: 'Bilan de caisse mensuel en CHF envoyé chaque 1er du mois',
+ label: 'Bilan d’activité mensuel en CHF envoyé chaque 1er du mois',
  essentiel: false,
  premium: true,
  },
@@ -685,14 +686,15 @@ export function getPricingPlans(lang: Language = 'fr'): PricingPlan[] {
  {
  id: 'essentiel',
  name: 'Paket Basis',
- objective: 'Google-Bewertungen & lokale Sichtbarkeit',
+ objective: 'Sichtbar sein und auf Ihre Bewertungen antworten',
  price: '24 CHF',
  period: '/ Monat',
+ dailyPriceNote: '0,80 CHF pro Tag',
  popular: false,
  badgeLabel: '',
  bonusTitle: 'GRATIS: Starter Pack Kontakte & Express-Bewertungen',
  bonusDetail:
- 'QR-Code-Aufsteller für die Theke, um mehr 5★-Google-Bewertungen und freiwillige Kundenkontakte (revDSG-konform) zu sammeln',
+ 'QR-Code zum Ausdrucken und Aufstellen an der Theke, um mehr 5★-Google-Bewertungen und freiwillige Kundenkontakte (revDSG-konform) zu sammeln',
  ctaLabel: 'Abonnement Basis wählen (24 CHF/Mt.)',
  stripeUrl: SITE_CONFIG.stripeLinkEssentiel,
  features: [
@@ -700,7 +702,7 @@ export function getPricingPlans(lang: Language = 'fr'): PricingPlan[] {
  'Pflege Ihres Google-Unternehmensprofils (Sonderöffnungszeiten, Feiertage, KI-Beschreibung)',
  'Social Media Express (30 Posts/Monat auf Instagram & Facebook)',
  '5-Sterne-Bewertungen automatisch als Beitrag vorbereitet (zählen zu den 30 Beiträgen, Freigabe vor Veröffentlichung)',
- 'Starter Pack Kontakte & Express-Bewertungen gratis (QR-Code-Aufsteller für die Theke)',
+ 'Starter Pack Kontakte & Express-Bewertungen gratis (QR-Code zum Ausdrucken und Aufstellen an der Theke)',
  ],
  featureLinks: {
  0: '/avis-google-ia',
@@ -712,14 +714,14 @@ export function getPricingPlans(lang: Language = 'fr'): PricingPlan[] {
  {
  id: 'premium',
  name: 'Paket Premium',
- objective: 'Kundengewinnung, lokale Sichtbarkeit & Stammkunden',
+ objective: 'Alles aus Basis, plus automatische SMS bei jedem verpassten Anruf',
  price: '59 CHF',
  period: '/ Monat',
  popular: true,
  badgeLabel: 'Das umfassendste',
  bonusTitle: 'Komplettes Basis-Paket + Starter Pack gratis inklusive',
  bonusDetail:
- 'QR-Code-Aufsteller für die Theke gratis + verpasste Anrufe per SMS, 150 SMS/Monat und KI-Sichtbarkeit inklusive',
+ 'QR-Code zum Ausdrucken und Aufstellen an der Theke gratis + verpasste Anrufe per SMS, 150 SMS/Monat und KI-Sichtbarkeit inklusive',
  ctaLabel: 'Abonnement Premium wählen (59 CHF/Mt.)',
  stripeUrl: SITE_CONFIG.stripeLinkPremium,
  features: [
@@ -727,7 +729,7 @@ export function getPricingPlans(lang: Language = 'fr'): PricingPlan[] {
  'Verpasste Anrufe auffangen (automatische Begrüssungs-SMS)',
  'Flash-SMS-Aktionen (150 SMS/Monat inklusive, standardmässig gedeckelt, keine Überraschungskosten, STOP)',
  'KI-Sichtbarkeit & Monatsbericht (lokale Sichtbarkeit + Quartier-Beobachtung)',
- 'Monatlicher Kassen-Report in CHF, jeden 1. des Monats zugestellt',
+ 'Monatlicher Aktivitätsbericht in CHF, jeden 1. des Monats zugestellt',
  ],
  featureLinks: {
  1: '/repondeur-sms-whatsapp',
@@ -743,14 +745,15 @@ export function getPricingPlans(lang: Language = 'fr'): PricingPlan[] {
  {
  id: 'essentiel',
  name: 'Essential Plan',
- objective: 'Google Reviews & Local Visibility',
+ objective: 'Be visible and reply to your reviews',
  price: '24 CHF',
  period: '/ month',
+ dailyPriceNote: '0.80 CHF per day',
  popular: false,
  badgeLabel: '',
  bonusTitle: 'FREE: Contacts & Express Reviews Starter Pack',
  bonusDetail:
- 'Countertop QR code stand to collect more 5★ Google reviews and voluntary customer contacts (Swiss FADP compliant)',
+ 'Printable QR code to place on your counter to collect more 5★ Google reviews and voluntary customer contacts (Swiss FADP compliant)',
  ctaLabel: 'Choose Essential (24 CHF/mo)',
  stripeUrl: SITE_CONFIG.stripeLinkEssentiel,
  features: [
@@ -758,7 +761,7 @@ export function getPricingPlans(lang: Language = 'fr'): PricingPlan[] {
  'Google Business Profile management (special hours, public holidays, AI description)',
  'Express Social Media (30 Instagram & Facebook posts/month)',
  '5-star reviews automatically turned into posts (counted in the 30 posts, approval before publishing)',
- 'Free Contacts & Express Reviews Starter Pack (countertop QR code stand)',
+ 'Free Contacts & Express Reviews Starter Pack (printable QR code to place on your counter)',
  ],
  featureLinks: {
  0: '/avis-google-ia',
@@ -770,14 +773,14 @@ export function getPricingPlans(lang: Language = 'fr'): PricingPlan[] {
  {
  id: 'premium',
  name: 'Premium Plan',
- objective: 'Acquisition, Local Visibility & Repeat Visits',
+ objective: 'Everything in Essential, plus an SMS for every missed call',
  price: '59 CHF',
  period: '/ month',
  popular: true,
  badgeLabel: 'Most complete',
  bonusTitle: 'Full Essential Plan + Free Starter Pack included',
  bonusDetail:
- 'Free countertop QR code stand + Missed-Call Recovery SMS, 150 SMS/month, and AI Visibility included',
+ 'Free printable QR code to place on your counter + Missed-Call Recovery SMS, 150 SMS/month, and AI Visibility included',
  ctaLabel: 'Choose Premium (59 CHF/mo)',
  stripeUrl: SITE_CONFIG.stripeLinkPremium,
  features: [
@@ -785,7 +788,7 @@ export function getPricingPlans(lang: Language = 'fr'): PricingPlan[] {
  'Missed-Call Recovery (automatic welcome SMS)',
  'Flash SMS Promo Campaigns (150 SMS/month included, capped by default, zero surprise overages, STOP)',
  'AI Visibility & Monthly Report (local visibility + Neighborhood Watch)',
- 'Monthly revenue report in CHF sent on the 1st of every month',
+ 'Monthly activity report in CHF sent on the 1st of every month',
  ],
  featureLinks: {
  1: '/repondeur-sms-whatsapp',
@@ -800,14 +803,15 @@ export function getPricingPlans(lang: Language = 'fr'): PricingPlan[] {
  {
  id: 'essentiel',
  name: 'Formule Essentiel',
- objective: 'Avis Google & Visibilité locale',
+ objective: 'Être visible et répondre à vos avis',
  price: '24 CHF',
  period: '/ mois',
+ dailyPriceNote: '0,80 CHF par jour',
  popular: false,
  badgeLabel: '',
  bonusTitle: 'OFFERT : Starter Pack Contacts & Avis Express',
  bonusDetail:
- 'Chevalet QR code de comptoir pour récolter davantage d’avis Google 5★ et enregistrer vos contacts clients volontaires (conforme nLPD)',
+ 'QR code à imprimer et à poser au comptoir pour récolter davantage d’avis Google 5★ et enregistrer vos contacts clients volontaires (conforme nLPD)',
  ctaLabel: 'Souscrire Essentiel (24 CHF/mois)',
  stripeUrl: SITE_CONFIG.stripeLinkEssentiel,
  features: [
@@ -815,7 +819,7 @@ export function getPricingPlans(lang: Language = 'fr'): PricingPlan[] {
  'Gestion de votre Fiche Google (horaires exceptionnels, jours fériés, description IA)',
  'Réseaux Sociaux Express (30 posts/mois Instagram & Facebook)',
  'Vos avis 5 étoiles transformés en posts (dans les 30 publications, validation avant publication)',
- 'Starter Pack Contacts & Avis Express offert (chevalet QR code de comptoir)',
+ 'Starter Pack Contacts & Avis Express offert (QR code à imprimer et à poser au comptoir)',
  ],
  featureLinks: {
  0: '/avis-google-ia',
@@ -827,14 +831,14 @@ export function getPricingPlans(lang: Language = 'fr'): PricingPlan[] {
  {
  id: 'premium',
  name: 'Formule Premium',
- objective: 'Acquisition, Visibilité locale & Fidélisation',
+ objective: 'Tout Essentiel, et chaque appel manqué reçoit un SMS',
  price: '59 CHF',
  period: '/ mois',
  popular: true,
  badgeLabel: 'La plus complète',
  bonusTitle: 'Tout le pack Essentiel inclus + Starter Pack offert',
  bonusDetail:
- 'Chevalet QR code de comptoir offert + Rattrapage d’appels manqués par SMS, 150 SMS/mois et Visibilité IA inclus',
+ 'QR code à imprimer et à poser au comptoir offert + Rattrapage d’appels manqués par SMS, 150 SMS/mois et Visibilité IA inclus',
  ctaLabel: 'Souscrire Premium (59 CHF/mois)',
  stripeUrl: SITE_CONFIG.stripeLinkPremium,
  features: [
@@ -842,7 +846,7 @@ export function getPricingPlans(lang: Language = 'fr'): PricingPlan[] {
  'Rattrapage d’appels manqués (SMS d’accueil automatique)',
  'Campagnes Promo Flash SMS (150 SMS/mois inclus plafonnés par défaut, zéro hors-forfait surprise, mention STOP)',
  'Visibilité IA & Bilan mensuel (suivi visibilité locale + veille quartier)',
- 'Bilan de caisse mensuel en CHF envoyé chaque 1er du mois',
+ 'Bilan d’activité mensuel en CHF envoyé chaque 1er du mois',
  ],
  featureLinks: {
  1: '/repondeur-sms-whatsapp',
@@ -861,7 +865,7 @@ const PRICING_FAQ_BY_LANG: Record<Language, FaqEntry[]> = {
  id: 'publie-a-ma-place',
  question: 'Est-ce que Komero publie à ma place ?',
  answer:
- 'Non. Komero prépare les réponses aux avis Google, les posts et les SMS ; vous validez chaque élément avant publication. Rien n’est publié sans votre accord.',
+ 'Non. Vous validez chaque réponse aux avis Google, chaque post et chaque campagne SMS avant publication ou envoi. Seul le SMS d’appel manqué part automatiquement, avec le texte que vous avez choisi.',
  },
  {
  id: 'combien-coute',
@@ -884,13 +888,19 @@ const PRICING_FAQ_BY_LANG: Record<Language, FaqEntry[]> = {
  id: 'sms-appel-manque',
  question: 'Que fait le SMS en cas d’appel manqué ?',
  answer:
- 'Quand vous ne décrochez pas, un SMS est envoyé automatiquement à la personne qui a appelé, y compris sur les numéros suisses. Le nombre de SMS inclus dépend de la formule.',
+ 'Quand vous ne décrochez pas, un SMS part automatiquement à la personne qui a appelé, avec le texte que vous avez choisi, y compris sur les numéros suisses. Le nombre de SMS inclus dépend de la formule.',
+ },
+ {
+ id: 'changer-numero',
+ question: 'Dois-je changer de numéro ?',
+ answer:
+ 'Non, vous gardez votre numéro actuel. Olivier vous aide à tout brancher.',
  },
  {
  id: 'hebergement-donnees',
  question: 'Où sont hébergées mes données ?',
  answer:
- 'Le site et ses infrastructures associées sont hébergés en Europe par OVH SAS (2 rue Kellermann, 59100 Roubaix, France). Vos données sont traitées conformément à la Loi fédérale suisse sur la protection des données (nLPD) et au RGPD, avec anonymisation active avant traitement par l’IA, et ne sont jamais revendues à des tiers.',
+ 'Le site est hébergé par Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis. Vos données sont traitées conformément à la Loi fédérale suisse sur la protection des données (nLPD) et au RGPD, avec anonymisation active avant traitement par l’IA, et ne sont jamais revendues à des tiers.',
  },
  {
  id: 'aise-informatique',
@@ -904,7 +914,7 @@ const PRICING_FAQ_BY_LANG: Record<Language, FaqEntry[]> = {
  id: 'publie-a-ma-place',
  question: 'Veröffentlicht Komero Inhalte ohne mein Einverständnis?',
  answer:
- 'Nein. Komero bereitet Antworten auf Google-Bewertungen, Beiträge und SMS vor; Sie geben jedes Element vor der Veröffentlichung frei. Nichts wird ohne Ihre Zustimmung veröffentlicht.',
+ 'Nein. Sie geben jede Antwort auf Google-Bewertungen, jeden Beitrag und jede Flash-SMS-Aktion vor Veröffentlichung oder Versand frei. Nur die SMS bei verpasstem Anruf wird automatisch versendet, mit dem von Ihnen gewählten Text.',
  },
  {
  id: 'combien-coute',
@@ -927,13 +937,19 @@ const PRICING_FAQ_BY_LANG: Record<Language, FaqEntry[]> = {
  id: 'sms-appel-manque',
  question: 'Was macht die SMS bei einem verpassten Anruf?',
  answer:
- 'Wenn Sie nicht abnehmen können, wird automatisch eine SMS an die anrufende Person gesendet — auch an Schweizer Nummern. Die enthaltene SMS-Anzahl hängt vom gewählten Paket ab.',
+ 'Wenn Sie nicht abnehmen können, geht automatisch eine SMS mit dem von Ihnen gewählten Text an die anrufende Person raus — auch an Schweizer Nummern. Die enthaltene SMS-Anzahl hängt vom gewählten Paket ab.',
+ },
+ {
+ id: 'changer-numero',
+ question: 'Muss ich meine Nummer wechseln?',
+ answer:
+ 'Nein, Sie behalten Ihre aktuelle Nummer. Olivier hilft Ihnen beim Einrichten.',
  },
  {
  id: 'hebergement-donnees',
  question: 'Wo werden meine Daten gehostet?',
  answer:
- 'Die Website und ihre Infrastruktur werden in Europa von OVH SAS (2 rue Kellermann, 59100 Roubaix, Frankreich) gehostet. Ihre Daten werden gemäss Schweizer revDSG und DSGVO mit aktiver Anonymisierung vor der KI-Verarbeitung behandelt und niemals an Dritte verkauft.',
+ 'Die Website wird gehostet von Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, USA. Ihre Daten werden gemäss Schweizer revDSG und DSGVO mit aktiver Anonymisierung vor der KI-Verarbeitung behandelt und niemals an Dritte verkauft.',
  },
  {
  id: 'aise-informatique',
@@ -947,7 +963,7 @@ const PRICING_FAQ_BY_LANG: Record<Language, FaqEntry[]> = {
  id: 'publie-a-ma-place',
  question: 'Does Komero publish on my behalf without asking?',
  answer:
- 'No. Komero prepares Google review replies, social posts, and SMS messages; you approve each item before publication. Nothing goes live without your approval.',
+ 'No. You approve every Google review reply, social post, and Flash SMS campaign before publication or sending. Only the missed-call SMS is sent automatically, with the text you chose.',
  },
  {
  id: 'combien-coute',
@@ -970,13 +986,19 @@ const PRICING_FAQ_BY_LANG: Record<Language, FaqEntry[]> = {
  id: 'sms-appel-manque',
  question: 'What does the missed-call SMS do?',
  answer:
- 'When you cannot answer the phone, an SMS is sent automatically to the caller, including Swiss phone numbers. The number of included SMS depends on your plan.',
+ 'When you cannot answer the phone, an SMS is sent automatically to the caller using the text you chose, including Swiss phone numbers. The number of included SMS depends on your plan.',
+ },
+ {
+ id: 'changer-numero',
+ question: 'Do I need to change my phone number?',
+ answer:
+ 'No, you keep your current number. Olivier helps you connect everything.',
  },
  {
  id: 'hebergement-donnees',
  question: 'Where is my data hosted?',
  answer:
- 'The website and its associated infrastructure are hosted in Europe by OVH SAS (2 rue Kellermann, 59100 Roubaix, France). Your data is processed in compliance with the Swiss FADP and GDPR, with active anonymization before AI processing, and is never sold to third parties.',
+ 'The website is hosted by Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, USA. Your data is processed in compliance with the Swiss FADP and GDPR, with active anonymization before AI processing, and is never sold to third parties.',
  },
  {
  id: 'aise-informatique',
@@ -1107,7 +1129,7 @@ export const MERCHANTS_GALLERY = [
  },
  {
  image: ASSETS.pressingCounter,
- alt: 'Équipe de pressing au comptoir accueillant les clients avec le chevalet QR code Komero',
+ alt: 'Équipe de pressing au comptoir accueillant les clients avec le QR code Komero posé au comptoir',
  label: 'Pressing & Services',
  },
 ] as const;

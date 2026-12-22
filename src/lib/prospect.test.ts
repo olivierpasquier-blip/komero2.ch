@@ -227,7 +227,7 @@ test('computeSmsCampaignMetrics enforces 145-char budget with STOP compliance', 
   assert.equal(metrics.estimatedOpens, 171);
 });
 
-test('/lancement reservation validates fields, attaches UTMs to Make.com webhook payload, and falls back gracefully', async () => {
+test('/lancement reservation validates fields without canton, supports optional phone, attaches UTMs to Make.com webhook payload, and falls back gracefully', async () => {
   assert.deepEqual(LAUNCH_CANTONS, [
     'Genève',
     'Vaud',
@@ -240,23 +240,25 @@ test('/lancement reservation validates fields, attaches UTMs to Make.com webhook
   ]);
 
   const invalidErrors = validateLaunchForm(
-    { commerce: '', commune: '', canton: '', email: 'pas-un-email', rgpdConsent: false },
+    { commerce: '', commune: '', email: 'pas-un-email', tel: '123', rgpdConsent: false },
     'fr'
   );
   assert.ok(invalidErrors.commerce);
   assert.ok(invalidErrors.commune);
-  assert.ok(invalidErrors.canton);
+  assert.equal('canton' in invalidErrors, false);
   assert.ok(invalidErrors.email);
+  assert.ok(invalidErrors.tel);
   assert.ok(invalidErrors.rgpdConsent);
 
-  const validInput = {
+  // Valid without phone and without canton
+  const validInputNoPhone = {
     commerce: 'Boulangerie de Vésenaz',
     commune: 'Vésenaz',
-    canton: 'Genève' as const,
     email: 'bonjour@boulangerie-vesenaz.ch',
+    tel: '',
     rgpdConsent: true,
   };
-  assert.deepEqual(validateLaunchForm(validInput, 'fr'), {});
+  assert.deepEqual(validateLaunchForm(validInputNoPhone, 'fr'), {});
 
   const fixedDate = new Date('2026-12-19T10:00:00.000Z');
   const utms = {
@@ -265,19 +267,34 @@ test('/lancement reservation validates fields, attaches UTMs to Make.com webhook
     utm_campaign: 'lancement_suisse',
     utm_content: 'post_1',
   };
-  const payload = buildLaunchPayload(validInput, fixedDate, 'fr', utms);
-  assert.equal(payload.formulaire, 'lancement_suisse_30j');
-  assert.equal(payload.commerce, 'Boulangerie de Vésenaz');
-  assert.equal(payload.commune, 'Vésenaz');
-  assert.equal(payload.canton, 'Genève');
-  assert.equal(payload.email, 'bonjour@boulangerie-vesenaz.ch');
-  assert.equal(payload.utm_source, 'linkedin');
-  assert.equal(payload.utm_campaign, 'lancement_suisse');
-  assert.equal(payload.rgpd_consent, true);
+  const payloadNoPhone = buildLaunchPayload(validInputNoPhone, fixedDate, 'fr', utms);
+  assert.equal(payloadNoPhone.formulaire, 'lancement_suisse_30j');
+  assert.equal(payloadNoPhone.commerce, 'Boulangerie de Vésenaz');
+  assert.equal(payloadNoPhone.commune, 'Vésenaz');
+  assert.equal(payloadNoPhone.canton, '');
+  assert.equal(payloadNoPhone.email, 'bonjour@boulangerie-vesenaz.ch');
+  assert.equal(payloadNoPhone.tel, '');
+  assert.equal(payloadNoPhone.utm_source, 'linkedin');
+  assert.equal(payloadNoPhone.utm_campaign, 'lancement_suisse');
+  assert.equal(payloadNoPhone.rgpd_consent, true);
+
+  // Valid with optional phone number
+  const validInputWithPhone = {
+    commerce: 'Boulangerie de Vésenaz',
+    commune: 'Vésenaz',
+    email: 'bonjour@boulangerie-vesenaz.ch',
+    tel: '+41791234567',
+    rgpdConsent: true,
+  };
+  assert.deepEqual(validateLaunchForm(validInputWithPhone, 'fr'), {});
+  const payload = buildLaunchPayload(validInputWithPhone, fixedDate, 'fr', utms);
+  assert.equal(payload.canton, '');
+  assert.equal(payload.tel, '+41 79 123 45 67');
 
   const mailto = buildLaunchMailtoUrl(payload);
   assert.ok(mailto.startsWith('mailto:contact@komero.fr?subject='));
   assert.ok(decodeURIComponent(mailto).includes('Boulangerie de Vésenaz'));
+  assert.ok(decodeURIComponent(mailto).includes('+41 79 123 45 67'));
 
   let postedBody = '';
   const mockFetch = (async (_url: string | URL | Request, init?: RequestInit) => {
@@ -285,7 +302,7 @@ test('/lancement reservation validates fields, attaches UTMs to Make.com webhook
     return new Response('Accepted', { status: 200 });
   }) as typeof fetch;
 
-  const sent = await submitLaunchReservation(validInput, {
+  const sent = await submitLaunchReservation(validInputWithPhone, {
     fetchImpl: mockFetch,
     now: fixedDate,
     utms,
@@ -296,7 +313,7 @@ test('/lancement reservation validates fields, attaches UTMs to Make.com webhook
 
   const storage = createMemoryStorage();
   const failingFetch = (async () => new Response('Error', { status: 503 })) as typeof fetch;
-  const fallback = await submitLaunchReservation(validInput, {
+  const fallback = await submitLaunchReservation(validInputWithPhone, {
     fetchImpl: failingFetch,
     storage,
     now: fixedDate,

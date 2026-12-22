@@ -3,7 +3,6 @@ import {
   Bell,
   Camera,
   CheckCircle2,
-  Clock,
   Gift,
   Layers,
   MessageSquare,
@@ -97,8 +96,7 @@ function KomeroDesktopDashboardScreen({
             </p>
             <p className="text-[10px] sm:text-xs text-slate-500">{copy.morningSummary}</p>
           </div>
-          <span className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-bold text-[#047857] bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md whitespace-nowrap shrink-0 tabular-nums">
-            <Clock className="w-3 h-3" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-bold text-[#047857] bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md whitespace-nowrap shrink-0">
             {copy.hoursSaved}
           </span>
         </div>
@@ -118,8 +116,8 @@ function KomeroDesktopDashboardScreen({
             <p className="text-[9px] sm:text-[10px] text-slate-500 truncate">
               {copy.kpiCallsLabel}
             </p>
-            <p className="text-sm sm:text-base font-extrabold text-[#1E293B] tabular-nums mt-0.5">
-              100 %
+            <p className="text-sm sm:text-base font-extrabold text-[#1E293B] mt-0.5">
+              {copy.kpiCallsValue}
             </p>
             <p className="text-[9px] font-semibold text-[#2563EB]">{copy.kpiCallsSub}</p>
           </div>

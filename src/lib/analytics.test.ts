@@ -61,7 +61,10 @@ test('GTM container ID, Swiss CHF Stripe links, pricing plans, and contact coord
   const essentielFr = PRICING_PLANS.find((p) => p.id === 'essentiel');
   const premiumFr = PRICING_PLANS.find((p) => p.id === 'premium');
   assert.equal(essentielFr?.price, '24 CHF');
+  assert.equal(essentielFr?.dailyPriceNote, '0,80 CHF par jour');
+  assert.equal(essentielFr?.objective, 'Être visible et répondre à vos avis');
   assert.equal(premiumFr?.price, '59 CHF');
+  assert.equal(premiumFr?.objective, 'Tout Essentiel, et chaque appel manqué reçoit un SMS');
   assert.equal(premiumFr?.badgeLabel, 'La plus complète');
   assert.equal(essentielFr?.stripeUrl, STRIPE_LINKS.essentiel);
   assert.equal(premiumFr?.stripeUrl, STRIPE_LINKS.premium);
@@ -71,30 +74,48 @@ test('GTM container ID, Swiss CHF Stripe links, pricing plans, and contact coord
   const plansDe = getPricingPlans('de');
   assert.equal(plansDe[0].name, 'Paket Basis');
   assert.equal(plansDe[0].price, '24 CHF');
+  assert.equal(plansDe[0].dailyPriceNote, '0,80 CHF pro Tag');
+  assert.equal(plansDe[0].objective, 'Sichtbar sein und auf Ihre Bewertungen antworten');
   assert.equal(plansDe[0].ctaLabel, 'Abonnement Basis wählen (24 CHF/Mt.)');
   assert.equal(plansDe[1].price, '59 CHF');
+  assert.equal(plansDe[1].objective, 'Alles aus Basis, plus automatische SMS bei jedem verpassten Anruf');
   assert.equal(plansDe[1].ctaLabel, 'Abonnement Premium wählen (59 CHF/Mt.)');
   assert.equal(plansDe[1].badgeLabel, 'Das umfassendste');
 
   const plansEn = getPricingPlans('en');
   assert.equal(plansEn[0].name, 'Essential Plan');
   assert.equal(plansEn[0].price, '24 CHF');
+  assert.equal(plansEn[0].dailyPriceNote, '0.80 CHF per day');
+  assert.equal(plansEn[0].objective, 'Be visible and reply to your reviews');
   assert.equal(plansEn[0].ctaLabel, 'Choose Essential (24 CHF/mo)');
   assert.equal(plansEn[1].price, '59 CHF');
+  assert.equal(plansEn[1].objective, 'Everything in Essential, plus an SMS for every missed call');
   assert.equal(plansEn[1].ctaLabel, 'Choose Premium (59 CHF/mo)');
   assert.equal(plansEn[1].badgeLabel, 'Most complete');
 
-  // Exact 7 FAQ accordion items in FR, DE, and EN
-  assert.equal(PRICING_FAQ.length, 7);
+  // Exact 8 FAQ accordion items in FR, DE, and EN
+  assert.equal(PRICING_FAQ.length, 8);
   assert.equal(PRICING_FAQ[0].id, 'publie-a-ma-place');
+  assert.ok(PRICING_FAQ[0].answer.includes('validez chaque réponse aux avis'));
   assert.ok(PRICING_FAQ[1].answer.includes('sans carte bancaire'));
   assert.ok(PRICING_FAQ[2].answer.includes('automatiquement'));
   assert.ok(PRICING_FAQ[3].answer.includes('10 minutes'));
   assert.ok(PRICING_FAQ[4].answer.includes('numéros suisses'));
-  assert.ok(PRICING_FAQ[5].answer.includes('OVH'));
-  assert.ok(PRICING_FAQ[5].answer.includes('nLPD'));
-  assert.ok(PRICING_FAQ[5].answer.includes('RGPD'));
-  assert.equal(PRICING_FAQ[6].id, 'aise-informatique');
+  assert.equal(PRICING_FAQ[5].id, 'changer-numero');
+  assert.equal(PRICING_FAQ[5].question, 'Dois-je changer de numéro ?');
+  assert.equal(
+    PRICING_FAQ[5].answer,
+    'Non, vous gardez votre numéro actuel. Olivier vous aide à tout brancher.'
+  );
+  assert.equal(PRICING_FAQ[6].id, 'hebergement-donnees');
+  assert.ok(PRICING_FAQ[6].answer.includes('Vercel Inc.'));
+  assert.ok(
+    PRICING_FAQ[6].answer.includes('440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis')
+  );
+  assert.ok(!/OVH/i.test(PRICING_FAQ[6].answer));
+  assert.ok(PRICING_FAQ[6].answer.includes('nLPD'));
+  assert.ok(PRICING_FAQ[6].answer.includes('RGPD'));
+  assert.equal(PRICING_FAQ[7].id, 'aise-informatique');
 
   assert.equal(essentielFr?.featureLinks?.[0], '/avis-google-ia');
   assert.equal(essentielFr?.featureLinks?.[1], '/gestion-fiche-google');
@@ -104,7 +125,12 @@ test('GTM container ID, Swiss CHF Stripe links, pricing plans, and contact coord
   assert.ok(premiumFr?.features.some((f) => f.includes('Visibilité IA & Bilan mensuel')));
 
   for (const lang of ['fr', 'de', 'en'] as const) {
-    assert.equal(getPricingFaq(lang).length, 7);
+    const faqList = getPricingFaq(lang);
+    assert.equal(faqList.length, 8);
+    assert.ok(faqList.some((item) => item.id === 'changer-numero'));
+    assert.ok(
+      faqList.some((item) => item.id === 'hebergement-donnees' && item.answer.includes('Vercel Inc.'))
+    );
     const rows = getPricingComparisonRows(lang);
     assert.ok(
       rows.some(

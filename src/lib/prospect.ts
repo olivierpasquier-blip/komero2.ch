@@ -515,16 +515,17 @@ export type LaunchCanton = (typeof LAUNCH_CANTONS)[number];
 export interface LaunchFormInput {
   commerce: string;
   commune: string;
-  canton: LaunchCanton | '';
+  canton?: LaunchCanton | '';
   email: string;
+  tel?: string;
   rgpdConsent: boolean;
 }
 
 export interface LaunchValidationErrors {
   commerce?: string;
   commune?: string;
-  canton?: string;
   email?: string;
+  tel?: string;
   rgpdConsent?: string;
 }
 
@@ -553,6 +554,7 @@ export const EMPTY_LAUNCH_FORM: LaunchFormInput = {
   commune: '',
   canton: '',
   email: '',
+  tel: '',
   rgpdConsent: false,
 };
 
@@ -561,36 +563,36 @@ const LAUNCH_VALIDATION_MESSAGES: Record<
   {
     commerce: string;
     commune: string;
-    canton: string;
     emailEmpty: string;
     emailInvalid: string;
+    telInvalid: string;
     consent: string;
   }
 > = {
   fr: {
     commerce: 'Indiquez le nom de votre commerce.',
     commune: 'Indiquez votre commune (ex. Carouge, Nyon, Lausanne).',
-    canton: 'Sélectionnez votre canton.',
     emailEmpty: 'Indiquez votre adresse e-mail.',
     emailInvalid: 'Vérifiez le format de votre adresse e-mail.',
+    telInvalid: 'Vérifiez le format de votre numéro de téléphone (ex. +41 79 123 45 67).',
     consent:
       'Veuillez cocher cette case pour autoriser Komero à vous recontacter au sujet de votre réservation (nLPD & RGPD).',
   },
   de: {
     commerce: 'Bitte geben Sie den Namen Ihres Geschäfts an.',
     commune: 'Bitte geben Sie Ihre Gemeinde an (z. B. Genf, Lausanne, Bern).',
-    canton: 'Bitte wählen Sie Ihren Kanton aus.',
     emailEmpty: 'Bitte geben Sie Ihre E-Mail-Adresse an.',
     emailInvalid: 'Bitte prüfen Sie das Format Ihrer E-Mail-Adresse.',
+    telInvalid: 'Bitte prüfen Sie das Format Ihrer Telefonnummer (z. B. +41 79 123 45 67).',
     consent:
       'Bitte setzen Sie das Häkchen, damit Komero Sie bezüglich Ihrer Reservierung kontaktieren darf (revDSG & DSGVO).',
   },
   en: {
     commerce: 'Please enter your shop name.',
     commune: 'Please enter your municipality (e.g. Geneva, Nyon, Lausanne).',
-    canton: 'Please select your canton.',
     emailEmpty: 'Please enter your email address.',
     emailInvalid: 'Please check your email address format.',
+    telInvalid: 'Please check your phone number format (e.g. +41 79 123 45 67).',
     consent:
       'Please check this box to allow Komero to contact you regarding your launch spot (Swiss FADP & GDPR).',
   },
@@ -611,14 +613,15 @@ export function validateLaunchForm(
     errors.commune = msg.commune;
   }
 
-  if (!input.canton || !LAUNCH_CANTONS.includes(input.canton)) {
-    errors.canton = msg.canton;
-  }
-
   if (!input.email.trim()) {
     errors.email = msg.emailEmpty;
   } else if (!isValidEmail(input.email)) {
     errors.email = msg.emailInvalid;
+  }
+
+  const rawTel = (input.tel ?? '').trim();
+  if (rawTel && !isValidSwissOrEuropeanPhone(rawTel)) {
+    errors.tel = msg.telInvalid;
   }
 
   if (!input.rgpdConsent) {
@@ -637,8 +640,10 @@ export function buildLaunchPayload(
   const resolvedUtms = utms ?? getStoredUtmParams();
   const commerce = input.commerce.trim();
   const commune = input.commune.trim();
-  const canton = input.canton.trim();
+  const canton = '';
   const email = input.email.trim();
+  const rawTel = (input.tel ?? '').trim();
+  const tel = rawTel ? formatFrenchPhone(rawTel) : '';
   const besoin = 'Offre lancement Suisse — 30 jours offerts (5 premiers commerces)';
   const utmSummary = [
     resolvedUtms.utm_source ? `source=${resolvedUtms.utm_source}` : '',
@@ -658,15 +663,15 @@ export function buildLaunchPayload(
     besoin,
     nom: commerce,
     commerce,
-    code_postal: `${commune} (${canton})`,
+    code_postal: commune,
     commune,
     canton,
     email,
-    tel: '',
+    tel,
     metier: 'Offre lancement 30 jours',
     message: utmSummary
-      ? `[${besoin}] ${commune}, ${canton} — UTM: ${utmSummary}`
-      : `[${besoin}] ${commune}, ${canton}`,
+      ? `[${besoin}] ${commune} — UTM: ${utmSummary}`
+      : `[${besoin}] ${commune}`,
     rgpd_consent: Boolean(input.rgpdConsent),
     utm_source: resolvedUtms.utm_source ?? '',
     utm_medium: resolvedUtms.utm_medium ?? '',
@@ -680,7 +685,7 @@ export function buildLaunchMailtoUrl(
   recipientEmail: string = SITE_CONFIG.contactEmail
 ): string {
   const subject = encodeURIComponent(
-    `[Komero CH — Offre 30 jours] Réservation — ${payload.commerce} (${payload.commune}, ${payload.canton})`
+    `[Komero CH — Offre 30 jours] Réservation — ${payload.commerce} (${payload.commune})`
   );
   const lines = [
     'Bonjour Komero Suisse,',
@@ -688,8 +693,8 @@ export function buildLaunchMailtoUrl(
     'Je souhaite réserver l’une des 5 places de l’offre de lancement (30 jours offerts, sans carte bancaire) :',
     `- Nom du commerce : ${payload.commerce}`,
     `- Commune : ${payload.commune}`,
-    `- Canton : ${payload.canton}`,
     `- E-mail : ${payload.email}`,
+    ...(payload.tel ? [`- Téléphone : ${payload.tel}`] : []),
     `- Horodatage : ${payload.date_fr}`,
     `- Source : ${payload.source}/lancement`,
   ];

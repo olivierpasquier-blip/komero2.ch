@@ -69,7 +69,7 @@ export function FeaturePageTemplate({
                   onClick={() => trackReserveSpotClick(`feature_hero_${currentPath}`)}
                   className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm sm:text-base font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#2563EB]"
                 >
-                  {homeCopy.secondaryCta}
+                  {homeCopy.primaryCta}
                   <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                 </Link>
                 <Link

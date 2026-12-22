@@ -351,7 +351,7 @@ export function BlogArticlePage({ path }: { path: BlogArticlePath }) {
                   onClick={() => trackReserveSpotClick(`blog_${article.slug}`)}
                   className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#10B981] hover:bg-[#059669] text-white text-sm font-semibold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#11223E] focus-visible:ring-white"
                 >
-                  <span>Réserver ma place</span>
+                  <span>Essayer 30 jours gratuitement</span>
                   <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                 </Link>
                 <Link

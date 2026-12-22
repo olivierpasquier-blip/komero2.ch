@@ -9,8 +9,8 @@
 
 ## Offres et tarifs / Preise / Pricing (CHF)
 - Offre de lancement Suisse : 30 jours offerts aux 5 premiers commerces suisses, sans carte bancaire, arrêt automatique à la fin des 30 jours (mise en route accompagnée en 10 minutes).
-- Formule Essentiel / Basis / Essential : 24 CHF / mois (sans engagement). Inclut : Réponses aux Avis Google (jusqu'à 100/mois, anonymisation nLPD/RGPD), Gestion de votre Fiche Google (horaires exceptionnels, jours fériés et description IA), Réseaux Sociaux Express (30 posts/mois Instagram & Facebook), accès PC & Mobile PWA, et Starter Pack Contacts & Avis Express offert (chevalet QR code de comptoir).
-- Formule Premium : 59 CHF / mois (sans engagement). Inclut tout le pack Essentiel + Rattrapage d'appels manqués par SMS automatique, Campagnes Promo Flash SMS (150 SMS/mois inclus plafonnés par défaut, zéro hors-forfait surprise, mention STOP), Visibilité IA & Bilan mensuel en CHF envoyé chaque 1er du mois.
+- Formule Essentiel / Basis / Essential : 24 CHF / mois (sans engagement). Inclut : Réponses aux Avis Google (jusqu'à 100/mois, anonymisation nLPD/RGPD), Gestion de votre Fiche Google (horaires exceptionnels, jours fériés et description IA), Réseaux Sociaux Express (30 posts/mois Instagram & Facebook), accès PC & Mobile PWA, et Starter Pack Contacts & Avis Express offert (QR code à imprimer et à poser au comptoir).
+- Formule Premium : 59 CHF / mois (sans engagement). Inclut tout le pack Essentiel + Rattrapage d'appels manqués par SMS automatique (texte choisi par le commerçant), Campagnes Promo Flash SMS (150 SMS/mois inclus plafonnés par défaut, zéro hors-forfait surprise, mention STOP), Visibilité IA & Bilan d'activité mensuel en CHF envoyé chaque 1er du mois.
 
 ## Pages principales / Hauptseiten / Main Pages
 - Accueil & Radar Quartier : [https://www.komero.ch/](https://www.komero.ch/)

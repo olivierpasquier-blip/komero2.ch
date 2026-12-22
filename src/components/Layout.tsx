@@ -120,10 +120,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
         : 'Offre de lancement en Suisse romande : 30 jours offerts aux 5 premiers commerces. Sans carte bancaire, arrêt automatique.';
   const launchBannerCta =
     language === 'de'
-      ? 'Platz reservieren'
+      ? '30 Tage kostenlos testen'
       : language === 'en'
-        ? 'Reserve my spot'
-        : 'Je réserve ma place';
+        ? 'Try 30 days free'
+        : 'Essayer 30 jours gratuitement';
   const launchBannerDismissAria =
     language === 'de'
       ? 'Startangebot-Banner schliessen'

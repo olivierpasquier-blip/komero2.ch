@@ -218,7 +218,10 @@ test('Organization JSON-LD, EI legal identity, SIRET sanitization, and CHF CGV s
   assert.ok(mentionsText.includes('34 chemin des Balmes, 69110 Sainte-Foy-lès-Lyon, France'));
   assert.ok(mentionsText.includes('contact@komero.fr'));
   assert.ok(mentionsText.includes('+33 7 68 49 66 26'));
-  assert.ok(mentionsText.includes('2 rue Kellermann, 59100 Roubaix'));
+  assert.ok(mentionsText.includes('Vercel Inc.'));
+  assert.ok(mentionsText.includes('440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis'));
+  assert.ok(!/\bOVH\b/i.test(mentionsText));
+  assert.ok(!/hébergé en Europe/i.test(mentionsText));
   assert.ok(!/\bRCS\b/i.test(mentionsText));
 
   // Verify CGV reflects the single 30-day no-card launch offer + pricing / VAT clauses without RCS, annual billing, or info@komero
@@ -456,6 +459,16 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
     /49[,.]90/,
     /39[,.]90/,
     /en annuel|bei Jahreszahlung|billed annually|2 mois offerts|2 Monate gratis|2 months free/i,
+    /\bOVH\b/i,
+    /hébergé en Europe|Hébergement Europe|Hosting Europa|Hosting in Europa|in Europa gehostet|Hosted in Europe|European hosting/i,
+    /chevalet|Aufsteller|countertop QR|QR code stand|QR stand/i,
+    /Bilan de caisse|Kassen-Report|revenue report/i,
+    /conseiller Komero|Komero-Berater|Komero advisor/i,
+    /Présent à Genève et en Suisse romande/i,
+    /Numéro pro dédié|Eigene Geschäftsnummer|Dedicated business number/i,
+    /6h30 gagn|\+14 avis|\+14 Bewertungen|\+14 reviews/i,
+    /Zéro rendez-vous perdu|Agenda complet|fauteuil se remplit rapidement|Plus aucune table perdue|0 appel perdu|zéro appel perdu/i,
+    /validation avant chaque envoi|Freigabe vor jedem Versand|approval before anything goes out/i,
   ];
 
   // Strip the preserved route URL /repondeur-sms-whatsapp before scanning for WhatsApp
@@ -479,10 +492,49 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
     );
   }
 
-  // Key H1 assertions (Swiss-differentiated + unchanged homepage H1)
+  // Verify the 3 concrete field situations (no fake testimonials, no cities, no quotes)
+  assert.deepEqual(
+    TRANSLATIONS.fr.home.fieldCases.map((item) => ({
+      business: item.business,
+      city: item.city,
+      quote: item.quote,
+    })),
+    [
+      {
+        business: 'Boulangerie',
+        city: '',
+        quote: 'Le téléphone sonne en plein rush : votre client reçoit aussitôt un SMS.',
+      },
+      {
+        business: 'Salon de coiffure',
+        city: '',
+        quote: 'Un créneau se libère : vous prévenez vos clientes inscrites par SMS.',
+      },
+      {
+        business: 'Caviste',
+        city: '',
+        quote: 'Un nouvel arrivage : une photo suffit pour préparer votre post.',
+      },
+    ]
+  );
+  for (const lang of SUPPORTED_LANGUAGES) {
+    for (const item of TRANSLATIONS[lang].home.fieldCases) {
+      assert.equal(item.city, '');
+      assert.ok(!/[«»“”]/.test(item.quote), `Unexpected quotation marks in [${lang}] fieldCases`);
+    }
+  }
+
+  // Verify TeamPage location copy across languages
+  const teamHtmlFr = renderToString(
+    React.createElement(App, { initialPath: '/qui-sommes-nous', initialLanguage: 'fr' })
+  );
+  assert.ok(teamHtmlFr.includes('Basé à Lyon, déplacements en Suisse romande'));
+  assert.ok(!teamHtmlFr.includes('Présent à Genève et en Suisse romande'));
+
+  // Key H1 assertions (CRO homepage H1 + Swiss-differentiated pages)
   assert.equal(
     TRANSLATIONS.fr.home.h1,
-    'Vos avis Google. Vos réseaux. Vos appels manqués. Gérés en 2 minutes par jour.'
+    'Gardez le lien avec vos clients, même quand vous avez les mains prises.'
   );
   assert.equal(
     TRANSLATIONS.fr.googleProfile.h1,
@@ -503,9 +555,63 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
     'Campagnes Promo Flash SMS',
     'Visibilité IA & Bilan mensuel',
   ]);
+
+  // CRO verification on / (FR, DE, EN)
+  const homeHtmlFr = renderToString(
+    React.createElement(App, { initialPath: '/', initialLanguage: 'fr' })
+  );
+  assert.ok(
+    homeHtmlFr.includes(
+      'Komero prépare vos réponses aux avis Google et vos posts Instagram : vous validez depuis votre téléphone. Avec Premium, un appel manqué déclenche aussitôt un SMS à votre client.'
+    )
+  );
+  assert.ok(
+    homeHtmlFr.includes(
+      '30 jours de Premium offerts aux 5 premiers commerces suisses · Sans carte bancaire · Ensuite dès 24 CHF / mois, sans engagement'
+    )
+  );
+  assert.ok(
+    homeHtmlFr.includes('Créé par Olivier, 15 ans de commerce spécialisé, dont Genève et Vésenaz')
+  );
+  assert.ok(homeHtmlFr.includes('/images/olivier-pasquier.webp'));
+  // Primary free-trial CTA appears before secondary Radar CTA in hero
+  const primaryHeroIdx = homeHtmlFr.indexOf('Essayer 30 jours gratuitement');
+  const secondaryHeroIdx = homeHtmlFr.indexOf('Voir ma position face à mes voisins');
+  assert.ok(primaryHeroIdx > 0 && secondaryHeroIdx > primaryHeroIdx);
+  // ReviewToPostBanner removed from homepage, ReviewToPostShowcase retained lower down
+  assert.ok(!homeHtmlFr.includes('Voir comment →'));
+  assert.ok(homeHtmlFr.includes('id="avis-en-post"'));
+
+  // CRO verification on /lancement
+  const launchHtmlFr = renderToString(
+    React.createElement(App, { initialPath: '/lancement', initialLanguage: 'fr' })
+  );
+  const stepsIdx = launchHtmlFr.indexOf('Vos 30 jours gratuits, comment ça se passe ?');
+  const formIdx = launchHtmlFr.indexOf('<form');
+  assert.ok(stepsIdx > 0 && formIdx > stepsIdx);
+  assert.ok(launchHtmlFr.includes('Vous gardez votre numéro de téléphone actuel.'));
+  assert.ok(launchHtmlFr.includes('Remplissez ces quelques champs'));
+  assert.ok(!launchHtmlFr.includes('Remplissez ces 4 champs'));
+  assert.ok(!launchHtmlFr.includes('id="launch-canton"'));
+  assert.ok(launchHtmlFr.includes('id="launch-tel"'));
+
+  // CRO verification on /tarifs
+  const pricingHtmlFr = renderToString(
+    React.createElement(App, { initialPath: '/tarifs', initialLanguage: 'fr' })
+  );
+  assert.ok(pricingHtmlFr.includes('Essayer 30 jours gratuitement'));
+  assert.ok(pricingHtmlFr.includes('Être visible et répondre à vos avis'));
+  assert.ok(pricingHtmlFr.includes('Tout Essentiel, et chaque appel manqué reçoit un SMS'));
+  assert.ok(pricingHtmlFr.includes('0,80 CHF par jour'));
+  assert.ok(pricingHtmlFr.includes('Déjà décidé ? Souscrire directement'));
+  assert.ok(pricingHtmlFr.includes('id="cgv-consent-direct"'));
+  assert.ok(pricingHtmlFr.includes('Souscrire Essentiel (24 CHF/mois)'));
+  assert.ok(pricingHtmlFr.includes('Souscrire Premium (59 CHF/mois)'));
+  // Stripe links remain gated behind mandatory CGV checkbox on initial render
+  assert.ok(!pricingHtmlFr.includes('https://buy.stripe.com/4gMaEY01Q5RG5VidGb6Ri04'));
 });
 
-test('every prerendered route renders exactly one H1 across FR, DE, and EN, and homepage keeps its exact H1', () => {
+test('every prerendered route renders exactly one H1 across FR, DE, and EN, and homepage renders the CRO H1', () => {
   for (const lang of SUPPORTED_LANGUAGES) {
     for (const entry of PRERENDER_ROUTES) {
       const html = renderToString(
@@ -526,7 +632,7 @@ test('every prerendered route renders exactly one H1 across FR, DE, and EN, and 
       if (lang === 'fr' && entry.routePath === '/') {
         assert.equal(
           plainH1,
-          'Vos avis Google. Vos réseaux. Vos appels manqués. Gérés en 2 minutes par jour.'
+          'Gardez le lien avec vos clients, même quand vous avez les mains prises.'
         );
       }
       if (lang === 'fr' && entry.routePath === '/gestion-fiche-google') {

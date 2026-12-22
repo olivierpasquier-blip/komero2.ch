@@ -82,7 +82,7 @@ interface GoogleProfileCopy {
 
 const COPY_BY_LANG: Record<Language, GoogleProfileCopy> = {
   fr: {
-    kicker: 'Aperçu en direct · Gestion complète de votre Fiche Google',
+    kicker: 'Exemple · Gestion complète de votre Fiche Google',
     title: 'Horaires exceptionnels, jours fériés et fiche optimisée par l’IA',
     subtitle:
       'Google favorise les commerces dont la fiche est régulièrement mise à jour. Testez la synchronisation en direct entre Komero PC et Google Maps Mobile.',
@@ -111,7 +111,7 @@ const COPY_BY_LANG: Record<Language, GoogleProfileCopy> = {
     closedLabel: 'Fermé',
     publishMapsBtn: 'Publier sur Google Maps',
     publishedMapsBtn: 'Publié sur Google Maps',
-    livePreviewLabel: 'Aperçu en direct',
+    livePreviewLabel: 'Exemple',
     holidays: [
       {
         id: 'pentecote',
@@ -168,7 +168,7 @@ const COPY_BY_LANG: Record<Language, GoogleProfileCopy> = {
     charsSuffix: 'caractères',
   },
   de: {
-    kicker: 'Live-Vorschau · Pflege Ihres Google-Unternehmensprofils',
+    kicker: 'Beispiel · Pflege Ihres Google-Unternehmensprofils',
     title: 'Sonderöffnungszeiten, Feiertage & KI-Optimierung',
     subtitle:
       'Google bevorzugt Geschäfte mit aktuell gepflegtem Profil. Testen Sie die Live-Synchronisierung zwischen Komero PC und Google Maps am Smartphone.',
@@ -197,7 +197,7 @@ const COPY_BY_LANG: Record<Language, GoogleProfileCopy> = {
     closedLabel: 'Geschlossen',
     publishMapsBtn: 'Auf Google Maps veröffentlichen',
     publishedMapsBtn: 'Auf Google Maps live',
-    livePreviewLabel: 'Live-Vorschau',
+    livePreviewLabel: 'Beispiel',
     holidays: [
       {
         id: 'pentecote',
@@ -254,7 +254,7 @@ const COPY_BY_LANG: Record<Language, GoogleProfileCopy> = {
     charsSuffix: 'Zeichen',
   },
   en: {
-    kicker: 'Live preview · Complete Google Business Profile management',
+    kicker: 'Example · Complete Google Business Profile management',
     title: 'Special holiday hours & AI profile optimization',
     subtitle:
       'Google ranks shops higher when their profile stays fresh and accurate. Test live sync between Komero Desktop and Google Maps Mobile.',
@@ -283,7 +283,7 @@ const COPY_BY_LANG: Record<Language, GoogleProfileCopy> = {
     closedLabel: 'Closed',
     publishMapsBtn: 'Publish to Google Maps',
     publishedMapsBtn: 'Live on Google Maps',
-    livePreviewLabel: 'Live preview',
+    livePreviewLabel: 'Example',
     holidays: [
       {
         id: 'pentecote',

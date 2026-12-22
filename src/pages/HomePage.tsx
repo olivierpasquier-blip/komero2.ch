@@ -6,7 +6,6 @@ import {
   Clock,
   Compass,
   Gift,
-  MapPin,
   MessageSquare,
   PhoneMissed,
   QrCode,
@@ -23,7 +22,7 @@ import { TRANSLATIONS } from '../i18n/translations';
 import { trackReserveSpotClick } from '../lib/analytics';
 import { Link } from '../components/Router';
 import { StarterPackVisual } from '../components/StarterPackVisual';
-import { ReviewToPostBanner, ReviewToPostShowcase } from '../components/ReviewToPostShowcase';
+import { ReviewToPostShowcase } from '../components/ReviewToPostShowcase';
 import { TeamAvatar } from '../components/TeamAvatar';
 import { GoogleProfileShowcase } from '../components/mockups/GoogleProfileShowcase';
 import { HeroCompositeMockup } from '../components/mockups/HeroCompositeMockup';
@@ -102,8 +101,6 @@ export function HomePage() {
 
   return (
     <div>
-      <ReviewToPostBanner />
-
       {/* 1. HERO SECTION — COMPRÉHENSION EN 5 SECONDES */}
       <section className="bg-white pt-10 pb-14 lg:pt-14 lg:pb-18 overflow-x-clip">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -113,7 +110,7 @@ export function HomePage() {
                 <span>{copy.heroBadge}</span>
               </div>
 
-              <h1 className="text-[clamp(2rem,3.3vw,3.15rem)] font-extrabold tracking-tight text-[#1E293B] leading-[1.08] text-balance">
+              <h1 className="text-[clamp(1.9rem,3.2vw,3.05rem)] font-extrabold tracking-tight text-[#1E293B] leading-[1.09] text-balance">
                 {copy.h1}
               </h1>
 
@@ -121,26 +118,11 @@ export function HomePage() {
                 {copy.baseline}
               </p>
 
-              {/* 3 pilules visuelles clés */}
-              <ul className="flex flex-wrap items-center gap-2 pt-0.5">
-                {copy.heroHighlights.map((highlight) => (
-                  <li
-                    key={highlight}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-[#F8FAFC] px-3 py-1.5 text-xs font-semibold text-[#1E293B]"
-                  >
-                    <CheckCircle2
-                      className="w-3.5 h-3.5 text-[#10B981] shrink-0"
-                      aria-hidden="true"
-                    />
-                    <span>{highlight}</span>
-                  </li>
-                ))}
-              </ul>
-
-              {/* Double CTA : Bleu -> #audit-gratuit (Radar Quartier) | Outline Midnight -> /tarifs */}
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              {/* Double CTA : Essai gratuit en premier -> /lancement | Secondaire -> #audit-gratuit (Radar Quartier) */}
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
                 <Link
-                  to="/#audit-gratuit"
+                  to="/lancement"
+                  onClick={() => trackReserveSpotClick('home_hero')}
                   className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm sm:text-base font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#2563EB]"
                 >
                   {copy.primaryCta}
@@ -148,15 +130,34 @@ export function HomePage() {
                 </Link>
 
                 <Link
-                  to="/lancement"
-                  onClick={() => trackReserveSpotClick('home_hero')}
-                  className="inline-flex items-center justify-center px-5 py-3.5 rounded-xl border border-[#1E293B] hover:bg-slate-50 bg-white text-[#1E293B] text-sm sm:text-base font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#1E293B]"
+                  to="/#audit-gratuit"
+                  className="inline-flex items-center justify-center px-5 py-3.5 rounded-xl border border-[#1E293B] hover:bg-slate-50 bg-white text-[#1E293B] text-sm sm:text-base font-semibold transition-colors sm:whitespace-nowrap shrink-0 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#1E293B]"
                 >
                   {copy.secondaryCta}
                 </Link>
               </div>
 
-              <p className="text-xs sm:text-sm text-slate-500 pt-1">{copy.sectorsLine}</p>
+              <p className="text-xs sm:text-sm font-medium text-slate-600 leading-relaxed">
+                {copy.heroOfferLine}
+              </p>
+
+              <div className="flex items-center gap-3 pt-1">
+                <div className="relative w-11 h-11 rounded-full overflow-hidden shrink-0 ring-2 ring-slate-100 border border-slate-200 bg-slate-100">
+                  <picture>
+                    <source srcSet="/images/olivier-pasquier.webp" type="image/webp" />
+                    <img
+                      src="/images/olivier-pasquier.jpg"
+                      alt={HOME_TEAM_COPY[language].olivierAlt}
+                      loading="eager"
+                      decoding="async"
+                      className="w-full h-full object-cover object-center"
+                    />
+                  </picture>
+                </div>
+                <p className="text-xs sm:text-sm font-medium text-[#1E293B] leading-snug">
+                  {copy.heroFounderLine}
+                </p>
+              </div>
             </div>
 
             <div className="lg:col-span-6">
@@ -390,17 +391,13 @@ export function HomePage() {
                     <span className="inline-flex items-center rounded-md bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-[11px] font-bold text-[#047857]">
                       {copy.fieldCasesBadge}
                     </span>
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500">
-                      <MapPin className="w-3.5 h-3.5 text-[#2563EB] shrink-0" aria-hidden="true" />
-                      {item.city}
-                    </span>
                   </div>
 
                   <div className="space-y-2">
                     <h3 className="text-base sm:text-lg font-extrabold text-[#1E293B] leading-snug">
                       {item.business}
                     </h3>
-                    <p className="text-sm text-slate-600 leading-relaxed italic">
+                    <p className="text-sm text-slate-600 leading-relaxed">
                       {item.quote}
                     </p>
                   </div>

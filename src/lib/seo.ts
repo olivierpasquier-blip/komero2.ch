@@ -215,7 +215,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/metiers/caviste-epicerie-fine',
  title: 'Komero pour cavistes et épiceries fines en Romandie',
  description:
- 'Cavistes et épiceries fines en Romandie : partagez vos arrivages, récoltez contacts et avis 5★ au comptoir (nLPD) et remplissez vos dégustations.',
+ 'Cavistes et épiceries fines en Romandie : partagez vos arrivages, récoltez contacts et avis 5★ au comptoir (nLPD) et prévenez vos clients par SMS.',
  breadcrumbLabel: 'Caviste & Épicerie Fine',
  robots: 'index, follow',
  keywords: ['fidélisation caviste Romandie', 'SMS dégustation épicerie fine Suisse'],
@@ -288,7 +288,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/mentions-legales',
  title: 'Mentions légales | Komero Suisse',
  description:
- 'Mentions légales du site komero.ch pour les commerçants suisses, édité par Olivier PASQUIER (EI) et hébergé en Europe chez OVH SAS.',
+ 'Mentions légales de komero.ch, édité par Olivier PASQUIER (EI) et hébergé par Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis.',
  breadcrumbLabel: 'Mentions légales',
  robots: 'noindex, follow',
  keywords: ['mentions légales Komero'],
@@ -306,7 +306,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/confidentialite',
  title: 'Politique de confidentialité (nLPD) | Komero Suisse',
  description:
- 'Protection des données sur komero.ch conforme à la nLPD suisse et au RGPD : hébergement en Europe, sous-traitants et exercice de vos droits.',
+ 'Protection des données sur komero.ch conforme à la nLPD suisse et au RGPD : hébergement Vercel Inc., sous-traitants et exercice de vos droits.',
  breadcrumbLabel: 'Confidentialité',
  robots: 'noindex, follow',
  keywords: ['confidentialité Komero', 'nLPD Suisse'],
@@ -416,7 +416,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/metiers/caviste-epicerie-fine',
  title: 'Komero für Weinhandlungen & Feinkost in der Schweiz',
  description:
- 'Für Weinhandlungen & Feinkost in der Schweiz: Neuheiten teilen, Kontakte & 5★-Bewertungen per QR (revDSG) sammeln und Degustationen füllen.',
+ 'Für Weinhandlungen & Feinkost in der Schweiz: Neuheiten teilen, Kontakte & 5★-Bewertungen per QR (revDSG) sammeln und per SMS einladen.',
  breadcrumbLabel: 'Weinhandlung & Feinkost',
  robots: 'index, follow',
  keywords: ['Weinhandlung Kundenbindung Schweiz', 'Feinkost SMS Schweiz'],
@@ -489,7 +489,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/mentions-legales',
  title: 'Impressum | Komero Schweiz',
  description:
- 'Impressum von komero.ch für Schweizer Geschäfte, herausgegeben von Olivier PASQUIER (EI) und gehostet in Europa bei OVH SAS.',
+ 'Impressum von komero.ch, herausgegeben von Olivier PASQUIER (EI), gehostet von Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, USA.',
  breadcrumbLabel: 'Impressum',
  robots: 'noindex, follow',
  keywords: ['Impressum Komero'],
@@ -507,7 +507,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/confidentialite',
  title: 'Datenschutzerklärung (revDSG) | Komero Schweiz',
  description:
- 'Datenschutz auf komero.ch gemäss Schweizer revDSG und DSGVO: europäisches Hosting, Auftragsbearbeiter und Ihre Betroffenenrechte.',
+ 'Datenschutz auf komero.ch gemäss Schweizer revDSG und DSGVO: Hosting über Vercel Inc., Auftragsbearbeiter und Ihre Betroffenenrechte.',
  breadcrumbLabel: 'Datenschutz',
  robots: 'noindex, follow',
  keywords: ['Datenschutz Komero', 'revDSG Schweiz'],
@@ -599,7 +599,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/metiers/salon-coiffure-beaute',
  title: 'Komero for Hair & Beauty Salons in Switzerland',
  description:
- 'For Swiss hair & beauty salons: missed-call SMS with your booking link, fill empty chairs via Flash SMS, and approve Instagram posts in seconds.',
+ 'For Swiss hair & beauty salons: missed-call SMS with your booking link, share last-minute openings by Flash SMS, and approve Instagram posts.',
  breadcrumbLabel: 'Hair & Beauty Salon',
  robots: 'index, follow',
  keywords: ['hair salon missed call SMS Switzerland', 'beauty salon Google reviews'],
@@ -617,7 +617,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/metiers/caviste-epicerie-fine',
  title: 'Komero for Wine Shops & Delis in Switzerland',
  description:
- 'For Swiss wine shops & delis: share new arrivals, collect FADP contacts and 5★ Google reviews via countertop QR, and fill tastings by SMS.',
+ 'For Swiss wine shops & delis: share new arrivals, collect FADP contacts and 5★ reviews with a printable counter QR code, and alert by SMS.',
  breadcrumbLabel: 'Wine Shop & Deli',
  robots: 'index, follow',
  keywords: ['wine shop loyalty Switzerland', 'deli SMS tastings'],
@@ -690,7 +690,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/mentions-legales',
  title: 'Legal Notice | Komero Switzerland',
  description:
- 'Legal notice for komero.ch serving Swiss shops, published by Olivier PASQUIER (sole proprietor, EI) and hosted in Europe by OVH SAS.',
+ 'Legal notice for komero.ch, published by Olivier PASQUIER (EI) and hosted by Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, USA.',
  breadcrumbLabel: 'Legal Notice',
  robots: 'noindex, follow',
  keywords: ['Komero legal notice'],
@@ -708,7 +708,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/confidentialite',
  title: 'Privacy Policy (Swiss FADP) | Komero Switzerland',
  description:
- 'Data protection policy for komero.ch under Swiss FADP and GDPR: European hosting, vetted sub-processors, and how to exercise your rights.',
+ 'Data protection policy for komero.ch under Swiss FADP and GDPR: Vercel Inc. hosting, vetted sub-processors, and how to exercise your rights.',
  breadcrumbLabel: 'Privacy Policy',
  robots: 'noindex, follow',
  keywords: ['Komero privacy policy', 'Swiss FADP'],

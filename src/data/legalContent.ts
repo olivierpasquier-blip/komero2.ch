@@ -36,7 +36,7 @@ export function buildLegalContent(
           id: 'hebergement',
           heading: '2. Hosting',
           paragraphs: [
-            `Die Website und die zugehörigen Dienste werden in Europa gehostet von ${config.legalHostName}, ${config.legalHostAddress} (${config.legalHostWebsite}).`,
+            `Die Website und die zugehörigen Dienste werden gehostet von ${config.legalHostName}, 440 N Barranca Avenue #4133, Covina, CA 91723, USA (${config.legalHostWebsite}).`,
           ],
         },
         {
@@ -67,8 +67,8 @@ export function buildLegalContent(
           id: 'art-2',
           heading: 'Artikel 2 — Beschreibung der Pakete',
           paragraphs: [
-            'Paket Basis: KI-Antworten auf Google-Bewertungen mit 1-Klick-Freigabe, Pflege Ihres Google-Unternehmensprofils (reguläre & Sonderöffnungszeiten, Schweizer Feiertage, KI-Beschreibung bis 750 Zeichen), Social Media Express (Instagram & Facebook), Zugang auf PC & Smartphone (PWA) sowie gratis Starter Pack Kontakte & Google-Bewertungen (QR-Aufsteller).',
-            'Paket Premium: gesamter Umfang des Pakets Basis inklusive gratis Starter Pack + Vollständigkeits-Audit & Google-Beiträge + automatische Begrüssungs-SMS bei verpassten Anrufen in 12 Sekunden, Flash-SMS-Aktionen mit STOP-Hinweis, lokale Marktbeobachtung im Quartier und monatlicher Kassen-Report in CHF.',
+            'Paket Basis: KI-Antworten auf Google-Bewertungen mit 1-Klick-Freigabe, Pflege Ihres Google-Unternehmensprofils (reguläre & Sonderöffnungszeiten, Schweizer Feiertage, KI-Beschreibung bis 750 Zeichen), Social Media Express (Instagram & Facebook), Zugang auf PC & Smartphone (PWA) sowie gratis Starter Pack Kontakte & Google-Bewertungen (QR-Code zum Ausdrucken und Aufstellen an der Theke).',
+            'Paket Premium: gesamter Umfang des Pakets Basis inklusive gratis Starter Pack + Vollständigkeits-Audit & Google-Beiträge + automatische Begrüssungs-SMS bei verpassten Anrufen mit vom Geschäft gewähltem Text, Flash-SMS-Aktionen mit STOP-Hinweis, lokale Marktbeobachtung im Quartier und monatlicher Aktivitätsbericht in CHF.',
           ],
         },
         {
@@ -93,7 +93,7 @@ export function buildLegalContent(
           id: 'art-5',
           heading: 'Artikel 5 — Menschliche Freigabe & Kundenverantwortung',
           paragraphs: [
-            'Mit Ausnahme der automatischen Begrüssungs-SMS bei verpasstem Anruf (Paket Premium) erfolgt keine Veröffentlichung (Google-Bewertungen, Google-Profil, Instagram, Facebook, Flash-SMS) ohne vorherige Freigabe des Kunden.',
+            'Nur die Begrüssungs-SMS bei verpasstem Anruf (Paket Premium) wird automatisch mit einem vom Kunden gewählten Text versendet. Jede Antwort auf Google-Bewertungen, jede Aktualisierung des Google-Profils, jeder Instagram-/Facebook-Beitrag und jede Flash-SMS-Aktion wird vorab vom Kunden freigegeben.',
             'Der Kunde garantiert, für den Versand von Flash-SMS über die gültige Einwilligung (Opt-in) seiner Kontakte gemäss dem Schweizer revDSG und der DSGVO zu verfügen.',
           ],
         },
@@ -147,9 +147,9 @@ export function buildLegalContent(
         },
         {
           id: 'sous-traitants',
-          heading: '4. Auftragsbearbeiter & Hosting in Europa',
+          heading: '4. Auftragsbearbeiter & Hosting',
           paragraphs: [
-            'Ihre Daten werden niemals an Dritte verkauft. Die Bearbeitung erfolgt ausschliesslich durch ausgewählte technische Auftragsbearbeiter: OVH SAS (Hosting in Europa), Stripe (sichere Zahlungen in CHF), Make (Automatisierung) und Twilio (SMS-Versand mit STOP-Verwaltung).',
+            'Ihre Daten werden niemals an Dritte verkauft. Die Bearbeitung erfolgt ausschliesslich durch ausgewählte technische Auftragsbearbeiter: Vercel Inc. (Website-Hosting, 440 N Barranca Avenue #4133, Covina, CA 91723, USA), Stripe (sichere Zahlungen in CHF), Make (Automatisierung) und Twilio (SMS-Versand mit STOP-Verwaltung).',
           ],
         },
         {
@@ -182,7 +182,7 @@ export function buildLegalContent(
           id: 'hebergement',
           heading: '2. Hosting',
           paragraphs: [
-            `This website and its associated services are hosted in Europe by ${config.legalHostName}, ${config.legalHostAddress} (${config.legalHostWebsite}).`,
+            `This website and its associated services are hosted by ${config.legalHostName}, 440 N Barranca Avenue #4133, Covina, CA 91723, USA (${config.legalHostWebsite}).`,
           ],
         },
         {
@@ -213,8 +213,8 @@ export function buildLegalContent(
           id: 'art-2',
           heading: 'Article 2 — Description of Plans',
           paragraphs: [
-            'Essential Plan: AI Google Review replies with 1-click approval, Google Business Profile management (regular & special hours, Swiss public holidays, AI description up to 750 characters), Express Social Media (Instagram & Facebook), Desktop & Mobile PWA access, plus the free Contacts & Google Reviews Starter Pack (countertop QR stand).',
-            'Premium Plan: Full Essential Plan including the free Starter Pack + Completeness audit & Google Posts + automatic missed-call SMS in 12 seconds, Flash SMS campaigns with STOP opt-out, local competitor watch, and monthly CHF revenue report.',
+            'Essential Plan: AI Google Review replies with 1-click approval, Google Business Profile management (regular & special hours, Swiss public holidays, AI description up to 750 characters), Express Social Media (Instagram & Facebook), Desktop & Mobile PWA access, plus the free Contacts & Google Reviews Starter Pack (printable QR code to place on your counter).',
+            'Premium Plan: Full Essential Plan including the free Starter Pack + Completeness audit & Google Posts + automatic missed-call SMS with a text chosen by the shopkeeper, Flash SMS campaigns with STOP opt-out, local competitor watch, and monthly activity report in CHF.',
           ],
         },
         {
@@ -239,7 +239,7 @@ export function buildLegalContent(
           id: 'art-5',
           heading: 'Article 5 — Human Validation & Client Responsibility',
           paragraphs: [
-            'Except for automatic missed-call welcome SMS (Premium plan), nothing (Google review replies, Google Profile updates, Instagram/Facebook posts, Flash SMS) is published or sent without the Client’s prior approval.',
+            'Only the missed-call welcome SMS (Premium plan) is sent automatically, using a text chosen by the Client. Every Google review reply, Google Profile update, Instagram/Facebook post, and Flash SMS campaign requires the Client’s prior approval.',
             'The Client warrants that all contacts messaged via Flash SMS have provided valid opt-in consent in compliance with the Swiss FADP and GDPR.',
           ],
         },
@@ -293,9 +293,9 @@ export function buildLegalContent(
         },
         {
           id: 'sous-traitants',
-          heading: '4. Sub-Processors & European Hosting',
+          heading: '4. Sub-Processors & Hosting',
           paragraphs: [
-            'Your data is never sold to third parties. It is processed exclusively by vetted technical sub-processors: OVH SAS (European hosting), Stripe (secure CHF payments), Make (automation), and Twilio (SMS delivery with STOP opt-out handling).',
+            'Your data is never sold to third parties. It is processed exclusively by vetted technical sub-processors: Vercel Inc. (website hosting, 440 N Barranca Avenue #4133, Covina, CA 91723, USA), Stripe (secure CHF payments), Make (automation), and Twilio (SMS delivery with STOP opt-out handling).',
           ],
         },
         {
@@ -327,7 +327,7 @@ export function buildLegalContent(
         id: 'hebergement',
         heading: '2. Hébergement',
         paragraphs: [
-          `Le site et ses infrastructures associées sont hébergés en Europe par ${config.legalHostName}, ${config.legalHostAddress} (${config.legalHostWebsite}).`,
+          `Le site et ses infrastructures associées sont hébergés par ${config.legalHostName}, ${config.legalHostAddress} (${config.legalHostWebsite}).`,
         ],
       },
       {
@@ -358,8 +358,8 @@ export function buildLegalContent(
         id: 'art-2',
         heading: 'Article 2 — Description des formules',
         paragraphs: [
-          'Formule Essentiel : Réponses aux Avis Google avec validation en 1 clic, Gestion de votre Fiche Google (horaires réguliers et exceptionnels, jours fériés suisses, description IA jusqu’à 750 caractères), Réseaux Sociaux Express (Instagram & Facebook), accès PC & Mobile (PWA) et Starter Pack Contacts & Avis Google offert (chevalet QR code).',
-          'Formule Premium : intégralité de la Formule Essentiel (incluant Réponses aux Avis Google, Gestion de votre Fiche Google et Starter Pack offert) + Audit de complétude & Google Posts + Rattrapage d’appels manqués par SMS en 12 secondes, Campagnes Promo Flash SMS avec mention STOP, Visibilité IA & Bilan mensuel.',
+          'Formule Essentiel : Réponses aux Avis Google avec validation en 1 clic, Gestion de votre Fiche Google (horaires réguliers et exceptionnels, jours fériés suisses, description IA jusqu’à 750 caractères), Réseaux Sociaux Express (Instagram & Facebook), accès PC & Mobile (PWA) et Starter Pack Contacts & Avis Google offert (QR code à imprimer et à poser au comptoir).',
+          'Formule Premium : intégralité de la Formule Essentiel (incluant Réponses aux Avis Google, Gestion de votre Fiche Google et Starter Pack offert) + Audit de complétude & Google Posts + Rattrapage d’appels manqués par SMS automatique (texte choisi par le commerçant), Campagnes Promo Flash SMS avec mention STOP, Visibilité IA & Bilan d’activité mensuel.',
         ],
       },
       {
@@ -384,7 +384,7 @@ export function buildLegalContent(
         id: 'art-5',
         heading: 'Article 5 — Validation humaine et responsabilité du Client',
         paragraphs: [
-          'À l’exception du SMS d’accueil automatique sur appel manqué (Formule Premium), aucune publication (réponse aux avis Google, mise à jour de Fiche Google, post Instagram ou Facebook, campagne SMS Flash) n’est publiée ni envoyée sans la validation préalable du Client.',
+          'Seul le SMS d’appel manqué (Formule Premium) part automatiquement, avec un texte choisi par le Client. Le Client valide chaque réponse aux avis Google, chaque mise à jour de Fiche Google, chaque post Instagram ou Facebook et chaque campagne SMS Flash avant publication ou envoi.',
           'Le Client garantit disposer du consentement préalable (opt-in) de ses contacts pour tout envoi de SMS promotionnels, conformément à la nLPD (Suisse) et au RGPD.',
         ],
       },
@@ -438,9 +438,9 @@ export function buildLegalContent(
       },
       {
         id: 'sous-traitants',
-        heading: '4. Sous-traitants et hébergement en Europe',
+        heading: '4. Sous-traitants et hébergement',
         paragraphs: [
-          'Vos données ne sont jamais revendues à des tiers. Elles sont traitées uniquement par des sous-traitants techniques sélectionnés pour leur conformité à la nLPD et au RGPD : OVH SAS (hébergement en Europe), Stripe (paiement sécurisé en CHF), Make (automatisation) et Twilio (acheminement SMS avec gestion automatique du STOP).',
+          'Vos données ne sont jamais revendues à des tiers. Elles sont traitées uniquement par des sous-traitants techniques sélectionnés pour leur conformité à la nLPD et au RGPD : Vercel Inc. (hébergement du site, 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis), Stripe (paiement sécurisé en CHF), Make (automatisation) et Twilio (acheminement SMS avec gestion automatique du STOP).',
         ],
       },
       {

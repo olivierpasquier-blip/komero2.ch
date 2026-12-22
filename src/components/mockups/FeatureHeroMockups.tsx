@@ -55,7 +55,7 @@ const REVIEWS_HERO_COPY: Record<
 > = {
   fr: {
     browserTitle: 'app.komero.ch/avis-google',
-    previewLabel: 'Aperçu de l’interface',
+    previewLabel: 'Exemple',
     sampleReviewLabel: 'Exemple d’avis',
     headerBrand: 'Komero · Avis Google IA',
     headerStat: 'Avis suivis',
@@ -107,7 +107,7 @@ const REVIEWS_HERO_COPY: Record<
   },
   de: {
     browserTitle: 'app.komero.ch/bewertungen',
-    previewLabel: 'Vorschau',
+    previewLabel: 'Beispiel',
     sampleReviewLabel: 'Beispielbewertung',
     headerBrand: 'Komero · Google-Bewertungen KI',
     headerStat: 'Bewertungen gepflegt',
@@ -159,7 +159,7 @@ const REVIEWS_HERO_COPY: Record<
   },
   en: {
     browserTitle: 'app.komero.ch/google-reviews',
-    previewLabel: 'Interface preview',
+    previewLabel: 'Example',
     sampleReviewLabel: 'Sample review',
     headerBrand: 'Komero · Google Reviews AI',
     headerStat: 'Reviews managed',
@@ -589,7 +589,7 @@ export function SocialMediaHeroVisual() {
                 </div>
               </div>
               <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-50 text-[#2563EB] shrink-0">
-                IG + FB
+                {language === 'de' ? 'Beispiel · IG + FB' : language === 'en' ? 'Example · IG + FB' : 'Exemple · IG + FB'}
               </span>
             </div>
 
@@ -757,6 +757,9 @@ export function SmsResponderHeroVisual() {
             <div className="flex-1 min-w-0 bg-white border border-slate-200 rounded-md px-2.5 py-0.5 text-[11px] font-medium text-slate-500 truncate">
               {c.browserUrl}
             </div>
+            <span className="text-[10px] font-medium text-slate-500 whitespace-nowrap shrink-0">
+              {language === 'de' ? 'Beispiel' : language === 'en' ? 'Example' : 'Exemple'}
+            </span>
           </div>
 
           <div className="bg-[#1E293B] text-white px-4 py-2.5 flex items-center justify-between gap-2 border-b-2 border-[#10B981]">
@@ -790,7 +793,9 @@ export function SmsResponderHeroVisual() {
 
             <div className="flex items-center justify-between text-[11px] text-slate-500 px-1">
               <span>{c.channelLabel}</span>
-              <span className="font-semibold text-[#047857] tabular-nums">100% suivis</span>
+              <span className="font-semibold text-[#047857]">
+                {language === 'de' ? 'Beispiel · Auto-SMS' : language === 'en' ? 'Example · Auto SMS' : 'Exemple · SMS auto'}
+              </span>
             </div>
           </div>
         </div>
@@ -945,6 +950,9 @@ export function SmsFlashHeroVisual() {
             <div className="flex-1 min-w-0 bg-white border border-slate-200 rounded-md px-2.5 py-0.5 text-[11px] font-medium text-slate-500 truncate">
               {c.browserUrl}
             </div>
+            <span className="text-[10px] font-medium text-slate-500 whitespace-nowrap shrink-0">
+              {language === 'de' ? 'Beispiel' : language === 'en' ? 'Example' : 'Exemple'}
+            </span>
           </div>
 
           <div className="bg-[#1E293B] text-white px-4 py-2.5 flex items-center justify-between gap-2 border-b-2 border-[#10B981]">
@@ -1033,9 +1041,9 @@ export function SmsFlashHeroVisual() {
                 </div>
 
                 <div className="flex items-center justify-between text-[10px] text-slate-500 pt-1 border-t border-slate-100">
-                  <span>SMS vérifié</span>
+                  <span>{language === 'de' ? 'Beispiel-SMS' : language === 'en' ? 'Example SMS' : 'SMS exemple'}</span>
                   <span className="font-bold text-[#2563EB] tabular-nums">
-                    {sent ? '245 / 245' : 'Aperçu direct'}
+                    {sent ? '245 / 245' : language === 'de' ? 'Beispiel' : language === 'en' ? 'Example' : 'Exemple'}
                   </span>
                 </div>
               </div>
@@ -1078,12 +1086,12 @@ const MARKET_WATCH_HERO_COPY: Record<
   fr: {
     browserUrl: 'app.komero.ch/veille-locale',
     headerTitle: 'Komero · Veille & Tendances quartier',
-    headerBadge: 'Top 2 local',
+    headerBadge: 'Exemple',
     mapTitle: 'Carte du quartier (rayon 500 m)',
     yourShop: 'Votre commerce · 4,9★',
     competitors: [
       { id: 'c1', label: 'Boulangerie Nord', rating: '4,4★', note: 'Peu actif sur Instagram' },
-      { id: 'c2', label: 'Café des Halles', rating: '4,6★', note: '+14 avis ce mois-ci' },
+      { id: 'c2', label: 'Café des Halles', rating: '4,6★', note: 'Nouveaux avis récents' },
       { id: 'c3', label: 'Maison Brioche', rating: '4,2★', note: 'Avis sans réponse' },
     ],
     chartTitle: 'Popularité & clics fiche Google',
@@ -1108,12 +1116,12 @@ const MARKET_WATCH_HERO_COPY: Record<
   de: {
     browserUrl: 'app.komero.ch/marktbeobachtung',
     headerTitle: 'Komero · Quartier-Trends & Radar',
-    headerBadge: 'Top 2 lokal',
+    headerBadge: 'Beispiel',
     mapTitle: 'Quartierkarte (500 m Radius)',
     yourShop: 'Ihr Geschäft · 4,9★',
     competitors: [
       { id: 'c1', label: 'Bäckerei Nord', rating: '4,4★', note: 'Kaum aktiv auf Instagram' },
-      { id: 'c2', label: 'Café Markthalle', rating: '4,6★', note: '+14 Bewertungen/Monat' },
+      { id: 'c2', label: 'Café Markthalle', rating: '4,6★', note: 'Neue Bewertungen' },
       { id: 'c3', label: 'Haus Brioche', rating: '4,2★', note: 'Offene Bewertungen' },
     ],
     chartTitle: 'Sichtbarkeit & Google-Klicks',
@@ -1138,12 +1146,12 @@ const MARKET_WATCH_HERO_COPY: Record<
   en: {
     browserUrl: 'app.komero.ch/market-watch',
     headerTitle: 'Komero · Local Radar & Trends',
-    headerBadge: 'Local Top 2',
+    headerBadge: 'Example',
     mapTitle: 'Neighborhood map (500 m radius)',
     yourShop: 'Your shop · 4.9★',
     competitors: [
       { id: 'c1', label: 'North Bakery', rating: '4.4★', note: 'Low Instagram activity' },
-      { id: 'c2', label: 'Market Café', rating: '4.6★', note: '+14 reviews this month' },
+      { id: 'c2', label: 'Market Café', rating: '4.6★', note: 'Recent new reviews' },
       { id: 'c3', label: 'Brioche House', rating: '4.2★', note: 'Unanswered reviews' },
     ],
     chartTitle: 'Popularity & Google profile clicks',
@@ -1189,6 +1197,9 @@ export function MarketWatchHeroVisual() {
           <div className="flex-1 bg-white border border-slate-200 rounded-md px-2.5 py-0.5 text-[11px] font-medium text-slate-500 truncate">
             {c.browserUrl}
           </div>
+          <span className="text-[10px] font-medium text-slate-500 whitespace-nowrap shrink-0">
+            {language === 'de' ? 'Beispiel' : language === 'en' ? 'Example' : 'Exemple'}
+          </span>
         </div>
 
         <div className="bg-[#1E293B] text-white px-4 py-2.5 flex items-center justify-between gap-2 border-b-2 border-[#10B981]">

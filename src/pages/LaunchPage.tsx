@@ -15,10 +15,8 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { trackLaunchLeadSubmit } from '../lib/analytics';
 import {
   EMPTY_LAUNCH_FORM,
-  LAUNCH_CANTONS,
   submitLaunchReservation,
   validateLaunchForm,
-  type LaunchCanton,
   type LaunchFormInput,
   type LaunchSubmissionResult,
   type LaunchValidationErrors,
@@ -29,6 +27,9 @@ interface LaunchCopy {
   kicker: string;
   h1: string;
   subtitle: string;
+  howItWorksTitle: string;
+  howItWorksSteps: [string, string, string, string];
+  keepNumberNote: string;
   bullets: [string, string, string];
   spotsText: (remaining: number, total: number) => string;
   trustLine: string;
@@ -40,10 +41,11 @@ interface LaunchCopy {
     commercePlaceholder: string;
     commune: string;
     communePlaceholder: string;
-    canton: string;
-    cantonPlaceholder: string;
     email: string;
     emailPlaceholder: string;
+    tel: string;
+    telOptional: string;
+    telPlaceholder: string;
   };
   consentPrefix: string;
   consentLink: string;
@@ -66,7 +68,15 @@ const LAUNCH_COPY: Record<Language, LaunchCopy> = {
     kicker: 'Offre de lancement en Suisse romande',
     h1: '30 jours offerts aux 5 premiers commerces suisses',
     subtitle:
-      "Vos avis Google, vos posts et vos appels manqués préparés pour vous. Vous validez, rien n'est publié sans vous.",
+      "Vos réponses aux avis Google et vos posts préparés pour vous (vous validez chaque publication), et un SMS automatique sur vos appels manqués avec votre texte.",
+    howItWorksTitle: 'Vos 30 jours gratuits, comment ça se passe ?',
+    howItWorksSteps: [
+      'Vous laissez vos coordonnées.',
+      'Olivier vous contacte et branche tout avec vous, en 10 minutes environ.',
+      'Vous profitez de toutes les fonctions Premium pendant 30 jours.',
+      "Tout s'arrête automatiquement. Vous continuez seulement si vous le décidez.",
+    ],
+    keepNumberNote: 'Vous gardez votre numéro de téléphone actuel.',
     bullets: [
       'sans carte bancaire',
       'arrêt automatique à la fin des 30 jours',
@@ -78,22 +88,23 @@ const LAUNCH_COPY: Record<Language, LaunchCopy> = {
     trustLinkLabel: 'Découvrir qui sommes-nous',
     formTitle: 'Réservez votre place pour les 30 jours offerts',
     formSubtitle:
-      'Remplissez ces 4 champs en 30 secondes : Olivier vous recontacte personnellement pour lancer votre espace en 10 minutes.',
+      'Remplissez ces quelques champs en 30 secondes : Olivier vous recontacte personnellement pour lancer votre espace en 10 minutes.',
     labels: {
       commerce: 'Nom du commerce',
       commercePlaceholder: 'Ex. Boulangerie du Lac',
       commune: 'Commune',
       communePlaceholder: 'Ex. Carouge, Nyon, Lausanne…',
-      canton: 'Canton',
-      cantonPlaceholder: 'Choisir un canton',
       email: 'E-mail',
       emailPlaceholder: 'Ex. contact@moncommerce.ch',
+      tel: 'Téléphone',
+      telOptional: '(facultatif)',
+      telPlaceholder: 'Ex. +41 79 123 45 67',
     },
     consentPrefix:
       'J’accepte que Komero utilise ces informations pour me recontacter au sujet de mon offre de lancement, conformément à la nLPD (Suisse), au RGPD et à la ',
     consentLink: 'Politique de confidentialité',
     consentSuffix: '.',
-    submitIdle: 'Réserver ma place',
+    submitIdle: 'Essayer 30 jours gratuitement',
     submitLoading: 'Envoi de votre réservation...',
     reassurance: 'Sans carte bancaire · Arrêt automatique au bout de 30 jours · Mise en route en 10 minutes',
     successTitle: 'Votre place est réservée !',
@@ -113,7 +124,15 @@ const LAUNCH_COPY: Record<Language, LaunchCopy> = {
     kicker: 'Startangebot in der Schweiz',
     h1: '30 Tage gratis für die ersten 5 Schweizer Geschäfte',
     subtitle:
-      'Ihre Google-Bewertungen, Ihre Beiträge und Ihre verpassten Anrufe für Sie vorbereitet. Sie geben frei – nichts wird ohne Sie veröffentlicht.',
+      'Ihre Antworten auf Google-Bewertungen und Ihre Beiträge für Sie vorbereitet (Sie geben jeden Inhalt frei) sowie eine automatische SMS bei verpassten Anrufen mit Ihrem Text.',
+    howItWorksTitle: 'Ihre 30 kostenlosen Tage – wie läuft das ab?',
+    howItWorksSteps: [
+      'Sie hinterlassen Ihre Kontaktdaten.',
+      'Olivier meldet sich bei Ihnen und richtet alles gemeinsam in etwa 10 Minuten ein.',
+      'Sie nutzen 30 Tage lang alle Premium-Funktionen.',
+      'Alles stoppt automatisch. Sie machen nur weiter, wenn Sie es möchten.',
+    ],
+    keepNumberNote: 'Sie behalten Ihre aktuelle Telefonnummer.',
     bullets: [
       'ohne Kreditkarte',
       'automatischer Stopp nach 30 Tagen',
@@ -125,22 +144,23 @@ const LAUNCH_COPY: Record<Language, LaunchCopy> = {
     trustLinkLabel: 'Mehr über uns erfahren',
     formTitle: 'Reservieren Sie Ihren Platz für 30 Tage gratis',
     formSubtitle:
-      'In 30 Sekunden ausgefüllt: Olivier meldet sich persönlich bei Ihnen für die Einrichtung in 10 Minuten.',
+      'Füllen Sie diese wenigen Felder in 30 Sekunden aus: Olivier meldet sich persönlich bei Ihnen für die Einrichtung in 10 Minuten.',
     labels: {
       commerce: 'Name des Geschäfts',
       commercePlaceholder: 'Z. B. Bäckerei Sonnenschein',
       commune: 'Gemeinde',
       communePlaceholder: 'Z. B. Bern, Lausanne, Genf…',
-      canton: 'Kanton',
-      cantonPlaceholder: 'Kanton auswählen',
       email: 'E-Mail',
       emailPlaceholder: 'Z. B. kontakt@meingeschaeft.ch',
+      tel: 'Telefon',
+      telOptional: '(optional)',
+      telPlaceholder: 'Z. B. +41 79 123 45 67',
     },
     consentPrefix:
       'Ich bin einverstanden, dass Komero diese Angaben zur Bearbeitung meiner Reservierung gemäss revDSG (Schweiz), DSGVO und der ',
     consentLink: 'Datenschutzerklärung',
     consentSuffix: ' verwendet.',
-    submitIdle: 'Meinen Platz reservieren',
+    submitIdle: '30 Tage kostenlos testen',
     submitLoading: 'Reservierung wird gesendet...',
     reassurance: 'Ohne Kreditkarte · Automatischer Stopp nach 30 Tagen · Einrichtung in 10 Minuten',
     successTitle: 'Ihr Platz ist reserviert!',
@@ -160,7 +180,15 @@ const LAUNCH_COPY: Record<Language, LaunchCopy> = {
     kicker: 'Switzerland launch offer',
     h1: '30 days free for the first 5 Swiss shops',
     subtitle:
-      'Your Google reviews, social posts, and missed-call SMS prepared for you. You approve everything — nothing goes out without you.',
+      'Your Google review replies and social posts drafted for you (you approve every publication), plus an automatic missed-call SMS using the text you choose.',
+    howItWorksTitle: 'How do your 30 free days work?',
+    howItWorksSteps: [
+      'You leave your contact details.',
+      'Olivier contacts you and connects everything with you in about 10 minutes.',
+      'You enjoy all Premium features for 30 days.',
+      'Everything stops automatically. You only continue if you decide to.',
+    ],
+    keepNumberNote: 'You keep your current phone number.',
     bullets: [
       'no credit card required',
       'automatic stop after 30 days',
@@ -172,22 +200,23 @@ const LAUNCH_COPY: Record<Language, LaunchCopy> = {
     trustLinkLabel: 'Meet the team',
     formTitle: 'Reserve your 30-day free spot',
     formSubtitle:
-      'Takes 30 seconds: Olivier gets back to you personally to set up your workspace in 10 minutes.',
+      'Fill in these few fields in 30 seconds: Olivier gets back to you personally to set up your workspace in 10 minutes.',
     labels: {
       commerce: 'Shop name',
       commercePlaceholder: 'e.g. Lakeview Bakery',
       commune: 'Municipality',
       communePlaceholder: 'e.g. Carouge, Nyon, Lausanne…',
-      canton: 'Canton',
-      cantonPlaceholder: 'Select your canton',
       email: 'Email',
       emailPlaceholder: 'e.g. hello@myshop.ch',
+      tel: 'Phone',
+      telOptional: '(optional)',
+      telPlaceholder: 'e.g. +41 79 123 45 67',
     },
     consentPrefix:
       'I agree that Komero may use these details to contact me about this launch offer in accordance with the Swiss FADP, GDPR, and our ',
     consentLink: 'Privacy Policy',
     consentSuffix: '.',
-    submitIdle: 'Reserve my spot',
+    submitIdle: 'Try 30 days free',
     submitLoading: 'Submitting your reservation...',
     reassurance: 'No credit card · Automatic stop after 30 days · Live in 10 minutes',
     successTitle: 'Your spot is reserved!',
@@ -219,8 +248,11 @@ export function LaunchPage() {
 
   const handleChange = <K extends keyof LaunchFormInput>(field: K, value: LaunchFormInput[K]) => {
     setFormState((prev) => ({ ...prev, [field]: value }));
-    if (errors[field]) {
-      setErrors((prev) => ({ ...prev, [field]: undefined }));
+    if (field !== 'canton') {
+      const errorField = field as keyof LaunchValidationErrors;
+      if (errors[errorField]) {
+        setErrors((prev) => ({ ...prev, [errorField]: undefined }));
+      }
     }
   };
 
@@ -239,7 +271,7 @@ export function LaunchPage() {
 
     try {
       const result = await submitLaunchReservation(formState, { lang: language });
-      trackLaunchLeadSubmit(formState.canton);
+      trackLaunchLeadSubmit('');
       if (result.status === 'sent') {
         setFallbackResult(null);
       } else {
@@ -270,15 +302,36 @@ export function LaunchPage() {
               {copy.subtitle}
             </p>
 
+            {/* Déroulé des 30 jours gratuits avant le formulaire */}
+            <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5 sm:p-6 space-y-4">
+              <h2 className="text-base sm:text-lg font-extrabold text-[#1E293B]">
+                {copy.howItWorksTitle}
+              </h2>
+              <ol className="space-y-2.5 text-sm sm:text-base text-slate-700">
+                {copy.howItWorksSteps.map((step, index) => (
+                  <li key={step} className="flex items-start gap-3">
+                    <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#2563EB] text-white text-xs font-bold shrink-0 mt-0.5 tabular-nums">
+                      {index + 1}
+                    </span>
+                    <span className="leading-snug">{step}</span>
+                  </li>
+                ))}
+              </ol>
+              <p className="pt-2 border-t border-slate-200/80 text-sm font-semibold text-[#047857] flex items-center gap-2">
+                <Phone className="w-4 h-4 text-[#10B981] shrink-0" aria-hidden="true" />
+                <span>{copy.keepNumberNote}</span>
+              </p>
+            </div>
+
             {/* 3 points essentiels */}
-            <ul className="space-y-3 pt-1">
+            <ul className="flex flex-wrap items-center gap-2">
               {copy.bullets.map((bullet) => (
                 <li
                   key={bullet}
-                  className="flex items-center gap-3 rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 py-3 text-sm sm:text-base font-semibold text-[#1E293B]"
+                  className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-[#1E293B]"
                 >
                   <CheckCircle2
-                    className="w-5 h-5 text-[#10B981] shrink-0"
+                    className="w-4 h-4 text-[#10B981] shrink-0"
                     aria-hidden="true"
                   />
                   <span className="first-letter:uppercase">{bullet}</span>
@@ -376,77 +429,38 @@ export function LaunchPage() {
                   )}
                 </div>
 
-                {/* Commune & Canton */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="space-y-1.5">
-                    <label
-                      htmlFor="launch-commune"
-                      className="block text-sm font-semibold text-[#1E293B]"
+                {/* Commune */}
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="launch-commune"
+                    className="block text-sm font-semibold text-[#1E293B]"
+                  >
+                    {copy.labels.commune} <span className="text-red-600">*</span>
+                  </label>
+                  <input
+                    id="launch-commune"
+                    name="commune"
+                    type="text"
+                    required
+                    autoComplete="address-level2"
+                    placeholder={copy.labels.communePlaceholder}
+                    value={formState.commune}
+                    onChange={(e) => handleChange('commune', e.target.value)}
+                    aria-invalid={Boolean(errors.commune)}
+                    aria-describedby={errors.commune ? 'launch-error-commune' : undefined}
+                    className={`w-full rounded-xl border bg-white px-4 py-3.5 text-base sm:text-sm text-[#1E293B] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2563EB] ${
+                      errors.commune ? 'border-red-500' : 'border-slate-300'
+                    }`}
+                  />
+                  {errors.commune && (
+                    <p
+                      id="launch-error-commune"
+                      role="alert"
+                      className="text-xs font-medium text-red-600"
                     >
-                      {copy.labels.commune} <span className="text-red-600">*</span>
-                    </label>
-                    <input
-                      id="launch-commune"
-                      name="commune"
-                      type="text"
-                      required
-                      autoComplete="address-level2"
-                      placeholder={copy.labels.communePlaceholder}
-                      value={formState.commune}
-                      onChange={(e) => handleChange('commune', e.target.value)}
-                      aria-invalid={Boolean(errors.commune)}
-                      aria-describedby={errors.commune ? 'launch-error-commune' : undefined}
-                      className={`w-full rounded-xl border bg-white px-4 py-3.5 text-base sm:text-sm text-[#1E293B] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2563EB] ${
-                        errors.commune ? 'border-red-500' : 'border-slate-300'
-                      }`}
-                    />
-                    {errors.commune && (
-                      <p
-                        id="launch-error-commune"
-                        role="alert"
-                        className="text-xs font-medium text-red-600"
-                      >
-                        {errors.commune}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label
-                      htmlFor="launch-canton"
-                      className="block text-sm font-semibold text-[#1E293B]"
-                    >
-                      {copy.labels.canton} <span className="text-red-600">*</span>
-                    </label>
-                    <select
-                      id="launch-canton"
-                      name="canton"
-                      required
-                      value={formState.canton}
-                      onChange={(e) => handleChange('canton', e.target.value as LaunchCanton | '')}
-                      aria-invalid={Boolean(errors.canton)}
-                      aria-describedby={errors.canton ? 'launch-error-canton' : undefined}
-                      className={`w-full rounded-xl border bg-white px-4 py-3.5 text-base sm:text-sm text-[#1E293B] focus:outline-none focus:ring-2 focus:ring-[#2563EB] ${
-                        errors.canton ? 'border-red-500' : 'border-slate-300'
-                      }`}
-                    >
-                      <option value="">{copy.labels.cantonPlaceholder}</option>
-                      {LAUNCH_CANTONS.map((canton) => (
-                        <option key={canton} value={canton}>
-                          {canton}
-                        </option>
-                      ))}
-                    </select>
-                    {errors.canton && (
-                      <p
-                        id="launch-error-canton"
-                        role="alert"
-                        className="text-xs font-medium text-red-600"
-                      >
-                        {errors.canton}
-                      </p>
-                    )}
-                  </div>
+                      {errors.commune}
+                    </p>
+                  )}
                 </div>
 
                 {/* E-mail */}
@@ -479,6 +493,40 @@ export function LaunchPage() {
                       className="text-xs font-medium text-red-600"
                     >
                       {errors.email}
+                    </p>
+                  )}
+                </div>
+
+                {/* Téléphone (facultatif) */}
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="launch-tel"
+                    className="block text-sm font-semibold text-[#1E293B]"
+                  >
+                    {copy.labels.tel}{' '}
+                    <span className="font-normal text-slate-500">{copy.labels.telOptional}</span>
+                  </label>
+                  <input
+                    id="launch-tel"
+                    name="tel"
+                    type="tel"
+                    autoComplete="tel"
+                    placeholder={copy.labels.telPlaceholder}
+                    value={formState.tel ?? ''}
+                    onChange={(e) => handleChange('tel', e.target.value)}
+                    aria-invalid={Boolean(errors.tel)}
+                    aria-describedby={errors.tel ? 'launch-error-tel' : undefined}
+                    className={`w-full rounded-xl border bg-white px-4 py-3.5 text-base sm:text-sm text-[#1E293B] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2563EB] ${
+                      errors.tel ? 'border-red-500' : 'border-slate-300'
+                    }`}
+                  />
+                  {errors.tel && (
+                    <p
+                      id="launch-error-tel"
+                      role="alert"
+                      className="text-xs font-medium text-red-600"
+                    >
+                      {errors.tel}
                     </p>
                   )}
                 </div>

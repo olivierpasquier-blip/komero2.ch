@@ -41,9 +41,9 @@ const TEAM_COPY: Record<Language, TeamCopy> = {
     landmarks: [
       '15 ans de retail spécialisé',
       'France et Suisse',
-      'Présent à Genève et en Suisse romande',
+      'Basé à Lyon, déplacements en Suisse romande',
     ],
-    ctaLabel: 'Réserver ma place',
+    ctaLabel: 'Essayer 30 jours gratuitement',
     ctaSubnote:
       '30 jours offerts aux 5 premiers commerces suisses, sans carte bancaire, arrêt automatique.',
   },
@@ -65,9 +65,9 @@ const TEAM_COPY: Record<Language, TeamCopy> = {
     landmarks: [
       '15 Jahre Erfahrung im Fachhandel',
       'Frankreich und Schweiz',
-      'Vor Ort in Genf und der Westschweiz',
+      'Sitz in Lyon, Besuche in der Westschweiz',
     ],
-    ctaLabel: 'Meinen Platz reservieren',
+    ctaLabel: '30 Tage kostenlos testen',
     ctaSubnote:
       '30 Tage gratis für die ersten 5 Schweizer Geschäfte, ohne Kreditkarte, automatischer Stopp.',
   },
@@ -89,9 +89,9 @@ const TEAM_COPY: Record<Language, TeamCopy> = {
     landmarks: [
       '15 years in specialty retail',
       'France and Switzerland',
-      'Present in Geneva and French-speaking Switzerland',
+      'Based in Lyon, visits across French-speaking Switzerland',
     ],
-    ctaLabel: 'Reserve my spot',
+    ctaLabel: 'Try 30 days free',
     ctaSubnote:
       '30 days free for the first 5 Swiss shops, no credit card, automatic stop after 30 days.',
   },

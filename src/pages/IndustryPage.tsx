@@ -101,22 +101,22 @@ export function IndustryPage({ path }: { path: IndustryRoutePath }) {
                 ))}
               </ul>
 
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <Link
-                  to="/#audit-gratuit"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm sm:text-base font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#2563EB]"
-                >
-                  <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>{ui.radarCta}</span>
-                </Link>
-
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-2">
                 <Link
                   to="/lancement"
                   onClick={() => trackReserveSpotClick(`industry_hero_${copy.icon}`)}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl border border-[#1E293B] hover:bg-slate-50 bg-white text-[#1E293B] text-sm sm:text-base font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#1E293B]"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm sm:text-base font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#2563EB]"
                 >
                   <span>{ui.startCta}</span>
                   <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                </Link>
+
+                <Link
+                  to="/#audit-gratuit"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl border border-[#1E293B] hover:bg-slate-50 bg-white text-[#1E293B] text-sm sm:text-base font-semibold transition-colors sm:whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#1E293B]"
+                >
+                  <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>{ui.radarCta}</span>
                 </Link>
               </div>
 
@@ -372,19 +372,19 @@ export function IndustryPage({ path }: { path: IndustryRoutePath }) {
                 </p>
                 <div className="flex flex-col gap-3">
                   <Link
-                    to="/#audit-gratuit"
-                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-semibold transition-colors"
-                  >
-                    <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    <span>{ui.radarCta}</span>
-                  </Link>
-                  <Link
                     to="/lancement"
                     onClick={() => trackReserveSpotClick(`industry_offer_${copy.icon}`)}
-                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl border border-[#1E293B] bg-white hover:bg-slate-50 text-[#1E293B] text-sm font-semibold transition-colors"
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-semibold transition-colors"
                   >
                     <span>{ui.startCta}</span>
                     <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    to="/#audit-gratuit"
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl border border-[#1E293B] bg-white hover:bg-slate-50 text-[#1E293B] text-sm font-semibold transition-colors"
+                  >
+                    <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>{ui.radarCta}</span>
                   </Link>
                 </div>
                 <p className="text-[11px] text-slate-500 flex items-center gap-1.5 pt-1">

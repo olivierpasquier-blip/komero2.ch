@@ -96,9 +96,9 @@ export interface IndustryTranslationsBundle {
 export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle> = {
  fr: {
  ui: {
- radarCta: 'Recevoir mon Radar Quartier gratuit',
- startCta: 'Réserver ma place (30 jours offerts)',
- previewBadge: 'Aperçu de l’interface',
+ radarCta: 'Voir ma position face à mes voisins',
+ startCta: 'Essayer 30 jours gratuitement',
+ previewBadge: 'Exemple',
  momentsKicker: '3 moments clés du quotidien · Avant / Après en 2 min/jour',
  momentsHeading: 'Ce qui change concrètement dans votre commerce dès la 1re semaine',
  momentsSubtitle:
@@ -115,7 +115,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  'Premium (59 CHF / mois) : tout Essentiel + Rattrapage d’appels manqués par SMS, Campagnes Promo Flash SMS (STOP inclus) & Visibilité IA & Bilan mensuel.',
  offerRadarNote:
  'Vous voulez d’abord voir où vous vous situez face aux commerces de votre NPA ? Demandez votre Radar Quartier gratuit.',
- offerFoot: 'Sans engagement · Résiliable simplement · Hébergement Europe · Conforme nLPD & RGPD',
+ offerFoot: 'Sans engagement · Résiliable simplement · Conforme nLPD & RGPD',
  faqKicker: 'Questions fréquentes métier',
  faqHeading: 'Les réponses claires avant de démarrer en Suisse',
  otherIndustriesKicker: 'Autres métiers accompagnés en Suisse',
@@ -144,7 +144,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  shopName: 'Boulangerie du Lac · 1003 Lausanne',
  shopMeta: '4,9★ Google Maps · NPA 1003 · 184 clients SMS',
  kpiA: 'SMS appel manqué : Auto',
- kpiB: 'Paniers soir vendus : 100 %',
+ kpiB: 'Promo Flash SMS : Prêt',
  actions: [
  {
  id: 'missed-call',
@@ -178,20 +178,20 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  metaNote: '132 / 150 car. · Mention STOP conforme · SMS direct',
  ctaIdle: 'Lancer le SMS Flash (184 contacts)',
  ctaDone: 'SMS Flash envoyé à 184 clients',
- doneSubtext: '8 paniers réservés · Zéro gaspillage',
+ doneSubtext: 'SMS Flash envoyé à vos contacts volontaires · 0 % commission',
  },
  ],
  },
  moments: [
  {
  timeBadge: '12h15 · Rush du midi',
- title: 'Appels manqués au comptoir rattrapés automatiquement par SMS',
+ title: 'Appels manqués au comptoir suivis automatiquement par SMS',
  toolBadge: 'Rattrapage d’appels manqués',
  beforeText:
  'Queue jusqu’à la porte : le téléphone sonne dans le vide, les commandes de gâteaux ou de tresses partent chez le concurrent d’à côté.',
  afterText:
- 'Un SMS chaleureux part automatiquement avec vos horaires et permet au client d’écrire sa commande. Vous validez simplement dès que la file se calme.',
- resultTag: '100 % des appels rattrapés sans interrompre le service',
+ 'Un SMS automatique part avec le texte de votre choix (vos horaires ou votre lien) et permet au client d’écrire sa demande. Vous répondez dès que la file se calme.',
+ resultTag: 'SMS d’accueil envoyé automatiquement sans interrompre le service',
  },
  {
  timeBadge: '17h30 · Paniers du soir',
@@ -219,13 +219,13 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  id: 'bakery-faq-1',
  question: 'Comment constituer ma liste SMS clients sans ralentir la file au comptoir ?',
  answer:
- 'Le Starter Pack Contacts & Avis Google est offert dès votre inscription (Essentiel 24 CHF/mois ou Premium 59 CHF/mois). Vos clients scannent le chevalet QR code au comptoir en 15 secondes, laissent leur prénom, leur numéro (opt-in conforme nLPD) et sont guidés vers un avis Google 5★.',
+ 'Le Starter Pack Contacts & Avis Google est offert dès votre inscription (Essentiel 24 CHF/mois ou Premium 59 CHF/mois). Vos clients scannent le QR code à imprimer et à poser au comptoir en 15 secondes, laissent leur prénom, leur numéro (opt-in conforme nLPD) et sont guidés vers un avis Google 5★.',
  },
  {
  id: 'bakery-faq-2',
  question: 'Mes SMS Flash pour paniers invendus respectent-ils la loi suisse (nLPD & STOP) ?',
  answer:
- 'Oui. Chaque campagne SMS est calibrée sous 150 caractères, inclut automatiquement la mention de désinscription STOP et s’adresse uniquement aux clients ayant donné leur accord explicite au comptoir. Toutes les données sont hébergées en Europe.',
+ 'Oui. Chaque campagne SMS est calibrée sous 150 caractères, inclut automatiquement la mention de désinscription STOP et s’adresse uniquement aux clients ayant donné leur accord explicite au comptoir.',
  },
  {
  id: 'bakery-faq-3',
@@ -242,13 +242,13 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  name: 'Salon de Coiffure & Beauté',
  shortSubtitle: 'Appels bac à shampoing, créneaux creux SMS & avant/après',
  badge: 'Salon de Coiffure & Beauté · Suisse',
- h1: 'Ne perdez plus un rendez-vous au bac à shampoing et remplissez vos créneaux creux par SMS.',
+ h1: 'Répondez par SMS au bac à shampoing et prévenez vos clientes dès qu’un créneau se libère.',
  subtitle:
- 'Mains dans la couleur ou en soin ? Komero rattrape vos appels manqués automatiquement par SMS, remplit un créneau annulé simplement et publie vos photos avant/après sur Instagram, Facebook & Google en 15 secondes.',
+ 'Mains dans la couleur ou en soin ? Komero envoie un SMS automatique sur appel manqué avec le texte de votre choix, vous permet de prévenir vos clientes par SMS Flash et prépare vos posts avant/après sur Instagram, Facebook & Google.',
  heroHighlights: [
  'SMS automatique sur appel manqué en plein soin',
- 'Créneaux creux remplis par SMS Flash',
- 'Avant/après publié en 15 s sur IG, FB & Google',
+ 'Clientes prévenues par SMS quand un créneau se libère',
+ 'Avant/après préparé en 15 s sur IG, FB & Google',
  ],
  trustLine:
  '24 ou 59 CHF/mois · 30 jours offerts sans carte bancaire · Arrêt automatique · Conforme nLPD & RGPD',
@@ -256,8 +256,8 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  browserUrl: 'app.komero.ch/coiffure',
  shopName: 'Salon Atelier Lumière · 1205 Genève',
  shopMeta: '4,9★ Google Maps · NPA 1205 · 215 clientes SMS',
- kpiA: 'Appel rattrapé : Auto',
- kpiB: 'Créneaux creux : SMS',
+ kpiA: 'Appel manqué : SMS auto',
+ kpiB: 'Créneau libre : SMS Flash',
  actions: [
  {
  id: 'shampoo-call',
@@ -303,27 +303,27 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  beforeText:
  'Impossible de décrocher les mains dans le shampoing ou la coloration : la cliente appelle le salon suivant sur Google Maps.',
  afterText:
- 'Komero envoie un SMS immédiat avec votre lien de prise de rendez-vous ou recueille la demande par écrit. Vous confirmez entre deux clientes.',
- resultTag: 'Zéro rendez-vous perdu pendant vos prestations',
+ 'Komero envoie un SMS automatique avec le texte de votre choix et votre lien de prise de rendez-vous, ou recueille la demande par écrit. Vous répondez entre deux clientes.',
+ resultTag: 'SMS envoyé automatiquement pendant vos prestations',
  },
  {
  timeBadge: 'Mardi 13h30 · Désistement',
- title: 'Remplissez vos créneaux creux rapidement par SMS Flash',
+ title: 'Prévenez vos clientes inscrites par SMS Flash dès qu’un créneau se libère',
  toolBadge: 'Campagnes Promo Flash SMS',
  beforeText:
  'Un désistement de dernière minute laisse 2 heures vides dans votre agenda et plombe la rentabilité de la journée.',
  afterText:
- 'Un SMS ciblé conforme STOP part à votre fichier clientes fidèles : « 1 créneau libéré aujourd’hui à 15h30 ». Le fauteuil se remplit rapidement.',
- resultTag: 'Agenda complet même après un désistement imprévu',
+ 'Un SMS ciblé conforme STOP part à votre fichier clientes volontaires : « 1 créneau libéré aujourd’hui à 15h30 ». Vous informez vos habituées en quelques secondes.',
+ resultTag: 'Relance SMS sur votre fichier clientes volontaires',
  },
  {
  timeBadge: '15 s après le brushing',
- title: 'Photo avant/après publiée sur Instagram, Facebook & Google',
+ title: 'Photo avant/après préparée pour Instagram, Facebook & Google',
  toolBadge: 'Réseaux Sociaux Express',
  beforeText:
  'Vos plus belles coupes dorment dans la galerie photo de votre téléphone par manque de temps pour rédiger des posts le soir.',
  afterText:
- 'Prenez la photo au salon : Komero rédige la légende, ajoute les hashtags de votre ville suisse et publie en 15 s sur vos 3 canaux.',
+ 'Prenez la photo au salon : Komero rédige la légende, ajoute les hashtags de votre ville suisse et prépare votre post sur vos 3 canaux, prêt à valider.',
  resultTag: 'Vitrine active sur Instagram & Google Maps',
  },
  ],
@@ -338,7 +338,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  id: 'salon-faq-2',
  question: 'Comment obtenir plus d’avis Google 5★ de mes clientes satisfaites ?',
  answer:
- 'Le Starter Pack Contacts & Avis Google offert inclut votre chevalet QR code à poser à la caisse ou au miroir. Vos clientes scannent en 15 secondes, rejoignent votre fichier SMS (nLPD) et déposent un avis Google qui renforce la visibilité locale de votre salon.',
+ 'Le Starter Pack Contacts & Avis Google offert inclut votre QR code à imprimer et à poser au comptoir ou près du miroir. Vos clientes scannent en 15 secondes, rejoignent votre fichier SMS (nLPD) et déposent un avis Google qui renforce la visibilité locale de votre salon.',
  },
  {
  id: 'salon-faq-3',
@@ -355,12 +355,12 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  name: 'Restaurant & Café',
  shortSubtitle: 'Plat du jour 11h15, réservations SMS & visibilité locale',
  badge: 'Restaurant & Café · Suisse',
- h1: 'Publiez votre plat du jour à 11h15 et ne ratez plus une table pendant le coup de feu.',
+ h1: 'Publiez votre plat du jour à 11h15 et envoyez un SMS automatique sur appel manqué.',
  subtitle:
- 'En cuisine ou en salle, Komero diffuse la photo du plat du jour en 15 s, rattrape automatiquement par SMS les appels de réservation manqués et répond à 100 % de vos avis Google pour renforcer votre visibilité locale.',
+ 'En cuisine ou en salle, Komero prépare la publication du plat du jour en 15 s, envoie automatiquement un SMS avec le texte de votre choix sur appel manqué et rédige vos réponses aux avis Google à valider.',
  heroHighlights: [
- 'Plat du jour publié en 15 s à 11h15',
- 'Réservations manquées rattrapées par SMS',
+ 'Plat du jour préparé en 15 s à 11h15',
+ 'SMS automatique sur appel manqué en plein service',
  'Visibilité locale Google Maps renforcée',
  ],
  trustLine:
@@ -370,7 +370,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  shopName: 'Bistrot du Marché · 1004 Lausanne',
  shopMeta: '4,8★ Google Maps · 312 avis · NPA 1004',
  kpiA: 'Post plat du jour : 15 s',
- kpiB: 'Tables rattrapées : 100 %',
+ kpiB: 'Appel manqué : SMS auto',
  actions: [
  {
  id: 'daily-dish',
@@ -404,30 +404,30 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  metaNote: 'Anonymisé nLPD · Renforce votre visibilité locale',
  ctaIdle: 'Valider et publier la réponse',
  ctaDone: 'Réponse publiée sur Google',
- doneSubtext: 'Taux de réponse 100 % · Signal fort pour Google Maps',
+ doneSubtext: 'Réponse publiée sur Google Maps après votre validation',
  },
  ],
  },
  moments: [
  {
  timeBadge: '11h15 · Mise en place',
- title: 'Photo du plat du jour publiée en 15 s avant le déjeuner',
+ title: 'Photo du plat du jour préparée en 15 s avant le déjeuner',
  toolBadge: 'Réseaux Sociaux Express',
  beforeText:
  'L’ardoise est prête à 11h15, mais personne n’a le temps d’écrire un post Instagram, Facebook et Google avant l’arrivée des premiers clients.',
  afterText:
- 'Un cliché au téléphone suffit : Komero rédige la légende gourmande avec les hashtags de votre quartier et publie partout en 15 secondes.',
- resultTag: 'Les actifs du NPA choisissent votre table dès 11h30',
+ 'Un cliché au téléphone suffit : Komero rédige la légende gourmande avec les hashtags de votre quartier et prépare le post à valider pour Instagram, Facebook et Google.',
+ resultTag: 'Votre plat du jour visible sur Instagram, Facebook et Google',
  },
  {
  timeBadge: '12h30 · Coup de feu',
- title: 'Réservations manquées en plein service rattrapées par SMS',
+ title: 'SMS automatique sur appel manqué pendant le service',
  toolBadge: 'Rattrapage d’appels manqués',
  beforeText:
  'En plein service du midi, les appels pour réserver le soir sonnent dans le vide : des tables de 4 à 6 couverts filent ailleurs.',
  afterText:
- 'Un SMS part automatiquement avec votre lien de réservation ou une confirmation directe par SMS. Vous validez entre deux tables.',
- resultTag: 'Plus aucune table perdue pendant le service',
+ 'Un SMS part automatiquement avec le texte que vous avez choisi et votre lien de réservation, ou permet au client d’écrire sa demande par SMS.',
+ resultTag: 'SMS d’accueil envoyé automatiquement pendant le service',
  },
  {
  timeBadge: '15h00 · Fin de service (2 min)',
@@ -455,9 +455,9 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  },
  {
  id: 'resto-faq-3',
- question: 'Le chevalet QR code au comptoir fonctionne-t-il aussi sur les tables ou avec l’addition ?',
+ question: 'Le QR code à imprimer et à poser au comptoir fonctionne-t-il aussi sur les tables ou avec l’addition ?',
  answer:
- 'Absolument. Le Starter Pack Contacts & Avis Google offert se pose au comptoir, près du terminal de paiement ou sur les tables pour récolter des avis Google 5★ et bâtir un fichier SMS fidèle (nLPD) pour annoncer vos soirées spéciales.',
+ 'Absolument. Le Starter Pack Contacts & Avis Google offert inclut votre QR code à imprimer et à poser au comptoir, près du terminal de paiement ou sur les tables pour récolter des avis Google 5★ et bâtir un fichier SMS fidèle (nLPD) pour annoncer vos soirées spéciales.',
  },
  ],
  },
@@ -468,11 +468,11 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  name: 'Caviste & Épicerie Fine',
  shortSubtitle: 'Photos d’arrivages 15 s, QR avis 5★ & soirées dégustation SMS',
  badge: 'Caviste & Épicerie Fine · Suisse',
- h1: 'Partagez chaque arrivage en 15 s et remplissez vos dégustations par SMS.',
+ h1: 'Préparez vos posts d’arrivage depuis une photo et invitez vos habitués par SMS.',
  subtitle:
  'Mettez en valeur vos crus suisses, fromages affinés et produits du terroir sur Instagram, Facebook et Google Maps, bâtissez votre fichier VIP au comptoir (nLPD) et invitez vos habitués simplement.',
  heroHighlights: [
- 'Photo d’arrivage publiée en 15 s',
+ 'Photo d’arrivage préparée en 15 s',
  'Collecte contacts & avis 5★ au comptoir (nLPD)',
  'Invitations dégustation envoyées par SMS',
  ],
@@ -483,7 +483,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  shopName: 'Cave & Épicerie du Vignoble · 1800 Vevey',
  shopMeta: '4,9★ Google Maps · 162 clients VIP SMS · NPA 1800',
  kpiA: 'Post arrivage : 15 s',
- kpiB: 'Dégustation : Complet',
+ kpiB: 'Invitation SMS : Prête',
  actions: [
  {
  id: 'tasting-sms',
@@ -491,7 +491,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  channelTag: 'Promo Flash SMS · 140/150 car.',
  customerName: 'Lukas M. + 161 VIP',
  timestamp: 'Jeudi 16h00 · Fichier comptoir',
- incomingLabel: 'Événement boutique à remplir',
+ incomingLabel: 'Événement boutique à annoncer',
  incomingText:
  'Dégustation Chasselas de Lavaux & fromages d’alpage vendredi 17h30–20h00 (18 places).',
  aiDraftLabel: 'SMS VIP prêt à envoyer (STOP inclus)',
@@ -500,7 +500,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  metaNote: '142 / 150 car. · Opt-in comptoir nLPD · SMS direct',
  ctaIdle: 'Inviter mes 162 clients VIP',
  ctaDone: '162 invitations SMS envoyées',
- doneSubtext: '18 places confirmées · Panier moyen boosté',
+ doneSubtext: 'Invitations envoyées à vos inscrits · Mention STOP incluse',
  },
  {
  id: 'arrival-post',
@@ -530,7 +530,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  'De superbes cuvées et produits fins arrivent chaque semaine, mais seuls les passants devant la vitrine le savent.',
  afterText:
  'Photographiez la bouteille ou l’étal : Komero rédige un texte soigné avec les accords et publie sur Instagram, Facebook et Google Maps en 15 s.',
- resultTag: 'Vos nouveautés créent du passage dès le jour même',
+ resultTag: 'Votre arrivage partagé sur Instagram, Facebook et Google',
  },
  {
  timeBadge: 'Passage en caisse · 15 s',
@@ -539,18 +539,18 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  beforeText:
  'Vos clients repartent ravis de vos conseils, mais vous n’avez ni leur avis Google ni un moyen simple de les prévenir des arrivages.',
  afterText:
- 'Grâce au chevalet QR code Starter Pack Contacts & Avis Google au comptoir, vous récoltez des avis 5★ et un fichier client SMS 100 % conforme nLPD.',
- resultTag: 'Fichier clients propriétaire & note Google exemplaire',
+ 'Grâce au QR code à imprimer et à poser au comptoir du Starter Pack Contacts & Avis Google, vous récoltez des avis 5★ et un fichier client SMS 100 % conforme nLPD.',
+ resultTag: 'Fichier clients propriétaire & avis Google encouragés',
  },
  {
  timeBadge: 'Jeudi 16h · Soirée dégustation',
- title: 'Remplissez vos dégustations et ventes privées en 1 SMS',
+ title: 'Invitez vos habitués à vos dégustations et ventes privées par SMS',
  toolBadge: 'Campagnes Promo Flash SMS',
  beforeText:
- 'Les newsletters finissent dans les spams et vos dégustations du vendredi manquent parfois de participants.',
+ 'Les newsletters finissent dans les spams et vos dégustations du vendredi manquent parfois de visibilité auprès de vos habitués.',
  afterText:
- 'Un SMS court et élégant part à vos clients fidèles du quartier pour obtenir des réponses rapides et remplir vos dégustations.',
- resultTag: 'Dégustations complètes & clients fidélisés toute l’année',
+ 'Un SMS court et élégant part à vos clients volontaires du quartier pour annoncer votre dégustation, avec mention STOP incluse.',
+ resultTag: 'Invitation SMS directe avec mention STOP incluse',
  },
  ],
  faqs: [
@@ -564,7 +564,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  id: 'wine-faq-2',
  question: 'Mon fichier clients SMS m’appartient-il intégralement en conformité avec la nLPD ?',
  answer:
- 'Oui à 100 %. Chaque contact est collecté avec consentement explicite au comptoir (nLPD / revDSG & RGPD), hébergé en Europe, jamais partagé avec des tiers et exportable à tout moment.',
+ 'Oui à 100 %. Chaque contact est collecté avec consentement explicite au comptoir (nLPD / revDSG & RGPD), jamais partagé avec des tiers et exportable à tout moment.',
  },
  {
  id: 'wine-faq-3',
@@ -653,7 +653,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  'Ouverture spéciale avant Noël, pont férié cantonal ou fermeture inventaire : un mauvais horaire sur Google fait perdre des visites.',
  afterText:
  'Vous mettez à jour vos horaires exceptionnels et votre description IA (750 car.) simplement depuis Komero, synchronisés aussitôt sur Google Maps.',
- resultTag: 'Zéro client devant porte close · SEO local renforcé',
+ resultTag: 'Horaires synchronisés sur votre fiche Google Maps',
  },
  {
  timeBadge: 'Jour calme',
@@ -663,7 +663,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  'Face aux géants en ligne, il est difficile de faire revenir vos acheteurs d’un jour sans budget publicitaire lourd.',
  afterText:
  'Le Starter Pack Contacts & Avis Google remplit votre fichier au comptoir et vous permet d’envoyer une offre privée directe par SMS.',
- resultTag: 'Clients fidélisés & chiffre d’affaires boosté les jours calmes',
+ resultTag: 'SMS privé envoyé à votre fichier clients volontaires',
  },
  ],
  faqs: [
@@ -692,9 +692,9 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
 
  de: {
  ui: {
- radarCta: 'Kostenlosen Quartier-Radar anfordern',
- startCta: 'Platz reservieren (30 Tage gratis)',
- previewBadge: 'Vorschau',
+ radarCta: 'Meine Position gegenüber Nachbarn sehen',
+ startCta: '30 Tage kostenlos testen',
+ previewBadge: 'Beispiel',
  momentsKicker: '3 Schlüsselmomente im Alltag · Vorher / Nachher in 2 Min./Tag',
  momentsHeading: 'Was sich in Ihrem Geschäft ab der ersten Woche konkret verändert',
  momentsSubtitle:
@@ -711,7 +711,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  'Premium (59 CHF / Monat): alles aus Basis + automatische SMS bei verpasstem Anruf, Flash-SMS-Aktionen (inkl. STOP) & KI-Sichtbarkeit & Monats-Report.',
  offerRadarNote:
  'Möchten Sie zuerst sehen, wo Ihr Geschäft in Ihrer PLZ gegenüber der Nachbarschaft steht? Fordern Sie Ihren kostenlosen Quartier-Radar an.',
- offerFoot: 'Ohne Vertragsbindung · Jederzeit einfach kündbar · Hosting Europa · revDSG- & DSGVO-konform',
+ offerFoot: 'Ohne Vertragsbindung · Jederzeit einfach kündbar · revDSG- & DSGVO-konform',
  faqKicker: 'Häufige Branchenfragen',
  faqHeading: 'Klare Antworten vor Ihrem Start in der Schweiz',
  otherIndustriesKicker: 'Weitere Branchen in der Schweiz',
@@ -740,7 +740,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  shopName: 'Bäckerei Sonnenschein · 8008 Zürich',
  shopMeta: '4,9★ Google Maps · PLZ 8008 · 184 SMS-Stammkunden',
  kpiA: 'Anruf-SMS: Auto',
- kpiB: 'Abend-Säckli: 100 % weg',
+ kpiB: 'SMS-Flash: Bereit',
  actions: [
  {
  id: 'missed-call',
@@ -774,20 +774,20 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  metaNote: '125 / 150 Zeichen · STOP-Vermerk inklusive · Direkte SMS',
  ctaIdle: 'SMS-Flash starten (184 Kontakte)',
  ctaDone: 'SMS-Flash an 184 Kunden gesendet',
- doneSubtext: 'Alle 8 Säckli reserviert · 0 % Kommission',
+ doneSubtext: 'SMS-Flash an Ihre Kontakte gesendet · 0 % Kommission',
  },
  ],
  },
  moments: [
  {
  timeBadge: '12:15 · Mittagsandrang',
- title: 'Verpasste Anrufe an der Theke automatisch per SMS auffangen',
+ title: 'Verpasste Anrufe an der Theke automatisch per SMS beantworten',
  toolBadge: 'Verpasste Anrufe auffangen',
  beforeText:
  'Schlange bis zur Tür: Das Telefon klingelt ins Leere und Torten- oder Zopfbestellungen landen bei der Konkurrenz.',
  afterText:
- 'Automatisch geht eine freundliche SMS mit Öffnungszeiten und Bestellmöglichkeit raus. Sie bestätigen direkt, sobald Ruhe einkehrt.',
- resultTag: '100 % der Anrufe gerettet ohne Stress im Verkauf',
+ 'Automatisch geht eine SMS mit Ihrem gewählten Text raus, sodass Kunden ihr Anliegen schreiben können. Sie antworten, sobald Ruhe einkehrt.',
+ resultTag: 'Begrüssungs-SMS automatisch gesendet ohne Unterbrechung',
  },
  {
  timeBadge: '17:30 · Abend-Restbestände',
@@ -815,13 +815,13 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  id: 'bakery-faq-1',
  question: 'Wie baue ich meine SMS-Kundenliste auf, ohne die Schlange an der Theke aufzuhalten?',
  answer:
- 'Das Starter Pack Kontakte & Google-Bewertungen ist bei jedem Abo gratis dabei (Basis 24 CHF/Mt. oder Premium 59 CHF/Mt.). Kunden scannen den QR-Aufsteller an der Theke in 15 Sekunden, tragen sich revDSG-konform ein und werden direkt zu einer Google-Bewertung geführt.',
+ 'Das Starter Pack Kontakte & Google-Bewertungen ist bei jedem Abo gratis dabei (Basis 24 CHF/Mt. oder Premium 59 CHF/Mt.). Kunden scannen den QR-Code zum Ausdrucken und Aufstellen an der Theke in 15 Sekunden, tragen sich revDSG-konform ein und werden direkt zu einer Google-Bewertung geführt.',
  },
  {
  id: 'bakery-faq-2',
  question: 'Sind SMS-Flash-Aktionen für Abend-Restbestände in der Schweiz (revDSG) zulässig?',
  answer:
- 'Ja. Jede SMS bleibt unter 150 Zeichen, enthält automatisch den STOP-Abmeldehinweis und geht ausschliesslich an Stammkunden mit dokumentiertem Opt-in. Alle Daten werden in Europa gehostet.',
+ 'Ja. Jede SMS bleibt unter 150 Zeichen, enthält automatisch den STOP-Abmeldehinweis und geht ausschliesslich an Stammkunden mit dokumentiertem Opt-in.',
  },
  {
  id: 'bakery-faq-3',
@@ -838,13 +838,13 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  name: 'Coiffeur & Kosmetikstudio',
  shortSubtitle: 'Anrufe am Waschbecken, Lücken per SMS & Vorher/Nachher',
  badge: 'Coiffeur & Kosmetikstudio · Schweiz',
- h1: 'Verlieren Sie keinen Termin mehr am Waschbecken und füllen Sie freie Zeitfenster per SMS.',
+ h1: 'Antworten Sie am Waschbecken automatisch per SMS und informieren Sie Kundinnen bei freien Terminen.',
  subtitle:
- 'Hände in der Farbe oder Behandlung? Komero fängt verpasste Anrufe automatisch per SMS auf, füllt kurzfristige Terminlücken direkt und postet Ihre Vorher/Nachher-Fotos in 15 Sek. auf Instagram, Facebook & Google.',
+ 'Hände in der Farbe oder Behandlung? Komero sendet bei verpassten Anrufen automatisch eine SMS mit Ihrem gewählten Text, informiert Ihre angemeldeten Kundinnen bei freien Terminen per SMS-Flash und bereitet Ihre Vorher/Nachher-Posts vor.',
  heroHighlights: [
  'Auto-SMS bei verpasstem Anruf während der Behandlung',
- 'Freie Zeitfenster per SMS-Flash füllen',
- 'Vorher/Nachher in 15 Sek. auf IG, FB & Google',
+ 'Kundinnen per SMS-Flash über freie Termine informieren',
+ 'Vorher/Nachher in 15 Sek. für IG, FB & Google vorbereitet',
  ],
  trustLine:
  '24 oder 59 CHF/Monat · 30 Tage gratis ohne Kreditkarte · Automatischer Stopp · revDSG- & DSGVO-konform',
@@ -853,7 +853,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  shopName: 'Coiffeur Atelier Seefeld · 8008 Zürich',
  shopMeta: '4,9★ Google Maps · PLZ 8008 · 215 SMS-Kundinnen',
  kpiA: 'Anruf-SMS: Auto',
- kpiB: 'Lücken: Per SMS',
+ kpiB: 'Freier Termin: SMS-Flash',
  actions: [
  {
  id: 'shampoo-call',
@@ -899,27 +899,27 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  beforeText:
  'Mit Farbe an den Händen können Sie nicht abnehmen — die Neukundin ruft direkt den nächsten Coiffeur auf Google Maps an.',
  afterText:
- 'Komero sendet automatisch eine freundliche SMS mit Ihrem Buchungslink oder nimmt den Terminwunsch schriftlich entgegen.',
- resultTag: 'Keine verlorenen Termine mehr während der Bedienung',
+ 'Komero sendet automatisch eine SMS mit Ihrem gewählten Text und Ihrem Buchungslink oder nimmt den Terminwunsch schriftlich entgegen.',
+ resultTag: 'SMS automatisch gesendet während der Bedienung',
  },
  {
  timeBadge: 'Dienstag 13:30 · Absage',
- title: 'Freie Zeitfenster rasch per SMS-Flash füllen',
+ title: 'Informieren Sie Kundinnen per SMS-Flash bei freien Zeitfenstern',
  toolBadge: 'Flash-SMS-Aktionen',
  beforeText:
  'Eine kurzfristige Absage reisst eine 2-Stunden-Lücke in den Kalender und kostet wertvollen Tagesumsatz.',
  afterText:
- 'Eine gezielte SMS (inkl. STOP) an Ihre Stammkundinnen meldet den freien Platz um 15:30 Uhr — der Stuhl ist rasch wieder besetzt.',
- resultTag: 'Voller Terminkalender trotz spontaner Absagen',
+ 'Eine gezielte SMS (inkl. STOP) an Ihre freiwillig angemeldeten Stammkundinnen meldet den freien Platz um 15:30 Uhr in wenigen Sekunden.',
+ resultTag: 'Schnelle Benachrichtigung an Ihre freiwillige Kundenliste',
  },
  {
  timeBadge: '15 Sek. nach dem Styling',
- title: 'Vorher/Nachher-Foto in 15 Sek. auf Instagram, Facebook & Google',
+ title: 'Vorher/Nachher-Foto in 15 Sek. für Instagram, Facebook & Google',
  toolBadge: 'Social Media Express',
  beforeText:
  'Ihre schönsten Looks bleiben auf dem Handy liegen, weil abends nach Feierabend die Energie zum Posten fehlt.',
  afterText:
- 'Foto machen: Komero schreibt die passende Bildunterschrift mit Quartier-Hashtags und postet gleichzeitig auf allen 3 Kanälen.',
+ 'Foto machen: Komero schreibt die passende Bildunterschrift mit Quartier-Hashtags und bereitet den Beitrag zur Freigabe für alle 3 Kanäle vor.',
  resultTag: 'Aktives Schaufenster auf Instagram & Google Maps',
  },
  ],
@@ -934,7 +934,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  id: 'salon-faq-2',
  question: 'Wie gewinne ich mehr 5★-Google-Bewertungen von zufriedenen Kundinnen?',
  answer:
- 'Mit dem kostenlosen Starter Pack Kontakte & Google-Bewertungen stellen Sie den QR-Code an der Kasse auf. Kundinnen scannen in 15 Sekunden, melden sich revDSG-konform für Ihre SMS-Liste an und hinterlassen eine Google-Bewertung.',
+ 'Mit dem kostenlosen Starter Pack Kontakte & Google-Bewertungen nutzen Sie den QR-Code zum Ausdrucken und Aufstellen an der Theke. Kundinnen scannen in 15 Sekunden, melden sich revDSG-konform für Ihre SMS-Liste an und hinterlassen eine Google-Bewertung.',
  },
  {
  id: 'salon-faq-3',
@@ -951,12 +951,12 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  name: 'Restaurant & Café',
  shortSubtitle: 'Tagesmenü 11:15, Reservierungen per SMS & lokale Sichtbarkeit',
  badge: 'Restaurant & Café · Schweiz',
- h1: 'Posten Sie Ihr Tagesmenü um 11:15 Uhr und verpassen Sie keinen Tisch mehr im Mittagsservice.',
+ h1: 'Posten Sie Ihr Tagesmenü um 11:15 Uhr und senden Sie bei verpassten Anrufen automatisch eine SMS.',
  subtitle:
- 'In der Küche oder im Service: Komero veröffentlicht das Tagesmenü in 15 Sek., fängt verpasste Tischreservierungen automatisch per SMS auf und beantwortet Google-Bewertungen direkt für Ihre lokale Sichtbarkeit.',
+ 'In der Küche oder im Service: Komero bereitet den Tagesmenü-Post in 15 Sek. vor, sendet bei verpassten Anrufen automatisch eine SMS mit Ihrem gewählten Text und entwirft Antworten auf Google-Bewertungen.',
  heroHighlights: [
- 'Tagesmenü-Foto in 15 Sek. um 11:15 Uhr',
- 'Verpasste Reservierungen per SMS auffangen',
+ 'Tagesmenü-Foto in 15 Sek. um 11:15 Uhr vorbereitet',
+ 'Automatische SMS bei verpasstem Anruf im Service',
  'Starke lokale Sichtbarkeit auf Google Maps',
  ],
  trustLine:
@@ -966,7 +966,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  shopName: 'Bistro am Marktplatz · 4001 Basel',
  shopMeta: '4,8★ Google Maps · 312 Bewertungen · PLZ 4001',
  kpiA: 'Menü-Post: 15 Sek.',
- kpiB: 'Tische gerettet: 100 %',
+ kpiB: 'Verpasster Anruf: Auto-SMS',
  actions: [
  {
  id: 'daily-dish',
@@ -1000,30 +1000,30 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  metaNote: 'revDSG-anonymisiert · Stärkt Ihre lokale Sichtbarkeit',
  ctaIdle: 'Antwort direkt veröffentlichen',
  ctaDone: 'Antwort auf Google live',
- doneSubtext: '100 % Antwortrate · Top-Signal für lokale Suchanfragen',
+ doneSubtext: 'Antwort nach Ihrer Freigabe auf Google Maps veröffentlicht',
  },
  ],
  },
  moments: [
  {
  timeBadge: '11:15 · Mise en place',
- title: 'Tagesmenü-Foto in 15 Sekunden vor dem Mittag publizieren',
+ title: 'Tagesmenü-Foto in 15 Sekunden vor dem Mittag vorbereiten',
  toolBadge: 'Social Media Express',
  beforeText:
  'Das Tagesmenü steht um 11:15 Uhr, aber niemand hat Zeit, vor den ersten Gästen einen ansprechenden Post zu schreiben.',
  afterText:
- 'Ein schnelles Handyfoto genügt: Komero schreibt den Text mit lokalen Quartier-Hashtags und postet in 15 Sek. auf Instagram, Facebook & Google.',
- resultTag: 'Gäste aus der PLZ entscheiden sich schon um 11:30 für Sie',
+ 'Ein schnelles Handyfoto genügt: Komero schreibt den Text mit lokalen Quartier-Hashtags und bereitet den Beitrag für Instagram, Facebook & Google zur Freigabe vor.',
+ resultTag: 'Ihr Tagesmenü sichtbar auf Instagram, Facebook & Google',
  },
  {
  timeBadge: '12:30 · Stosszeit',
- title: 'Verpasste Reservierungen im Service automatisch per SMS retten',
+ title: 'Automatische SMS bei verpasstem Anruf im Service',
  toolBadge: 'Verpasste Anrufe auffangen',
  beforeText:
  'Während des Mittagsservice klingelt das Telefon für Abendreservationen ins Leere — Gruppen buchen einfach anderswo.',
  afterText:
- 'Eine herzliche SMS geht automatisch mit Ihrem Reservationslink raus oder sammelt Personenzahl & Uhrzeit direkt per SMS.',
- resultTag: 'Kein verlorener Tisch mehr während des Service',
+ 'Eine SMS mit Ihrem gewählten Text und Ihrem Reservationslink geht automatisch raus oder sammelt Personenzahl & Uhrzeit per SMS.',
+ resultTag: 'Automatische SMS mit Ihrem Reservationslink gesendet',
  },
  {
  timeBadge: '15:00 · Nach dem Service (2 Min.)',
@@ -1051,9 +1051,9 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  },
  {
  id: 'resto-faq-3',
- question: 'Eignet sich der QR-Aufsteller aus dem Starter Pack auch für Tische oder die Rechnung?',
+ question: 'Eignet sich der QR-Code zum Ausdrucken und Aufstellen an der Theke auch für Tische oder die Rechnung?',
  answer:
- 'Perfekt. Das gratis Starter Pack Kontakte & Google-Bewertungen funktioniert an der Kasse, am Tresen oder direkt beim Bezahlen für neue 5★-Bewertungen und Ihre eigene SMS-Gästeliste (revDSG).',
+ 'Perfekt. Das gratis Starter Pack Kontakte & Google-Bewertungen enthält Ihren QR-Code zum Ausdrucken und Aufstellen an der Theke, am Tresen oder direkt beim Bezahlen für neue 5★-Bewertungen und Ihre eigene SMS-Gästeliste (revDSG).',
  },
  ],
  },
@@ -1064,11 +1064,11 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  name: 'Weinhandlung & Feinkost',
  shortSubtitle: 'Neuheiten-Fotos 15 Sek., QR 5★ & Degustations-SMS',
  badge: 'Weinhandlung & Feinkost · Schweiz',
- h1: 'Präsentieren Sie jede Wein-Neuheit in 15 Sek. und füllen Sie Ihre Degustationen per SMS.',
+ h1: 'Bereiten Sie Neuheiten-Posts aus einem Foto vor und laden Sie Stammkunden per SMS ein.',
  subtitle:
- 'Zeigen Sie neue Jahrgänge, Alpkäse und Spezialitäten sofort auf Instagram, Facebook & Google Maps, sammeln Sie VIP-Kontakte und 5★-Bewertungen an der Theke (revDSG) und laden Sie Stammkunden direkt ein.',
+ 'Zeigen Sie neue Jahrgänge, Alpkäse und Spezialitäten auf Instagram, Facebook & Google Maps, sammeln Sie VIP-Kontakte und 5★-Bewertungen an der Theke (revDSG) und laden Sie Stammkunden per SMS ein.',
  heroHighlights: [
- 'Neuheiten-Foto in 15 Sek. publiziert',
+ 'Neuheiten-Foto in 15 Sek. vorbereitet',
  'Kontakte & 5★-Bewertungen per QR (revDSG)',
  'Degustations-Einladungen per SMS-Flash',
  ],
@@ -1079,7 +1079,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  shopName: 'Wein & Feinkost Rebberg · 3011 Bern',
  shopMeta: '4,9★ Google Maps · 162 VIP-SMS-Kontakte · PLZ 3011',
  kpiA: 'Neuheiten-Post: 15 Sek.',
- kpiB: 'Degustation: Ausgebucht',
+ kpiB: 'SMS-Einladung: Bereit',
  actions: [
  {
  id: 'tasting-sms',
@@ -1087,7 +1087,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  channelTag: 'SMS-Flash · 139/150 Zeichen',
  customerName: 'Lukas M. + 161 VIPs',
  timestamp: 'Donnerstag 16:00 · Kundenliste',
- incomingLabel: 'Laden-Event füllen',
+ incomingLabel: 'Laden-Event ankündigen',
  incomingText:
  'Degustation Walliser Pinot Noir & gereifter Alpkäse am Freitag 17:30–20:00 (18 Plätze).',
  aiDraftLabel: 'VIP-SMS bereit (inkl. STOP)',
@@ -1096,7 +1096,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  metaNote: '140 / 150 Zeichen · revDSG Opt-in · Direkte SMS',
  ctaIdle: '162 VIP-Kunden einladen',
  ctaDone: '162 SMS-Einladungen gesendet',
- doneSubtext: 'Alle 18 Plätze vergeben · Höherer Warenkorb',
+ doneSubtext: 'Einladungen an Ihre Kontakte gesendet · STOP-Hinweis inklusive',
  },
  {
  id: 'arrival-post',
@@ -1126,7 +1126,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  'Jede Woche treffen besondere Tropfen und Spezialitäten ein, doch nur zufällige Laufkundschaft erfährt davon.',
  afterText:
  'Flasche oder Theke fotografieren: Komero schreibt Genusstipps mit lokalen Hashtags und postet in 15 Sek. auf Instagram, Facebook & Google.',
- resultTag: 'Neuheiten sorgen noch am selben Tag für Ladenbesuche',
+ resultTag: 'Ihre Neuheit geteilt auf Instagram, Facebook & Google',
  },
  {
  timeBadge: 'An der Kasse · 15 Sek.',
@@ -1135,18 +1135,18 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  beforeText:
  'Kunden gehen begeistert nach Ihrer Beratung, hinterlassen aber selten eine Google-Bewertung oder Kontaktdaten.',
  afterText:
- 'Mit dem QR-Aufsteller aus dem Starter Pack Kontakte & Google-Bewertungen sammeln Sie 5★-Bewertungen und Ihre revDSG-konforme VIP-SMS-Liste.',
- resultTag: 'Eigene Stammkunden-Datenbank & Top-Bewertung',
+ 'Mit dem QR-Code zum Ausdrucken und Aufstellen an der Theke aus dem Starter Pack Kontakte & Google-Bewertungen sammeln Sie 5★-Bewertungen und Ihre revDSG-konforme VIP-SMS-Liste.',
+ resultTag: 'Eigene Stammkunden-Datenbank & geförderte Bewertungen',
  },
  {
  timeBadge: 'Donnerstag 16:00 · Event',
- title: 'Degustationen & Spezialverkäufe mit 1 SMS füllen',
+ title: 'Laden Sie Stammkunden per SMS zu Degustationen ein',
  toolBadge: 'Flash-SMS-Aktionen',
  beforeText:
- 'E-Mail-Newsletter gehen im Postfach unter und Degustationen bleiben unter ihren Möglichkeiten.',
+ 'E-Mail-Newsletter gehen im Postfach unter und Degustationen bleiben bei Stammkunden manchmal unbemerkt.',
  afterText:
- 'Eine kurze, stilvolle SMS erreicht Ihre Stammkunden direkt — Rückmeldungen kommen rasch.',
- resultTag: 'Ausgebuchte Degustationen & treue Stammkundschaft',
+ 'Eine kurze, stilvolle SMS erreicht Ihre freiwillig angemeldeten Stammkunden direkt, inklusive STOP-Hinweis.',
+ resultTag: 'Direkte SMS-Einladung mit STOP-Hinweis inklusive',
  },
  ],
  faqs: [
@@ -1160,7 +1160,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  id: 'wine-faq-2',
  question: 'Gehört meine SMS-Kundenliste vollständig mir und entspricht sie dem revDSG?',
  answer:
- 'Zu 100 %. Jeder Kontakt wird mit klarem Einverständnis an der Theke erfasst (Schweizer revDSG & DSGVO), in Europa gespeichert, nie weitergegeben und bleibt jederzeit exportierbar.',
+ 'Zu 100 %. Jeder Kontakt wird mit klarem Einverständnis an der Theke erfasst (Schweizer revDSG & DSGVO), nie weitergegeben und bleibt jederzeit exportierbar.',
  },
  {
  id: 'wine-faq-3',
@@ -1249,17 +1249,17 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  'Sonntagsverkauf, kantonaler Feiertag oder Inventur: falsche Google-Zeiten sorgen für enttäuschte Kunden vor verschlossener Tür.',
  afterText:
  'Sonderöffnungszeiten und Ihre KI-optimierte Beschreibung (750 Zeichen) werden direkt auf Google Maps aktualisiert.',
- resultTag: 'Keine verschlossenen Türen · Besseres lokales Ranking',
+ resultTag: 'Öffnungszeiten auf Ihrem Google-Profil synchronisiert',
  },
  {
  timeBadge: 'Ruhiger Tag',
- title: 'Stammkunden gezielt per revDSG-konformer SMS zurückholen',
+ title: 'Stammkunden gezielt per revDSG-konformer SMS informieren',
  toolBadge: 'Starter Pack & SMS-Flash',
  beforeText:
  'Gegen Online-Riesen ist es schwer, Einmalkäufer ohne teure Online-Werbung wieder ins Geschäft zu bringen.',
  afterText:
  'Das Starter Pack Kontakte & Google-Bewertungen füllt Ihre Kundenliste an der Kasse — Ihre SMS-Einladung erreicht Stammkunden direkt.',
- resultTag: 'Mehr Stammkunden & Umsatz an ruhigen Werktagen',
+ resultTag: 'Persönliche SMS an Ihre freiwillige Kundenliste',
  },
  ],
  faqs: [
@@ -1288,9 +1288,9 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
 
  en: {
  ui: {
- radarCta: 'Get my free Neighborhood Radar',
- startCta: 'Reserve my spot (30 days free)',
- previewBadge: 'Interface preview',
+ radarCta: 'See my position vs. neighbors',
+ startCta: 'Try 30 days free',
+ previewBadge: 'Example',
  momentsKicker: '3 daily shop moments · Before / After in 2 min/day',
  momentsHeading: 'What concretely changes in your shop from week one',
  momentsSubtitle:
@@ -1307,7 +1307,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  'Premium (59 CHF / month): everything in Essential + automatic missed-call SMS, Flash SMS campaigns (STOP included) & AI Visibility & Monthly Report.',
  offerRadarNote:
  'Want to see how your shop ranks against nearby competitors in your Swiss postal code first? Request your free Neighborhood Radar.',
- offerFoot: 'No commitment · simple cancel · Hosted in Europe · Swiss FADP & GDPR compliant',
+ offerFoot: 'No commitment · simple cancel · Swiss FADP & GDPR compliant',
  faqKicker: 'Industry FAQ',
  faqHeading: 'Straight answers before getting started in Switzerland',
  otherIndustriesKicker: 'Other local industries in Switzerland',
@@ -1336,7 +1336,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  shopName: 'Boulangerie du Lac · 1003 Lausanne',
  shopMeta: '4.9★ Google Maps · ZIP 1003 · 184 SMS regulars',
  kpiA: 'Missed-call SMS: Auto',
- kpiB: 'Evening bags: 100% sold',
+ kpiB: 'Flash SMS: Ready',
  actions: [
  {
  id: 'missed-call',
@@ -1370,20 +1370,20 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  metaNote: '125 / 150 chars · STOP opt-out included · Direct SMS',
  ctaIdle: 'Send Flash SMS (184 contacts)',
  ctaDone: 'Flash SMS sent to 184 regulars',
- doneSubtext: 'All 8 bags reserved · 0% third-party commission',
+ doneSubtext: 'Flash SMS sent to your opted-in list · 0% third-party commission',
  },
  ],
  },
  moments: [
  {
  timeBadge: '12:15 · Lunch rush',
- title: 'Missed counter calls caught automatically by SMS',
+ title: 'Missed counter calls followed up automatically by SMS',
  toolBadge: 'Missed-Call Recovery',
  beforeText:
  'Queue out the door: the phone rings unanswered and custom cake or bread orders go to the bakery down the street.',
  afterText:
- 'A warm SMS goes out automatically with your hours and lets customers text their order. You confirm effortlessly once the queue clears.',
- resultTag: '100% of missed calls recovered without pausing service',
+ 'An automatic SMS goes out with the message you choose and lets customers text their request. You reply once the queue clears.',
+ resultTag: 'Welcome SMS sent automatically without pausing service',
  },
  {
  timeBadge: '17:30 · Evening unsold bakes',
@@ -1411,13 +1411,13 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  id: 'bakery-faq-1',
  question: 'How do I build an SMS customer list without slowing down the checkout line?',
  answer:
- 'The free Contacts & Google Reviews Starter Pack is included in both Essential (24 CHF/mo) and Premium (59 CHF/mo). Customers scan the countertop QR stand in 15 seconds, opt in under Swiss FADP, and are guided straight to leave a 5★ Google review.',
+ 'The free Contacts & Google Reviews Starter Pack is included in both Essential (24 CHF/mo) and Premium (59 CHF/mo). Customers scan the printable QR code to place on your counter in 15 seconds, opt in under Swiss FADP, and are guided straight to leave a 5★ Google review.',
  },
  {
  id: 'bakery-faq-2',
  question: 'Are Flash SMS alerts for unsold bags compliant with Swiss FADP & STOP rules?',
  answer:
- 'Yes. Every campaign stays under 150 characters, automatically appends the STOP opt-out line, and only reaches customers who explicitly opted in at your counter. All data is hosted in Europe.',
+ 'Yes. Every campaign stays under 150 characters, automatically appends the STOP opt-out line, and only reaches customers who explicitly opted in at your counter.',
  },
  {
  id: 'bakery-faq-3',
@@ -1434,13 +1434,13 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  name: 'Hair & Beauty Salon',
  shortSubtitle: 'Shampoo-chair SMS, quiet slots filled & 15 s before/after',
  badge: 'Hair & Beauty Salon · Switzerland',
- h1: 'Never miss a booking at the shampoo bowl and fill last-minute gaps by SMS.',
+ h1: 'Auto-reply by SMS at the shampoo bowl and notify clients when a slot opens up.',
  subtitle:
- 'Hands busy with color or a treatment? Komero texts missed callers automatically, fills empty slots effortlessly via Flash SMS, and posts your before/after photos to Instagram, Facebook & Google in 15 seconds.',
+ 'Hands busy with color or a treatment? Komero automatically texts missed callers with the message you choose, lets you alert opted-in clients via Flash SMS, and prepares your before/after posts for Instagram, Facebook & Google.',
  heroHighlights: [
  'Automatic missed-call SMS during treatments',
- 'Empty calendar gaps filled via Flash SMS',
- 'Before/after posted in 15 s on IG, FB & Google',
+ 'Notify opted-in clients by Flash SMS when a slot opens',
+ 'Before/after prepared in 15 s for IG, FB & Google',
  ],
  trustLine:
  '24 or 59 CHF/month · 30 days free, no credit card · Automatic stop · Swiss FADP & GDPR compliant',
@@ -1449,7 +1449,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  shopName: 'Atelier Lumière Salon · 1205 Geneva',
  shopMeta: '4.9★ Google Maps · ZIP 1205 · 215 SMS clients',
  kpiA: 'Missed-call SMS: Auto',
- kpiB: 'Gaps filled: Flash SMS',
+ kpiB: 'Open slot: Flash SMS',
  actions: [
  {
  id: 'shampoo-call',
@@ -1495,27 +1495,27 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  beforeText:
  'You cannot answer with dye or shampoo on your hands, so prospective clients immediately call the next salon on Google Maps.',
  afterText:
- 'Komero sends a warm SMS automatically with your online booking link or lets them text their preferred time. You confirm between appointments.',
- resultTag: 'Zero lost appointments during treatments',
+ 'Komero sends an automatic SMS with the message you chose and your online booking link, or lets them text their preferred time. You reply between appointments.',
+ resultTag: 'SMS sent automatically during treatments',
  },
  {
  timeBadge: 'Tuesday 13:30 · Cancellation',
- title: 'Fill quiet hours or cancellations quickly by Flash SMS',
+ title: 'Notify opted-in clients by Flash SMS when a slot opens up',
  toolBadge: 'Flash SMS Promo Campaigns',
  beforeText:
  'A last-minute cancellation leaves a 2-hour empty hole in your day and hurts daily salon revenue.',
  afterText:
- 'One STOP-compliant SMS to your regular clients announces the newly opened 3:30 PM chair — filled quickly.',
- resultTag: 'Full chair schedule even after sudden cancellations',
+ 'One STOP-compliant SMS to your opted-in regular clients announces the newly opened 3:30 PM slot in seconds.',
+ resultTag: 'Quick alert to your opted-in client list',
  },
  {
  timeBadge: '15 s after styling',
- title: 'Before/after photos live on Instagram, Facebook & Google',
+ title: 'Before/after photos prepared for Instagram, Facebook & Google',
  toolBadge: 'Express Social Media',
  beforeText:
  'Your best hair and beauty transformations stay buried in your camera roll because you are too tired to post at night.',
  afterText:
- 'Snap the photo in-salon: Komero writes the caption, adds neighborhood hashtags, and publishes to all 3 channels in 15 seconds.',
+ 'Snap the photo in-salon: Komero writes the caption, adds neighborhood hashtags, and prepares your post for all 3 channels, ready to approve.',
  resultTag: 'Active showcase on Instagram & Google Maps',
  },
  ],
@@ -1530,7 +1530,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  id: 'salon-faq-2',
  question: 'How do I get more 5★ Google reviews from happy salon clients?',
  answer:
- 'The free Contacts & Google Reviews Starter Pack places a neat QR stand at your mirror or desk. Clients scan in 15 seconds, join your Swiss FADP-compliant SMS list, and leave a 5★ Google review.',
+ 'The free Contacts & Google Reviews Starter Pack includes a printable QR code to place on your counter or near your mirror. Clients scan in 15 seconds, join your Swiss FADP-compliant SMS list, and leave a 5★ Google review.',
  },
  {
  id: 'salon-faq-3',
@@ -1547,12 +1547,12 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  name: 'Restaurant & Café',
  shortSubtitle: '11:15 daily special, missed booking SMS & local visibility',
  badge: 'Restaurant & Café · Switzerland',
- h1: 'Publish your daily special at 11:15 AM and never miss a table during lunch rush.',
+ h1: 'Publish your daily special at 11:15 AM and auto-text missed reservation calls.',
  subtitle:
- 'In the kitchen or on the floor, Komero posts your daily dish in 15 s, catches missed reservation calls automatically by SMS, and replies to 100% of Google reviews effortlessly to strengthen local visibility.',
+ 'In the kitchen or on the floor, Komero prepares your daily dish post in 15 s, sends an automatic SMS with the message you choose on missed calls, and drafts replies to all your Google reviews.',
  heroHighlights: [
- 'Daily special posted in 15 s at 11:15 AM',
- 'Missed bookings caught automatically by SMS',
+ 'Daily special prepared in 15 s at 11:15 AM',
+ 'Automatic SMS on missed calls during service',
  'Strong local visibility on Google Maps',
  ],
  trustLine:
@@ -1562,7 +1562,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  shopName: 'Bistrot du Marché · 1004 Lausanne',
  shopMeta: '4.8★ Google Maps · 312 reviews · ZIP 1004',
  kpiA: 'Daily dish post: 15 s',
- kpiB: 'Tables saved: 100%',
+ kpiB: 'Missed call: Auto SMS',
  actions: [
  {
  id: 'daily-dish',
@@ -1596,30 +1596,30 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  metaNote: 'FADP anonymized · Strengthens local visibility',
  ctaIdle: 'Approve & publish reply',
  ctaDone: 'Reply published on Google',
- doneSubtext: '100% response rate · Strong Google Maps ranking signal',
+ doneSubtext: 'Reply published on Google Maps after your approval',
  },
  ],
  },
  moments: [
  {
  timeBadge: '11:15 · Pre-service',
- title: 'Daily special photo published in 15 s before lunch',
+ title: 'Daily special photo prepared in 15 s before lunch',
  toolBadge: 'Express Social Media',
  beforeText:
  'The chalkboard is ready at 11:15 AM, yet nobody has time to write Instagram, Facebook, and Google updates before doors open.',
  afterText:
- 'One quick phone photo does it all: Komero writes an appetizing caption with local hashtags and publishes everywhere in 15 seconds.',
- resultTag: 'Nearby office workers pick your tables by 11:30 AM',
+ 'One quick phone photo does it all: Komero writes an appetizing caption with local hashtags and prepares your post for Instagram, Facebook, and Google to approve.',
+ resultTag: 'Your daily special visible on Instagram, Facebook & Google',
  },
  {
  timeBadge: '12:30 · Peak service',
- title: 'Missed reservation calls caught automatically by SMS',
+ title: 'Automatic SMS on missed reservation calls during service',
  toolBadge: 'Missed-Call Recovery',
  beforeText:
  'During lunch rush, evening table inquiries ring out unanswered and parties of 4–6 book elsewhere.',
  afterText:
- 'An automatic SMS goes out with your booking link or lets guests text party size and time directly.',
- resultTag: 'Zero missed tables during busy service hours',
+ 'An automatic SMS with the text you chose goes out with your booking link or lets guests text party size and time directly.',
+ resultTag: 'Automatic SMS sent with your reservation link',
  },
  {
  timeBadge: '15:00 · Post-service (2 min)',
@@ -1647,9 +1647,9 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  },
  {
  id: 'resto-faq-3',
- question: 'Does the free Starter Pack QR stand work at the register or with the bill?',
+ question: 'Does the printable QR code to place on your counter work at the register or with the bill?',
  answer:
- 'Yes. Place the Contacts & Google Reviews Starter Pack QR stand at the counter or hand it with the bill to grow 5★ Google reviews and build an FADP-compliant SMS list for special menus.',
+ 'Yes. The free Contacts & Google Reviews Starter Pack provides a printable QR code to place on your counter or hand with the bill to grow 5★ Google reviews and build an FADP-compliant SMS list for special menus.',
  },
  ],
  },
@@ -1660,12 +1660,12 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  name: 'Wine Shop & Delicatessen',
  shortSubtitle: '15 s new-arrival posts, QR 5★ reviews & tasting SMS',
  badge: 'Wine Shop & Delicatessen · Switzerland',
- h1: 'Showcase every new arrival in 15 s and fill your tastings with 1 SMS.',
+ h1: 'Prepare new-arrival posts from one photo and invite regulars by SMS.',
  subtitle:
  'Highlight Swiss vintages, alpine cheeses, and gourmet arrivals across Instagram, Facebook & Google Maps, collect VIP contacts and 5★ reviews at the counter (FADP), and invite regulars effortlessly.',
  heroHighlights: [
- 'New-arrival photo published in 15 s',
- 'Countertop QR contacts & 5★ reviews (FADP)',
+ 'New-arrival photo prepared in 15 s',
+ 'Printable QR code contacts & 5★ reviews (FADP)',
  'Tasting invitations sent via Flash SMS',
  ],
  trustLine:
@@ -1675,7 +1675,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  shopName: 'Cave & Épicerie du Vignoble · 1800 Vevey',
  shopMeta: '4.9★ Google Maps · 162 VIP SMS regulars · ZIP 1800',
  kpiA: 'Arrival post: 15 s',
- kpiB: 'Tasting: Fully booked',
+ kpiB: 'SMS invite: Ready',
  actions: [
  {
  id: 'tasting-sms',
@@ -1683,7 +1683,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  channelTag: 'Flash SMS · 139/150 chars',
  customerName: 'Lukas M. + 161 VIPs',
  timestamp: 'Thursday 16:00 · Counter list',
- incomingLabel: 'In-shop tasting to fill',
+ incomingLabel: 'In-shop tasting to announce',
  incomingText:
  'Lavaux Chasselas & alpine cheese tasting this Friday 5:30–8:00 PM (18 spots).',
  aiDraftLabel: 'VIP SMS invite ready (STOP included)',
@@ -1692,7 +1692,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  metaNote: '139 / 150 chars · Countertop FADP opt-in · Direct SMS',
  ctaIdle: 'Invite my 162 VIP regulars',
  ctaDone: '162 SMS invites delivered',
- doneSubtext: 'All 18 tasting spots booked · Higher basket size',
+ doneSubtext: 'SMS invitations sent to your opted-in regulars · STOP included',
  },
  {
  id: 'arrival-post',
@@ -1722,27 +1722,27 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  'Remarkable bottles and gourmet foods arrive every week, yet only passers-by glancing in the window know about them.',
  afterText:
  'Snap the bottle or counter display: Komero crafts pairing notes with local hashtags and publishes to Instagram, Facebook, and Google in 15 s.',
- resultTag: 'Fresh arrivals bring curious locals in the very same day',
+ resultTag: 'Your new arrival shared on Instagram, Facebook & Google',
  },
  {
  timeBadge: 'At checkout · 15 s',
- title: 'Countertop QR contacts & 5★ reviews (Swiss FADP)',
+ title: 'Printable QR code for contacts & 5★ reviews (Swiss FADP)',
  toolBadge: 'Free Starter Pack',
  beforeText:
  'Shoppers leave delighted by your wine advice, yet rarely post a Google review or leave a way to reach them.',
  afterText:
- 'With the free Contacts & Google Reviews Starter Pack QR stand, you grow 5★ reviews and an FADP-compliant VIP SMS list effortlessly.',
- resultTag: 'Owned VIP customer list & standout Google rating',
+ 'With the free Contacts & Google Reviews Starter Pack printable QR code to place on your counter, you grow 5★ reviews and an FADP-compliant VIP SMS list effortlessly.',
+ resultTag: 'Owned VIP customer list & Google reviews encouraged',
  },
  {
  timeBadge: 'Thursday 16:00 · Tasting night',
- title: 'Fill tastings and private sales with 1 SMS',
+ title: 'Invite regulars to your tastings and private sales by SMS',
  toolBadge: 'Flash SMS Promo Campaigns',
  beforeText:
- 'Email newsletters get buried in promotions tabs and Friday evening tastings risk empty glasses.',
+ 'Email newsletters get buried in promotions tabs and Friday evening tastings can go unnoticed by regulars.',
  afterText:
- 'A crisp, tasteful SMS reaches your neighborhood regulars directly for quick RSVPs.',
- resultTag: 'Sold-out tastings & loyal repeat visits all year',
+ 'A crisp, tasteful SMS reaches your opted-in neighborhood regulars directly, with STOP opt-out included.',
+ resultTag: 'Direct SMS invitation with STOP opt-out included',
  },
  ],
  faqs: [
@@ -1756,7 +1756,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  id: 'wine-faq-2',
  question: 'Do I fully own my SMS customer list under the Swiss FADP?',
  answer:
- '100% yes. Every contact opts in explicitly at your counter (Swiss FADP & GDPR), is hosted securely in Europe, is never shared, and can be exported anytime.',
+ '100% yes. Every contact opts in explicitly at your counter (Swiss FADP & GDPR), is never shared, and can be exported anytime.',
  },
  {
  id: 'wine-faq-3',
@@ -1845,17 +1845,17 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  'Holiday openings, cantonal public holidays, or stocktake closures: outdated Google hours turn away motivated shoppers.',
  afterText:
  'Update special hours and your AI-tuned 750-char description effortlessly inside Komero — synced straight to Google Maps.',
- resultTag: 'Zero locked-door frustration · Stronger local SEO',
+ resultTag: 'Hours synced to your Google Business Profile',
  },
  {
- timeBadge: 'Quiet weekdayk',
- title: 'Bring loyal shoppers back by FADP-compliant SMS',
+ timeBadge: 'Quiet weekday',
+ title: 'Reach loyal shoppers by FADP-compliant SMS',
  toolBadge: 'Starter Pack & Flash SMS',
  beforeText:
  'Competing with online giants makes it hard to turn one-time visitors into repeat regulars without costly ads.',
  afterText:
  'The free Contacts & Google Reviews Starter Pack builds your list at checkout so a direct private SMS reaches your regulars directly.',
- resultTag: 'Higher repeat visits & stronger revenue on slow days',
+ resultTag: 'Direct SMS sent to your opted-in regular shoppers',
  },
  ],
  faqs: [
