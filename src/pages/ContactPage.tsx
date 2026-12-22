@@ -167,7 +167,10 @@ export function ContactPage() {
     setIsEnriching(true);
 
     try {
-      const result = await submitProspectLead(enriched, { lang: language });
+      const result = await submitProspectLead(enriched, {
+        lang: language,
+        step: 'step2_enrichi',
+      });
       if (result.status === 'sent') {
         setFallbackResult(null);
         setStep2Saved(true);

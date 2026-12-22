@@ -95,6 +95,8 @@ export interface ProspectWebhookPayload {
   date_fr: string;
   source: 'komero.ch';
   langue: Language;
+  /** Présent uniquement sur le complément envoyé après une première demande. */
+  etape?: 'step2_enrichi';
   besoin: string;
   nom: string;
   commerce: string;
@@ -422,12 +424,14 @@ export async function submitProspectLead(
     storage?: StorageLike | null;
     now?: Date;
     lang?: Language;
+    step?: 'step2_enrichi';
   }
 ): Promise<ProspectSubmissionResult> {
   const webhookUrl = options?.webhookUrl ?? PROSPECT_WEBHOOK_URL;
   const fetchImpl = options?.fetchImpl ?? fetch;
   const lang = options?.lang ?? 'fr';
   const payload = buildProspectPayload(input, options?.now, lang);
+  if (options?.step) payload.etape = options.step;
   const mailtoUrl = buildProspectMailtoUrl(payload);
 
   if (!isConfiguredWebhookUrl(webhookUrl)) {
