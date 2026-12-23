@@ -103,11 +103,11 @@ function readStripeLink(
   return fallbackUrl;
 }
 
-/** Lien Stripe Suisse Formule Essentiel (24 CHF / mois) */
-const DEFAULT_STRIPE_ESSENTIEL_URL = 'https://buy.stripe.com/28E7sMcOC3JygzW8lR6Ri0e';
+/** Lien Stripe Suisse Formule Essentiel (24 CHF / mois, essai 14 jours avec carte) */
+const DEFAULT_STRIPE_ESSENTIEL_URL = 'https://buy.stripe.com/dRm28s8ym6VK3Na31x6Ri0g';
 
-/** Lien Stripe Suisse Formule Premium (59 CHF / mois) */
-const DEFAULT_STRIPE_PREMIUM_URL = 'https://buy.stripe.com/14AfZi5ma4NC2J61Xt6Ri0f';
+/** Lien Stripe Suisse Formule Premium (59 CHF / mois, essai 14 jours avec carte) */
+const DEFAULT_STRIPE_PREMIUM_URL = 'https://buy.stripe.com/fZu28s4i67ZObfC9pV6Ri0h';
 
 /** Identité légale complète — Entrepreneur individuel (EI) */
 export const DEFAULT_LEGAL_ENTITY_NAME = 'Olivier PASQUIER, EI';

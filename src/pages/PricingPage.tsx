@@ -20,6 +20,12 @@ import { TRANSLATIONS } from '../i18n/translations';
 import { trackReserveSpotClick } from '../lib/analytics';
 import { Link } from '../components/Router';
 
+const FRANCE_PRICING_LABEL = {
+  fr: 'Votre commerce est en France ? Voir les tarifs en euros',
+  de: 'Ihr Geschäft ist in Frankreich? Preise in Euro ansehen',
+  en: 'Is your shop in France? See prices in euros',
+} as const;
+
 export function PricingPage() {
   const { language } = useLanguage();
   const copy = TRANSLATIONS[language].pricing;
@@ -348,6 +354,16 @@ export function PricingPage() {
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 {copy.directCheckoutSubtitle}
+              </p>
+              <p className="text-xs text-slate-500">
+                <a
+                  href="https://www.komero.fr/tarifs"
+                  hrefLang="fr-FR"
+                  data-testid="pricing-france-site"
+                  className="font-semibold text-[#2563EB] underline underline-offset-2"
+                >
+                  {FRANCE_PRICING_LABEL[language]}
+                </a>
               </p>
             </div>
 

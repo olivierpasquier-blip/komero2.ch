@@ -35,8 +35,8 @@ import { SITE_CONFIG, buildSiteConfig } from '../config/siteConfig';
 
 test('GTM container ID, Swiss CHF Stripe links, pricing plans, and contact coordinates match exact specifications', () => {
   assert.equal(GTM_CONTAINER_ID, 'GTM-NH87K4J4');
-  assert.equal(STRIPE_LINKS.essentiel, 'https://buy.stripe.com/28E7sMcOC3JygzW8lR6Ri0e');
-  assert.equal(STRIPE_LINKS.premium, 'https://buy.stripe.com/14AfZi5ma4NC2J61Xt6Ri0f');
+  assert.equal(STRIPE_LINKS.essentiel, 'https://buy.stripe.com/dRm28s8ym6VK3Na31x6Ri0g');
+  assert.equal(STRIPE_LINKS.premium, 'https://buy.stripe.com/fZu28s4i67ZObfC9pV6Ri0h');
   assert.equal(SITE_CONFIG.siteUrl, 'https://www.komero.ch');
   assert.equal(SITE_CONFIG.contactEmail, 'contact@komero.fr');
   assert.equal(SITE_CONFIG.subscriptionEmail, 'contact@komero.fr');
@@ -52,11 +52,11 @@ test('GTM container ID, Swiss CHF Stripe links, pricing plans, and contact coord
   });
   assert.equal(
     upgradedFromOldEnv.stripeLinkEssentiel,
-    'https://buy.stripe.com/28E7sMcOC3JygzW8lR6Ri0e'
+    'https://buy.stripe.com/dRm28s8ym6VK3Na31x6Ri0g'
   );
   assert.equal(
     upgradedFromOldEnv.stripeLinkPremium,
-    'https://buy.stripe.com/14AfZi5ma4NC2J61Xt6Ri0f'
+    'https://buy.stripe.com/fZu28s4i67ZObfC9pV6Ri0h'
   );
 
   const customChfOverride = buildSiteConfig({

@@ -971,7 +971,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  trialCardNote: 'Sans carte bancaire · Arrêt automatique au bout de 30 jours',
  directCheckoutTitle: 'Déjà décidé ? Souscrire directement',
  directCheckoutSubtitle:
- 'Si vous préférez démarrer directement sur un abonnement mensuel en CHF via Stripe, cochez les CGV ci-dessous :',
+ 'Démarrez votre abonnement mensuel en CHF avec 14 jours d’essai gratuit. Carte bancaire demandée, premier prélèvement à la fin des 14 jours, sauf résiliation avant. Cochez les CGV ci-dessous :',
  stripeRedirectNote: 'Redirection sécurisée vers Stripe en CHF (nouvel onglet)',
  stripeLockedNote: 'Cochez la case ci-dessus pour accéder au paiement sécurisé',
  reassuranceStripe:
@@ -1773,7 +1773,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  trialCardNote: 'Ohne Kreditkarte · Automatischer Stopp nach 30 Tagen',
  directCheckoutTitle: 'Bereits entschieden? Direkt abonnieren',
  directCheckoutSubtitle:
- 'Wenn Sie direkt ein Monatsabo in CHF über Stripe abschliessen möchten, bestätigen Sie bitte zuerst die AGB:',
+ 'Starten Sie Ihr Monatsabo in CHF mit 14 Tagen gratis Testphase. Kreditkarte erforderlich, erste Abbuchung nach Ablauf der 14 Tage, sofern Sie nicht vorher kündigen. Bitte bestätigen Sie zuerst die AGB:',
  stripeRedirectNote: 'Sichere Weiterleitung zu Stripe in CHF (neuer Tab)',
  stripeLockedNote: 'Haken Sie das Feld oben an, um fortzufahren',
  reassuranceStripe:
@@ -2572,7 +2572,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  trialCardNote: 'No credit card · Stops automatically after 30 days',
  directCheckoutTitle: 'Already decided? Subscribe directly',
  directCheckoutSubtitle:
- 'If you prefer to start directly on a monthly CHF subscription via Stripe, check the Terms of Sale below:',
+ 'Start your monthly CHF subscription with a 14-day free trial. Card required, first payment when the 14 days end unless you cancel before. Check the Terms of Sale below:',
  stripeRedirectNote: 'Secure redirect to Stripe in CHF (new tab)',
  stripeLockedNote: 'Check the box above to continue',
  reassuranceStripe:

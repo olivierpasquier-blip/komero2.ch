@@ -77,6 +77,7 @@ export function buildLegalContent(
           paragraphs: [
             `Die Preise werden in Schweizer Franken (CHF) angegeben: Paket Basis zu 24 CHF/Monat und Paket Premium zu 59 CHF/Monat. ${config.legalVatMention}.`,
             'Im Rahmen des Schweizer Startangebots erhalten die ersten 5 Schweizer Geschäfte 30 Tage gratis Testphase ohne Kreditkarte und mit automatischem Ende nach 30 Tagen. Danach erfolgt bei freiwilliger Weiterführung die monatliche Zahlung in CHF per Kreditkarte über den sicheren Zahlungsdienst Stripe.',
+            'Bei direktem Abschluss über die Zahlungsschaltflächen auf der Preisseite beginnt das Monatsabo mit einer kostenlosen Testphase von 14 Tagen. Dafür ist eine Kreditkarte erforderlich. Ohne Kündigung vor Ablauf der 14 Tage wird der Monatspreis automatisch abgebucht und danach jeden Monat. Dieses Angebot ist nicht mit dem Startangebot von 30 Tagen kombinierbar.',
             'Nach jeder Zahlung wird automatisch eine Geschäftsrechnung in CHF per E-Mail versendet.',
           ],
         },
@@ -226,6 +227,7 @@ export function buildLegalContent(
           paragraphs: [
             `Prices are displayed in Swiss Francs (CHF): Essential Plan at 24 CHF/month and Premium Plan at 59 CHF/month. ${config.legalVatMention}.`,
             'Under the Switzerland launch offer, the first 5 Swiss shops receive 30 days free with no credit card required and automatic termination after 30 days. Afterwards, if the Client chooses to continue, payments are billed monthly in CHF by credit card via Stripe.',
+            'When subscribing directly through the payment buttons on the pricing page, the monthly subscription starts with a 14-day free trial. A credit card is required. Unless cancelled before the 14 days end, the monthly price is charged automatically, then every month. This trial cannot be combined with the 30-day launch offer.',
             'A professional business invoice in CHF is automatically emailed after each payment.',
           ],
         },
@@ -374,6 +376,7 @@ export function buildLegalContent(
         paragraphs: [
           `Les tarifs sont indiqués en francs suisses (CHF) : Formule Essentiel à 24 CHF/mois et Formule Premium à 59 CHF/mois. ${config.legalVatMention}.`,
           'Dans le cadre de l’offre de lancement, les 5 premiers commerces suisses bénéficient de 30 jours offerts, sans carte bancaire, avec arrêt automatique à la fin des 30 jours. Ensuite, si le Client choisit librement de continuer, le paiement s’effectue mensuellement en francs suisses (CHF) par carte bancaire via la plateforme de paiement sécurisée Stripe.',
+          'En cas de souscription directe depuis les boutons de paiement de la page Tarifs, l’abonnement mensuel débute par un essai gratuit de 14 jours. Une carte bancaire est demandée. Sans résiliation avant la fin des 14 jours, le prix mensuel est prélevé automatiquement, puis chaque mois. Cet essai n’est pas cumulable avec l’offre de lancement de 30 jours.',
           'Une facture professionnelle en CHF est transmise automatiquement par email après chaque échéance.',
         ],
       },

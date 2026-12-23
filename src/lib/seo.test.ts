@@ -463,11 +463,8 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
     /en 12 secondes/i,
     /rembourse/i,
     /\b7 jours\b/i,
-    /\b14 jours\b/i,
     /\b7 Tage\b/i,
-    /\b14 Tage\b/i,
     /\b7 days\b/i,
-    /\b14 days\b/i,
     /empreinte/i,
     /8e jour|15e jour/i,
     /\b0 CHF\b|\bCHF 0\b/i,
@@ -825,7 +822,7 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
   assert.ok(pricingHtmlFr.includes('Souscrire Essentiel (24 CHF/mois)'));
   assert.ok(pricingHtmlFr.includes('Souscrire Premium (59 CHF/mois)'));
   // Stripe links remain gated behind mandatory CGV checkbox on initial render
-  assert.ok(!pricingHtmlFr.includes('https://buy.stripe.com/28E7sMcOC3JygzW8lR6Ri0e'));
+  assert.ok(!pricingHtmlFr.includes('https://buy.stripe.com/dRm28s8ym6VK3Na31x6Ri0g'));
 });
 
 test('every prerendered route renders exactly one H1 across FR, DE, and EN, and homepage renders the CRO H1', () => {

@@ -16,7 +16,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { getIndustryList, isIndustryRoutePath } from '../i18n/industryTranslations';
 import { TRANSLATIONS } from '../i18n/translations';
 import { trackReserveSpotClick } from '../lib/analytics';
-import { getPageSeo, type FeatureRoutePath, type RoutePath } from '../lib/seo';
+import { getHreflangAlternates, getPageSeo, type FeatureRoutePath, type RoutePath } from '../lib/seo';
 import { useCookieConsent } from './CookieConsentContext';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { Link, useRouter } from './Router';
@@ -155,6 +155,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
       : language === 'en'
         ? 'Manage cookies'
         : 'Gérer mes cookies';
+  const franceSiteLabel =
+    language === 'de'
+      ? 'Geschäft in Frankreich? Website in Euro'
+      : language === 'en'
+        ? 'Shop in France? Site in euros'
+        : 'Commerce en France ? Site en euros';
+  const franceSiteHref =
+    getHreflangAlternates(path).find((item) => item.hrefLang === 'fr-FR')?.href ??
+    'https://www.komero.fr/';
   const featuresOverview = getFeaturesOverview(language);
   const industriesList = getIndustryList(language);
   const isFeatureRoute = FEATURE_PATHS.has(path as FeatureRoutePath);
@@ -820,6 +829,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 © 2026 {SITE_CONFIG.brandName} — {t.footer.copyrightSuffix}
               </p>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                <a
+                  href={franceSiteHref}
+                  hrefLang="fr-FR"
+                  data-testid="footer-france-site"
+                  className="text-white font-semibold hover:underline"
+                >
+                  {franceSiteLabel}
+                </a>
+                <span aria-hidden="true">·</span>
                 <Link to="/blog" className="hover:text-white transition-colors">
                   Blog
                 </Link>
