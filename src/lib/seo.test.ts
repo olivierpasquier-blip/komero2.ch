@@ -825,7 +825,7 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
   assert.ok(pricingHtmlFr.includes('Souscrire Essentiel (24 CHF/mois)'));
   assert.ok(pricingHtmlFr.includes('Souscrire Premium (59 CHF/mois)'));
   // Stripe links remain gated behind mandatory CGV checkbox on initial render
-  assert.ok(!pricingHtmlFr.includes('https://buy.stripe.com/4gMaEY01Q5RG5VidGb6Ri04'));
+  assert.ok(!pricingHtmlFr.includes('https://buy.stripe.com/28E7sMcOC3JygzW8lR6Ri0e'));
 });
 
 test('every prerendered route renders exactly one H1 across FR, DE, and EN, and homepage renders the CRO H1', () => {

@@ -81,6 +81,9 @@ const DEPRECATED_STRIPE_LINKS = new Set<string>([
   'https://buy.stripe.com/28E8wQ9GMgNLg4Z9kv67S03',
   'https://buy.stripe.com/00w6oI8CI6977yt1S367S06',
   'https://buy.stripe.com/dRm14o06c7db9GB40b67S05',
+  // Liens en euros du site français (19,95 / 49,95 EUR), à ne jamais utiliser en Suisse
+  'https://buy.stripe.com/4gMaEY01Q5RG5VidGb6Ri04',
+  'https://buy.stripe.com/8x2dRa15Ucg44Re7hN6Ri07',
 ]);
 
 function readStripeLink(
@@ -101,10 +104,10 @@ function readStripeLink(
 }
 
 /** Lien Stripe Suisse Formule Essentiel (24 CHF / mois) */
-const DEFAULT_STRIPE_ESSENTIEL_URL = 'https://buy.stripe.com/4gMaEY01Q5RG5VidGb6Ri04';
+const DEFAULT_STRIPE_ESSENTIEL_URL = 'https://buy.stripe.com/28E7sMcOC3JygzW8lR6Ri0e';
 
 /** Lien Stripe Suisse Formule Premium (59 CHF / mois) */
-const DEFAULT_STRIPE_PREMIUM_URL = 'https://buy.stripe.com/8x2dRa15Ucg44Re7hN6Ri07';
+const DEFAULT_STRIPE_PREMIUM_URL = 'https://buy.stripe.com/14AfZi5ma4NC2J61Xt6Ri0f';
 
 /** Identité légale complète — Entrepreneur individuel (EI) */
 export const DEFAULT_LEGAL_ENTITY_NAME = 'Olivier PASQUIER, EI';
