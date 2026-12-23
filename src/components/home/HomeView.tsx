@@ -32,15 +32,16 @@ interface OfferItem {
   label: string;
   text: string;
   href: string;
+  /** Fonction réservée à Premium. */
+  premium?: boolean;
 }
 
 export interface HomeOfferView {
   id: string;
   title: string;
+  text: string;
   image: string;
   imageAlt: string;
-  tier: string;
-  isPremium: boolean;
   items: readonly OfferItem[];
 }
 
@@ -50,7 +51,6 @@ interface TitledText {
 }
 
 export interface HomeCopy {
-  audience: string;
   h1: string;
   intro: string;
   primaryCta: string;
@@ -60,6 +60,8 @@ export interface HomeCopy {
   proof: string;
   demo: {
     label: string;
+    dailyLabel: string;
+    rankingLabel: string;
     reviewTitle: string;
     reviewTime: string;
     starsLabel: string;
@@ -75,6 +77,7 @@ export interface HomeCopy {
     callTime: string;
     sms: string;
   };
+  premiumTag: string;
   offerTitle: string;
   offerIntro: string;
   offers: readonly HomeOfferView[];
@@ -156,13 +159,10 @@ export function HomeView({
       {/* 1. Promesse et exemple des trois services */}
       <section data-home-section="hero" className="bg-[#11223E] text-white">
         <div
-          className={`${WRAP} py-7 sm:py-14 lg:py-[72px] grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-14 items-center`}
+          className={`${WRAP} py-7 sm:py-14 lg:py-[72px] grid grid-cols-1 lg:grid-cols-[11fr_10fr] gap-12 items-center`}
         >
           <div className="space-y-4 sm:space-y-5 min-w-0">
-            <p className="text-lg sm:text-[22px] leading-snug font-bold text-emerald-300 text-balance">
-              {copy.audience}
-            </p>
-            <h1 className="font-extrabold tracking-[-0.025em] leading-[1.08] text-[clamp(1.95rem,4.3vw,3.4rem)] text-balance">
+            <h1 className="font-extrabold tracking-[-0.025em] leading-[1.08] text-[clamp(1.9rem,3.7vw,2.95rem)] text-balance">
               {copy.h1.replace(/ :/g, '\u00a0:')}
             </h1>
             <p className="text-[17px] sm:text-[19px] text-[#DCE5F2] max-w-[34em]">{copy.intro}</p>
@@ -193,6 +193,34 @@ export function HomeView({
             className="min-w-0 space-y-3.5 text-[#1E293B]"
           >
             <p className="text-base text-[#B8C6DA]">{copy.demo.label}</p>
+            <p className="text-lg font-bold text-emerald-300">{copy.demo.dailyLabel}</p>
+            <div className="rounded-2xl bg-white px-5 py-4 flex items-center gap-4">
+              <img
+                src="/assets/komero-salon-coiffure-repondeur-sms.webp"
+                alt={copy.demo.postAlt}
+                width={92}
+                height={92}
+                decoding="async"
+                className="w-[76px] h-[76px] sm:w-[92px] sm:h-[92px] rounded-[10px] object-cover shrink-0"
+              />
+              <div className="min-w-0 flex-1 space-y-1">
+                <p className="flex justify-between gap-3 text-[15px]">
+                  <strong>{copy.demo.postTitle}</strong>
+                  <span className="text-[#526074] whitespace-nowrap">{copy.demo.postTime}</span>
+                </p>
+                <p className="text-base">{copy.demo.post}</p>
+              </div>
+            </div>
+            <div className="rounded-2xl bg-white px-5 py-4 space-y-2.5">
+              <p className="flex justify-between gap-3 text-[15px]">
+                <strong>{copy.demo.callTitle}</strong>
+                <span className="text-[#526074] whitespace-nowrap">{copy.demo.callTime}</span>
+              </p>
+              <p className="text-base rounded-[10px] bg-[#E7F8F1] px-3.5 py-2.5">
+                {copy.demo.sms}
+              </p>
+            </div>
+            <p className="pt-2 text-lg font-bold text-emerald-300">{copy.demo.rankingLabel}</p>
             <div className="rounded-2xl bg-white px-5 py-4 space-y-2.5">
               <p className="flex justify-between gap-3 text-[15px]">
                 <strong>{copy.demo.reviewTitle}</strong>
@@ -228,32 +256,6 @@ export function HomeView({
                 </button>
               )}
             </div>
-            <div className="rounded-2xl bg-white px-5 py-4 flex items-center gap-4">
-              <img
-                src="/assets/komero-salon-coiffure-repondeur-sms.webp"
-                alt={copy.demo.postAlt}
-                width={92}
-                height={92}
-                decoding="async"
-                className="w-[76px] h-[76px] sm:w-[92px] sm:h-[92px] rounded-[10px] object-cover shrink-0"
-              />
-              <div className="min-w-0 flex-1 space-y-1">
-                <p className="flex justify-between gap-3 text-[15px]">
-                  <strong>{copy.demo.postTitle}</strong>
-                  <span className="text-[#526074] whitespace-nowrap">{copy.demo.postTime}</span>
-                </p>
-                <p className="text-base">{copy.demo.post}</p>
-              </div>
-            </div>
-            <div className="rounded-2xl bg-white px-5 py-4 space-y-2.5">
-              <p className="flex justify-between gap-3 text-[15px]">
-                <strong>{copy.demo.callTitle}</strong>
-                <span className="text-[#526074] whitespace-nowrap">{copy.demo.callTime}</span>
-              </p>
-              <p className="text-base rounded-[10px] bg-[#E7F8F1] px-3.5 py-2.5">
-                {copy.demo.sms}
-              </p>
-            </div>
           </div>
         </div>
       </section>
@@ -265,37 +267,44 @@ export function HomeView({
             <h2 className={`${H2} text-[#11223E]`}>{copy.offerTitle}</h2>
             <p className="text-lg sm:text-[19px] text-[#475569]">{copy.offerIntro}</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-7">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-14 md:gap-10 lg:gap-16">
             {copy.offers.map((offer) => (
               <article
                 key={offer.id}
                 data-testid={`home-offer-${offer.id}`}
-                className="min-w-0 space-y-3.5"
+                className="min-w-0 space-y-5"
               >
                 <img
                   src={offer.image}
                   alt={offer.imageAlt}
                   loading="lazy"
                   decoding="async"
-                  className="w-full aspect-[4/3] object-cover rounded-2xl bg-slate-100"
+                  className="w-full aspect-[16/10] object-cover rounded-2xl bg-slate-100"
                 />
-                <h3 className="text-[22px] lg:text-2xl font-bold leading-[1.2] text-[#11223E]">
-                  {offer.title}
-                </h3>
-                {offer.items.map((item) => (
-                  <p key={item.href + item.label}>
-                    <Link
-                      to={item.href}
-                      className="font-bold underline decoration-slate-300 underline-offset-4 hover:text-[#1D4ED8] hover:decoration-current"
-                    >
-                      {item.label}
-                    </Link>{' '}
-                    {item.text}
-                  </p>
-                ))}
-                <p className={`font-bold ${offer.isPremium ? 'text-[#047857]' : 'text-[#1D4ED8]'}`}>
-                  {offer.tier}
-                </p>
+                <div className="space-y-2">
+                  <h3 className="text-2xl lg:text-[28px] font-extrabold tracking-[-0.01em] leading-[1.2] text-[#11223E]">
+                    {offer.title}
+                  </h3>
+                  <p className="text-[#475569]">{offer.text}</p>
+                </div>
+                <ul className="divide-y divide-[#D5DEEA] border-t border-[#D5DEEA]">
+                  {offer.items.map((item) => (
+                    <li key={item.label} className="py-3.5">
+                      <Link
+                        to={item.href}
+                        className="font-bold text-[#11223E] underline decoration-slate-300 underline-offset-4 hover:text-[#1D4ED8] hover:decoration-current"
+                      >
+                        {item.label}
+                      </Link>
+                      {item.premium && (
+                        <span className="ml-2.5 inline-block rounded-md bg-[#E7F8F1] px-2 py-0.5 text-sm font-bold text-[#047857]">
+                          {copy.premiumTag}
+                        </span>
+                      )}
+                      <span className="block">{item.text}</span>
+                    </li>
+                  ))}
+                </ul>
               </article>
             ))}
           </div>

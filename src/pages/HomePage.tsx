@@ -10,9 +10,8 @@ import { trackReserveSpotClick } from '../lib/analytics';
 type LocalCopy = Omit<HomeCopy, 'h1' | 'intro' | 'premiumLine' | 'primaryCta' | 'trialCta'>;
 
 const OFFER_MEDIA = {
-  google: { image: '/assets/komero-boulangerie-avis-google.webp', isPremium: false },
-  posts: { image: '/assets/komero-commercant-boutique-reseaux.webp', isPremium: false },
-  sms: { image: '/assets/komero-salon-coiffure-repondeur-sms.webp', isPremium: true },
+  quotidien: { image: '/assets/komero-salon-coiffure-repondeur-sms.webp' },
+  referencement: { image: '/assets/komero-boulangerie-avis-google.webp' },
 } as const;
 
 const PHONE = {
@@ -22,11 +21,12 @@ const PHONE = {
 
 const HOME_COPY: Record<Language, LocalCopy> = {
   fr: {
-    audience: 'Komero est l’assistant IA des commerçants et artisans indépendants en Suisse.',
     proof: 
       'Imaginé près de Lyon par deux associés complémentaires\u00a0: 10 ans à la tête d’un magasin et un expert logiciel qui rend l’outil invisible.',
     demo: {
       label: 'Exemple\u00a0: la journée d’un salon de coiffure',
+      dailyLabel: 'Votre quotidien, simplifié',
+      rankingLabel: 'Votre référencement, propulsé',
       reviewTitle: 'Nouvel avis Google',
       reviewTime: '9\u00a0h 12',
       starsLabel: '5 étoiles sur 5',
@@ -43,64 +43,72 @@ const HOME_COPY: Record<Language, LocalCopy> = {
       callTime: '16\u00a0h 05',
       sms: 'Bonjour, nous sommes avec un client. Réservez votre créneau ici\u00a0: monsalon.ch/rdv. À très vite\u00a0!',
     },
-    offerTitle: 'Tout ce que Komero fait pour votre commerce',
+    premiumTag: 'Premium',
+    offerTitle:
+      'Un quotidien plus simple, un commerce mieux référencé',
     offerIntro:
-      'Une seule application, sur votre téléphone. Pas de logiciel à apprendre, pas d’agence à payer.',
+      'Une seule application sur votre téléphone pour gagner du temps et être trouvé plus facilement.',
     offers: [
       {
-        id: 'google',
-        ...OFFER_MEDIA.google,
-        title: 'On vous choisit sur Google',
-        imageAlt: 'Boulanger montrant son téléphone à une cliente',
-        tier: 'Dès Essentiel',
+        id: 'quotidien',
+        ...OFFER_MEDIA.quotidien,
+        title: 'Votre quotidien, simplifié',
+        text:
+          'Komero prépare, vous validez entre deux clients. Vos soirées restent à vous.',
+        imageAlt: 'Coiffeur consultant son téléphone dans son salon',
         items: [
           {
-            label: 'Vos avis\u00a0:',
-            text: 'une réponse personnalisée est prête pour chacun, vous la relisez et vous validez.',
+            label: 'Vos avis',
+            text: 'Une réponse personnalisée est prête pour chacun. Vous relisez, vous validez.',
             href: '/avis-google-ia',
           },
           {
-            label: 'Votre fiche\u00a0:',
-            text: 'horaires, jours fériés et description restent à jour.',
-            href: '/gestion-fiche-google',
-          },
-        ],
-      },
-      {
-        id: 'posts',
-        ...OFFER_MEDIA.posts,
-        title: 'On parle de vous dans le quartier',
-        imageAlt: 'Commerçante remettant un achat à une cliente',
-        tier: 'Dès Essentiel',
-        items: [
-          {
-            label: 'Vos posts\u00a0:',
-            text: 'envoyez une photo, Komero écrit le texte pour Instagram et Facebook.',
+            label: 'Vos posts',
+            text: 'Envoyez une photo, Komero écrit le texte pour Instagram et Facebook.',
             href: '/reseaux-sociaux',
           },
           {
-            label: 'Vos meilleurs avis\u00a0:',
-            text: 'ils deviennent des publications à vos couleurs.',
-            href: '/avis-google-ia',
+            label: 'Vos appels manqués',
+            text: 'Un SMS part tout de suite, avec votre texte. Vous gardez votre numéro.',
+            href: '/repondeur-sms-whatsapp',
+            premium: true,
+          },
+          {
+            label: 'Vos promotions',
+            text: 'Un SMS à vos clients inscrits, en quelques minutes.',
+            href: '/campagnes-sms-flash',
+            premium: true,
           },
         ],
       },
       {
-        id: 'sms',
-        ...OFFER_MEDIA.sms,
-        title: 'Vous gardez le lien avec vos clients',
-        imageAlt: 'Coiffeur consultant son téléphone dans son salon',
-        tier: 'Avec Premium',
+        id: 'referencement',
+        ...OFFER_MEDIA.referencement,
+        title: 'Votre référencement, propulsé',
+        text:
+          'Pour classer les commerces du quartier, Google regarde notamment leur fiche et leurs avis. Komero travaille les deux.',
+        imageAlt: 'Boulanger montrant son téléphone à une cliente',
         items: [
           {
-            label: 'Vos appels manqués\u00a0:',
-            text: 'un SMS part tout de suite, avec votre texte. Vous gardez votre numéro.',
-            href: '/repondeur-sms-whatsapp',
+            label: 'Une fiche Google toujours à jour',
+            text: 'Horaires, jours fériés et description, sans y penser.',
+            href: '/gestion-fiche-google',
           },
           {
-            label: 'Vos promotions\u00a0:',
-            text: 'un SMS à vos clients inscrits, en quelques minutes.',
-            href: '/campagnes-sms-flash',
+            label: 'Plus d’avis de vos clients',
+            text: 'Un QR code au comptoir les invite à donner leur avis en quelques secondes.',
+            href: '/avis-google-ia',
+          },
+          {
+            label: 'Vos meilleurs avis mis en avant',
+            text: 'Ils deviennent des publications à vos couleurs.',
+            href: '/avis-google-ia',
+          },
+          {
+            label: 'Votre visibilité suivie de près',
+            text: 'Votre place dans le quartier, face aux commerces voisins, et un bilan chaque mois.',
+            href: '/veille-concurrence',
+            premium: true,
           },
         ],
       },
@@ -163,14 +171,16 @@ const HOME_COPY: Record<Language, LocalCopy> = {
     faqTitle: 'Vos questions avant de commencer',
     guidesTitle: 'Nos derniers guides',
     guidesAll: 'Voir tous les articles',
-    finalTitle: 'Commencez par savoir où vous en êtes sur Google.',
+    finalTitle:
+      'Commencez par savoir où vous en êtes sur Google.',
   },
   de: {
-    audience: 'Komero ist der KI-Assistent für unabhängige Geschäfte und Handwerksbetriebe in der Schweiz.',
     proof: 
       'In der Nähe von Lyon erdacht von zwei Partnern, die sich ergänzen: 10 Jahre Ladenleitung und ein Software-Experte, der die Technik unsichtbar macht.',
     demo: {
       label: 'Beispiel: ein Tag im Coiffeursalon',
+      dailyLabel: 'Ihr Alltag, vereinfacht',
+      rankingLabel: 'Ihre Sichtbarkeit, gestärkt',
       reviewTitle: 'Neue Google-Bewertung',
       reviewTime: '9.12 Uhr',
       starsLabel: '5 von 5 Sternen',
@@ -187,64 +197,72 @@ const HOME_COPY: Record<Language, LocalCopy> = {
       callTime: '16.05 Uhr',
       sms: 'Guten Tag, wir bedienen gerade Kundschaft. Buchen Sie Ihren Termin hier: meinsalon.ch/termin. Bis bald!',
     },
-    offerTitle: 'Alles, was Komero für Ihr Geschäft tut',
+    premiumTag: 'Premium',
+    offerTitle:
+      'Ein einfacherer Alltag, ein besser sichtbares Geschäft',
     offerIntro:
-      'Eine einzige App auf Ihrem Handy. Keine komplizierte Software, keine Agenturkosten.',
+      'Eine einzige App auf Ihrem Handy, um Zeit zu gewinnen und leichter gefunden zu werden.',
     offers: [
       {
-        id: 'google',
-        ...OFFER_MEDIA.google,
-        title: 'Man wählt Sie auf Google',
-        imageAlt: 'Bäcker zeigt einer Kundin sein Handy',
-        tier: 'Ab Basis',
+        id: 'quotidien',
+        ...OFFER_MEDIA.quotidien,
+        title: 'Ihr Alltag, vereinfacht',
+        text:
+          'Komero bereitet vor, Sie geben zwischen zwei Kunden frei. Ihre Abende gehören Ihnen.',
+        imageAlt: 'Coiffeur schaut in seinem Salon auf sein Handy',
         items: [
           {
-            label: 'Ihre Bewertungen:',
+            label: 'Ihre Bewertungen',
             text: 'Für jede liegt eine persönliche Antwort bereit. Sie lesen sie und geben sie frei.',
             href: '/avis-google-ia',
           },
           {
-            label: 'Ihr Google-Profil:',
-            text: 'Öffnungszeiten, Feiertage und Beschreibung bleiben aktuell.',
-            href: '/gestion-fiche-google',
-          },
-        ],
-      },
-      {
-        id: 'posts',
-        ...OFFER_MEDIA.posts,
-        title: 'Im Quartier spricht man von Ihnen',
-        imageAlt: 'Ladenbesitzerin übergibt einer Kundin den Einkauf',
-        tier: 'Ab Basis',
-        items: [
-          {
-            label: 'Ihre Beiträge:',
+            label: 'Ihre Beiträge',
             text: 'Sie senden ein Foto, Komero schreibt den Text für Instagram und Facebook.',
             href: '/reseaux-sociaux',
           },
           {
-            label: 'Ihre besten Bewertungen:',
-            text: 'Sie werden zu Beiträgen in Ihren Farben.',
-            href: '/avis-google-ia',
+            label: 'Ihre verpassten Anrufe',
+            text: 'Sofort geht eine SMS mit Ihrem Text raus. Sie behalten Ihre Nummer.',
+            href: '/repondeur-sms-whatsapp',
+            premium: true,
+          },
+          {
+            label: 'Ihre Aktionen',
+            text: 'Eine SMS an Ihre angemeldeten Kunden, in wenigen Minuten.',
+            href: '/campagnes-sms-flash',
+            premium: true,
           },
         ],
       },
       {
-        id: 'sms',
-        ...OFFER_MEDIA.sms,
-        title: 'Sie bleiben mit Ihrer Kundschaft in Kontakt',
-        imageAlt: 'Coiffeur schaut in seinem Salon auf sein Handy',
-        tier: 'Mit Premium',
+        id: 'referencement',
+        ...OFFER_MEDIA.referencement,
+        title: 'Ihre Sichtbarkeit, gestärkt',
+        text:
+          'Für die Reihenfolge der Geschäfte im Quartier schaut Google unter anderem auf Profil und Bewertungen. Komero kümmert sich um beides.',
+        imageAlt: 'Bäcker zeigt einer Kundin sein Handy',
         items: [
           {
-            label: 'Ihre verpassten Anrufe:',
-            text: 'Sofort geht eine SMS mit Ihrem Text raus. Sie behalten Ihre Nummer.',
-            href: '/repondeur-sms-whatsapp',
+            label: 'Ein stets aktuelles Google-Profil',
+            text: 'Öffnungszeiten, Feiertage und Beschreibung, ohne dass Sie daran denken müssen.',
+            href: '/gestion-fiche-google',
           },
           {
-            label: 'Ihre Aktionen:',
-            text: 'eine SMS an Ihre angemeldeten Kunden, in wenigen Minuten.',
-            href: '/campagnes-sms-flash',
+            label: 'Mehr Bewertungen Ihrer Kundschaft',
+            text: 'Ein QR-Code an der Theke lädt dazu ein, in wenigen Sekunden eine Bewertung abzugeben.',
+            href: '/avis-google-ia',
+          },
+          {
+            label: 'Ihre besten Bewertungen im Rampenlicht',
+            text: 'Sie werden zu Beiträgen in Ihren Farben.',
+            href: '/avis-google-ia',
+          },
+          {
+            label: 'Ihre Sichtbarkeit im Blick',
+            text: 'Ihr Platz im Quartier neben den Nachbargeschäften, mit einem Bericht jeden Monat.',
+            href: '/veille-concurrence',
+            premium: true,
           },
         ],
       },
@@ -310,11 +328,12 @@ const HOME_COPY: Record<Language, LocalCopy> = {
     finalTitle: 'Finden Sie zuerst heraus, wo Sie auf Google stehen.',
   },
   en: {
-    audience: 'Komero is the AI assistant for independent shops and trades in Switzerland.',
     proof: 
       'Created near Lyon by two complementary partners: 10 years running a shop, and a software expert who makes the tool invisible.',
     demo: {
       label: 'Example: a day at a hair salon',
+      dailyLabel: 'Your day, made simpler',
+      rankingLabel: 'Your local ranking, boosted',
       reviewTitle: 'New Google review',
       reviewTime: '9:12',
       starsLabel: '5 out of 5 stars',
@@ -330,63 +349,72 @@ const HOME_COPY: Record<Language, LocalCopy> = {
       callTime: '16:05',
       sms: 'Hello, we are with a customer. Book your slot here: mysalon.ch/book. See you soon!',
     },
-    offerTitle: 'Everything Komero does for your shop',
-    offerIntro: 'One app, on your phone. No software to learn, no agency to pay.',
+    premiumTag: 'Premium',
+    offerTitle:
+      'A simpler day, a shop that ranks better',
+    offerIntro:
+      'One app on your phone to save time and be found more easily.',
     offers: [
       {
-        id: 'google',
-        ...OFFER_MEDIA.google,
-        title: 'People choose you on Google',
-        imageAlt: 'Baker showing his phone to a customer',
-        tier: 'From Essential',
+        id: 'quotidien',
+        ...OFFER_MEDIA.quotidien,
+        title: 'Your day, made simpler',
+        text:
+          'Komero prepares, you approve between two customers. Your evenings stay yours.',
+        imageAlt: 'Hairdresser checking his phone in his salon',
         items: [
           {
-            label: 'Your reviews:',
-            text: 'a personal reply is ready for each one, you read it and approve it.',
+            label: 'Your reviews',
+            text: 'A personal reply is ready for each one. You read it, you approve it.',
             href: '/avis-google-ia',
           },
           {
-            label: 'Your profile:',
-            text: 'opening hours, public holidays and description stay up to date.',
-            href: '/gestion-fiche-google',
-          },
-        ],
-      },
-      {
-        id: 'posts',
-        ...OFFER_MEDIA.posts,
-        title: 'The neighborhood talks about you',
-        imageAlt: 'Shop owner handing a purchase to a customer',
-        tier: 'From Essential',
-        items: [
-          {
-            label: 'Your posts:',
-            text: 'send a photo, Komero writes the text for Instagram and Facebook.',
+            label: 'Your posts',
+            text: 'Send a photo, Komero writes the text for Instagram and Facebook.',
             href: '/reseaux-sociaux',
           },
           {
-            label: 'Your best reviews:',
-            text: 'they become posts in your colors.',
-            href: '/avis-google-ia',
+            label: 'Your missed calls',
+            text: 'An SMS goes out right away, with your text. You keep your number.',
+            href: '/repondeur-sms-whatsapp',
+            premium: true,
+          },
+          {
+            label: 'Your promotions',
+            text: 'An SMS to your subscribed customers, in a few minutes.',
+            href: '/campagnes-sms-flash',
+            premium: true,
           },
         ],
       },
       {
-        id: 'sms',
-        ...OFFER_MEDIA.sms,
-        title: 'You stay in touch with your customers',
-        imageAlt: 'Hairdresser checking his phone in his salon',
-        tier: 'With Premium',
+        id: 'referencement',
+        ...OFFER_MEDIA.referencement,
+        title: 'Your local ranking, boosted',
+        text:
+          'To rank neighborhood shops, Google looks at their profile and reviews, among other things. Komero works on both.',
+        imageAlt: 'Baker showing his phone to a customer',
         items: [
           {
-            label: 'Your missed calls:',
-            text: 'an SMS goes out right away, with your text. You keep your number.',
-            href: '/repondeur-sms-whatsapp',
+            label: 'A Google profile that is always up to date',
+            text: 'Opening hours, public holidays and description, without a second thought.',
+            href: '/gestion-fiche-google',
           },
           {
-            label: 'Your promotions:',
-            text: 'an SMS to your subscribed customers, in a few minutes.',
-            href: '/campagnes-sms-flash',
+            label: 'More reviews from your customers',
+            text: 'A QR code on the counter invites them to leave a review in seconds.',
+            href: '/avis-google-ia',
+          },
+          {
+            label: 'Your best reviews in the spotlight',
+            text: 'They become posts in your colors.',
+            href: '/avis-google-ia',
+          },
+          {
+            label: 'Your visibility, tracked',
+            text: 'Your place in the neighborhood next to nearby shops, with a report every month.',
+            href: '/veille-concurrence',
+            premium: true,
           },
         ],
       },

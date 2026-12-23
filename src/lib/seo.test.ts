@@ -593,15 +593,15 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
   // Key H1 assertions (CRO homepage H1 across FR/DE/EN + Swiss-differentiated pages)
   assert.equal(
     TRANSLATIONS.fr.home.h1,
-    'Avis Google, posts, appels manqués : Komero s’en charge pendant que vous servez vos clients.'
+    'L’assistant IA qui simplifie le quotidien et propulse le référencement des commerçants et artisans indépendants.'
   );
   assert.equal(
     TRANSLATIONS.de.home.h1,
-    'Google-Bewertungen, Beiträge, verpasste Anrufe: Komero kümmert sich darum, während Sie Ihre Kundschaft bedienen.'
+    'Der KI-Assistent, der unabhängigen Geschäften und Handwerksbetrieben den Alltag erleichtert und ihre Sichtbarkeit auf Google stärkt.'
   );
   assert.equal(
     TRANSLATIONS.en.home.h1,
-    'Google reviews, posts, missed calls: Komero handles them while you serve your customers.'
+    'The AI assistant that simplifies the day and boosts the local ranking of independent shops and trades.'
   );
   assert.equal(
     TRANSLATIONS.fr.googleProfile.h1,
@@ -629,7 +629,7 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
   );
   assert.ok(
     homeHtmlFr.includes(
-      'Il prépare vos réponses aux avis et vos publications Instagram et Facebook. Vous validez sur votre téléphone, entre deux clients. À partir de 24 CHF par mois, sans engagement.'
+      'Avis Google, posts, appels manqués\u00a0: Komero prépare, vous validez sur votre téléphone entre deux clients. À partir de 24\u00a0CHF par mois, sans engagement.'
     )
   );
   assert.ok(
@@ -846,19 +846,19 @@ test('every prerendered route renders exactly one H1 across FR, DE, and EN, and 
       if (lang === 'fr' && entry.routePath === '/') {
         assert.equal(
           plainH1,
-          'Avis Google, posts, appels manqués : Komero s’en charge pendant que vous servez vos clients.'
+          'L’assistant IA qui simplifie le quotidien et propulse le référencement des commerçants et artisans indépendants.'
         );
       }
       if (lang === 'de' && entry.routePath === '/') {
         assert.equal(
           plainH1,
-          'Google-Bewertungen, Beiträge, verpasste Anrufe: Komero kümmert sich darum, während Sie Ihre Kundschaft bedienen.'
+          'Der KI-Assistent, der unabhängigen Geschäften und Handwerksbetrieben den Alltag erleichtert und ihre Sichtbarkeit auf Google stärkt.'
         );
       }
       if (lang === 'en' && entry.routePath === '/') {
         assert.equal(
           plainH1,
-          'Google reviews, posts, missed calls: Komero handles them while you serve your customers.'
+          'The AI assistant that simplifies the day and boosts the local ranking of independent shops and trades.'
         );
       }
       if (lang === 'fr' && entry.routePath === '/gestion-fiche-google') {
