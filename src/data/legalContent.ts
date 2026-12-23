@@ -140,9 +140,12 @@ export function buildLegalContent(
         },
         {
           id: 'cookies-analytics',
-          heading: '3. Keine Werbe-Cookies',
+          heading: '3. Cookies & Reichweitenmessung',
           paragraphs: [
-            'komero.ch verwendet keine Werbe- oder Drittanbieter-Tracking-Cookies. Für anonyme Reichweitenmessungen kann eine cookiefreie Lösung (Plausible) eingesetzt werden, weshalb kein störendes Cookie-Banner erforderlich ist.',
+            'Solange Sie nicht zugestimmt haben, lädt komero.ch Google Tag Manager nicht und setzt keine nicht notwendigen Cookies.',
+            'Beim ersten Besuch bietet Ihnen ein Cookie-Banner drei gleichwertige Optionen: « Alle ablehnen », « Alle akzeptieren » oder « Anpassen » (Reichweitenmessung und Marketing). Erst nach Ihrer Zustimmung wird Google Tag Manager (GTM-NH87K4J4) geladen und Ihre Auswahl über Google Consent Mode v2 (analytics_storage, ad_storage, ad_user_data, ad_personalization) übermittelt.',
+            'Wenn Sie der Reichweitenmessung zustimmen, misst Google Analytics Seitenaufrufe und erfolgreich abgesendete Formulare, ohne personenbezogene Angaben (Name, Telefonnummer oder E-Mail) zu übertragen.',
+            'Ihre Entscheidung wird 6 Monate lokal in Ihrem Browser gespeichert und kann jederzeit über den Link « Cookies verwalten » im Footer geändert oder widerrufen werden. Bei einem Widerruf der Reichweitenmessung werden die _ga-Cookies gelöscht.',
           ],
         },
         {
@@ -286,9 +289,12 @@ export function buildLegalContent(
         },
         {
           id: 'cookies-analytics',
-          heading: '3. Zero Advertising Cookies',
+          heading: '3. Cookies & Audience Measurement',
           paragraphs: [
-            'komero.ch uses no advertising or third-party tracking cookies. Anonymous audience statistics may use a cookieless tool (Plausible), removing the need for an intrusive cookie banner.',
+            'Until you grant consent, komero.ch does not load Google Tag Manager and sets no non-essential cookies.',
+            'On your first visit, a cookie banner offers three equal choices: “Reject all”, “Accept all”, or “Customize” (audience measurement and marketing). Only after acceptance is Google Tag Manager (GTM-NH87K4J4) loaded, passing your selection via Google Consent Mode v2 (analytics_storage, ad_storage, ad_user_data, ad_personalization).',
+            'When audience measurement is enabled, Google Analytics records page views and successful form submissions without transmitting personal data (such as your name, phone number, or email).',
+            'Your preference is stored locally in your browser for 6 months and can be updated or withdrawn at any time via the “Manage cookies” link in the footer. When audience measurement consent is withdrawn, _ga cookies are deleted.',
           ],
         },
         {
@@ -431,9 +437,12 @@ export function buildLegalContent(
       },
       {
         id: 'cookies-analytics',
-        heading: '3. Zéro cookie publicitaire',
+        heading: '3. Cookies et mesure d’audience',
         paragraphs: [
-          'Le site komero.ch ne dépose aucun cookie publicitaire ni traceur tiers. La mesure d’audience peut s’appuyer sur une solution respectueuse sans cookies (Plausible), évitant tout bandeau intrusif.',
+          'Tant que vous n’avez pas donné votre accord, le site komero.ch ne charge pas Google Tag Manager et ne dépose aucun cookie non essentiel.',
+          'Lors de votre première visite, un bandeau vous propose trois choix au même niveau : « Tout refuser », « Tout accepter » ou « Personnaliser » (mesure d’audience et marketing). Ce n’est qu’après votre acceptation que Google Tag Manager (GTM-NH87K4J4) est chargé et que vos choix sont transmis via Google Consent Mode v2 (analytics_storage, ad_storage, ad_user_data, ad_personalization).',
+          'Si vous acceptez la mesure d’audience, Google Analytics mesure les pages consultées et les envois de formulaires réussis sans transmettre de données personnelles (nom, téléphone ou e-mail).',
+          'Votre choix est mémorisé localement dans votre navigateur pendant 6 mois et peut être modifié ou retiré à tout moment depuis le lien « Gérer mes cookies » dans le pied de page. En cas de retrait de la mesure d’audience, les cookies _ga sont supprimés.',
         ],
       },
       {

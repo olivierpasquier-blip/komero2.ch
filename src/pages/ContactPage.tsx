@@ -18,6 +18,7 @@ import { ASSETS } from '../data/komeroContent';
 import { SITE_CONFIG, type Language } from '../config/siteConfig';
 import { useLanguage } from '../i18n/LanguageContext';
 import { TRANSLATIONS } from '../i18n/translations';
+import { trackLeadSubmit } from '../lib/analytics';
 import {
   EMPTY_PROSPECT_FORM,
   getBusinessActivities,
@@ -126,8 +127,9 @@ export function ContactPage() {
     try {
       const snapshot = { ...formState };
       const result = await submitProspectLead(snapshot, { lang: language });
-      setSubmittedStep1Data(snapshot);
       if (result.status === 'sent') {
+        trackLeadSubmit('contact_suisse');
+        setSubmittedStep1Data(snapshot);
         setFallbackResult(null);
         // If user already expanded and filled details before submitting, go straight to done
         const alreadyEnriched = Boolean(
@@ -137,8 +139,6 @@ export function ContactPage() {
         setStep2Saved(alreadyEnriched);
       } else {
         setFallbackResult(result);
-        setStep('step2');
-        setStep2Saved(false);
       }
     } finally {
       setIsSubmitting(false);
@@ -177,8 +177,6 @@ export function ContactPage() {
         setStep('done');
       } else {
         setFallbackResult(result);
-        setStep2Saved(true);
-        setStep('done');
       }
     } finally {
       setIsEnriching(false);
@@ -544,7 +542,7 @@ export function ContactPage() {
                       className="mt-1 h-5 w-5 rounded border-slate-300 text-[#2563EB] focus:ring-[#2563EB] shrink-0 cursor-pointer"
                     />
                     <span className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                      {copy.consentPrefix}
+                      {copy.consentPrefix.trimEnd()}{' '}
                       <Link
                         to="/confidentialite"
                         className="text-[#2563EB] underline underline-offset-2 hover:text-[#1D4ED8]"
@@ -564,6 +562,43 @@ export function ContactPage() {
                     </p>
                   )}
                 </div>
+
+                {fallbackResult && (
+                  <div
+                    role="alert"
+                    data-testid="contact-submit-error"
+                    className="rounded-xl border border-red-200 bg-red-50/90 p-4 space-y-3"
+                  >
+                    <div className="flex items-start gap-2.5">
+                      <AlertCircle
+                        className="w-5 h-5 text-red-700 shrink-0 mt-0.5"
+                        aria-hidden="true"
+                      />
+                      <div className="space-y-1">
+                        <p className="text-sm font-bold text-[#1E293B]">{copy.fallbackTitle}</p>
+                        <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                          {copy.fallbackBody}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2.5 pl-7">
+                      <a
+                        href={fallbackResult.mailtoUrl}
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs sm:text-sm font-semibold transition-colors"
+                      >
+                        <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        {copy.fallbackEmailBtn} ({SITE_CONFIG.contactEmail})
+                      </a>
+                      <a
+                        href={`tel:${SITE_CONFIG.contactPhoneE164}`}
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-[#1E293B] bg-white hover:bg-slate-50 text-[#1E293B] text-xs sm:text-sm font-semibold transition-colors tabular-nums"
+                      >
+                        <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        {copy.fallbackCallBtn} {SITE_CONFIG.contactPhoneDisplay}
+                      </a>
+                    </div>
+                  </div>
+                )}
 
                 <div className="space-y-3 pt-1">
                   <button

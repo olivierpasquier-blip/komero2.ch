@@ -17,6 +17,7 @@ import { getIndustryList, isIndustryRoutePath } from '../i18n/industryTranslatio
 import { TRANSLATIONS } from '../i18n/translations';
 import { trackReserveSpotClick } from '../lib/analytics';
 import { getPageSeo, type FeatureRoutePath, type RoutePath } from '../lib/seo';
+import { useCookieConsent } from './CookieConsentContext';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { Link, useRouter } from './Router';
 
@@ -104,10 +105,12 @@ export function Breadcrumb({ path }: { path: RoutePath }) {
 export function Layout({ children }: { children: React.ReactNode }) {
   const { path } = useRouter();
   const { language } = useLanguage();
+  const { isBannerVisible, openCookieManager } = useCookieConsent();
   const [bannerVisible, setBannerVisible] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [featuresMenuOpen, setFeaturesMenuOpen] = useState(false);
   const [industriesMenuOpen, setIndustriesMenuOpen] = useState(false);
+  const [formInputFocused, setFormInputFocused] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const industriesDropdownRef = useRef<HTMLDivElement>(null);
 
@@ -118,20 +121,40 @@ export function Layout({ children }: { children: React.ReactNode }) {
       : language === 'en'
         ? 'Switzerland launch offer: 30 days free for the first 5 shops. No credit card, stops automatically.'
         : 'Offre de lancement en Suisse romande : 30 jours offerts aux 5 premiers commerces. Sans carte bancaire, arrêt automatique.';
-  const launchBannerCta =
+  const launchBannerAria =
     language === 'de'
-      ? '30 Tage kostenlos testen'
+      ? 'Startangebot'
       : language === 'en'
-        ? 'Try 30 days free'
-        : 'Essayer 30 jours gratuitement';
+        ? 'Launch offer'
+        : 'Offre de lancement';
   const launchBannerDismissAria =
     language === 'de'
       ? 'Startangebot-Banner schliessen'
       : language === 'en'
         ? 'Dismiss launch offer banner'
         : 'Fermer le bandeau d’offre de lancement';
+  const mobileStickyCallLabel =
+    language === 'de' ? 'Anrufen' : language === 'en' ? 'Call' : 'Appeler';
+  const mobileStickyPositionLabel =
+    language === 'de'
+      ? 'Meine Position'
+      : language === 'en'
+        ? 'See my position'
+        : 'Voir ma position';
+  const mobileStickyNavAria =
+    language === 'de'
+      ? 'Schnellzugriff Mobil'
+      : language === 'en'
+        ? 'Mobile quick actions'
+        : 'Actions rapides mobile';
   const aboutLabel =
     language === 'de' ? 'Über uns' : language === 'en' ? 'About us' : 'Qui sommes-nous';
+  const manageCookiesLabel =
+    language === 'de'
+      ? 'Cookies verwalten'
+      : language === 'en'
+        ? 'Manage cookies'
+        : 'Gérer mes cookies';
   const featuresOverview = getFeaturesOverview(language);
   const industriesList = getIndustryList(language);
   const isFeatureRoute = FEATURE_PATHS.has(path as FeatureRoutePath);
@@ -182,27 +205,47 @@ export function Layout({ children }: { children: React.ReactNode }) {
     };
   }, [featuresMenuOpen, industriesMenuOpen]);
 
+  useEffect(() => {
+    const isFormField = (target: EventTarget | null) => {
+      if (!(target instanceof HTMLElement)) return false;
+      const tag = target.tagName;
+      return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+    };
+
+    const handleFocusIn = (event: FocusEvent) => {
+      if (isFormField(event.target)) {
+        setFormInputFocused(true);
+      }
+    };
+
+    const handleFocusOut = () => {
+      window.setTimeout(() => {
+        setFormInputFocused(isFormField(document.activeElement));
+      }, 60);
+    };
+
+    document.addEventListener('focusin', handleFocusIn);
+    document.addEventListener('focusout', handleFocusOut);
+    return () => {
+      document.removeEventListener('focusin', handleFocusIn);
+      document.removeEventListener('focusout', handleFocusOut);
+    };
+  }, []);
+
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#1E293B]">
-      {/* Top Dismissible Launch Offer Banner (all pages) */}
+      {/* Top Dismissible Launch Offer Banner (text only, no button) */}
       {bannerVisible && (
         <div
           role="region"
-          aria-label={launchBannerCta}
+          aria-label={launchBannerAria}
           data-testid="launch-offer-banner"
           className="bg-[#11223E] text-white border-b border-slate-700/80 print:hidden"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-2 flex-1 min-w-0 text-xs sm:text-sm">
-              <p className="font-medium text-slate-100 leading-snug">{launchBannerText}</p>
-              <Link
-                to="/lancement"
-                onClick={() => trackReserveSpotClick('top_banner')}
-                className="inline-flex items-center justify-center px-3 py-1 rounded-md bg-[#10B981] hover:bg-[#059669] text-white text-xs font-bold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-              >
-                {launchBannerCta}
-              </Link>
-            </div>
+            <p className="flex-1 min-w-0 text-center sm:text-left text-xs sm:text-sm font-medium text-slate-100 leading-snug">
+              {launchBannerText}
+            </p>
             <button
               type="button"
               onClick={() => setBannerVisible(false)}
@@ -430,11 +473,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </Link>
           </nav>
 
-          {/* Right: Primary Subscribe CTA + Vector SVG Flag Switcher + Mobile Burger */}
+          {/* Right: Primary Radar CTA + Vector SVG Flag Switcher + Mobile Burger */}
           <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
             <Link
-              to="/lancement"
-              onClick={() => trackReserveSpotClick('header')}
+              to="/#audit-gratuit"
               className="hidden md:inline-flex items-center justify-center px-3.5 xl:px-4 py-2 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs xl:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#2563EB]"
             >
               {t.nav.primaryCta}
@@ -582,21 +624,21 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
             <div className="mt-4 pt-4 border-t border-slate-200 flex flex-col gap-2.5">
               <Link
+                to="/#audit-gratuit"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full inline-flex items-center justify-center px-4 py-3 rounded-lg bg-[#2563EB] text-white text-sm font-semibold text-center"
+              >
+                {t.home.primaryCta}
+              </Link>
+              <Link
                 to="/lancement"
                 onClick={() => {
                   trackReserveSpotClick('mobile_menu');
                   setMobileMenuOpen(false);
                 }}
-                className="w-full inline-flex items-center justify-center px-4 py-3 rounded-lg bg-[#2563EB] text-white text-sm font-semibold"
+                className="w-full inline-flex items-center justify-center px-4 py-2.5 rounded-lg border border-[#1E293B] text-sm font-semibold text-[#1E293B] text-center"
               >
-                {t.nav.primaryCta}
-              </Link>
-              <Link
-                to="/contact"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full inline-flex items-center justify-center px-4 py-2.5 rounded-lg border border-[#1E293B] text-sm font-semibold text-[#1E293B]"
-              >
-                {t.home.readyDemoCta}
+                {t.home.trialCta}
               </Link>
             </div>
           </nav>
@@ -609,7 +651,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
       {/* Unified Deep Komero Navy Footer (#11223E) */}
       <footer className="bg-[#11223E] text-slate-300 border-t border-slate-800/80 print:hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-28 md:pb-14">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
             {/* Brand, Localized Baseline & Swiss Coordinates */}
             <div className="lg:col-span-3 space-y-4">
@@ -741,6 +783,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   </Link>
                 </li>
                 <li>
+                  <button
+                    type="button"
+                    data-testid="footer-manage-cookies"
+                    onClick={openCookieManager}
+                    className="hover:text-white transition-colors cursor-pointer text-left"
+                  >
+                    {manageCookiesLabel}
+                  </button>
+                </li>
+                <li>
                   <a
                     href={portalAction.href}
                     {...portalExternalProps}
@@ -788,6 +840,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   {t.footer.privacyShort}
                 </Link>
                 <span aria-hidden="true">·</span>
+                <button
+                  type="button"
+                  onClick={openCookieManager}
+                  className="hover:text-white transition-colors cursor-pointer"
+                >
+                  {manageCookiesLabel}
+                </button>
+                <span aria-hidden="true">·</span>
                 <a
                   href={portalAction.href}
                   {...portalExternalProps}
@@ -803,6 +863,31 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </div>
         </div>
       </footer>
+
+      {/* Mobile Sticky Bottom Bar (hidden when cookie banner, mobile menu, or form input is active) */}
+      {!mobileMenuOpen && !formInputFocused && !isBannerVisible && (
+        <nav
+          aria-label={mobileStickyNavAria}
+          data-testid="mobile-sticky-bar"
+          className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-8px_24px_-12px_rgba(15,23,42,0.18)] px-3 py-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] print:hidden"
+        >
+          <div className="grid grid-cols-2 gap-2.5 max-w-md mx-auto">
+            <a
+              href={`tel:${SITE_CONFIG.contactPhoneE164}`}
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-[#1E293B] text-xs font-bold hover:bg-slate-50 transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+            >
+              <Phone className="w-3.5 h-3.5 text-[#10B981] shrink-0" aria-hidden="true" />
+              <span>{mobileStickyCallLabel}</span>
+            </a>
+            <Link
+              to="/#audit-gratuit"
+              className="inline-flex items-center justify-center px-3 py-2.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+            >
+              {mobileStickyPositionLabel}
+            </Link>
+          </div>
+        </nav>
+      )}
     </div>
   );
 }

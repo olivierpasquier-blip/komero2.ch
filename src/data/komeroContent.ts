@@ -34,61 +34,61 @@ const STARTER_PACK_STEPS_BY_LANG: Record<Language, StarterPackStep[]> = {
  fr: [
  {
  step: '1',
- title: 'Votre client scanne le QR code posé au comptoir',
+ title: 'Tous vos clients peuvent scanner le QR code posé au comptoir',
  description:
  'Un simple scan au passage en caisse, sans aucune application à télécharger, pour accéder directement à votre page dédiée.',
  },
  {
  step: '2',
- title: 'Il publie son avis Google 5★ en quelques secondes',
+ title: 'Ils laissent librement leur avis Google en quelques secondes',
  description:
- 'L’accès direct à votre fiche Google encourage vos clients à partager leur retour sur le moment et renforce votre visibilité locale.',
+ 'L’accès direct à votre fiche Google permet à tous vos clients de partager librement leur avis sur le moment et de garder votre fiche vivante.',
  },
  {
  step: '3',
- title: 'Il enregistre son contact volontairement (conforme nLPD)',
+ title: 'Inscription SMS facultative et séparée (conforme nLPD)',
  description:
- 'Avec son consentement explicite (nLPD & RGPD, mention STOP), il rejoint votre fichier client pour recevoir vos offres SMS ciblées.',
+ 'Dans une étape à part et sans lien avec le dépôt d’un avis, les clients volontaires peuvent s’inscrire (accord explicite nLPD & RGPD, mention STOP) pour recevoir vos offres SMS.',
  },
  ],
  de: [
  {
  step: '1',
- title: 'Ihr Kunde scannt den QR-Code an der Theke',
+ title: 'Alle Ihre Kunden können den QR-Code an der Theke scannen',
  description:
  'Ein kurzer Scan an der Kasse – ganz ohne App-Download – führt direkt auf Ihre persönliche Shop-Seite.',
  },
  {
  step: '2',
- title: 'Er hinterlässt innert Sekunden eine 5★-Google-Bewertung',
+ title: 'Sie hinterlassen frei ihre Google-Bewertung innert Sekunden',
  description:
- 'Der direkte Weg zu Ihrem Google-Profil motiviert Kunden sofort zu einer Bewertung und stärkt Ihre lokale Sichtbarkeit.',
+ 'Der direkte Weg zu Ihrem Google-Profil ermöglicht es allen Kunden, frei ihre Bewertung abzugeben und Ihr Profil aktuell zu halten.',
  },
  {
  step: '3',
- title: 'Freiwillige Kontakt-Eintragung (revDSG-konform)',
+ title: 'Separate, freiwillige SMS-Anmeldung (revDSG-konform)',
  description:
- 'Mit klarer Einwilligung (revDSG & DSGVO, STOP-Abmeldung) wächst Ihre Stammkundenliste für gezielte Flash-SMS.',
+ 'In einem eigenen, optionalen Schritt ohne Zusammenhang mit einer Bewertung können sich interessierte Kunden (revDSG & DSGVO, STOP-Abmeldung) für Ihre SMS-Angebote eintragen.',
  },
  ],
  en: [
  {
  step: '1',
- title: 'Your customer scans the QR code on your counter',
+ title: 'All your customers can scan the QR code on your counter',
  description:
  'One quick scan at checkout—no app download needed—opens your shop’s dedicated page in seconds.',
  },
  {
  step: '2',
- title: 'They leave a 5★ Google review right on the spot',
+ title: 'They freely leave their Google review on the spot',
  description:
- 'Direct access to your Google listing makes it effortless for customers to share feedback and lift your local visibility.',
+ 'Direct access to your Google listing lets all your customers share honest feedback right away and keep your profile active.',
  },
  {
  step: '3',
- title: 'Voluntary customer contact opt-in (FADP compliant)',
+ title: 'Separate, optional SMS signup (FADP compliant)',
  description:
- 'With explicit consent (Swiss FADP & GDPR, STOP opt-out included), regulars join your SMS list for targeted local offers.',
+ 'As a separate, optional step with no link to leaving a review, regulars can voluntarily opt in (Swiss FADP & GDPR, STOP included) to receive your SMS offers.',
  },
  ],
 };
@@ -694,7 +694,7 @@ export function getPricingPlans(lang: Language = 'fr'): PricingPlan[] {
  badgeLabel: '',
  bonusTitle: 'GRATIS: Starter Pack Kontakte & Express-Bewertungen',
  bonusDetail:
- 'QR-Code zum Ausdrucken und Aufstellen an der Theke, um mehr 5★-Google-Bewertungen und freiwillige Kundenkontakte (revDSG-konform) zu sammeln',
+ 'QR-Code zum Ausdrucken und Aufstellen an der Theke, um alle Ihre Kunden zu einer Google-Bewertung einzuladen, plus separate, freiwillige SMS-Anmeldung (revDSG-konform)',
  ctaLabel: 'Abonnement Basis wählen (24 CHF/Mt.)',
  stripeUrl: SITE_CONFIG.stripeLinkEssentiel,
  features: [
@@ -753,7 +753,7 @@ export function getPricingPlans(lang: Language = 'fr'): PricingPlan[] {
  badgeLabel: '',
  bonusTitle: 'FREE: Contacts & Express Reviews Starter Pack',
  bonusDetail:
- 'Printable QR code to place on your counter to collect more 5★ Google reviews and voluntary customer contacts (Swiss FADP compliant)',
+ 'Printable QR code to place on your counter to invite all your customers to leave a Google review, plus a separate, optional SMS signup (Swiss FADP compliant)',
  ctaLabel: 'Choose Essential (24 CHF/mo)',
  stripeUrl: SITE_CONFIG.stripeLinkEssentiel,
  features: [
@@ -811,7 +811,7 @@ export function getPricingPlans(lang: Language = 'fr'): PricingPlan[] {
  badgeLabel: '',
  bonusTitle: 'OFFERT : Starter Pack Contacts & Avis Express',
  bonusDetail:
- 'QR code à imprimer et à poser au comptoir pour récolter davantage d’avis Google 5★ et enregistrer vos contacts clients volontaires (conforme nLPD)',
+ 'QR code à imprimer et à poser au comptoir pour inviter tous vos clients à laisser un avis Google, avec inscription SMS facultative séparée (conforme nLPD)',
  ctaLabel: 'Souscrire Essentiel (24 CHF/mois)',
  stripeUrl: SITE_CONFIG.stripeLinkEssentiel,
  features: [

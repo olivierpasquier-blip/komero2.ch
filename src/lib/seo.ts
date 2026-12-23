@@ -215,7 +215,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/metiers/caviste-epicerie-fine',
  title: 'Komero pour cavistes et épiceries fines en Romandie',
  description:
- 'Cavistes et épiceries fines en Romandie : partagez vos arrivages, récoltez contacts et avis 5★ au comptoir (nLPD) et prévenez vos clients par SMS.',
+ 'Cavistes et épiceries fines en Romandie : partagez vos arrivages, invitez vos clients aux avis Google et aux SMS au comptoir (nLPD).',
  breadcrumbLabel: 'Caviste & Épicerie Fine',
  robots: 'index, follow',
  keywords: ['fidélisation caviste Romandie', 'SMS dégustation épicerie fine Suisse'],
@@ -416,7 +416,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/metiers/caviste-epicerie-fine',
  title: 'Komero für Weinhandlungen & Feinkost in der Schweiz',
  description:
- 'Für Weinhandlungen & Feinkost in der Schweiz: Neuheiten teilen, Kontakte & 5★-Bewertungen per QR (revDSG) sammeln und per SMS einladen.',
+ 'Für Weinhandlungen & Feinkost in der Schweiz: Neuheiten teilen, per QR-Code zu Google-Bewertungen & optionalen SMS (revDSG) einladen.',
  breadcrumbLabel: 'Weinhandlung & Feinkost',
  robots: 'index, follow',
  keywords: ['Weinhandlung Kundenbindung Schweiz', 'Feinkost SMS Schweiz'],
@@ -590,7 +590,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/metiers/boulangerie-patisserie',
  title: 'Komero for Bakeries & Pastry Shops in Switzerland',
  description:
- 'For Swiss bakeries & pastry shops: catch rush-hour calls by SMS, sell evening extras via FADP Flash SMS, and grow 5★ Google reviews effortlessly.',
+ 'For Swiss bakeries & pastry shops: catch rush-hour calls by SMS, sell evening extras via FADP Flash SMS, and manage Google reviews effortlessly.',
  breadcrumbLabel: 'Bakery & Pastry Shop',
  robots: 'index, follow',
  keywords: ['bakery marketing Switzerland', 'pastry shop SMS Switzerland'],
@@ -617,7 +617,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/metiers/caviste-epicerie-fine',
  title: 'Komero for Wine Shops & Delis in Switzerland',
  description:
- 'For Swiss wine shops & delis: share new arrivals, collect FADP contacts and 5★ reviews with a printable counter QR code, and alert by SMS.',
+ 'For Swiss wine shops & delis: share new arrivals, invite customers to leave Google reviews and optionally join your FADP SMS list via QR code.',
  breadcrumbLabel: 'Wine Shop & Deli',
  robots: 'index, follow',
  keywords: ['wine shop loyalty Switzerland', 'deli SMS tastings'],

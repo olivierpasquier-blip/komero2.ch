@@ -1,50 +1,20 @@
 import type { Language } from '../config/siteConfig';
 
 export interface HeroMockupCopy {
- desktopAria: string;
- navHome: string;
- navReviews: string;
- navSocial: string;
- navResponder: string;
- navSms: string;
- starterActive: string;
- contactsCount: string;
+ mobileAria: string;
+ exampleBadge: string;
  shopName: string;
- morningSummary: string;
- hoursSaved: string;
- kpiGoogleLabel: string;
- kpiGoogleSub: string;
- kpiCallsLabel: string;
- kpiCallsValue: string;
- kpiCallsSub: string;
- kpiBaseLabel: string;
- kpiBaseSub: string;
- prioritiesHeading: string;
- reviewTitle: string;
- reviewSub: string;
- publishBtn: string;
- postTitle: string;
- postSub: string;
- readyBadge: string;
- mobileBadge: string;
- mobileSub: string;
- mobileUrgentBadge: string;
- mobileAlertTitle: string;
- mobileAlertSub: string;
- mobileActionTitle: string;
- mobileActionSub: string;
- mobileActionBtn: string;
- mobileQuick1: string;
- mobileQuick2: string;
- tabComposite: string;
- tabDesktop: string;
- tabMobile: string;
- pcUrl: string;
- pcSlot: string;
- pcCaption: string;
- mobileSlot: string;
+ lineLabel: string;
+ missedCallLabel: string;
+ missedCallTime: string;
+ callerName: string;
+ autoSmsStatus: string;
+ autoSmsBody: string;
+ customerReplyLabel: string;
+ customerReplyTime: string;
+ customerReplyBody: string;
+ footerNote: string;
  mobileCaption: string;
- previewBadge: string;
 }
 
 export interface GoogleReviewsMockupCopy {
@@ -221,51 +191,22 @@ export interface MockupTranslations {
 export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
  fr: {
  hero: {
- desktopAria:
- 'Tableau de bord PC Komero pour la Boulangerie du Lac à Lausanne : avis Google IA, publications réseaux sociaux, appels manqués SMS et base client',
- navHome: 'Accueil',
- navReviews: 'Avis Google',
- navSocial: 'Réseaux',
- navResponder: 'Répondeur',
- navSms: 'Promos SMS',
- starterActive: 'Starter Pack actif',
- contactsCount: '+148 contacts clients',
- shopName: 'Boulangerie du Lac · Lausanne',
- morningSummary: 'Synthèse du matin · 3 actions prêtes à valider',
- hoursSaved: 'Exemple',
- kpiGoogleLabel: 'Note Google',
- kpiGoogleSub: 'Réponses prêtes',
- kpiCallsLabel: 'Appels manqués',
- kpiCallsValue: 'Auto',
- kpiCallsSub: 'SMS automatique',
- kpiBaseLabel: 'Base client',
- kpiBaseSub: 'Fichier client SMS',
- prioritiesHeading: 'Priorités prêtes à valider',
- reviewTitle: 'Avis 5★ — Camille R. (Tresse au beurre maison)',
- reviewSub: 'Réponse locale rédigée · Anonymisée nLPD',
- publishBtn: 'Publier',
- postTitle: 'Post Instagram & Facebook — Fournée du matin',
- postSub: 'Légende + hashtags #Lausanne prêts · 11h30',
- readyBadge: 'Prêt',
- mobileBadge: 'Exemple',
- mobileSub: 'Lausanne · Priorités du jour',
- mobileUrgentBadge: '1 appel manqué → SMS envoyé',
- mobileAlertTitle: 'Lukas M. (11h42)',
- mobileAlertSub: '« Pouvez-vous me garder une tresse pour 18h ? »',
- mobileActionTitle: 'Réponse SMS prête',
- mobileActionSub: '« Bonjour Lukas, c’est réservé pour 18h ! »',
- mobileActionBtn: 'Valider et envoyer',
- mobileQuick1: '2 avis prêts',
- mobileQuick2: '1 post prêt',
- tabComposite: 'PC + Mobile',
- tabDesktop: 'Vue PC',
- tabMobile: 'Vue Mobile',
- pcUrl: 'app.komero.ch/tableau-de-bord',
- pcSlot: 'Interface PC Komero — Exemple de tableau de bord',
- pcCaption: 'Exemple : pilotez tout depuis votre PC au comptoir ou sur votre smartphone',
- mobileSlot: 'Application Mobile Komero — Exemple de priorités du jour',
- mobileCaption: 'Exemple : inclus sur smartphone iOS & Android sans installation complexe',
- previewBadge: 'Exemple',
+ mobileAria:
+ 'Exemple mobile Komero : appel manqué et SMS envoyé automatiquement au client',
+ exampleBadge: 'Exemple',
+ shopName: 'Boulangerie du Lac',
+ lineLabel: 'Votre numéro habituel',
+ missedCallLabel: 'Appel manqué',
+ missedCallTime: '11h42',
+ callerName: 'Client appelant',
+ autoSmsStatus: 'SMS envoyé aussitôt · 11h42',
+ autoSmsBody:
+ '« Bonjour, nous sommes actuellement avec un client. Répondez ici à votre message, nous vous rappelons vite. »',
+ customerReplyLabel: 'Réponse du client',
+ customerReplyTime: '11h43',
+ customerReplyBody: '« Pouvez-vous me garder une tresse pour 18h ? »',
+ footerNote: 'Texte choisi par vos soins · Votre numéro est conservé',
+ mobileCaption: 'Exemple : un appel manqué déclenche aussitôt votre SMS.',
  },
  googleReviews: {
  intro: 'Testez la génération de réponse IA selon le type d’avis reçu :',
@@ -554,51 +495,22 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
 
  de: {
  hero: {
- desktopAria:
- 'Komero PC-Dashboard für die Bäckerei Sonnenschein in Zürich: Google-Bewertungen mit KI, Social Media, verpasste Anrufe per SMS und Kundenliste',
- navHome: 'Übersicht',
- navReviews: 'Bewertungen',
- navSocial: 'Social Media',
- navResponder: 'SMS-Antwort',
- navSms: 'SMS-Aktionen',
- starterActive: 'Starter Pack aktiv',
- contactsCount: '+148 Kundenkontakte',
- shopName: 'Bäckerei Sonnenschein · Zürich',
- morningSummary: 'Morgenübersicht · 3 Aktionen bereit zur Freigabe',
- hoursSaved: 'Beispiel',
- kpiGoogleLabel: 'Google-Note',
- kpiGoogleSub: 'Antworten bereit',
- kpiCallsLabel: 'Verpasste Anrufe',
- kpiCallsValue: 'Auto',
- kpiCallsSub: 'Automatische SMS',
- kpiBaseLabel: 'Kundenliste',
- kpiBaseSub: 'SMS-Kontakte',
- prioritiesHeading: 'Heute bereit zur Freigabe',
- reviewTitle: '5★-Bewertung — Lukas M. (Butterzopf hausgemacht)',
- reviewSub: 'Lokale Antwort bereit · revDSG-konform',
- publishBtn: 'Freigeben',
- postTitle: 'Instagram & Facebook — Frische Morgenbackstube',
- postSub: 'Text + Hashtags #Zürich bereit · 11:30 Uhr',
- readyBadge: 'Bereit',
- mobileBadge: 'Beispiel',
- mobileSub: 'Zürich · Tagesaufgaben',
- mobileUrgentBadge: '1 verpasster Anruf → SMS gesendet',
- mobileAlertTitle: 'Elena V. (11:42)',
- mobileAlertSub: '«Können Sie mir einen Butterzopf auf 18 Uhr zurücklegen?»',
- mobileActionTitle: 'SMS-Antwort bereit',
- mobileActionSub: '«Grüezi Elena, Ihr Zopf ist auf 18 Uhr reserviert!»',
- mobileActionBtn: 'Prüfen & senden',
- mobileQuick1: '2 Antworten bereit',
- mobileQuick2: '1 Post bereit',
- tabComposite: 'PC + Mobil',
- tabDesktop: 'PC-Ansicht',
- tabMobile: 'Handy-Ansicht',
- pcUrl: 'app.komero.ch/dashboard',
- pcSlot: 'Komero PC-Oberfläche — Beispiel-Dashboard',
- pcCaption: 'Beispiel: Steuern Sie alles bequem am PC im Laden oder unterwegs am Smartphone',
- mobileSlot: 'Komero Mobile App — Beispiel Tagesprioritäten',
- mobileCaption: 'Beispiel: Für iOS & Android inklusive, ohne komplizierte Installation',
- previewBadge: 'Beispiel',
+ mobileAria:
+ 'Komero Mobil-Beispiel: Verpasster Anruf und sofort automatisch gesendete SMS an den Kunden',
+ exampleBadge: 'Beispiel',
+ shopName: 'Bäckerei Sonnenschein',
+ lineLabel: 'Ihre gewohnte Nummer',
+ missedCallLabel: 'Verpasster Anruf',
+ missedCallTime: '11:42',
+ callerName: 'Anrufender Kunde',
+ autoSmsStatus: 'SMS sofort gesendet · 11:42',
+ autoSmsBody:
+ '«Grüezi, wir sind gerade im Kundengespräch. Schreiben Sie uns kurz hier, wir rufen rasch zurück.»',
+ customerReplyLabel: 'Antwort des Kunden',
+ customerReplyTime: '11:43',
+ customerReplyBody: '«Können Sie mir einen Butterzopf auf 18 Uhr zurücklegen?»',
+ footerNote: 'Text von Ihnen gewählt · Ihre Nummer bleibt gleich',
+ mobileCaption: 'Beispiel: Ein verpasster Anruf löst sofort Ihre SMS aus.',
  },
  googleReviews: {
  intro: 'Testen Sie die KI-Antwort je nach Art der erhaltenen Bewertung:',
@@ -887,51 +799,22 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
 
  en: {
  hero: {
- desktopAria:
- 'Komero desktop dashboard for Lakeview Bakery in Geneva: AI Google reviews, social media posts, missed-call SMS inbox, and customer list',
- navHome: 'Home',
- navReviews: 'Google Reviews',
- navSocial: 'Social Media',
- navResponder: 'SMS Reply',
- navSms: 'Flash SMS',
- starterActive: 'Starter Pack active',
- contactsCount: '+148 shop contacts',
- shopName: 'Lakeview Bakery · Geneva',
- morningSummary: 'Morning summary · 3 actions ready to approve',
- hoursSaved: 'Example',
- kpiGoogleLabel: 'Google Rating',
- kpiGoogleSub: 'Replies ready',
- kpiCallsLabel: 'Missed calls',
- kpiCallsValue: 'Auto',
- kpiCallsSub: 'Automatic SMS',
- kpiBaseLabel: 'Customer list',
- kpiBaseSub: 'SMS contacts',
- prioritiesHeading: 'Ready to approve today',
- reviewTitle: '5★ Review — Camille R. (Fresh butter brioche)',
- reviewSub: 'Local reply drafted · FADP compliant',
- publishBtn: 'Publish',
- postTitle: 'Instagram & Facebook Post — Morning Bake',
- postSub: 'Caption + #Geneva hashtags ready · 11:30 am',
- readyBadge: 'Ready',
- mobileBadge: 'Example',
- mobileSub: 'Geneva · Today’s priorities',
- mobileUrgentBadge: '1 missed call → SMS sent',
- mobileAlertTitle: 'Elena V. (11:42)',
- mobileAlertSub: '“Could you hold a butter brioche for 6 pm?”',
- mobileActionTitle: 'SMS reply ready',
- mobileActionSub: '“Hi Elena, reserved for 6 pm under your name!”',
- mobileActionBtn: 'Approve & send',
- mobileQuick1: '2 reviews ready',
- mobileQuick2: '1 post ready',
- tabComposite: 'Desktop + Mobile',
- tabDesktop: 'Desktop',
- tabMobile: 'Mobile',
- pcUrl: 'app.komero.ch/dashboard',
- pcSlot: 'Komero Desktop Interface — Example dashboard',
- pcCaption: 'Example: run everything from your counter computer or your smartphone',
- mobileSlot: 'Komero Mobile App — Example daily priorities',
- mobileCaption: 'Example: included on iOS & Android with zero complex setup',
- previewBadge: 'Example',
+ mobileAria:
+ 'Komero mobile example: missed call and automatic SMS sent right away to the customer',
+ exampleBadge: 'Example',
+ shopName: 'Lakeview Bakery',
+ lineLabel: 'Your existing number',
+ missedCallLabel: 'Missed call',
+ missedCallTime: '11:42',
+ callerName: 'Incoming customer',
+ autoSmsStatus: 'SMS sent right away · 11:42',
+ autoSmsBody:
+ '“Hello, we are currently with a customer. Reply here and we will call you back shortly.”',
+ customerReplyLabel: 'Customer reply',
+ customerReplyTime: '11:43',
+ customerReplyBody: '“Could you hold a butter brioche for 6 pm?”',
+ footerNote: 'Message written by you · You keep your number',
+ mobileCaption: 'Example: a missed call triggers your SMS right away.',
  },
  googleReviews: {
  intro: 'Try AI reply generation for different types of Google reviews:',

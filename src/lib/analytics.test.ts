@@ -4,11 +4,25 @@ import {
   GTM_CONTAINER_ID,
   captureUtmParams,
   getStoredUtmParams,
+  hasAnalyticsConsent,
   resetAnalyticsTrackerForTests,
+  sanitizeAnalyticsLocation,
   trackLaunchLeadSubmit,
+  trackLeadSubmit,
   trackPageView,
   trackReserveSpotClick,
 } from './analytics';
+import {
+  COOKIE_CONSENT_MAX_AGE_MS,
+  GTM_SCRIPT_ID,
+  applyCookieConsent,
+  buildGtmConsentState,
+  clearGoogleAnalyticsCookies,
+  readStoredCookieConsent,
+  resetCookieConsentStateForTests,
+  saveCookieConsent,
+  setActiveCookieConsent,
+} from './cookieConsent';
 import {
   PRICING_FAQ,
   PRICING_PLANS,
@@ -158,14 +172,29 @@ test('GTM container ID, Swiss CHF Stripe links, pricing plans, and contact coord
   }
 });
 
-test('trackPageView pushes page_view events to dataLayer on route change and deduplicates identical consecutive calls', () => {
+test('trackPageView pushes page_view events only after analytics consent and deduplicates identical consecutive calls', () => {
   resetAnalyticsTrackerForTests();
-  const dataLayer: Array<Record<string, unknown> | IArguments> = [];
+  resetCookieConsentStateForTests();
+  const dataLayer: Array<Record<string, unknown> | readonly unknown[] | IArguments> = [];
 
+  // Without visitor consent, nothing is pushed
+  const blocked = trackPageView(
+    {
+      pagePath: '/',
+      pageTitle: 'Komero : avis Google, réseaux et SMS en Suisse romande',
+      pageLocation: 'https://www.komero.ch/',
+    },
+    dataLayer
+  );
+  assert.equal(blocked, null);
+  assert.equal(dataLayer.length, 0);
+
+  // After analytics consent is granted, page_view fires and deduplicates
+  setActiveCookieConsent({ analytics: true, marketing: false });
   const first = trackPageView(
     {
       pagePath: '/',
-      pageTitle: 'Komero : avis Google, réseaux et SMS pour commerçants',
+      pageTitle: 'Komero : avis Google, réseaux et SMS en Suisse romande',
       pageLocation: 'https://www.komero.ch/',
     },
     dataLayer
@@ -175,14 +204,14 @@ test('trackPageView pushes page_view events to dataLayer on route change and ded
   assert.deepEqual(dataLayer[0], {
     event: 'page_view',
     page_path: '/',
-    page_title: 'Komero : avis Google, réseaux et SMS pour commerçants',
+    page_title: 'Komero : avis Google, réseaux et SMS en Suisse romande',
     page_location: 'https://www.komero.ch/',
   });
 
   const duplicate = trackPageView(
     {
       pagePath: '/',
-      pageTitle: 'Komero : avis Google, réseaux et SMS pour commerçants',
+      pageTitle: 'Komero : avis Google, réseaux et SMS en Suisse romande',
       pageLocation: 'https://www.komero.ch/',
     },
     dataLayer
@@ -201,9 +230,11 @@ test('trackPageView pushes page_view events to dataLayer on route change and ded
   assert.ok(second);
   assert.equal(dataLayer.length, 2);
   assert.equal((dataLayer[1] as Record<string, unknown>).page_path, '/contact');
+  resetCookieConsentStateForTests();
 });
 
-test('UTM params persist in session storage and GA4 events reserver_place and generate_lead fire cleanly', () => {
+test('UTM params persist in session storage and GA4 events reserver_place and generate_lead fire only after consent with zero PII', () => {
+  resetCookieConsentStateForTests();
   const store = new Map<string, string>();
   const mockStorage = {
     getItem: (key: string) => store.get(key) ?? null,
@@ -228,16 +259,167 @@ test('UTM params persist in session storage and GA4 events reserver_place and ge
   const retained = captureUtmParams('', mockStorage);
   assert.deepEqual(retained, captured);
 
-  const dataLayer: Array<Record<string, unknown> | IArguments> = [];
+  const dataLayer: Array<Record<string, unknown> | readonly unknown[] | IArguments> = [];
+
+  // Strictly blocked before consent
+  assert.equal(
+    trackLeadSubmit('radar_suisse', { targetDataLayer: dataLayer, storage: mockStorage }),
+    null
+  );
+  assert.equal(dataLayer.length, 0);
+
+  // Fired cleanly after visitor accepts audience measurement
+  setActiveCookieConsent({ analytics: true, marketing: false });
   trackReserveSpotClick('top_banner', { targetDataLayer: dataLayer, storage: mockStorage });
   trackLaunchLeadSubmit('Genève', { targetDataLayer: dataLayer, storage: mockStorage });
+  trackLeadSubmit('radar_suisse', { targetDataLayer: dataLayer, storage: mockStorage });
+  trackLeadSubmit('contact_suisse', { targetDataLayer: dataLayer, storage: mockStorage });
 
-  assert.equal(dataLayer.length, 2);
+  assert.equal(dataLayer.length, 4);
   assert.equal((dataLayer[0] as Record<string, unknown>).event, 'reserver_place');
   assert.equal((dataLayer[0] as Record<string, unknown>).cta_location, 'top_banner');
   assert.equal((dataLayer[0] as Record<string, unknown>).utm_source, 'linkedin');
 
-  assert.equal((dataLayer[1] as Record<string, unknown>).event, 'generate_lead');
-  assert.equal((dataLayer[1] as Record<string, unknown>).canton, 'Genève');
-  assert.equal((dataLayer[1] as Record<string, unknown>).utm_campaign, 'lancement_ch');
+  const launchLead = dataLayer[1] as Record<string, unknown>;
+  assert.equal(launchLead.event, 'generate_lead');
+  assert.equal(launchLead.form_name, 'lancement_suisse_30j');
+  assert.equal(launchLead.utm_campaign, 'lancement_ch');
+  assert.equal('canton' in launchLead, false);
+  assert.equal('email' in launchLead, false);
+  assert.equal('tel' in launchLead, false);
+  assert.equal('commerce' in launchLead, false);
+
+  const radarLead = dataLayer[2] as Record<string, unknown>;
+  assert.equal(radarLead.event, 'generate_lead');
+  assert.equal(radarLead.form_name, 'radar_suisse');
+  assert.equal(radarLead.utm_source, 'linkedin');
+  assert.equal('canton' in radarLead, false);
+
+  const contactLead = dataLayer[3] as Record<string, unknown>;
+  assert.equal(contactLead.event, 'generate_lead');
+  assert.equal(contactLead.form_name, 'contact_suisse');
+  assert.equal(contactLead.utm_medium, 'social');
+  resetCookieConsentStateForTests();
+});
+
+test('cookie consent persists for 6 months, gates GTM loading with Consent Mode v2, deletes _ga cookies on withdrawal, and strips non-UTM URL params', () => {
+  resetAnalyticsTrackerForTests();
+  resetCookieConsentStateForTests();
+
+  assert.equal(
+    sanitizeAnalyticsLocation(
+      'https://www.komero.ch/contact?motif=audit&email=test@example.ch&tel=0791234567&utm_source=linkedin&utm_campaign=suisse'
+    ),
+    'https://www.komero.ch/contact?utm_source=linkedin&utm_campaign=suisse'
+  );
+  assert.equal(
+    sanitizeAnalyticsLocation('https://www.komero.ch/lancement?commerce=Boulangerie'),
+    'https://www.komero.ch/lancement'
+  );
+
+  // Default state without consent is strictly denied
+  assert.equal(hasAnalyticsConsent([]), false);
+
+  // 6-month persistence and expiration
+  const store = new Map<string, string>();
+  const mockStorage = {
+    getItem: (key: string) => store.get(key) ?? null,
+    setItem: (key: string, value: string) => {
+      store.set(key, value);
+    },
+    removeItem: (key: string) => {
+      store.delete(key);
+    },
+  };
+  const t0 = Date.UTC(2026, 0, 1);
+  const saved = saveCookieConsent({ analytics: true, marketing: false }, mockStorage, t0);
+  assert.equal(saved.expiresAt, t0 + COOKIE_CONSENT_MAX_AGE_MS);
+  assert.deepEqual(readStoredCookieConsent(mockStorage, t0 + 1000)?.analytics, true);
+  assert.equal(readStoredCookieConsent(mockStorage, t0 + COOKIE_CONSENT_MAX_AGE_MS + 1), null);
+
+  // Consent Mode v2 mapping
+  assert.deepEqual(buildGtmConsentState({ analytics: false, marketing: false }), {
+    analytics_storage: 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+  });
+  assert.deepEqual(buildGtmConsentState({ analytics: true, marketing: false }), {
+    analytics_storage: 'granted',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+  });
+  assert.deepEqual(buildGtmConsentState({ analytics: true, marketing: true }), {
+    analytics_storage: 'granted',
+    ad_storage: 'granted',
+    ad_user_data: 'granted',
+    ad_personalization: 'granted',
+  });
+
+  // Simulated DOM/Window: refusal must NOT load GTM; acceptance loads GTM once with Consent Mode v2; withdrawal removes _ga cookies
+  const appendedScripts: Array<{ id: string; src: string; async: boolean }> = [];
+  const writtenCookies: string[] = [];
+  let currentCookieHeader = '_ga=GA1.1.12345.67890; _ga_NH87K4J4=GS1.1.abc; _gid=GA1.2.999';
+  const mockDoc = {
+    get cookie() {
+      return currentCookieHeader;
+    },
+    set cookie(val: string) {
+      writtenCookies.push(val);
+    },
+    getElementById: (id: string) => appendedScripts.find((s) => s.id === id) ?? null,
+    createElement: () => ({ id: '', src: '', async: false }),
+    head: {
+      appendChild: (node: { id: string; src: string; async: boolean }) => {
+        appendedScripts.push(node);
+        return node;
+      },
+    },
+  } as unknown as Document;
+
+  const mockWin = {
+    dataLayer: [] as Array<Record<string, unknown> | readonly unknown[] | IArguments>,
+    location: { hostname: 'www.komero.ch' },
+  } as unknown as Window;
+
+  // 1) Refusal before ever accepting: GTM script MUST NOT be injected
+  applyCookieConsent({ analytics: false, marketing: false }, { win: mockWin, doc: mockDoc });
+  assert.equal(appendedScripts.length, 0);
+  assert.equal(hasAnalyticsConsent(mockWin.dataLayer), false);
+
+  // 2) Acceptance of analytics only: pushes Consent Mode v2 default + update and injects GTM script once
+  applyCookieConsent({ analytics: true, marketing: false }, { win: mockWin, doc: mockDoc });
+  assert.equal(appendedScripts.length, 1);
+  assert.equal(appendedScripts[0].id, GTM_SCRIPT_ID);
+  assert.equal(
+    appendedScripts[0].src,
+    `https://www.googletagmanager.com/gtm.js?id=${GTM_CONTAINER_ID}`
+  );
+  assert.equal(hasAnalyticsConsent(mockWin.dataLayer), true);
+
+  const pv = trackPageView(
+    {
+      pagePath: '/contact',
+      pageTitle: 'Contact',
+      pageLocation: 'https://www.komero.ch/contact?email=secret@example.ch&utm_source=google',
+    },
+    mockWin.dataLayer
+  );
+  assert.ok(pv);
+  assert.equal(pv.page_location, 'https://www.komero.ch/contact?utm_source=google');
+
+  // 3) Withdrawal of consent: updates Consent Mode v2 to denied and deletes _ga, _ga_*, _gid cookies
+  writtenCookies.length = 0;
+  applyCookieConsent({ analytics: false, marketing: false }, { win: mockWin, doc: mockDoc });
+  assert.equal(appendedScripts.length, 1); // never re-injected
+  assert.equal(hasAnalyticsConsent(mockWin.dataLayer), false);
+  assert.ok(writtenCookies.some((c) => c.startsWith('_ga=;') && c.includes('Max-Age=0')));
+  assert.ok(writtenCookies.some((c) => c.startsWith('_ga_NH87K4J4=;') && c.includes('domain=.komero.ch')));
+  assert.ok(writtenCookies.some((c) => c.startsWith('_gid=;') && c.includes('Max-Age=0')));
+
+  // Direct helper test
+  const cleared = clearGoogleAnalyticsCookies(mockDoc, 'www.komero.ch');
+  assert.deepEqual(cleared.sort(), ['_ga', '_ga_NH87K4J4', '_gid']);
+  resetCookieConsentStateForTests();
 });

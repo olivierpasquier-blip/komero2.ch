@@ -208,7 +208,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  title: 'Horaires jours fériés suisses & avis Google toujours impeccables',
  toolBadge: 'Fiche Google & Avis IA',
  beforeText:
- 'À l’Ascension, Pentecôte ou au 1er Août, Google affiche de mauvais horaires et vos avis 5★ restent sans réponse faute de temps.',
+ 'À l’Ascension, Pentecôte ou au 1er Août, Google affiche de mauvais horaires et vos avis Google restent sans réponse faute de temps.',
  afterText:
  'Horaires exceptionnels mis à jour simplement sur Google Maps et réponses locales rédigées par l’IA pour renforcer votre visibilité locale.',
  resultTag: 'Signal fort Google Maps · Note 4,8★ préservée',
@@ -219,7 +219,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  id: 'bakery-faq-1',
  question: 'Comment constituer ma liste SMS clients sans ralentir la file au comptoir ?',
  answer:
- 'Le Starter Pack Contacts & Avis Google est offert dès votre inscription (Essentiel 24 CHF/mois ou Premium 59 CHF/mois). Vos clients scannent le QR code à imprimer et à poser au comptoir en 15 secondes, laissent leur prénom, leur numéro (opt-in conforme nLPD) et sont guidés vers un avis Google 5★.',
+ 'Le Starter Pack Contacts & Avis Google est offert dès votre inscription (Essentiel 24 CHF/mois ou Premium 59 CHF/mois). Tous vos clients peuvent scanner le QR code à imprimer et à poser au comptoir en 15 secondes pour laisser un avis Google, et s’inscrire séparément et de façon facultative à votre fichier SMS (opt-in conforme nLPD).',
  },
  {
  id: 'bakery-faq-2',
@@ -336,9 +336,9 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  },
  {
  id: 'salon-faq-2',
- question: 'Comment obtenir plus d’avis Google 5★ de mes clientes satisfaites ?',
+ question: 'Comment inviter simplement mes clientes à laisser un avis Google ?',
  answer:
- 'Le Starter Pack Contacts & Avis Google offert inclut votre QR code à imprimer et à poser au comptoir ou près du miroir. Vos clientes scannent en 15 secondes, rejoignent votre fichier SMS (nLPD) et déposent un avis Google qui renforce la visibilité locale de votre salon.',
+ 'Le Starter Pack Contacts & Avis Google offert inclut votre QR code à imprimer et à poser au comptoir ou près du miroir. Toutes vos clientes peuvent scanner en 15 secondes pour laisser librement leur avis Google, et s’inscrire dans une étape séparée et facultative à votre fichier SMS (nLPD).',
  },
  {
  id: 'salon-faq-3',
@@ -391,7 +391,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  },
  {
  id: 'review-reply',
- tabLabel: 'Avis Google 5★',
+ tabLabel: 'Avis Google',
  channelTag: 'Avis Google IA · SEO local',
  customerName: 'Camille R.',
  timestamp: 'Il y a 18 min · Google Maps',
@@ -457,7 +457,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  id: 'resto-faq-3',
  question: 'Le QR code à imprimer et à poser au comptoir fonctionne-t-il aussi sur les tables ou avec l’addition ?',
  answer:
- 'Absolument. Le Starter Pack Contacts & Avis Google offert inclut votre QR code à imprimer et à poser au comptoir, près du terminal de paiement ou sur les tables pour récolter des avis Google 5★ et bâtir un fichier SMS fidèle (nLPD) pour annoncer vos soirées spéciales.',
+ 'Absolument. Le Starter Pack Contacts & Avis Google offert inclut votre QR code à imprimer et à poser au comptoir, près du terminal de paiement ou sur les tables pour inviter tous vos clients à laisser un avis Google, et leur proposer à part une inscription SMS facultative (nLPD) pour annoncer vos soirées spéciales.',
  },
  ],
  },
@@ -466,14 +466,14 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  path: '/metiers/caviste-epicerie-fine',
  icon: 'wine',
  name: 'Caviste & Épicerie Fine',
- shortSubtitle: 'Photos d’arrivages 15 s, QR avis 5★ & soirées dégustation SMS',
+ shortSubtitle: 'Photos d’arrivages 15 s, QR avis Google & soirées dégustation SMS',
  badge: 'Caviste & Épicerie Fine · Suisse',
  h1: 'Préparez vos posts d’arrivage depuis une photo et invitez vos habitués par SMS.',
  subtitle:
  'Mettez en valeur vos crus suisses, fromages affinés et produits du terroir sur Instagram, Facebook et Google Maps, bâtissez votre fichier VIP au comptoir (nLPD) et invitez vos habitués simplement.',
  heroHighlights: [
  'Photo d’arrivage préparée en 15 s',
- 'Collecte contacts & avis 5★ au comptoir (nLPD)',
+ 'QR code avis Google & SMS facultatif au comptoir (nLPD)',
  'Invitations dégustation envoyées par SMS',
  ],
  trustLine:
@@ -534,13 +534,13 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  },
  {
  timeBadge: 'Passage en caisse · 15 s',
- title: 'Collecte de contacts & avis 5★ au comptoir via QR code (nLPD)',
+ title: 'Avis Google & inscription SMS facultative au comptoir via QR code (nLPD)',
  toolBadge: 'Starter Pack offert',
  beforeText:
- 'Vos clients repartent ravis de vos conseils, mais vous n’avez ni leur avis Google ni un moyen simple de les prévenir des arrivages.',
+ 'Après leur visite, beaucoup de clients oublient de laisser un avis Google et vous n’avez pas de moyen simple de les prévenir des arrivages.',
  afterText:
- 'Grâce au QR code à imprimer et à poser au comptoir du Starter Pack Contacts & Avis Google, vous récoltez des avis 5★ et un fichier client SMS 100 % conforme nLPD.',
- resultTag: 'Fichier clients propriétaire & avis Google encouragés',
+ 'Grâce au QR code à imprimer et à poser au comptoir du Starter Pack Contacts & Avis Google, tous vos clients peuvent laisser un avis Google et s’inscrire séparément et librement à votre fichier SMS 100 % conforme nLPD.',
+ resultTag: 'Fichier clients propriétaire & avis Google ouverts à tous',
  },
  {
  timeBadge: 'Jeudi 16h · Soirée dégustation',
@@ -804,7 +804,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  title: 'Schweizer Feiertage & Google-Bewertungen immer aktuell',
  toolBadge: 'Google-Profil & KI-Bewertungen',
  beforeText:
- 'An Auffahrt, Pfingsten oder am 1. August zeigt Google falsche Zeiten und 5★-Bewertungen bleiben unbeantwortet.',
+ 'An Auffahrt, Pfingsten oder am 1. August zeigt Google falsche Zeiten und Google-Bewertungen bleiben unbeantwortet.',
  afterText:
  'Sonderöffnungszeiten direkt auf Google Maps synchronisiert und lokale KI-Antworten für mehr Sichtbarkeit vor Ort.',
  resultTag: 'Starkes Google-Maps-Signal · 4,8★-Schnitt geschützt',
@@ -815,7 +815,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  id: 'bakery-faq-1',
  question: 'Wie baue ich meine SMS-Kundenliste auf, ohne die Schlange an der Theke aufzuhalten?',
  answer:
- 'Das Starter Pack Kontakte & Google-Bewertungen ist bei jedem Abo gratis dabei (Basis 24 CHF/Mt. oder Premium 59 CHF/Mt.). Kunden scannen den QR-Code zum Ausdrucken und Aufstellen an der Theke in 15 Sekunden, tragen sich revDSG-konform ein und werden direkt zu einer Google-Bewertung geführt.',
+ 'Das Starter Pack Kontakte & Google-Bewertungen ist bei jedem Abo gratis dabei (Basis 24 CHF/Mt. oder Premium 59 CHF/Mt.). Alle Kunden können den QR-Code zum Ausdrucken und Aufstellen an der Theke in 15 Sekunden scannen, um eine Google-Bewertung abzugeben, und sich in einem separaten, freiwilligen Schritt revDSG-konform für Ihre SMS-Liste eintragen.',
  },
  {
  id: 'bakery-faq-2',
@@ -932,9 +932,9 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  },
  {
  id: 'salon-faq-2',
- question: 'Wie gewinne ich mehr 5★-Google-Bewertungen von zufriedenen Kundinnen?',
+ question: 'Wie lade ich alle meine Kundinnen einfach zu einer Google-Bewertung ein?',
  answer:
- 'Mit dem kostenlosen Starter Pack Kontakte & Google-Bewertungen nutzen Sie den QR-Code zum Ausdrucken und Aufstellen an der Theke. Kundinnen scannen in 15 Sekunden, melden sich revDSG-konform für Ihre SMS-Liste an und hinterlassen eine Google-Bewertung.',
+ 'Mit dem kostenlosen Starter Pack Kontakte & Google-Bewertungen nutzen Sie den QR-Code zum Ausdrucken und Aufstellen an der Theke. Alle Kundinnen können in 15 Sekunden scannen, frei eine Google-Bewertung abgeben und sich in einem separaten, optionalen Schritt revDSG-konform für Ihre SMS-Liste anmelden.',
  },
  {
  id: 'salon-faq-3',
@@ -1053,7 +1053,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  id: 'resto-faq-3',
  question: 'Eignet sich der QR-Code zum Ausdrucken und Aufstellen an der Theke auch für Tische oder die Rechnung?',
  answer:
- 'Perfekt. Das gratis Starter Pack Kontakte & Google-Bewertungen enthält Ihren QR-Code zum Ausdrucken und Aufstellen an der Theke, am Tresen oder direkt beim Bezahlen für neue 5★-Bewertungen und Ihre eigene SMS-Gästeliste (revDSG).',
+ 'Perfekt. Das gratis Starter Pack Kontakte & Google-Bewertungen enthält Ihren QR-Code zum Ausdrucken und Aufstellen an der Theke, am Tresen oder direkt beim Bezahlen, um alle Gäste zu einer Google-Bewertung einzuladen und separat eine freiwillige SMS-Gästeliste (revDSG) anzubieten.',
  },
  ],
  },
@@ -1062,14 +1062,14 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  path: '/metiers/caviste-epicerie-fine',
  icon: 'wine',
  name: 'Weinhandlung & Feinkost',
- shortSubtitle: 'Neuheiten-Fotos 15 Sek., QR 5★ & Degustations-SMS',
+ shortSubtitle: 'Neuheiten-Fotos 15 Sek., QR Google-Bewertungen & Degustations-SMS',
  badge: 'Weinhandlung & Feinkost · Schweiz',
  h1: 'Bereiten Sie Neuheiten-Posts aus einem Foto vor und laden Sie Stammkunden per SMS ein.',
  subtitle:
- 'Zeigen Sie neue Jahrgänge, Alpkäse und Spezialitäten auf Instagram, Facebook & Google Maps, sammeln Sie VIP-Kontakte und 5★-Bewertungen an der Theke (revDSG) und laden Sie Stammkunden per SMS ein.',
+ 'Zeigen Sie neue Jahrgänge, Alpkäse und Spezialitäten auf Instagram, Facebook & Google Maps, laden Sie alle Kunden an der Theke zu Google-Bewertungen ein und bauen Sie separat Ihre freiwillige VIP-SMS-Liste (revDSG) auf.',
  heroHighlights: [
  'Neuheiten-Foto in 15 Sek. vorbereitet',
- 'Kontakte & 5★-Bewertungen per QR (revDSG)',
+ 'QR-Code Google-Bewertungen & optionale SMS (revDSG)',
  'Degustations-Einladungen per SMS-Flash',
  ],
  trustLine:
@@ -1130,13 +1130,13 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  },
  {
  timeBadge: 'An der Kasse · 15 Sek.',
- title: 'Kontakte & 5★-Bewertungen per QR-Code sammeln (revDSG)',
+ title: 'Google-Bewertungen & freiwillige SMS-Anmeldung per QR-Code (revDSG)',
  toolBadge: 'Gratis Starter Pack',
  beforeText:
- 'Kunden gehen begeistert nach Ihrer Beratung, hinterlassen aber selten eine Google-Bewertung oder Kontaktdaten.',
+ 'Nach dem Besuch vergessen viele Kunden, eine Google-Bewertung zu schreiben, und es fehlt ein einfacher Weg für Neuheiten-Infos.',
  afterText:
- 'Mit dem QR-Code zum Ausdrucken und Aufstellen an der Theke aus dem Starter Pack Kontakte & Google-Bewertungen sammeln Sie 5★-Bewertungen und Ihre revDSG-konforme VIP-SMS-Liste.',
- resultTag: 'Eigene Stammkunden-Datenbank & geförderte Bewertungen',
+ 'Mit dem QR-Code zum Ausdrucken und Aufstellen an der Theke aus dem Starter Pack Kontakte & Google-Bewertungen laden Sie alle Kunden zu einer Google-Bewertung ein und bieten separat eine freiwillige, revDSG-konforme SMS-Anmeldung an.',
+ resultTag: 'Eigene Stammkunden-Datenbank & offene Google-Bewertungen',
  },
  {
  timeBadge: 'Donnerstag 16:00 · Event',
@@ -1400,7 +1400,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  title: 'Swiss holiday hours & Google reviews always spotless',
  toolBadge: 'Google Profile & AI Reviews',
  beforeText:
- 'On Ascension, Whit Monday, or August 1, Google shows wrong hours and 5★ reviews pile up with no replies.',
+ 'On Ascension, Whit Monday, or August 1, Google shows wrong hours and Google reviews pile up with no replies.',
  afterText:
  'Special hours sync to Google Maps effortlessly while AI-crafted local replies strengthen your local visibility.',
  resultTag: 'Strong Google Maps ranking · 4.8★ rating protected',
@@ -1411,7 +1411,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  id: 'bakery-faq-1',
  question: 'How do I build an SMS customer list without slowing down the checkout line?',
  answer:
- 'The free Contacts & Google Reviews Starter Pack is included in both Essential (24 CHF/mo) and Premium (59 CHF/mo). Customers scan the printable QR code to place on your counter in 15 seconds, opt in under Swiss FADP, and are guided straight to leave a 5★ Google review.',
+ 'The free Contacts & Google Reviews Starter Pack is included in both Essential (24 CHF/mo) and Premium (59 CHF/mo). All customers can scan the printable QR code to place on your counter in 15 seconds to leave a Google review, and opt in separately and optionally to your Swiss FADP-compliant SMS list.',
  },
  {
  id: 'bakery-faq-2',
@@ -1528,9 +1528,9 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  },
  {
  id: 'salon-faq-2',
- question: 'How do I get more 5★ Google reviews from happy salon clients?',
+ question: 'How do I invite all my salon clients to leave a Google review?',
  answer:
- 'The free Contacts & Google Reviews Starter Pack includes a printable QR code to place on your counter or near your mirror. Clients scan in 15 seconds, join your Swiss FADP-compliant SMS list, and leave a 5★ Google review.',
+ 'The free Contacts & Google Reviews Starter Pack includes a printable QR code to place on your counter or near your mirror. All clients can scan in 15 seconds to freely leave a Google review, and join your Swiss FADP-compliant SMS list in a separate, optional step.',
  },
  {
  id: 'salon-faq-3',
@@ -1649,7 +1649,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  id: 'resto-faq-3',
  question: 'Does the printable QR code to place on your counter work at the register or with the bill?',
  answer:
- 'Yes. The free Contacts & Google Reviews Starter Pack provides a printable QR code to place on your counter or hand with the bill to grow 5★ Google reviews and build an FADP-compliant SMS list for special menus.',
+ 'Yes. The free Contacts & Google Reviews Starter Pack provides a printable QR code to place on your counter or hand with the bill to invite all guests to leave a Google review, alongside a separate, optional FADP-compliant SMS signup for special menus.',
  },
  ],
  },
@@ -1658,14 +1658,14 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  path: '/metiers/caviste-epicerie-fine',
  icon: 'wine',
  name: 'Wine Shop & Delicatessen',
- shortSubtitle: '15 s new-arrival posts, QR 5★ reviews & tasting SMS',
+ shortSubtitle: '15 s new-arrival posts, QR Google reviews & tasting SMS',
  badge: 'Wine Shop & Delicatessen · Switzerland',
  h1: 'Prepare new-arrival posts from one photo and invite regulars by SMS.',
  subtitle:
- 'Highlight Swiss vintages, alpine cheeses, and gourmet arrivals across Instagram, Facebook & Google Maps, collect VIP contacts and 5★ reviews at the counter (FADP), and invite regulars effortlessly.',
+ 'Highlight Swiss vintages, alpine cheeses, and gourmet arrivals across Instagram, Facebook & Google Maps, invite all customers to leave a Google review at the counter, and offer a separate optional VIP SMS signup (FADP).',
  heroHighlights: [
  'New-arrival photo prepared in 15 s',
- 'Printable QR code contacts & 5★ reviews (FADP)',
+ 'Printable QR code Google reviews & optional SMS (FADP)',
  'Tasting invitations sent via Flash SMS',
  ],
  trustLine:
@@ -1726,13 +1726,13 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  },
  {
  timeBadge: 'At checkout · 15 s',
- title: 'Printable QR code for contacts & 5★ reviews (Swiss FADP)',
+ title: 'Printable QR code for Google reviews & optional SMS (Swiss FADP)',
  toolBadge: 'Free Starter Pack',
  beforeText:
- 'Shoppers leave delighted by your wine advice, yet rarely post a Google review or leave a way to reach them.',
+ 'Once they get home, many shoppers simply forget to post a Google review and have no easy way to hear about new arrivals.',
  afterText:
- 'With the free Contacts & Google Reviews Starter Pack printable QR code to place on your counter, you grow 5★ reviews and an FADP-compliant VIP SMS list effortlessly.',
- resultTag: 'Owned VIP customer list & Google reviews encouraged',
+ 'With the free Contacts & Google Reviews Starter Pack printable QR code to place on your counter, all customers can leave a Google review and separately choose to join your FADP-compliant VIP SMS list.',
+ resultTag: 'Owned VIP customer list & Google reviews open to all',
  },
  {
  timeBadge: 'Thursday 16:00 · Tasting night',

@@ -327,7 +327,7 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
     readingTimeMinutes: 3,
     headerImage: {
       src: '/images/blog/suisse-romande-recolter-avis.jpg',
-      alt: 'Illustration d’une place commerçante de Suisse romande au bord du lac avec cinq étoiles dorées',
+      alt: 'Illustration d’une place commerçante de Suisse romande au bord du lac avec boutiques et terrasses',
       caption: 'Récolter des avis Google simplement au comptoir en Suisse romande',
       width: 1376,
       height: 768,

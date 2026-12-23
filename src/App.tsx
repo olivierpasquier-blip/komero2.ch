@@ -1,4 +1,6 @@
 import { useEffect } from 'react';
+import { CookieConsentBanner } from './components/CookieConsentBanner';
+import { CookieConsentProvider, useCookieConsent } from './components/CookieConsentContext';
 import { Layout } from './components/Layout';
 import { PaymentSuccessModal } from './components/PaymentSuccessModal';
 import { RouterProvider, useRouter } from './components/Router';
@@ -79,19 +81,21 @@ function PageContent() {
 function AppShell() {
   const { path, search } = useRouter();
   const { language } = useLanguage();
+  const { analyticsGranted } = useCookieConsent();
 
   useEffect(() => {
     captureUtmParams(search);
   }, [search]);
 
   useEffect(() => {
+    if (!analyticsGranted) return;
     const meta = getPageSeo(path, language);
     trackPageView({
       pagePath: path,
       pageTitle: meta.title,
       pageLocation: getCanonicalUrl(path),
     });
-  }, [path, language]);
+  }, [path, language, analyticsGranted]);
 
   return (
     <>
@@ -100,6 +104,7 @@ function AppShell() {
         <PageContent />
       </Layout>
       <PaymentSuccessModal />
+      <CookieConsentBanner />
     </>
   );
 }
@@ -113,9 +118,11 @@ export interface AppProps {
 export function App({ initialPath, initialSearch, initialLanguage }: AppProps) {
   return (
     <LanguageProvider initialLanguage={initialLanguage}>
-      <RouterProvider initialPath={initialPath} initialSearch={initialSearch}>
-        <AppShell />
-      </RouterProvider>
+      <CookieConsentProvider>
+        <RouterProvider initialPath={initialPath} initialSearch={initialSearch}>
+          <AppShell />
+        </RouterProvider>
+      </CookieConsentProvider>
     </LanguageProvider>
   );
 }

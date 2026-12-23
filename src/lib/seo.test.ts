@@ -241,6 +241,15 @@ test('Organization JSON-LD, EI legal identity, SIRET sanitization, and CHF CGV s
 
   assert.ok(CONFIDENTIALITE_SECTIONS.some((s) => s.paragraphs.join(' ').includes('nLPD')));
   assert.ok(!/\bRCS\b/i.test(JSON.stringify(CONFIDENTIALITE_SECTIONS)));
+  const cookiesFr = CONFIDENTIALITE_SECTIONS.find((s) => s.id === 'cookies-analytics');
+  assert.ok(cookiesFr);
+  const cookiesFrText = cookiesFr.paragraphs.join(' ');
+  assert.ok(cookiesFrText.includes('GTM-NH87K4J4'));
+  assert.ok(cookiesFrText.includes('Consent Mode v2'));
+  assert.ok(cookiesFrText.includes('6 mois'));
+  assert.ok(cookiesFrText.includes('Gérer mes cookies'));
+  assert.ok(cookiesFrText.includes('_ga'));
+  assert.ok(!/Plausible/i.test(cookiesFrText));
 
   // Verify DE and EN legal docs
   const legalDe = buildLegalContent(SITE_CONFIG, 'de');
@@ -249,6 +258,12 @@ test('Organization JSON-LD, EI legal identity, SIRET sanitization, and CHF CGV s
   assert.ok(legalDe.cgvArticles[2].paragraphs.join(' ').includes('59 CHF'));
   assert.ok(!/19[,.]90|49[,.]90|39[,.]90|jährlicher Zahlung/i.test(JSON.stringify(legalDe)));
   assert.ok(legalDe.confidentialite.some((s) => s.paragraphs.join(' ').includes('revDSG')));
+  const cookiesDeText =
+    legalDe.confidentialite.find((s) => s.id === 'cookies-analytics')?.paragraphs.join(' ') ?? '';
+  assert.ok(cookiesDeText.includes('GTM-NH87K4J4'));
+  assert.ok(cookiesDeText.includes('Cookies verwalten'));
+  assert.ok(cookiesDeText.includes('_ga'));
+  assert.ok(!/Plausible/i.test(cookiesDeText));
   assert.ok(!/\bRCS\b/i.test(JSON.stringify(legalDe)));
 
   const legalEn = buildLegalContent(SITE_CONFIG, 'en');
@@ -257,6 +272,12 @@ test('Organization JSON-LD, EI legal identity, SIRET sanitization, and CHF CGV s
   assert.ok(legalEn.cgvArticles[2].paragraphs.join(' ').includes('59 CHF'));
   assert.ok(!/19[,.]90|49[,.]90|39[,.]90|billed annually/i.test(JSON.stringify(legalEn)));
   assert.ok(legalEn.confidentialite.some((s) => s.paragraphs.join(' ').includes('FADP')));
+  const cookiesEnText =
+    legalEn.confidentialite.find((s) => s.id === 'cookies-analytics')?.paragraphs.join(' ') ?? '';
+  assert.ok(cookiesEnText.includes('GTM-NH87K4J4'));
+  assert.ok(cookiesEnText.includes('Manage cookies'));
+  assert.ok(cookiesEnText.includes('_ga'));
+  assert.ok(!/Plausible/i.test(cookiesEnText));
   assert.ok(!/\bRCS\b/i.test(JSON.stringify(legalEn)));
 
   // Verify polluted RCS env var is sanitized to the official SIRET
@@ -469,6 +490,10 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
     /6h30 gagn|\+14 avis|\+14 Bewertungen|\+14 reviews/i,
     /Zéro rendez-vous perdu|Agenda complet|fauteuil se remplit rapidement|Plus aucune table perdue|0 appel perdu|zéro appel perdu/i,
     /validation avant chaque envoi|Freigabe vor jedem Versand|approval before anything goes out/i,
+    /\+148\b/i,
+    /Il reste 5 places|Noch 5 von 5|spots left out of/i,
+    /avis Google 5★|5★-Google-Bewertung|5★ Google review|avis 5★ sur Google/i,
+    /clients? satisfaits?|clientes? satisfaites?|zufriedene(?:n)? Kunden|happy shoppers|happy salon clients|happy customers/i,
   ];
 
   // Strip the preserved route URL /repondeur-sms-whatsapp before scanning for WhatsApp
@@ -524,17 +549,61 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
     }
   }
 
-  // Verify TeamPage location copy across languages
+  // Verify TeamPage location copy & exact FR/DE/EN duo tagline across /qui-sommes-nous and /
+  const teamTaglineByLang = {
+    fr: 'Un expert du retail, un spécialiste du logiciel : un outil pensé pour votre magasin.',
+    de: 'Ein Retail-Experte, ein Software-Spezialist: ein Werkzeug, gemacht für Ihr Geschäft.',
+    en: 'A retail expert and a software specialist: a tool designed for your shop.',
+  } as const;
+
   const teamHtmlFr = renderToString(
     React.createElement(App, { initialPath: '/qui-sommes-nous', initialLanguage: 'fr' })
   );
   assert.ok(teamHtmlFr.includes('Basé à Lyon, déplacements en Suisse romande'));
   assert.ok(!teamHtmlFr.includes('Présent à Genève et en Suisse romande'));
+  assert.ok(teamHtmlFr.includes('Fondateur'));
+  assert.ok(teamHtmlFr.includes('Directeur technique'));
 
-  // Key H1 assertions (CRO homepage H1 + Swiss-differentiated pages)
+  for (const lang of SUPPORTED_LANGUAGES) {
+    const teamHtml = renderToString(
+      React.createElement(App, { initialPath: '/qui-sommes-nous', initialLanguage: lang })
+    );
+    assert.ok(teamHtml.includes(teamTaglineByLang[lang]));
+    assert.ok(!teamHtml.includes('Un commerçant pour comprendre vos journées'));
+    assert.ok(!teamHtml.includes('Ein Händler, der Ihren Alltag versteht'));
+    assert.ok(!teamHtml.includes('A merchant who understands your days'));
+
+    const homeHtml = renderToString(
+      React.createElement(App, { initialPath: '/', initialLanguage: lang })
+    );
+    const teamSectionMatch = homeHtml.match(
+      /<section[^>]*data-home-section="team"[^>]*>[\s\S]*?<\/section>/
+    );
+    assert.ok(teamSectionMatch, `Expected team section on [${lang}] /`);
+    const taglineIdx = teamSectionMatch[0].indexOf(teamTaglineByLang[lang]);
+    const olivierIdx = teamSectionMatch[0].indexOf('Olivier Pasquier');
+    assert.ok(
+      taglineIdx > 0 && olivierIdx > taglineIdx,
+      `Expected team tagline above founders on [${lang}] /`
+    );
+    assert.ok(
+      teamSectionMatch[0].includes('Vésenaz'),
+      `Expected Geneva/Vésenaz mention preserved in [${lang}] HomePage team section`
+    );
+  }
+
+  // Key H1 assertions (CRO homepage H1 across FR/DE/EN + Swiss-differentiated pages)
   assert.equal(
     TRANSLATIONS.fr.home.h1,
-    'Gardez le lien avec vos clients, même quand vous avez les mains prises.'
+    'Un appel manqué ? Votre client reçoit un SMS aussitôt.'
+  );
+  assert.equal(
+    TRANSLATIONS.de.home.h1,
+    'Ein verpasster Anruf? Ihr Kunde erhält sofort eine SMS.'
+  );
+  assert.equal(
+    TRANSLATIONS.en.home.h1,
+    'Missed a call? Your customer gets an SMS right away.'
   );
   assert.equal(
     TRANSLATIONS.fr.googleProfile.h1,
@@ -556,44 +625,192 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
     'Visibilité IA & Bilan mensuel',
   ]);
 
-  // CRO verification on / (FR, DE, EN)
+  // CRO & compliance verification on / (FR, DE, EN)
   const homeHtmlFr = renderToString(
     React.createElement(App, { initialPath: '/', initialLanguage: 'fr' })
   );
   assert.ok(
     homeHtmlFr.includes(
-      'Komero prépare vos réponses aux avis Google et vos posts Instagram : vous validez depuis votre téléphone. Avec Premium, un appel manqué déclenche aussitôt un SMS à votre client.'
+      'Komero prépare aussi vos réponses aux avis Google et vos posts. Vous validez depuis votre téléphone.'
     )
   );
   assert.ok(
     homeHtmlFr.includes(
-      '30 jours de Premium offerts aux 5 premiers commerces suisses · Sans carte bancaire · Ensuite dès 24 CHF / mois, sans engagement'
+      "SMS d&#x27;appel manqué inclus dans Premium, 59 CHF/mois, sans engagement."
+    ) ||
+      homeHtmlFr.includes(
+        "SMS d'appel manqué inclus dans Premium, 59 CHF/mois, sans engagement."
+      )
+  );
+  assert.ok(homeHtmlFr.includes('Voir ma position face à mes voisins'));
+  assert.ok(homeHtmlFr.includes('href="/#audit-gratuit"'));
+  assert.ok(homeHtmlFr.includes('ou essayer 30 jours gratuitement'));
+  assert.ok(homeHtmlFr.includes('data-testid="hero-mobile-mockup"'));
+  assert.ok(homeHtmlFr.includes('Exemple'));
+  assert.ok(!homeHtmlFr.includes('Vue PC'));
+  assert.ok(!homeHtmlFr.includes('+148'));
+
+  // Top banner keeps text & close button, without any CTA link inside it
+  const bannerMatch = homeHtmlFr.match(
+    /<div[^>]*data-testid="launch-offer-banner"[^>]*>[\s\S]*?<\/div>\s*<\/div>/
+  );
+  assert.ok(bannerMatch, 'Expected top launch offer banner');
+  assert.ok(!bannerMatch[0].includes('href="/lancement"'));
+
+  // Short non-clipping header CTA in all 3 languages + mobile sticky bar
+  assert.equal(TRANSLATIONS.fr.nav.primaryCta, 'Voir ma position');
+  assert.equal(TRANSLATIONS.de.nav.primaryCta, 'Meine Position');
+  assert.equal(TRANSLATIONS.en.nav.primaryCta, 'See my position');
+  const stickyBarMatch = homeHtmlFr.match(
+    /<nav[^>]*data-testid="mobile-sticky-bar"[^>]*>[\s\S]*?<\/nav>/
+  );
+  assert.ok(stickyBarMatch, 'Expected mobile sticky bottom bar');
+  assert.ok(stickyBarMatch[0].includes('href="tel:+33768496626"'));
+  assert.ok(stickyBarMatch[0].includes('href="/#audit-gratuit"'));
+
+  // Exact 10-section order on HomePage
+  const expectedHomeSectionOrder = [
+    'hero',
+    'benefits',
+    'radar',
+    'situations',
+    'reviews-to-posts',
+    'qr-counter',
+    'team',
+    'pricing',
+    'faq',
+    'blog',
+  ];
+  let prevSectionIdx = -1;
+  for (const sectionName of expectedHomeSectionOrder) {
+    const marker = `data-home-section="${sectionName}"`;
+    const idx = homeHtmlFr.indexOf(marker);
+    assert.ok(idx > prevSectionIdx, `Expected HomePage section "${sectionName}" in order`);
+    prevSectionIdx = idx;
+  }
+
+  // Inline Radar form directly in #audit-gratuit (Google-only scope, zero ChatGPT)
+  assert.ok(homeHtmlFr.includes('Voyez votre position face à vos voisins sur Google'));
+  assert.ok(!homeHtmlFr.includes('sur Google Maps et ChatGPT'));
+  const radarSectionMatch = homeHtmlFr.match(
+    /<section[^>]*id="audit-gratuit"[^>]*>[\s\S]*?<\/section>/
+  );
+  assert.ok(radarSectionMatch, 'Expected #audit-gratuit Radar section');
+  assert.ok(!/ChatGPT|assistants IA/i.test(radarSectionMatch[0]));
+  assert.ok(homeHtmlFr.includes('data-testid="radar-inline-form"'));
+  assert.ok(homeHtmlFr.includes('id="radar-commerce"'));
+  assert.ok(homeHtmlFr.includes('id="radar-code-postal"'));
+  assert.ok(homeHtmlFr.includes('id="radar-tel"'));
+  assert.ok(homeHtmlFr.includes('id="radar-consent"'));
+  assert.ok(
+    homeHtmlFr.includes(
+      'Olivier vous rappelle pour vous présenter le résultat en 5 minutes. Gratuit et sans engagement.'
     )
   );
-  assert.ok(
-    homeHtmlFr.includes('Pensé pour le comptoir, pas pour le bureau. Vous validez entre deux clients.')
+  assert.ok(homeHtmlFr.includes('data-testid="footer-manage-cookies"'));
+  assert.ok(homeHtmlFr.includes('Gérer mes cookies'));
+
+  // Verify visible spacing before Privacy Policy link on /, /contact, and /lancement in FR, DE, EN
+  const consentSpacingExpectations: Array<{
+    lang: 'fr' | 'de' | 'en';
+    expectedPlain: string;
+    forbiddenPlain: string;
+  }> = [
+    {
+      lang: 'fr',
+      expectedPlain: 'à la Politique de confidentialité',
+      forbiddenPlain: 'à laPolitique de confidentialité',
+    },
+    {
+      lang: 'de',
+      expectedPlain: 'der Datenschutzerklärung',
+      forbiddenPlain: 'derDatenschutzerklärung',
+    },
+    {
+      lang: 'en',
+      expectedPlain: 'our Privacy Policy',
+      forbiddenPlain: 'ourPrivacy Policy',
+    },
+  ];
+  for (const { lang, expectedPlain, forbiddenPlain } of consentSpacingExpectations) {
+    for (const route of ['/', '/contact', '/lancement'] as const) {
+      const html = renderToString(
+        React.createElement(App, { initialPath: route, initialLanguage: lang })
+      );
+      const visibleText = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, '');
+      assert.ok(
+        visibleText.includes(expectedPlain),
+        `Expected visible space before Privacy Policy link ("${expectedPlain}") on [${lang}] ${route}`
+      );
+      assert.ok(
+        !visibleText.includes(forbiddenPlain),
+        `Missing visible space before Privacy Policy link ("${forbiddenPlain}") on [${lang}] ${route}`
+      );
+    }
+  }
+
+  // Verify DE and EN Radar heading and footer cookie button
+  const homeHtmlDe = renderToString(
+    React.createElement(App, { initialPath: '/', initialLanguage: 'de' })
   );
-  assert.ok(homeHtmlFr.includes('/images/olivier-pasquier.webp'));
-  // Primary free-trial CTA appears before secondary Radar CTA in hero
-  const primaryHeroIdx = homeHtmlFr.indexOf('Essayer 30 jours gratuitement');
-  const secondaryHeroIdx = homeHtmlFr.indexOf('Voir ma position face à mes voisins');
-  assert.ok(primaryHeroIdx > 0 && secondaryHeroIdx > primaryHeroIdx);
-  // ReviewToPostBanner removed from homepage, ReviewToPostShowcase retained lower down
-  assert.ok(!homeHtmlFr.includes('Voir comment →'));
+  assert.ok(homeHtmlDe.includes('Sehen Sie Ihre Position gegenüber Ihren Nachbarn auf Google'));
+  assert.ok(homeHtmlDe.includes('Cookies verwalten'));
+
+  const homeHtmlEn = renderToString(
+    React.createElement(App, { initialPath: '/', initialLanguage: 'en' })
+  );
+  assert.ok(homeHtmlEn.includes('See your position vs. your neighbors on Google'));
+  assert.ok(homeHtmlEn.includes('Manage cookies'));
+
+  // GoogleProfileShowcase moved off HomePage onto /gestion-fiche-google
+  assert.ok(!homeHtmlFr.includes('role="tablist"'));
+  const gbpHtmlFr = renderToString(
+    React.createElement(App, { initialPath: '/gestion-fiche-google', initialLanguage: 'fr' })
+  );
+  assert.ok(gbpHtmlFr.includes('role="tablist"'));
+
+  // 5-question HomePage FAQ (price, trial end, kept number, approval, nLPD data protection)
+  for (const faqId of [
+    'combien-coute',
+    'fin-essai',
+    'changer-numero',
+    'publie-a-ma-place',
+    'hebergement-donnees',
+  ]) {
+    assert.ok(
+      homeHtmlFr.includes(`data-testid="home-faq-item-${faqId}"`),
+      `Missing homepage FAQ item ${faqId}`
+    );
+  }
   assert.ok(homeHtmlFr.includes('id="avis-en-post"'));
 
-  // CRO verification on /lancement
+  // CRO verification on /lancement (FR, DE, EN)
   const launchHtmlFr = renderToString(
     React.createElement(App, { initialPath: '/lancement', initialLanguage: 'fr' })
   );
   const stepsIdx = launchHtmlFr.indexOf('Vos 30 jours gratuits, comment ça se passe ?');
   const formIdx = launchHtmlFr.indexOf('<form');
   assert.ok(stepsIdx > 0 && formIdx > stepsIdx);
+  assert.ok(launchHtmlFr.includes('Offre réservée aux 5 premiers commerces suisses'));
+  assert.ok(!launchHtmlFr.includes('Il reste 5 places'));
+  assert.ok(!launchHtmlFr.includes('5 / 5'));
   assert.ok(launchHtmlFr.includes('Vous gardez votre numéro de téléphone actuel.'));
   assert.ok(launchHtmlFr.includes('Remplissez ces quelques champs'));
   assert.ok(!launchHtmlFr.includes('Remplissez ces 4 champs'));
   assert.ok(!launchHtmlFr.includes('id="launch-canton"'));
   assert.ok(launchHtmlFr.includes('id="launch-tel"'));
+
+  const launchHtmlDe = renderToString(
+    React.createElement(App, { initialPath: '/lancement', initialLanguage: 'de' })
+  );
+  assert.ok(launchHtmlDe.includes('Angebot für die ersten 5 Schweizer Geschäfte'));
+  assert.ok(!launchHtmlDe.includes('5 / 5'));
+
+  const launchHtmlEn = renderToString(
+    React.createElement(App, { initialPath: '/lancement', initialLanguage: 'en' })
+  );
+  assert.ok(launchHtmlEn.includes('Offer reserved for the first 5 Swiss shops'));
+  assert.ok(!launchHtmlEn.includes('5 / 5'));
 
   // CRO verification on /tarifs
   const pricingHtmlFr = renderToString(
@@ -632,7 +849,19 @@ test('every prerendered route renders exactly one H1 across FR, DE, and EN, and 
       if (lang === 'fr' && entry.routePath === '/') {
         assert.equal(
           plainH1,
-          'Gardez le lien avec vos clients, même quand vous avez les mains prises.'
+          'Un appel manqué ? Votre client reçoit un SMS aussitôt.'
+        );
+      }
+      if (lang === 'de' && entry.routePath === '/') {
+        assert.equal(
+          plainH1,
+          'Ein verpasster Anruf? Ihr Kunde erhält sofort eine SMS.'
+        );
+      }
+      if (lang === 'en' && entry.routePath === '/') {
+        assert.equal(
+          plainH1,
+          'Missed a call? Your customer gets an SMS right away.'
         );
       }
       if (lang === 'fr' && entry.routePath === '/gestion-fiche-google') {
@@ -928,7 +1157,37 @@ test('public/sitemap.xml, public/llms.txt, public/robots.txt, and vercel.json ma
   assert.ok(llmsTxt.includes('https://www.komero.ch/qui-sommes-nous'));
   assert.ok(llmsTxt.includes('24 CHF / mois'));
   assert.ok(llmsTxt.includes('59 CHF / mois'));
+  assert.ok(!/recherche IA/i.test(llmsTxt));
   assert.ok(!/19[,.]90|49[,.]90|39[,.]90|en annuel|2 mois offerts|info@komero|roue de la chance|roue de la fortune|\bRCS\b|https:\/\/komero\.ch/i.test(llmsTxt));
+
+  // Verify index.html does NOT load Google Tag Manager before consent
+  const indexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
+  assert.ok(!indexHtml.includes('googletagmanager.com/gtm.js'));
+  assert.ok(!indexHtml.includes('googletagmanager.com/ns.html'));
+
+  // Verify replaced blog image exists at exact 1376x768 dimensions and its alt text has no stars
+  const blogReviewArticle = BLOG_ARTICLES.find(
+    (a) => a.path === '/blog/recolter-avis-google-suisse-romande'
+  );
+  assert.ok(blogReviewArticle);
+  assert.ok(!/étoiles/i.test(blogReviewArticle.headerImage.alt));
+  const imgBuf = fs.readFileSync(
+    path.join(rootDir, 'public/images/blog/suisse-romande-recolter-avis.jpg')
+  );
+  let imgW = 0;
+  let imgH = 0;
+  for (let i = 2; i < imgBuf.length; ) {
+    const marker = imgBuf.readUInt16BE(i);
+    const len = imgBuf.readUInt16BE(i + 2);
+    if (marker === 0xffc0 || marker === 0xffc2) {
+      imgH = imgBuf.readUInt16BE(i + 5);
+      imgW = imgBuf.readUInt16BE(i + 7);
+      break;
+    }
+    i += 2 + len;
+  }
+  assert.equal(imgW, 1376);
+  assert.equal(imgH, 768);
 
   assert.ok(
     vercelJson.redirects.some(

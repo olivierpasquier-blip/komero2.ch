@@ -37,7 +37,7 @@ const TEAM_COPY: Record<Language, TeamCopy> = {
     mathieuBio:
       'Ingénieur chef de projet, Mathieu est spécialisé dans la création de logiciels pour les entreprises : concevoir des outils fiables, simples à prendre en main et pensés pour le quotidien des équipes. Chez Komero, il pilote toute la partie technique — de l’architecture de l’assistant à la sécurité de vos données, en passant par la fiabilité des envois et la qualité des réponses préparées pour vos clients. Son exigence : un outil fluide qui fonctionne sans accroc, pour que vous n’ayez jamais à vous soucier de la technique. Formé à l’École supérieure de Chimie Physique Électronique de Lyon (CPE Lyon), il est basé à Lyon.',
     conclusion:
-      'Un commerçant pour comprendre vos journées, un technicien pour que ça marche. Komero vous rend le temps de soigner vos clients.',
+      'Un expert du retail, un spécialiste du logiciel : un outil pensé pour votre magasin.',
     landmarks: [
       '15 ans de retail spécialisé',
       'France et Suisse',
@@ -61,7 +61,7 @@ const TEAM_COPY: Record<Language, TeamCopy> = {
     mathieuBio:
       'Als Projektingenieur ist Mathieu auf die Entwicklung von Unternehmenssoftware spezialisiert: zuverlässige, einfach zu bedienende Tools, die für den Arbeitsalltag von Teams konzipiert sind. Bei Komero leitet er den gesamten technischen Bereich — von der Architektur des Assistenten über die Sicherheit Ihrer Daten bis hin zur Zuverlässigkeit der Sendungen und der Qualität der für Ihre Kundschaft vorbereiteten Antworten. Sein Anspruch: ein reibungsloses Werkzeug, das verlässlich funktioniert, damit Sie sich nie um die Technik kümmern müssen. Ausgebildet an der École supérieure de Chimie Physique Électronique de Lyon (CPE Lyon), ist er in Lyon ansässig.',
     conclusion:
-      'Ein Händler, der Ihren Alltag versteht, ein Techniker, damit alles zuverlässig läuft. Komero gibt Ihnen die Zeit zurück, sich um Ihre Kundschaft zu kümmern.',
+      'Ein Retail-Experte, ein Software-Spezialist: ein Werkzeug, gemacht für Ihr Geschäft.',
     landmarks: [
       '15 Jahre Erfahrung im Fachhandel',
       'Frankreich und Schweiz',
@@ -85,7 +85,7 @@ const TEAM_COPY: Record<Language, TeamCopy> = {
     mathieuBio:
       'A project engineer, Mathieu specializes in building business software: designing reliable, easy-to-use tools crafted for teams’ everyday work. At Komero, he oversees the entire technical side — from the assistant’s architecture and the security of your data to delivery reliability and the quality of the replies prepared for your customers. His standard: a smooth tool that works without a hitch, so you never have to worry about technology. Trained at the École supérieure de Chimie Physique Électronique de Lyon (CPE Lyon), he is based in Lyon.',
     conclusion:
-      'A merchant who understands your days, an engineer who makes it work reliably. Komero gives you back the time to look after your customers.',
+      'A retail expert and a software specialist: a tool designed for your shop.',
     landmarks: [
       '15 years in specialty retail',
       'France and Switzerland',

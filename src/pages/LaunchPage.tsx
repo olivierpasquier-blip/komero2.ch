@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import { SITE_CONFIG, type Language } from '../config/siteConfig';
 import { useLanguage } from '../i18n/LanguageContext';
-import { trackLaunchLeadSubmit } from '../lib/analytics';
+import { trackLeadSubmit } from '../lib/analytics';
 import {
   EMPTY_LAUNCH_FORM,
   submitLaunchReservation,
@@ -31,7 +31,7 @@ interface LaunchCopy {
   howItWorksSteps: [string, string, string, string];
   keepNumberNote: string;
   bullets: [string, string, string];
-  spotsText: (remaining: number, total: number) => string;
+  offerBannerText: string;
   trustLine: string;
   trustLinkLabel: string;
   formTitle: string;
@@ -82,8 +82,7 @@ const LAUNCH_COPY: Record<Language, LaunchCopy> = {
       'arrêt automatique à la fin des 30 jours',
       'mise en route accompagnée',
     ],
-    spotsText: (remaining, total) =>
-      `Il reste ${remaining} ${remaining > 1 ? 'places' : 'place'} sur ${total}`,
+    offerBannerText: 'Offre réservée aux 5 premiers commerces suisses',
     trustLine: 'Pensé pour le comptoir, pas pour le bureau. Vous validez entre deux clients.',
     trustLinkLabel: 'Découvrir qui sommes-nous',
     formTitle: 'Réservez votre place pour les 30 jours offerts',
@@ -138,8 +137,7 @@ const LAUNCH_COPY: Record<Language, LaunchCopy> = {
       'automatischer Stopp nach 30 Tagen',
       'persönlich begleitete Einrichtung',
     ],
-    spotsText: (remaining, total) =>
-      `Noch ${remaining} von ${total} ${remaining > 1 ? 'Plätzen' : 'Platz'} frei`,
+    offerBannerText: 'Angebot für die ersten 5 Schweizer Geschäfte',
     trustLine: 'Für die Ladentheke gemacht, nicht fürs Büro. Sie geben zwischen zwei Kunden frei.',
     trustLinkLabel: 'Mehr über uns erfahren',
     formTitle: 'Reservieren Sie Ihren Platz für 30 Tage gratis',
@@ -194,8 +192,7 @@ const LAUNCH_COPY: Record<Language, LaunchCopy> = {
       'automatic stop after 30 days',
       'guided 10-minute onboarding',
     ],
-    spotsText: (remaining, total) =>
-      `${remaining} ${remaining > 1 ? 'spots' : 'spot'} left out of ${total}`,
+    offerBannerText: 'Offer reserved for the first 5 Swiss shops',
     trustLine: 'Built for the shop counter, not the office. You approve between two customers.',
     trustLinkLabel: 'Meet the team',
     formTitle: 'Reserve your 30-day free spot',
@@ -237,8 +234,6 @@ const LAUNCH_COPY: Record<Language, LaunchCopy> = {
 export function LaunchPage() {
   const { language } = useLanguage();
   const copy = LAUNCH_COPY[language];
-  const remainingSpots = SITE_CONFIG.launchOfferRemainingSpots;
-  const totalSpots = SITE_CONFIG.launchOfferTotalSpots;
 
   const [formState, setFormState] = useState<LaunchFormInput>(EMPTY_LAUNCH_FORM);
   const [errors, setErrors] = useState<LaunchValidationErrors>({});
@@ -253,6 +248,9 @@ export function LaunchPage() {
       if (errors[errorField]) {
         setErrors((prev) => ({ ...prev, [errorField]: undefined }));
       }
+    }
+    if (fallbackResult) {
+      setFallbackResult(null);
     }
   };
 
@@ -271,13 +269,13 @@ export function LaunchPage() {
 
     try {
       const result = await submitLaunchReservation(formState, { lang: language });
-      trackLaunchLeadSubmit('');
       if (result.status === 'sent') {
+        trackLeadSubmit('lancement_suisse_30j');
         setFallbackResult(null);
+        setSubmitted(true);
       } else {
         setFallbackResult(result);
       }
-      setSubmitted(true);
     } finally {
       setIsSubmitting(false);
     }
@@ -339,16 +337,13 @@ export function LaunchPage() {
               ))}
             </ul>
 
-            {/* Compteur places restantes (modifiable à un seul endroit dans siteConfig.ts) */}
+            {/* Mention offre réservée aux 5 premiers commerces suisses */}
             <div
               data-testid="launch-remaining-spots"
-              className="rounded-xl border border-blue-200 bg-blue-50/75 px-4 py-3.5 flex items-center justify-between gap-3"
+              className="rounded-xl border border-blue-200 bg-blue-50/75 px-4 py-3.5"
             >
-              <span className="text-sm sm:text-base font-extrabold text-[#1E293B] tabular-nums">
-                {copy.spotsText(remainingSpots, totalSpots)}
-              </span>
-              <span className="text-xs font-bold text-[#2563EB] bg-white border border-blue-200 rounded-md px-2.5 py-1 whitespace-nowrap">
-                {remainingSpots} / {totalSpots}
+              <span className="text-sm sm:text-base font-extrabold text-[#1E293B]">
+                {copy.offerBannerText}
               </span>
             </div>
 
@@ -548,7 +543,7 @@ export function LaunchPage() {
                       className="mt-1 h-5 w-5 rounded border-slate-300 text-[#2563EB] focus:ring-[#2563EB] shrink-0 cursor-pointer"
                     />
                     <span className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                      {copy.consentPrefix}
+                      {copy.consentPrefix.trimEnd()}{' '}
                       <Link
                         to="/confidentialite"
                         className="text-[#2563EB] underline underline-offset-2 hover:text-[#1D4ED8] font-medium"
@@ -568,6 +563,47 @@ export function LaunchPage() {
                     </p>
                   )}
                 </div>
+
+                {fallbackResult && (
+                  <div
+                    role="alert"
+                    data-testid="launch-submit-error"
+                    className="rounded-xl border border-red-200 bg-red-50/90 p-4 space-y-3"
+                  >
+                    <div className="flex items-start gap-2.5">
+                      <AlertCircle
+                        className="w-5 h-5 text-red-700 shrink-0 mt-0.5"
+                        aria-hidden="true"
+                      />
+                      <div className="space-y-1">
+                        <p className="text-sm font-bold text-[#1E293B]">{copy.fallbackTitle}</p>
+                        <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                          {copy.fallbackBody}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2.5 pl-7">
+                      <a
+                        href={fallbackResult.mailtoUrl}
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs sm:text-sm font-semibold transition-colors"
+                      >
+                        <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        <span>
+                          {copy.fallbackEmailBtn} ({SITE_CONFIG.contactEmail})
+                        </span>
+                      </a>
+                      <a
+                        href={`tel:${SITE_CONFIG.contactPhoneE164}`}
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-[#1E293B] bg-white hover:bg-slate-50 text-[#1E293B] text-xs sm:text-sm font-semibold transition-colors tabular-nums"
+                      >
+                        <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        <span>
+                          {copy.fallbackCallBtn} {SITE_CONFIG.contactPhoneDisplay}
+                        </span>
+                      </a>
+                    </div>
+                  </div>
+                )}
 
                 <div className="space-y-3 pt-1">
                   <button
@@ -612,46 +648,6 @@ export function LaunchPage() {
                     </p>
                   </div>
                 </div>
-
-                {fallbackResult && (
-                  <div
-                    role="alert"
-                    className="rounded-xl border border-amber-300 bg-amber-50/90 p-4 space-y-3"
-                  >
-                    <div className="flex items-start gap-2.5">
-                      <AlertCircle
-                        className="w-5 h-5 text-amber-700 shrink-0 mt-0.5"
-                        aria-hidden="true"
-                      />
-                      <div className="space-y-1">
-                        <p className="text-sm font-bold text-[#1E293B]">{copy.fallbackTitle}</p>
-                        <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                          {copy.fallbackBody}
-                        </p>
-                      </div>
-                    </div>
-                    <div className="flex flex-wrap items-center gap-2.5 pl-7">
-                      <a
-                        href={fallbackResult.mailtoUrl}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs sm:text-sm font-semibold transition-colors"
-                      >
-                        <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
-                        <span>
-                          {copy.fallbackEmailBtn} ({SITE_CONFIG.contactEmail})
-                        </span>
-                      </a>
-                      <a
-                        href={`tel:${SITE_CONFIG.contactPhoneE164}`}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-[#1E293B] bg-white hover:bg-slate-50 text-[#1E293B] text-xs sm:text-sm font-semibold transition-colors tabular-nums"
-                      >
-                        <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
-                        <span>
-                          {copy.fallbackCallBtn} {SITE_CONFIG.contactPhoneDisplay}
-                        </span>
-                      </a>
-                    </div>
-                  </div>
-                )}
 
                 <div className="flex flex-wrap items-center gap-3 pt-1">
                   <Link
