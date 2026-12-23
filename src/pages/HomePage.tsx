@@ -24,7 +24,7 @@ const HOME_COPY: Record<Language, LocalCopy> = {
   fr: {
     audience: 'Komero est l’assistant IA des commerçants et artisans indépendants en Suisse.',
     proof: 
-      'Conçu par deux personnes\u00a0: un homme de terrain, ancien responsable de commerces à Genève, et un spécialiste du logiciel.',
+      'Imaginé près de Lyon par deux associés complémentaires\u00a0: 10 ans à la tête d’un magasin et un expert logiciel qui rend l’outil invisible.',
     demo: {
       label: 'Exemple\u00a0: la journée d’un salon de coiffure',
       reviewTitle: 'Nouvel avis Google',
@@ -168,7 +168,7 @@ const HOME_COPY: Record<Language, LocalCopy> = {
   de: {
     audience: 'Komero ist der KI-Assistent für unabhängige Geschäfte und Handwerksbetriebe in der Schweiz.',
     proof: 
-      'Entwickelt von zwei Personen: einem Praktiker, der Geschäfte in Genf geleitet hat, und einem Software-Spezialisten.',
+      'In der Nähe von Lyon erdacht von zwei Partnern, die sich ergänzen: 10 Jahre Ladenleitung und ein Software-Experte, der die Technik unsichtbar macht.',
     demo: {
       label: 'Beispiel: ein Tag im Coiffeursalon',
       reviewTitle: 'Neue Google-Bewertung',
@@ -312,7 +312,7 @@ const HOME_COPY: Record<Language, LocalCopy> = {
   en: {
     audience: 'Komero is the AI assistant for independent shops and trades in Switzerland.',
     proof: 
-      'Designed by two people: a hands-on shop manager who ran stores in Geneva, and a software specialist.',
+      'Created near Lyon by two complementary partners: 10 years running a shop, and a software expert who makes the tool invisible.',
     demo: {
       label: 'Example: a day at a hair salon',
       reviewTitle: 'New Google review',
