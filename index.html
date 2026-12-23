@@ -59,6 +59,30 @@
   </head>
   <body class="bg-white text-[#1E293B] antialiased selection:bg-blue-100 selection:text-[#1E293B]">
     <div id="root"></div>
+    <!-- Visites internes : ouvrir une fois /?visite_interne=1 (ou =0 pour annuler) sur chaque appareil de l'équipe. -->
+    <script>
+      try {
+        var komeroInternalParam = new URLSearchParams(window.location.search).get('visite_interne');
+        if (komeroInternalParam === '1') window.localStorage.setItem('komero_visite_interne', '1');
+        if (komeroInternalParam === '0') window.localStorage.removeItem('komero_visite_interne');
+        window.komeroVisiteInterne = window.localStorage.getItem('komero_visite_interne') === '1';
+        if (komeroInternalParam === '1' || komeroInternalParam === '0') {
+          window.addEventListener('load', function () {
+            var note = document.createElement('div');
+            note.setAttribute('role', 'status');
+            note.style.cssText =
+              'position:fixed;top:16px;left:16px;right:16px;z-index:9999;padding:14px 18px;border-radius:12px;background:#11223E;color:#fff;font:600 15px sans-serif;text-align:center';
+            note.textContent = window.komeroVisiteInterne
+              ? 'C’est noté : cet appareil n’est plus compté dans les statistiques.'
+              : 'Cet appareil est de nouveau compté dans les statistiques.';
+            document.body.appendChild(note);
+            window.setTimeout(function () { note.remove(); }, 8000);
+          });
+        }
+      } catch (e) {
+        // Stockage indisponible : la visite est comptée normalement.
+      }
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

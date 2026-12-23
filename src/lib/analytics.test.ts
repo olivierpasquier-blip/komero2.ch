@@ -423,3 +423,19 @@ test('cookie consent persists for 6 months, gates GTM loading with Consent Mode 
   assert.deepEqual(cleared.sort(), ['_ga', '_ga_NH87K4J4', '_gid']);
   resetCookieConsentStateForTests();
 });
+
+test('Komero team devices (visite_interne) never load GTM, even with consent', () => {
+  const appended: unknown[] = [];
+  const doc = {
+    getElementById: () => null,
+    createElement: () => ({}),
+    head: { appendChild: (node: unknown) => appended.push(node) },
+  } as unknown as Document;
+  const win = {
+    dataLayer: [],
+    komeroVisiteInterne: true,
+    location: { hostname: 'www.komero.ch' },
+  } as unknown as Window;
+  applyCookieConsent({ analytics: true, marketing: true }, { win, doc });
+  assert.equal(appended.length, 0);
+});

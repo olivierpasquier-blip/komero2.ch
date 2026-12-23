@@ -34,6 +34,7 @@ type ConsentRuntimeWindow = Window & {
   __komeroAnalyticsConsent?: boolean;
   __komeroGtmLoaded?: boolean;
   __komeroConsentDefaultPushed?: boolean;
+  komeroVisiteInterne?: boolean;
 };
 
 let activeConsentState: CookieConsentChoice = {
@@ -245,6 +246,8 @@ export function loadGtmScript(
   const targetWin = win ?? (typeof window !== 'undefined' ? (window as ConsentRuntimeWindow) : undefined);
   const targetDoc = doc ?? (typeof document !== 'undefined' ? document : undefined);
   if (!targetWin || !targetDoc) return false;
+  // Appareils de l'équipe Komero (voir index.html) : jamais comptés dans les statistiques.
+  if (targetWin.komeroVisiteInterne) return false;
 
   if (targetWin.__komeroGtmLoaded || targetDoc.getElementById(GTM_SCRIPT_ID)) {
     targetWin.__komeroGtmLoaded = true;
