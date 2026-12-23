@@ -205,22 +205,23 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
     slug: 'avis-google-valais-commerces-bilingues',
     city: 'Valais',
     category: 'Avis Google',
-    seoTitle: 'Avis Google en Valais : répondre en français et en allemand | Komero',
+    seoTitle: 'Gestion des avis Google en Valais : français et allemand | Komero',
     seoDescription:
-      'Commerçant en Valais ? Comment répondre à vos avis Google en français et en allemand, avec des modèles prêts à adapter.',
+      'Commerçant en Valais ? Une méthode simple pour gérer vos avis Google en français et en allemand, avec 8 modèles prêts à adapter.',
     keywords: [
+      'gestion avis Google Valais',
       'avis Google Valais',
       'commerce bilingue Valais',
       'répondre avis Google français allemand',
       'modèles réponses avis Google Valais',
     ],
-    h1: 'Avis Google en Valais : répondre à vos clients en français et en allemand',
+    h1: 'Gestion des avis Google en Valais : répondre en français et en allemand',
     excerpt:
-      'Commerçant en Valais ? Comment répondre aux avis Google en français et en allemand, avec quatre modèles prêts à adapter et les bonnes pratiques saisonnières.',
+      'Commerçant en Valais ? Comment répondre aux avis Google en français et en allemand, avec huit modèles prêts à adapter et les bonnes pratiques saisonnières.',
     datePublished: '2026-12-20T09:00:00+01:00',
-    dateModified: '2026-12-20T09:00:00+01:00',
+    dateModified: '2026-12-23T21:30:00+01:00',
     dateLabelFr: '20 décembre 2026',
-    readingTimeMinutes: 4,
+    readingTimeMinutes: 6,
     headerImage: {
       src: '/images/blog/valais-commerces-bilingues.jpg',
       alt: 'Illustration du canton du Valais avec les collines de Valère et Tourbillon, le vignoble et des commerces locaux',
@@ -232,6 +233,34 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
     intro:
       'Le Valais est un canton bilingue, et vos clients, locaux comme touristes, écrivent leurs avis dans la langue qui leur vient. Répondre dans la bonne langue montre du respect et rassure les prochains visiteurs. Voici comment faire sans y passer des heures.',
     sections: [
+      {
+        id: 'quelle-langue-selon-votre-region',
+        heading: 'Quelle langue attendre selon votre région ?',
+        paragraphs: [
+          "Le français est la langue principale de 66,8 % des habitants du canton, l'allemand de 23,5 % (Etat du Valais, chiffres 2023). Mais ces deux langues ne se mélangent pas partout : la frontière passe entre Sierre et Loèche, au bois de Finges.",
+        ],
+        table: {
+          headers: ['Votre commerce est à…', 'Ce que cela change pour vos avis'],
+          rows: [
+            ['Monthey, Martigny, Sion', "Avis surtout en français. Gardez deux modèles en allemand pour les visiteurs."],
+            ['Sierre et environs', 'À deux pas de la frontière des langues : préparez vos modèles dans les deux langues.'],
+            ['Viège, Brigue, Loèche', "Avis surtout en allemand. Une réponse en français reste appréciée des clients romands."],
+            ['En station', "Clientèle de passage : ajoutez un modèle court en anglais."],
+          ],
+        },
+      },
+      {
+        id: 'gerer-ses-avis-en-quinze-minutes-par-semaine',
+        heading: 'Gérer ses avis Google en quinze minutes par semaine',
+        listOrdered: true,
+        listItems: [
+          "Choisissez un créneau fixe, par exemple le lundi matin avant l'ouverture.",
+          "Commencez par les avis négatifs : ce sont ceux que les futurs clients lisent en premier.",
+          "Répondez ensuite aux avis positifs, en reprenant un détail écrit par le client.",
+          "Vérifiez la langue de l'avis avant d'envoyer, puis relisez une fois à voix haute.",
+          "Notez ce qui revient souvent (attente, horaires, stationnement) : c'est votre liste de choses à améliorer.",
+        ],
+      },
       {
         id: 'repondez-dans-la-langue-de-lavis',
         heading: "Répondez dans la langue de l'avis",
@@ -258,6 +287,28 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
           {
             heading: 'Avis négatif en allemand',
             text: '« Vielen Dank für Ihre Rückmeldung. Es tut uns leid, dass Ihr Besuch nicht Ihren Erwartungen entsprochen hat. Bitte kontaktieren Sie uns direkt, damit wir eine Lösung finden. »',
+          },
+        ],
+      },
+      {
+        id: 'modeles-par-metier',
+        heading: 'Quatre modèles de plus, selon votre métier',
+        models: [
+          {
+            heading: 'Restaurant, avis sur l’attente (français)',
+            text: "« Merci pour votre message. Vous avez raison, l'attente a été trop longue ce soir-là, et nous en sommes désolés. Nous espérons vous accueillir à nouveau dans de meilleures conditions. »",
+          },
+          {
+            heading: 'Restaurant, avis sur l’attente (allemand)',
+            text: '« Vielen Dank für Ihre Nachricht. Sie haben recht, die Wartezeit war an diesem Abend zu lang. Das tut uns leid. Wir würden uns freuen, Sie wieder bei uns begrüssen zu dürfen. »',
+          },
+          {
+            heading: 'Boutique ou magasin de sport, conseil apprécié (allemand)',
+            text: '« Herzlichen Dank! Es freut uns, dass Ihnen unsere Beratung geholfen hat. Wir wünschen Ihnen viel Freude mit Ihrem Einkauf und bis bald. »',
+          },
+          {
+            heading: 'Avis sans commentaire, seulement des étoiles (bilingue)',
+            text: '« Merci pour votre note, à bientôt ! / Vielen Dank für Ihre Bewertung und bis bald! »',
           },
         ],
       },
