@@ -438,7 +438,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  heroBadge: "✨ L'assistant IA clé en main des commerces de proximité",
  h1: 'Avis Google, posts, appels manqués : Komero s’en charge pendant que vous servez vos clients.',
  baseline:
- 'Komero prépare vos réponses et vos publications. Vous validez sur votre téléphone, entre deux clients. À partir de 24 CHF par mois, sans engagement.',
+ 'Il prépare vos réponses aux avis et vos publications Instagram et Facebook. Vous validez sur votre téléphone, entre deux clients. À partir de 24 CHF par mois, sans engagement.',
  heroHighlights: ['30 jours offerts (sans carte)', 'Arrêt automatique', 'Conforme nLPD & RGPD'],
  primaryCta: 'Recevoir mon bilan Google gratuit',
  secondaryCta: 'Recevoir mon bilan Google gratuit',
@@ -1241,7 +1241,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  heroBadge: '✨ Der schlüsselfertige KI-Assistent für lokale Geschäfte',
  h1: 'Google-Bewertungen, Beiträge, verpasste Anrufe: Komero kümmert sich darum, während Sie Ihre Kundschaft bedienen.',
  baseline:
- 'Komero bereitet Ihre Antworten und Beiträge vor. Sie geben sie zwischen zwei Kunden am Handy frei. Ab 24 CHF pro Monat, ohne Vertragsbindung.',
+ 'Er bereitet Ihre Antworten auf Bewertungen und Ihre Beiträge für Instagram und Facebook vor. Sie geben sie zwischen zwei Kunden am Handy frei. Ab 24 CHF pro Monat, ohne Vertragsbindung.',
  heroHighlights: ['30 Tage gratis (ohne Karte)', 'Automatischer Stopp', 'revDSG- & DSGVO-konform'],
  primaryCta: 'Kostenlosen Google-Check erhalten',
  secondaryCta: 'Kostenlosen Google-Check erhalten',
@@ -2042,7 +2042,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  heroBadge: '✨ The turnkey AI assistant for local independent shops',
  h1: 'Google reviews, posts, missed calls: Komero handles them while you serve your customers.',
  baseline:
- 'Komero prepares your replies and posts. You approve them on your phone, between two customers. From 24 CHF per month, no commitment.',
+ 'It prepares your review replies and your Instagram and Facebook posts. You approve them on your phone, between two customers. From 24 CHF per month, no commitment.',
  heroHighlights: ['30 days free (no card)', 'Automatic stop', 'FADP & GDPR compliant'],
  primaryCta: 'Get my free Google report',
  secondaryCta: 'Get my free Google report',

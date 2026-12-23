@@ -629,7 +629,7 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
   );
   assert.ok(
     homeHtmlFr.includes(
-      'Komero prépare vos réponses et vos publications. Vous validez sur votre téléphone, entre deux clients. À partir de 24 CHF par mois, sans engagement.'
+      'Il prépare vos réponses aux avis et vos publications Instagram et Facebook. Vous validez sur votre téléphone, entre deux clients. À partir de 24 CHF par mois, sans engagement.'
     )
   );
   assert.ok(

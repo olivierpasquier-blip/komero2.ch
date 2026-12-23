@@ -156,14 +156,16 @@ export function HomeView({
       {/* 1. Promesse et exemple des trois services */}
       <section data-home-section="hero" className="bg-[#11223E] text-white">
         <div
-          className={`${WRAP} py-10 sm:py-14 lg:py-[72px] grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-14 items-center`}
+          className={`${WRAP} py-7 sm:py-14 lg:py-[72px] grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-14 items-center`}
         >
-          <div className="space-y-5 min-w-0">
-            <p className="font-semibold text-emerald-300">{copy.audience}</p>
-            <h1 className="font-extrabold tracking-[-0.025em] leading-[1.08] text-[clamp(2.05rem,4.3vw,3.4rem)] text-balance">
+          <div className="space-y-4 sm:space-y-5 min-w-0">
+            <p className="text-lg sm:text-[22px] leading-snug font-bold text-emerald-300 text-balance">
+              {copy.audience}
+            </p>
+            <h1 className="font-extrabold tracking-[-0.025em] leading-[1.08] text-[clamp(1.95rem,4.3vw,3.4rem)] text-balance">
               {copy.h1.replace(/ :/g, '\u00a0:')}
             </h1>
-            <p className="text-lg sm:text-[19px] text-[#DCE5F2] max-w-[34em]">{copy.intro}</p>
+            <p className="text-[17px] sm:text-[19px] text-[#DCE5F2] max-w-[34em]">{copy.intro}</p>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-1">
               <a
                 href={`/#${reportId}`}
@@ -180,11 +182,8 @@ export function HomeView({
                 {copy.trialCta}
               </Link>
             </div>
-            <p className="text-base text-[#B8C6DA]">
-              {copy.premiumLine}
-              <br />
-              {copy.proof}
-            </p>
+            <p className="text-[17px] sm:text-lg font-semibold text-white">{copy.proof}</p>
+            <p className="text-base text-[#B8C6DA]">{copy.premiumLine}</p>
           </div>
 
           <div

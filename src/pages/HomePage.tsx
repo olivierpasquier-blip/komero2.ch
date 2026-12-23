@@ -22,8 +22,9 @@ const PHONE = {
 
 const HOME_COPY: Record<Language, LocalCopy> = {
   fr: {
-    audience: 'Pour les commerçants et artisans indépendants de Suisse',
-    proof: 'Conçu par un ancien responsable de commerces à Genève.',
+    audience: 'Komero est l’assistant IA des commerçants et artisans indépendants en Suisse.',
+    proof: 
+      'Conçu par deux personnes\u00a0: un homme de terrain, ancien responsable de commerces à Genève, et un spécialiste du logiciel.',
     demo: {
       label: 'Exemple\u00a0: la journée d’un salon de coiffure',
       reviewTitle: 'Nouvel avis Google',
@@ -165,8 +166,9 @@ const HOME_COPY: Record<Language, LocalCopy> = {
     finalTitle: 'Commencez par savoir où vous en êtes sur Google.',
   },
   de: {
-    audience: 'Für unabhängige Geschäfte und Handwerksbetriebe in der Schweiz',
-    proof: 'Entwickelt von einem ehemaligen Ladenverantwortlichen aus Genf.',
+    audience: 'Komero ist der KI-Assistent für unabhängige Geschäfte und Handwerksbetriebe in der Schweiz.',
+    proof: 
+      'Entwickelt von zwei Personen: einem Praktiker, der Geschäfte in Genf geleitet hat, und einem Software-Spezialisten.',
     demo: {
       label: 'Beispiel: ein Tag im Coiffeursalon',
       reviewTitle: 'Neue Google-Bewertung',
@@ -308,8 +310,9 @@ const HOME_COPY: Record<Language, LocalCopy> = {
     finalTitle: 'Finden Sie zuerst heraus, wo Sie auf Google stehen.',
   },
   en: {
-    audience: 'For independent shops and trades in Switzerland',
-    proof: 'Designed by a former retail manager in Geneva.',
+    audience: 'Komero is the AI assistant for independent shops and trades in Switzerland.',
+    proof: 
+      'Designed by two people: a hands-on shop manager who ran stores in Geneva, and a software specialist.',
     demo: {
       label: 'Example: a day at a hair salon',
       reviewTitle: 'New Google review',
