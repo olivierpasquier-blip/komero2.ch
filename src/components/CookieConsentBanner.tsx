@@ -135,9 +135,9 @@ export function CookieConsentBanner() {
       aria-modal="false"
       aria-label={copy.regionAria}
       data-testid="cookie-consent-banner"
-      className="fixed bottom-0 inset-x-0 z-50 bg-white border-t-2 border-slate-200 shadow-[0_-16px_40px_-16px_rgba(15,23,42,0.22)] max-h-[85vh] overflow-y-auto print:hidden pb-[env(safe-area-inset-bottom)]"
+      className="fixed bottom-0 inset-x-0 lg:left-auto lg:right-4 lg:bottom-4 lg:w-[520px] lg:rounded-2xl lg:border-2 z-50 bg-white border-t-2 border-slate-200 shadow-[0_-16px_40px_-16px_rgba(15,23,42,0.22)] max-h-[85vh] overflow-y-auto print:hidden pb-[env(safe-area-inset-bottom)]"
     >
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-5 space-y-3 sm:space-y-4">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-5 py-3 sm:py-5 space-y-3 sm:space-y-4">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-start gap-3 min-w-0">
             <span className="hidden sm:flex w-9 h-9 rounded-xl bg-slate-100 border border-slate-200 text-[#1E293B] items-center justify-center shrink-0 mt-0.5">
@@ -234,7 +234,7 @@ export function CookieConsentBanner() {
           </div>
         )}
 
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex flex-col sm:flex-row lg:flex-col sm:items-center lg:items-start justify-between gap-3">
           <p className="hidden sm:block text-xs text-slate-500 leading-snug">
             {copy.retentionNote}
           </p>
