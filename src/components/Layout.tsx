@@ -137,10 +137,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
     language === 'de' ? 'Anrufen' : language === 'en' ? 'Call' : 'Appeler';
   const mobileStickyPositionLabel =
     language === 'de'
-      ? 'Meine Position'
+      ? 'Mein Gratis-Check'
       : language === 'en'
-        ? 'See my position'
-        : 'Voir ma position';
+        ? 'My free report'
+        : 'Mon bilan gratuit';
   const mobileStickyNavAria =
     language === 'de'
       ? 'Schnellzugriff Mobil'

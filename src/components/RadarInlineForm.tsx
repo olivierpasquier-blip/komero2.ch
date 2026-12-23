@@ -139,7 +139,7 @@ export function RadarInlineForm() {
       onSubmit={handleSubmit}
       noValidate
       data-testid="radar-inline-form"
-      className="rounded-2xl border-2 border-[#2563EB] bg-[#F8FAFC] p-5 sm:p-7 space-y-4 shadow-[0_20px_48px_-30px_rgba(37,99,235,0.3)]"
+      className="rounded-2xl bg-white p-4 sm:p-6 space-y-4 text-[#1E293B]"
     >
       <div className="space-y-1.5">
         <label htmlFor="radar-commerce" className="block text-sm font-semibold text-[#1E293B]">
@@ -299,7 +299,7 @@ export function RadarInlineForm() {
           type="submit"
           disabled={isSubmitting}
           data-testid="radar-submit-btn"
-          className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-70 text-white text-sm sm:text-base font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#2563EB] cursor-pointer shadow-sm"
+          className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-[#10B981] hover:bg-[#34D399] disabled:opacity-70 text-[#06281D] text-sm sm:text-base font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#2563EB] cursor-pointer shadow-sm"
         >
           {isSubmitting ? (
             <>

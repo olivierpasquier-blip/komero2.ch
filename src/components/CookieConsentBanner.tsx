@@ -127,7 +127,7 @@ export function CookieConsentBanner() {
 
   // Equal visual weight across Reject all, Accept all, and Customize
   const equalActionButtonClass =
-    'w-full sm:w-auto inline-flex items-center justify-center px-4 py-2.5 rounded-lg border border-[#1E293B] bg-white hover:bg-[#F8FAFC] text-[#1E293B] text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#2563EB]';
+    'w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-2 sm:px-4 py-2 rounded-lg border border-[#1E293B] bg-white hover:bg-[#F8FAFC] text-[#1E293B] text-[13px] sm:text-sm leading-tight font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#2563EB]';
 
   return (
     <aside
@@ -137,10 +137,10 @@ export function CookieConsentBanner() {
       data-testid="cookie-consent-banner"
       className="fixed bottom-0 inset-x-0 z-50 bg-white border-t-2 border-slate-200 shadow-[0_-16px_40px_-16px_rgba(15,23,42,0.22)] max-h-[85vh] overflow-y-auto print:hidden pb-[env(safe-area-inset-bottom)]"
     >
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 space-y-4">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-5 space-y-3 sm:space-y-4">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-start gap-3 min-w-0">
-            <span className="w-9 h-9 rounded-xl bg-slate-100 border border-slate-200 text-[#1E293B] flex items-center justify-center shrink-0 mt-0.5">
+            <span className="hidden sm:flex w-9 h-9 rounded-xl bg-slate-100 border border-slate-200 text-[#1E293B] items-center justify-center shrink-0 mt-0.5">
               <Cookie className="w-4 h-4" aria-hidden="true" />
             </span>
             <div className="space-y-1 min-w-0">
@@ -235,11 +235,11 @@ export function CookieConsentBanner() {
         )}
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <p className="text-[11px] sm:text-xs text-slate-500 leading-snug">
+          <p className="hidden sm:block text-xs text-slate-500 leading-snug">
             {copy.retentionNote}
           </p>
 
-          <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2 shrink-0">
+          <div className="grid grid-cols-3 sm:flex sm:flex-wrap items-stretch gap-2 shrink-0">
             <button
               type="button"
               data-testid="cookie-reject-all"

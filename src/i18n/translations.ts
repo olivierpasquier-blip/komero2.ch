@@ -401,7 +401,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  pricing: 'Tarifs',
  contact: 'Contact',
  demoLink: 'Démo 5 min',
- primaryCta: 'Voir ma position',
+ primaryCta: 'Mon bilan gratuit',
  openMenu: 'Ouvrir le menu',
  closeMenu: 'Fermer le menu',
  mobileMenuAria: 'Menu mobile',
@@ -436,12 +436,12 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  },
  home: {
  heroBadge: "✨ L'assistant IA clé en main des commerces de proximité",
- h1: 'Un appel manqué ? Votre client reçoit un SMS aussitôt.',
+ h1: 'Avis Google, posts, appels manqués : Komero s’en charge pendant que vous servez vos clients.',
  baseline:
- 'Komero prépare aussi vos réponses aux avis Google et vos posts. Vous validez depuis votre téléphone.',
+ 'Komero prépare vos réponses et vos publications. Vous validez sur votre téléphone, entre deux clients. À partir de 24 CHF par mois, sans engagement.',
  heroHighlights: ['30 jours offerts (sans carte)', 'Arrêt automatique', 'Conforme nLPD & RGPD'],
- primaryCta: 'Voir ma position face à mes voisins',
- secondaryCta: 'Voir ma position face à mes voisins',
+ primaryCta: 'Recevoir mon bilan Google gratuit',
+ secondaryCta: 'Recevoir mon bilan Google gratuit',
  trialCta: 'Essayer 30 jours gratuitement',
  heroTrialLink: 'ou essayer 30 jours gratuitement',
  heroOfferLine:
@@ -1203,7 +1203,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  pricing: 'Preise',
  contact: 'Kontakt',
  demoLink: '5-Min.-Demo',
- primaryCta: 'Meine Position',
+ primaryCta: 'Mein Gratis-Check',
  openMenu: 'Menü öffnen',
  closeMenu: 'Menü schliessen',
  mobileMenuAria: 'Mobiles Menü',
@@ -1239,12 +1239,12 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  },
  home: {
  heroBadge: '✨ Der schlüsselfertige KI-Assistent für lokale Geschäfte',
- h1: 'Ein verpasster Anruf? Ihr Kunde erhält sofort eine SMS.',
+ h1: 'Google-Bewertungen, Beiträge, verpasste Anrufe: Komero kümmert sich darum, während Sie Ihre Kundschaft bedienen.',
  baseline:
- 'Komero bereitet auch Ihre Antworten auf Google-Bewertungen und Ihre Beiträge vor. Sie geben sie vom Handy aus frei.',
+ 'Komero bereitet Ihre Antworten und Beiträge vor. Sie geben sie zwischen zwei Kunden am Handy frei. Ab 24 CHF pro Monat, ohne Vertragsbindung.',
  heroHighlights: ['30 Tage gratis (ohne Karte)', 'Automatischer Stopp', 'revDSG- & DSGVO-konform'],
- primaryCta: 'Meine Position gegenüber Nachbarn sehen',
- secondaryCta: 'Meine Position gegenüber Nachbarn sehen',
+ primaryCta: 'Kostenlosen Google-Check erhalten',
+ secondaryCta: 'Kostenlosen Google-Check erhalten',
  trialCta: '30 Tage kostenlos testen',
  heroTrialLink: 'oder 30 Tage kostenlos testen',
  heroOfferLine:
@@ -2004,7 +2004,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  pricing: 'Pricing',
  contact: 'Contact',
  demoLink: '5-min demo',
- primaryCta: 'See my position',
+ primaryCta: 'My free report',
  openMenu: 'Open menu',
  closeMenu: 'Close menu',
  mobileMenuAria: 'Mobile menu',
@@ -2040,12 +2040,12 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  },
  home: {
  heroBadge: '✨ The turnkey AI assistant for local independent shops',
- h1: 'Missed a call? Your customer gets an SMS right away.',
+ h1: 'Google reviews, posts, missed calls: Komero handles them while you serve your customers.',
  baseline:
- 'Komero also drafts your Google review replies and social posts. You approve them from your phone.',
+ 'Komero prepares your replies and posts. You approve them on your phone, between two customers. From 24 CHF per month, no commitment.',
  heroHighlights: ['30 days free (no card)', 'Automatic stop', 'FADP & GDPR compliant'],
- primaryCta: 'See my position vs. neighbors',
- secondaryCta: 'See my position vs. neighbors',
+ primaryCta: 'Get my free Google report',
+ secondaryCta: 'Get my free Google report',
  trialCta: 'Try 30 days free',
  heroTrialLink: 'or try 30 days free',
  heroOfferLine:

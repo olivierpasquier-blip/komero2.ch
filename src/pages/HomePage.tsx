@@ -1,884 +1,605 @@
-import { useState } from 'react';
-import {
-  ArrowRight,
-  Camera,
-  Check,
-  CheckCircle2,
-  ChevronDown,
-  Clock,
-  Gift,
-  MessageSquare,
-  PhoneMissed,
-  QrCode,
-  Star,
-  UserPlus,
-} from 'lucide-react';
+import { HomeView, type HomeCopy, type HomePlanView } from '../components/home/HomeView';
+import { RadarInlineForm } from '../components/RadarInlineForm';
+import { SITE_CONFIG, type Language } from '../config/siteConfig';
 import { getFeaturedLatestBlogArticles } from '../data/blogArticles';
-import {
-  getPricingFaq,
-  getPricingPlans,
-  getStarterPackSteps,
-} from '../data/komeroContent';
+import { getPricingFaq, getPricingPlans } from '../data/komeroContent';
 import { useLanguage } from '../i18n/LanguageContext';
 import { TRANSLATIONS } from '../i18n/translations';
 import { trackReserveSpotClick } from '../lib/analytics';
-import { Link } from '../components/Router';
-import { RadarInlineForm } from '../components/RadarInlineForm';
-import { ReviewToPostShowcase } from '../components/ReviewToPostShowcase';
-import { StarterPackVisual } from '../components/StarterPackVisual';
-import { TeamAvatar } from '../components/TeamAvatar';
-import { HeroCompositeMockup } from '../components/mockups/HeroCompositeMockup';
 
-const HOME_BENEFITS_COPY = {
-  fr: {
-    kicker: '3 bénéfices au quotidien',
-    h2: 'Appels manqués, avis Google et posts : l’essentiel sans y passer vos soirées',
-    subtitle:
-      'Vous gardez la main sur vos publications et vos réponses. En Premium, votre SMS d’appel manqué part aussitôt quand vous êtes occupé.',
-    allToolsLink: 'Voir les 6 fonctionnalités et les tarifs',
-  },
-  de: {
-    kicker: '3 Vorteile im Alltag',
-    h2: 'Verpasste Anrufe, Google-Bewertungen und Beiträge: das Wesentliche ohne Überstunden',
-    subtitle:
-      'Sie behalten die Freigabe für Ihre Antworten und Beiträge. Mit Premium geht Ihre SMS bei verpasstem Anruf sofort raus, wenn Sie beschäftigt sind.',
-    allToolsLink: 'Alle 6 Funktionen & Preise ansehen',
-  },
-  en: {
-    kicker: '3 everyday benefits',
-    h2: 'Missed calls, Google reviews, and posts: the essentials without working late',
-    subtitle:
-      'You keep approval over every reply and post. With Premium, your missed-call SMS goes out immediately while you are busy.',
-    allToolsLink: 'View all 6 features and CHF plans',
-  },
+type LocalCopy = Omit<HomeCopy, 'h1' | 'intro' | 'premiumLine' | 'primaryCta' | 'trialCta'>;
+
+const OFFER_MEDIA = {
+  google: { image: '/assets/komero-boulangerie-avis-google.webp', isPremium: false },
+  posts: { image: '/assets/komero-commercant-boutique-reseaux.webp', isPremium: false },
+  sms: { image: '/assets/komero-salon-coiffure-repondeur-sms.webp', isPremium: true },
 } as const;
 
-const HOME_RADAR_COPY = {
-  fr: {
-    kicker: 'Radar Quartier · Diagnostic gratuit',
-    h2: 'Voyez votre position face à vos voisins sur Google',
-    body: 'Nous comparons votre note Google, votre nombre d’avis et l’état de votre fiche Google face aux commerces voisins du même type. Gratuit et sans engagement.',
-    points: [
-      'Votre note et votre nombre d’avis comparés aux commerces voisins du même type sur Google',
-      'État de votre fiche Google (horaires, informations et réponses aux avis)',
-      'Présentation claire en 5 minutes par téléphone avec Olivier',
-    ],
-  },
-  de: {
-    kicker: 'Quartier-Radar · Kostenlose Analyse',
-    h2: 'Sehen Sie Ihre Position gegenüber Ihren Nachbarn auf Google',
-    body: 'Wir vergleichen Ihre Google-Bewertung, die Anzahl Ihrer Rezensionen und den Zustand Ihres Google-Profils mit benachbarten Geschäften derselben Branche. Kostenlos und unverbindlich.',
-    points: [
-      'Ihre Bewertung und Anzahl Rezensionen im Vergleich zu benachbarten Geschäften derselben Branche auf Google',
-      'Zustand Ihres Google-Profils (Öffnungszeiten, Angaben und Bewertungsantworten)',
-      'Klare Vorstellung in 5 Minuten am Telefon mit Olivier',
-    ],
-  },
-  en: {
-    kicker: 'Neighborhood Radar · Free check',
-    h2: 'See your position vs. your neighbors on Google',
-    body: 'We compare your Google rating, review count, and Google Business Profile status against nearby shops of the same type. Free and with no obligation.',
-    points: [
-      'Your Google rating and review count compared to nearby shops of the same type',
-      'Health of your Google Business Profile (hours, details, and review replies)',
-      'Clear 5-minute phone walkthrough with Olivier',
-    ],
-  },
+const PHONE = {
+  phoneDisplay: SITE_CONFIG.contactPhoneDisplay,
+  phoneE164: SITE_CONFIG.contactPhoneE164,
 } as const;
 
-const HOME_TEAM_COPY = {
+const HOME_COPY: Record<Language, LocalCopy> = {
   fr: {
-    kicker: 'L’équipe',
-    heading: 'Un expert du retail, un spécialiste du logiciel : un outil pensé pour votre magasin.',
-    summary:
-      'Un ancien responsable de commerces à Genève et à Vésenaz et un directeur technique, tous deux basés à Lyon et à votre écoute.',
-    olivierRole: 'Fondateur',
-    olivierAlt: 'Olivier Pasquier, fondateur de Komero',
-    mathieuRole: 'Directeur technique',
-    mathieuAlt: 'Mathieu Guillemot, directeur technique de Komero',
-    cta: 'Découvrir qui sommes-nous',
+    audience: 'Pour les commerçants et artisans indépendants de Suisse',
+    proof: 'Conçu par un ancien responsable de commerces à Genève.',
+    demo: {
+      label: 'Exemple\u00a0: la journée d’un salon de coiffure',
+      reviewTitle: 'Nouvel avis Google',
+      reviewTime: '9\u00a0h 12',
+      starsLabel: '5 étoiles sur 5',
+      review: '«\u00a0Coupe parfaite, accueil adorable. »',
+      reply:
+        'Merci Claire\u00a0! Toute l’équipe est ravie que votre coupe vous plaise. À bientôt au salon.',
+      approve: 'Valider la réponse',
+      approved: 'Réponse validée',
+      postTitle: 'Votre photo devient un post',
+      postTime: '12\u00a0h 40',
+      postAlt: 'Photo prise au salon',
+      post: '«\u00a0Nouvelle coupe, nouvelle énergie. Il reste deux créneaux vendredi. »',
+      callTitle: 'Appel manqué, SMS envoyé',
+      callTime: '16\u00a0h 05',
+      sms: 'Bonjour, nous sommes avec un client. Réservez votre créneau ici\u00a0: monsalon.ch/rdv. À très vite\u00a0!',
+    },
+    offerTitle: 'Tout ce que Komero fait pour votre commerce',
+    offerIntro:
+      'Une seule application, sur votre téléphone. Pas de logiciel à apprendre, pas d’agence à payer.',
+    offers: [
+      {
+        id: 'google',
+        ...OFFER_MEDIA.google,
+        title: 'On vous choisit sur Google',
+        imageAlt: 'Boulanger montrant son téléphone à une cliente',
+        tier: 'Dès Essentiel',
+        items: [
+          {
+            label: 'Vos avis\u00a0:',
+            text: 'une réponse personnalisée est prête pour chacun, vous la relisez et vous validez.',
+            href: '/avis-google-ia',
+          },
+          {
+            label: 'Votre fiche\u00a0:',
+            text: 'horaires, jours fériés et description restent à jour.',
+            href: '/gestion-fiche-google',
+          },
+        ],
+      },
+      {
+        id: 'posts',
+        ...OFFER_MEDIA.posts,
+        title: 'On parle de vous dans le quartier',
+        imageAlt: 'Commerçante remettant un achat à une cliente',
+        tier: 'Dès Essentiel',
+        items: [
+          {
+            label: 'Vos posts\u00a0:',
+            text: 'envoyez une photo, Komero écrit le texte pour Instagram et Facebook.',
+            href: '/reseaux-sociaux',
+          },
+          {
+            label: 'Vos meilleurs avis\u00a0:',
+            text: 'ils deviennent des publications à vos couleurs.',
+            href: '/avis-google-ia',
+          },
+        ],
+      },
+      {
+        id: 'sms',
+        ...OFFER_MEDIA.sms,
+        title: 'Vous gardez le lien avec vos clients',
+        imageAlt: 'Coiffeur consultant son téléphone dans son salon',
+        tier: 'Avec Premium',
+        items: [
+          {
+            label: 'Vos appels manqués\u00a0:',
+            text: 'un SMS part tout de suite, avec votre texte. Vous gardez votre numéro.',
+            href: '/repondeur-sms-whatsapp',
+          },
+          {
+            label: 'Vos promotions\u00a0:',
+            text: 'un SMS à vos clients inscrits, en quelques minutes.',
+            href: '/campagnes-sms-flash',
+          },
+        ],
+      },
+    ],
+    controlTitle: 'Rien n’est publié sans votre accord',
+    controlText:
+      'Vous avez le dernier mot sur chaque réponse et chaque post. Seul le SMS d’appel manqué part automatiquement, avec le texte que vous avez choisi.',
+    steps: [
+      {
+        title: 'Vous reliez vos comptes',
+        text: 'Votre fiche Google, Instagram et Facebook. Environ dix minutes, et nous pouvons le faire avec vous.',
+      },
+      {
+        title: 'Komero prépare',
+        text: 'Un avis arrive, vous envoyez une photo\u00a0: le texte est rédigé, avec le ton de votre commerce.',
+      },
+      {
+        title: 'Vous validez',
+        text: 'Une notification, un coup d’œil, un geste. Vous corrigez si vous le souhaitez.',
+      },
+    ],
+    reportTitle: 'Sur Google, où en êtes\u2011vous face à vos voisins\u00a0?',
+    reportText:
+      'Votre note, vos avis et votre fiche Google, comparés aux commerces voisins du même type. Olivier vous présente le résultat par téléphone, en 5 minutes.',
+    reportExampleLabel: 'Exemple fictif, nombre d’avis Google et note',
+    reportRows: [
+      { name: 'Voisin A', reviews: 81, rating: '4,7' },
+      { name: 'Voisin B', reviews: 62, rating: '4,5' },
+      { name: 'Voisin C', reviews: 53, rating: '4,4' },
+      { name: 'Vous', reviews: 47, rating: '4,3', isYou: true },
+    ],
+    reviewsWord: 'avis',
+    formTitle: 'Mon bilan Google gratuit',
+    teamTitle: 'Un gestionnaire de magasin et un spécialiste de l’informatique',
+    teamIntro:
+      'L’un connaît vos journées, l’autre sait les simplifier. Komero réunit les deux métiers.',
+    forYou: 'Pour vous\u00a0:',
+    team: [
+      {
+        title: 'Le magasin\u00a0: un outil qui suit votre rythme',
+        text: 'Olivier a dirigé des magasins pendant dix ans, puis des commerces à Genève et à Vésenaz. Il sait qu’entre la caisse, les livraisons et les clients, les avis et les posts passent toujours après.',
+        benefit:
+          'seulement les fonctions utiles, des mots simples, et des textes qui parlent à vos clients comme vous le feriez.',
+      },
+      {
+        title: 'L’informatique\u00a0: zéro technique pour vous',
+        text: 'Mathieu, directeur technique, développe l’application. Il relie Google, Instagram, Facebook et vos SMS au même endroit.',
+        benefit:
+          'rien de compliqué à installer, une seule application à ouvrir, et la personne qui l’a construite pour régler un problème.',
+      },
+    ],
+    questionLabel: 'Une question\u00a0?',
+    questionText: 'Vous parlez directement à l’équipe au',
+    ...PHONE,
+    aboutLink: 'Qui sommes-nous',
+    pricingTitle: 'Deux formules, sans engagement',
+    pricingIntro:
+      'Les 5 premiers commerces suisses ont 30 jours offerts, sans carte bancaire. L’essai s’arrête tout seul.',
+    pricingLink: 'Voir le détail des formules',
+    faqTitle: 'Vos questions avant de commencer',
+    guidesTitle: 'Nos derniers guides',
+    guidesAll: 'Voir tous les articles',
+    finalTitle: 'Commencez par savoir où vous en êtes sur Google.',
   },
   de: {
-    kicker: 'Das Team',
-    heading: 'Ein Retail-Experte, ein Software-Spezialist: ein Werkzeug, gemacht für Ihr Geschäft.',
-    summary:
-      'Ein ehemaliger Ladenverantwortlicher in Genf und Vésenaz und ein technischer Leiter — beide mit Sitz in Lyon und persönlich für Sie da.',
-    olivierRole: 'Gründer',
-    olivierAlt: 'Olivier Pasquier, Gründer von Komero',
-    mathieuRole: 'Technischer Leiter',
-    mathieuAlt: 'Mathieu Guillemot, technischer Leiter von Komero',
-    cta: 'Mehr über uns erfahren',
+    audience: 'Für unabhängige Geschäfte und Handwerksbetriebe in der Schweiz',
+    proof: 'Entwickelt von einem ehemaligen Ladenverantwortlichen aus Genf.',
+    demo: {
+      label: 'Beispiel: ein Tag im Coiffeursalon',
+      reviewTitle: 'Neue Google-Bewertung',
+      reviewTime: '9.12 Uhr',
+      starsLabel: '5 von 5 Sternen',
+      review: '«Perfekter Schnitt, herzlicher Empfang.»',
+      reply:
+        'Danke, Claire! Das ganze Team freut sich, dass Ihnen der Schnitt gefällt. Bis bald im Salon.',
+      approve: 'Antwort freigeben',
+      approved: 'Antwort freigegeben',
+      postTitle: 'Ihr Foto wird zum Beitrag',
+      postTime: '12.40 Uhr',
+      postAlt: 'Im Salon aufgenommenes Foto',
+      post: '«Neuer Schnitt, neue Energie. Am Freitag sind noch zwei Termine frei.»',
+      callTitle: 'Verpasster Anruf, SMS gesendet',
+      callTime: '16.05 Uhr',
+      sms: 'Guten Tag, wir bedienen gerade Kundschaft. Buchen Sie Ihren Termin hier: meinsalon.ch/termin. Bis bald!',
+    },
+    offerTitle: 'Alles, was Komero für Ihr Geschäft tut',
+    offerIntro:
+      'Eine einzige App auf Ihrem Handy. Keine komplizierte Software, keine Agenturkosten.',
+    offers: [
+      {
+        id: 'google',
+        ...OFFER_MEDIA.google,
+        title: 'Man wählt Sie auf Google',
+        imageAlt: 'Bäcker zeigt einer Kundin sein Handy',
+        tier: 'Ab Basis',
+        items: [
+          {
+            label: 'Ihre Bewertungen:',
+            text: 'Für jede liegt eine persönliche Antwort bereit. Sie lesen sie und geben sie frei.',
+            href: '/avis-google-ia',
+          },
+          {
+            label: 'Ihr Google-Profil:',
+            text: 'Öffnungszeiten, Feiertage und Beschreibung bleiben aktuell.',
+            href: '/gestion-fiche-google',
+          },
+        ],
+      },
+      {
+        id: 'posts',
+        ...OFFER_MEDIA.posts,
+        title: 'Im Quartier spricht man von Ihnen',
+        imageAlt: 'Ladenbesitzerin übergibt einer Kundin den Einkauf',
+        tier: 'Ab Basis',
+        items: [
+          {
+            label: 'Ihre Beiträge:',
+            text: 'Sie senden ein Foto, Komero schreibt den Text für Instagram und Facebook.',
+            href: '/reseaux-sociaux',
+          },
+          {
+            label: 'Ihre besten Bewertungen:',
+            text: 'Sie werden zu Beiträgen in Ihren Farben.',
+            href: '/avis-google-ia',
+          },
+        ],
+      },
+      {
+        id: 'sms',
+        ...OFFER_MEDIA.sms,
+        title: 'Sie bleiben mit Ihrer Kundschaft in Kontakt',
+        imageAlt: 'Coiffeur schaut in seinem Salon auf sein Handy',
+        tier: 'Mit Premium',
+        items: [
+          {
+            label: 'Ihre verpassten Anrufe:',
+            text: 'Sofort geht eine SMS mit Ihrem Text raus. Sie behalten Ihre Nummer.',
+            href: '/repondeur-sms-whatsapp',
+          },
+          {
+            label: 'Ihre Aktionen:',
+            text: 'eine SMS an Ihre angemeldeten Kunden, in wenigen Minuten.',
+            href: '/campagnes-sms-flash',
+          },
+        ],
+      },
+    ],
+    controlTitle: 'Nichts wird ohne Ihre Zustimmung veröffentlicht',
+    controlText:
+      'Sie haben bei jeder Antwort und jedem Beitrag das letzte Wort. Nur die SMS bei verpasstem Anruf geht automatisch raus, mit dem von Ihnen gewählten Text.',
+    steps: [
+      {
+        title: 'Sie verbinden Ihre Konten',
+        text: 'Google-Profil, Instagram und Facebook. Das dauert etwa zehn Minuten, auf Wunsch machen wir es mit Ihnen.',
+      },
+      {
+        title: 'Komero bereitet vor',
+        text: 'Eine Bewertung trifft ein oder Sie senden ein Foto: Der Text ist geschrieben, im Ton Ihres Geschäfts.',
+      },
+      {
+        title: 'Sie geben frei',
+        text: 'Eine Mitteilung, ein Blick, ein Klick. Wenn Sie möchten, passen Sie den Text an.',
+      },
+    ],
+    reportTitle: 'Wo stehen Sie auf Google im Vergleich zu Ihren Nachbarn?',
+    reportText:
+      'Ihre Note, Ihre Bewertungen und Ihr Google-Profil im Vergleich zu ähnlichen Geschäften in der Nähe. Olivier stellt Ihnen das Ergebnis in 5 Minuten am Telefon vor.',
+    reportExampleLabel: 'Fiktives Beispiel, Anzahl Google-Bewertungen und Note',
+    reportRows: [
+      { name: 'Nachbar A', reviews: 81, rating: '4,7' },
+      { name: 'Nachbar B', reviews: 62, rating: '4,5' },
+      { name: 'Nachbar C', reviews: 53, rating: '4,4' },
+      { name: 'Sie', reviews: 47, rating: '4,3', isYou: true },
+    ],
+    reviewsWord: 'Bew.',
+    formTitle: 'Mein kostenloser Google-Check',
+    teamTitle: 'Ein Ladenprofi und ein Informatikspezialist',
+    teamIntro:
+      'Der eine kennt Ihren Alltag, der andere kann ihn vereinfachen. Komero vereint beide Berufe.',
+    forYou: 'Für Sie:',
+    team: [
+      {
+        title: 'Der Laden: ein Werkzeug in Ihrem Rhythmus',
+        text: 'Olivier hat zehn Jahre lang Filialen geleitet, danach Geschäfte in Genf und Vésenaz. Er weiss: Zwischen Kasse, Lieferungen und Kundschaft kommen Bewertungen und Beiträge immer zuletzt.',
+        benefit:
+          'nur nützliche Funktionen, einfache Worte und Texte, die Ihre Kundschaft so ansprechen, wie Sie es tun würden.',
+      },
+      {
+        title: 'Die Informatik: null Technik für Sie',
+        text: 'Mathieu, technischer Leiter, entwickelt die App. Er bringt Google, Instagram, Facebook und Ihre SMS an einem Ort zusammen.',
+        benefit:
+          'keine komplizierte Installation, eine einzige App und bei Problemen direkt die Person, die sie gebaut hat.',
+      },
+    ],
+    questionLabel: 'Eine Frage?',
+    questionText: 'Sie sprechen direkt mit dem Team unter',
+    ...PHONE,
+    aboutLink: 'Über uns',
+    pricingTitle: 'Zwei Pakete, ohne Vertragsbindung',
+    pricingIntro:
+      'Die ersten 5 Schweizer Geschäfte erhalten 30 Tage gratis, ohne Kreditkarte. Der Test endet von selbst.',
+    pricingLink: 'Paketdetails ansehen',
+    faqTitle: 'Ihre Fragen vor dem Start',
+    guidesTitle: 'Unsere neuesten Ratgeber',
+    guidesAll: 'Alle Artikel ansehen',
+    finalTitle: 'Finden Sie zuerst heraus, wo Sie auf Google stehen.',
   },
   en: {
-    kicker: 'The team',
-    heading: 'A retail expert and a software specialist: a tool designed for your shop.',
-    summary:
-      'A former retail manager in Geneva and Vésenaz and a CTO, both based in Lyon and working side by side for independent shops.',
-    olivierRole: 'Founder',
-    olivierAlt: 'Olivier Pasquier, founder of Komero',
-    mathieuRole: 'Chief Technology Officer',
-    mathieuAlt: 'Mathieu Guillemot, Chief Technology Officer of Komero',
-    cta: 'Meet the team',
+    audience: 'For independent shops and trades in Switzerland',
+    proof: 'Designed by a former retail manager in Geneva.',
+    demo: {
+      label: 'Example: a day at a hair salon',
+      reviewTitle: 'New Google review',
+      reviewTime: '9:12',
+      starsLabel: '5 out of 5 stars',
+      review: '“Perfect cut, lovely welcome.”',
+      reply: 'Thank you, Claire! The whole team is delighted you like your cut. See you soon.',
+      approve: 'Approve reply',
+      approved: 'Reply approved',
+      postTitle: 'Your photo becomes a post',
+      postTime: '12:40',
+      postAlt: 'Photo taken at the salon',
+      post: '“New cut, new energy. Two slots left on Friday.”',
+      callTitle: 'Missed call, SMS sent',
+      callTime: '16:05',
+      sms: 'Hello, we are with a customer. Book your slot here: mysalon.ch/book. See you soon!',
+    },
+    offerTitle: 'Everything Komero does for your shop',
+    offerIntro: 'One app, on your phone. No software to learn, no agency to pay.',
+    offers: [
+      {
+        id: 'google',
+        ...OFFER_MEDIA.google,
+        title: 'People choose you on Google',
+        imageAlt: 'Baker showing his phone to a customer',
+        tier: 'From Essential',
+        items: [
+          {
+            label: 'Your reviews:',
+            text: 'a personal reply is ready for each one, you read it and approve it.',
+            href: '/avis-google-ia',
+          },
+          {
+            label: 'Your profile:',
+            text: 'opening hours, public holidays and description stay up to date.',
+            href: '/gestion-fiche-google',
+          },
+        ],
+      },
+      {
+        id: 'posts',
+        ...OFFER_MEDIA.posts,
+        title: 'The neighborhood talks about you',
+        imageAlt: 'Shop owner handing a purchase to a customer',
+        tier: 'From Essential',
+        items: [
+          {
+            label: 'Your posts:',
+            text: 'send a photo, Komero writes the text for Instagram and Facebook.',
+            href: '/reseaux-sociaux',
+          },
+          {
+            label: 'Your best reviews:',
+            text: 'they become posts in your colors.',
+            href: '/avis-google-ia',
+          },
+        ],
+      },
+      {
+        id: 'sms',
+        ...OFFER_MEDIA.sms,
+        title: 'You stay in touch with your customers',
+        imageAlt: 'Hairdresser checking his phone in his salon',
+        tier: 'With Premium',
+        items: [
+          {
+            label: 'Your missed calls:',
+            text: 'an SMS goes out right away, with your text. You keep your number.',
+            href: '/repondeur-sms-whatsapp',
+          },
+          {
+            label: 'Your promotions:',
+            text: 'an SMS to your subscribed customers, in a few minutes.',
+            href: '/campagnes-sms-flash',
+          },
+        ],
+      },
+    ],
+    controlTitle: 'Nothing is published without your approval',
+    controlText:
+      'You have the final say on every reply and every post. Only the missed-call SMS goes out automatically, with the text you chose.',
+    steps: [
+      {
+        title: 'You connect your accounts',
+        text: 'Your Google profile, Instagram and Facebook. About ten minutes, and we can do it with you.',
+      },
+      {
+        title: 'Komero prepares',
+        text: 'A review comes in or you send a photo: the text is written, in the tone of your shop.',
+      },
+      {
+        title: 'You approve',
+        text: 'One notification, one glance, one tap. Edit it if you like.',
+      },
+    ],
+    reportTitle: 'Where do you stand on Google compared to your neighbors?',
+    reportText:
+      'Your rating, reviews and Google profile compared to nearby shops of the same type. Olivier walks you through the result by phone, in 5 minutes.',
+    reportExampleLabel: 'Fictional example, number of Google reviews and rating',
+    reportRows: [
+      { name: 'Shop A', reviews: 81, rating: '4.7' },
+      { name: 'Shop B', reviews: 62, rating: '4.5' },
+      { name: 'Shop C', reviews: 53, rating: '4.4' },
+      { name: 'You', reviews: 47, rating: '4.3', isYou: true },
+    ],
+    reviewsWord: 'reviews',
+    formTitle: 'My free Google report',
+    teamTitle: 'A shop manager and an IT specialist',
+    teamIntro:
+      'One knows your days, the other knows how to simplify them. Komero brings both together.',
+    forYou: 'For you:',
+    team: [
+      {
+        title: 'The shop: a tool that follows your pace',
+        text: 'Olivier managed stores for ten years, then shops in Geneva and Vésenaz. He knows that between the till, deliveries and customers, reviews and posts always come last.',
+        benefit:
+          'only the features you need, plain words, and texts that speak to your customers the way you would.',
+      },
+      {
+        title: 'The IT: zero tech for you',
+        text: 'Mathieu, Chief Technology Officer, builds the app. He brings Google, Instagram, Facebook and your SMS together in one place.',
+        benefit:
+          'nothing complicated to install, a single app to open, and the person who built it to fix any problem.',
+      },
+    ],
+    questionLabel: 'A question?',
+    questionText: 'Talk directly to the team on',
+    ...PHONE,
+    aboutLink: 'About us',
+    pricingTitle: 'Two plans, no commitment',
+    pricingIntro:
+      'The first 5 Swiss shops get 30 days free, no credit card. The trial stops by itself.',
+    pricingLink: 'See plan details',
+    faqTitle: 'Your questions before you start',
+    guidesTitle: 'Our latest guides',
+    guidesAll: 'View all articles',
+    finalTitle: 'Start by finding out where you stand on Google.',
   },
-} as const;
+};
 
-const HOME_PRICING_COPY = {
+type PlanCopy = Pick<HomePlanView, 'name' | 'tagline' | 'features' | 'cta'>;
+
+const PLAN_COPY: Record<
+  Language,
+  { unit: string; billing: string; noCommitment: string; essentiel: PlanCopy; premium: PlanCopy }
+> = {
   fr: {
-    kicker: 'Tarifs en CHF · Sans engagement',
-    h2: 'Deux formules claires, sans surprise',
-    subtitle:
-      '30 jours offerts aux 5 premiers commerces suisses, sans carte bancaire et avec arrêt automatique. Vous continuez seulement si vous le décidez.',
-    detailLink: 'Comparer le détail des formules',
-    trialCta: 'Essayer 30 jours gratuitement',
+    unit: 'par mois',
+    billing: 'Facturé chaque mois. Vous arrêtez quand vous voulez.',
     noCommitment: 'Sans engagement',
+    essentiel: {
+      name: 'Essentiel',
+      tagline: 'Pour être visible et répondre à vos avis.',
+      features: [
+        'Réponses à vos avis Google',
+        'Fiche Google tenue à jour',
+        'Posts Instagram et Facebook à partir d’une photo',
+        'Vos meilleurs avis transformés en posts',
+        'QR code à poser au comptoir pour récolter des avis, offert',
+      ],
+      cta: 'Essayer Essentiel',
+    },
+    premium: {
+      name: 'Premium',
+      tagline: 'Pour ne plus perdre un client qui appelle.',
+      features: [
+        'Tout Essentiel',
+        'SMS automatique après un appel manqué',
+        'Promotions par SMS à vos clients inscrits',
+        '150 SMS par mois inclus, sans dépassement facturé',
+        'Suivi de votre visibilité locale et de votre quartier',
+        'Bilan de votre activité chaque mois',
+      ],
+      cta: 'Essayer Premium',
+    },
   },
   de: {
-    kicker: 'Preise in CHF · Ohne Vertragsbindung',
-    h2: 'Zwei klare Pakete, ohne Überraschungen',
-    subtitle:
-      '30 Tage gratis für die ersten 5 Schweizer Geschäfte, ohne Kreditkarte und mit automatischem Stopp. Sie machen nur weiter, wenn Sie es möchten.',
-    detailLink: 'Paketdetails vergleichen',
-    trialCta: '30 Tage kostenlos testen',
+    unit: 'pro Monat',
+    billing: 'Monatliche Abrechnung. Sie hören auf, wann Sie möchten.',
     noCommitment: 'Ohne Vertragsbindung',
+    essentiel: {
+      name: 'Basis',
+      tagline: 'Sichtbar sein und auf Ihre Bewertungen antworten.',
+      features: [
+        'Antworten auf Ihre Google-Bewertungen',
+        'Immer aktuelles Google-Profil',
+        'Instagram- und Facebook-Beiträge aus einem Foto',
+        'Ihre besten Bewertungen als Beiträge',
+        'QR-Code für die Theke, um Bewertungen zu sammeln, gratis',
+      ],
+      cta: 'Basis testen',
+    },
+    premium: {
+      name: 'Premium',
+      tagline: 'Damit Sie keinen Anrufer mehr verlieren.',
+      features: [
+        'Alles aus Basis',
+        'Automatische SMS nach einem verpassten Anruf',
+        'SMS-Aktionen an Ihre angemeldeten Kunden',
+        '150 SMS pro Monat inklusive, ohne Zusatzkosten',
+        'Beobachtung Ihrer lokalen Sichtbarkeit und Ihres Quartiers',
+        'Monatlicher Bericht über Ihre Aktivität',
+      ],
+      cta: 'Premium testen',
+    },
   },
   en: {
-    kicker: 'CHF pricing · No commitment',
-    h2: 'Two clear plans, with no surprises',
-    subtitle:
-      '30 days free for the first 5 Swiss shops, no credit card and automatic stop. You only continue if you decide to.',
-    detailLink: 'Compare plan details',
-    trialCta: 'Try 30 days free',
+    unit: 'per month',
+    billing: 'Billed monthly. Stop whenever you like.',
     noCommitment: 'No commitment',
+    essentiel: {
+      name: 'Essential',
+      tagline: 'Be visible and reply to your reviews.',
+      features: [
+        'Replies to your Google reviews',
+        'Google profile kept up to date',
+        'Instagram and Facebook posts from a photo',
+        'Your best reviews turned into posts',
+        'Free counter QR code to collect reviews',
+      ],
+      cta: 'Try Essential',
+    },
+    premium: {
+      name: 'Premium',
+      tagline: 'Never lose a customer who calls.',
+      features: [
+        'Everything in Essential',
+        'Automatic SMS after a missed call',
+        'SMS promotions to your subscribed customers',
+        '150 SMS per month included, no overage billed',
+        'Tracking of your local visibility and neighborhood',
+        'Monthly report on your activity',
+      ],
+      cta: 'Try Premium',
+    },
   },
-} as const;
-
-const HOME_FAQ_COPY = {
-  fr: {
-    kicker: 'Questions fréquentes',
-    h2: 'L’essentiel avant de démarrer',
-    allFaqLink: 'Voir toutes les questions sur /tarifs',
-  },
-  de: {
-    kicker: 'Häufige Fragen',
-    h2: 'Das Wichtigste vor dem Start',
-    allFaqLink: 'Alle Fragen auf /tarifs ansehen',
-  },
-  en: {
-    kicker: 'Frequently asked questions',
-    h2: 'Key answers before getting started',
-    allFaqLink: 'See all questions on /tarifs',
-  },
-} as const;
-
-const HOME_GUIDES_COPY = {
-  fr: {
-    heading: 'Nos derniers guides',
-    viewAll: 'Voir tous les articles',
-    readArticle: "Lire l'article",
-  },
-  de: {
-    heading: 'Unsere neuesten Ratgeber',
-    viewAll: 'Alle Artikel ansehen',
-    readArticle: 'Artikel lesen',
-  },
-  en: {
-    heading: 'Our latest guides',
-    viewAll: 'View all articles',
-    readArticle: 'Read article',
-  },
-} as const;
-
-const STEP_ICONS = [QrCode, UserPlus, MessageSquare] as const;
-
-const THREE_BENEFIT_ORDER = ['missed-calls', 'reviews', 'social'] as const;
+};
 
 const HOME_FAQ_IDS = [
-  'combien-coute',
-  'fin-essai',
   'changer-numero',
+  'aise-informatique',
+  'fin-essai',
+  'combien-coute',
   'publie-a-ma-place',
   'hebergement-donnees',
 ] as const;
 
-const BENEFIT_ICONS = {
-  missedCalls: PhoneMissed,
-  reviews: Star,
-  social: Camera,
-} as const;
-
 export function HomePage() {
   const { language } = useLanguage();
-  const copy = TRANSLATIONS[language].home;
-  const benefitsCopy = HOME_BENEFITS_COPY[language];
-  const radarCopy = HOME_RADAR_COPY[language];
-  const teamCopy = HOME_TEAM_COPY[language];
-  const homePricingCopy = HOME_PRICING_COPY[language];
-  const faqCopy = HOME_FAQ_COPY[language];
-  const guidesCopy = HOME_GUIDES_COPY[language];
+  const home = TRANSLATIONS[language].home;
+  const planCopy = PLAN_COPY[language];
 
-  const starterSteps = getStarterPackSteps(language);
-  const pricingPlans = getPricingPlans(language);
+  const copy: HomeCopy = {
+    ...HOME_COPY[language],
+    h1: home.h1,
+    intro: home.baseline,
+    premiumLine: home.heroOfferLine,
+    primaryCta: home.primaryCta,
+    trialCta: home.trialCta,
+  };
+
+  const plans: HomePlanView[] = getPricingPlans(language).map((plan) => ({
+    id: plan.id,
+    ...planCopy[plan.id],
+    amountText: plan.price,
+    unitText: planCopy.unit,
+    note: plan.dailyPriceNote ?? planCopy.noCommitment,
+  }));
+
   const allFaq = getPricingFaq(language);
-  const homeFaq = HOME_FAQ_IDS.map((id) => allFaq.find((item) => item.id === id)).filter(
+  const faq = HOME_FAQ_IDS.map((id) => allFaq.find((item) => item.id === id)).filter(
     (item): item is (typeof allFaq)[number] => Boolean(item)
   );
-  const latestGuides = getFeaturedLatestBlogArticles();
-
-  const threeBenefits = THREE_BENEFIT_ORDER.map((id) =>
-    copy.levers.find((lever) => lever.id === id)
-  ).filter((item): item is (typeof copy.levers)[number] => Boolean(item));
-
-  const [openFaqId, setOpenFaqId] = useState<string | null>(HOME_FAQ_IDS[0]);
 
   return (
-    <div>
-      {/* 1. PREMIER ÉCRAN (HERO) */}
-      <section
-        data-home-section="hero"
-        className="bg-white pt-10 pb-14 lg:pt-14 lg:pb-18 overflow-x-clip border-b border-slate-200/80"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center rounded-xl border border-emerald-200 bg-emerald-50/95 px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#047857]">
-                <span>{copy.heroBadge}</span>
-              </div>
-
-              <h1 className="text-[clamp(1.95rem,3.4vw,3.15rem)] font-extrabold tracking-tight text-[#1E293B] leading-[1.09] text-balance">
-                {copy.h1}
-              </h1>
-
-              <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-                {copy.baseline}
-              </p>
-
-              <div className="space-y-3 pt-1">
-                <div>
-                  <Link
-                    to="/#audit-gratuit"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm sm:text-base font-semibold transition-colors text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#2563EB]"
-                  >
-                    <span>{copy.primaryCta}</span>
-                    <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  </Link>
-                </div>
-
-                <div>
-                  <Link
-                    to="/lancement"
-                    onClick={() => trackReserveSpotClick('home_hero')}
-                    className="inline-flex items-center gap-1 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8] underline underline-offset-4 transition-colors"
-                  >
-                    {copy.heroTrialLink}
-                  </Link>
-                </div>
-              </div>
-
-              <p className="text-xs sm:text-sm font-medium text-slate-600 leading-relaxed">
-                {copy.heroOfferLine}
-              </p>
-            </div>
-
-            <div className="lg:col-span-5 flex justify-center">
-              <HeroCompositeMockup />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. 3 BÉNÉFICES (APPELS MANQUÉS, AVIS GOOGLE, POSTS) */}
-      <section
-        data-home-section="benefits"
-        className="bg-[#F8FAFC] py-16 lg:py-20 border-b border-slate-200/80"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-            <div className="max-w-2xl space-y-2.5">
-              <p className="text-sm font-semibold text-[#2563EB]">{benefitsCopy.kicker}</p>
-              <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#1E293B] leading-[1.12] text-balance">
-                {benefitsCopy.h2}
-              </h2>
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                {benefitsCopy.subtitle}
-              </p>
-            </div>
-            <Link
-              to="/tarifs"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8] whitespace-nowrap shrink-0"
-            >
-              <span>{benefitsCopy.allToolsLink}</span>
-              <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {threeBenefits.map((lever) => {
-              const Icon =
-                BENEFIT_ICONS[lever.icon as keyof typeof BENEFIT_ICONS] ?? PhoneMissed;
-              const isEssential = lever.tierId === 'essentiel';
-              return (
-                <article
-                  key={lever.id}
-                  className="group rounded-2xl border border-slate-200 bg-white hover:border-[#2563EB]/60 p-6 flex flex-col justify-between gap-5 transition-all hover:shadow-[0_16px_36px_-22px_rgba(37,99,235,0.28)]"
-                >
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between gap-3">
-                      <span
-                        className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 border ${
-                          isEssential
-                            ? 'bg-blue-50 border-blue-200/80 text-[#2563EB]'
-                            : 'bg-emerald-50 border-emerald-200/80 text-[#047857]'
-                        }`}
-                      >
-                        <Icon className="w-5 h-5" aria-hidden="true" />
-                      </span>
-                      <span
-                        className={`text-[11px] font-bold px-2.5 py-1 rounded-md border whitespace-nowrap tabular-nums ${
-                          isEssential
-                            ? 'bg-[#F8FAFC] border-slate-200 text-[#1E293B]'
-                            : 'bg-slate-900 border-slate-900 text-white'
-                        }`}
-                      >
-                        {lever.tierLabel}
-                      </span>
-                    </div>
-
-                    <div className="space-y-2">
-                      <h3 className="text-lg font-extrabold text-[#1E293B] leading-snug">
-                        <Link
-                          to={lever.path}
-                          className="hover:text-[#2563EB] transition-colors focus-visible:outline-none focus-visible:underline"
-                        >
-                          {lever.title}
-                        </Link>
-                      </h3>
-                      <p className="text-sm text-slate-600 leading-relaxed">{lever.description}</p>
-                    </div>
-                  </div>
-
-                  <div className="pt-3 border-t border-slate-200/80 space-y-2.5">
-                    <p className="text-xs font-semibold text-[#047857] flex items-center gap-1.5">
-                      <Check className="w-3.5 h-3.5 text-[#10B981] shrink-0" aria-hidden="true" />
-                      <span>{lever.proof}</span>
-                    </p>
-                    <Link
-                      to={lever.path}
-                      aria-label={`${copy.leversDiscoverPrefix} ${lever.title}`}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8] transition-colors"
-                    >
-                      <span>
-                        {copy.leversDiscoverPrefix} {lever.title}
-                      </span>
-                      <ArrowRight
-                        className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-0.5"
-                        aria-hidden="true"
-                      />
-                    </Link>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 3. RADAR ET SON FORMULAIRE DIRECTEMENT SUR L'ACCUEIL (#audit-gratuit) */}
-      <section
-        id="audit-gratuit"
-        data-home-section="radar"
-        aria-labelledby="home-radar-heading"
-        className="bg-white py-16 lg:py-22 border-b border-slate-200/80 scroll-mt-20"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            <div className="lg:col-span-6 space-y-5">
-              <p className="text-sm font-semibold text-[#047857]">{radarCopy.kicker}</p>
-              <h2
-                id="home-radar-heading"
-                className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#1E293B] leading-[1.12] text-balance"
-              >
-                {radarCopy.h2}
-              </h2>
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                {radarCopy.body}
-              </p>
-
-              <ul className="space-y-3 pt-1">
-                {radarCopy.points.map((point) => (
-                  <li key={point} className="flex items-start gap-2.5 text-sm text-[#1E293B]">
-                    <CheckCircle2
-                      className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5"
-                      aria-hidden="true"
-                    />
-                    <span className="leading-snug font-medium">{point}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="lg:col-span-6">
-              <RadarInlineForm />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. SITUATIONS EN BOUTIQUE */}
-      <section
-        data-home-section="situations"
-        className="bg-[#F8FAFC] py-16 lg:py-20 border-b border-slate-200/80"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl space-y-2.5 mb-10">
-            <p className="text-sm font-semibold text-[#047857]">{copy.fieldCasesKicker}</p>
-            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#1E293B] leading-[1.12] text-balance">
-              {copy.fieldCasesH2}
-            </h2>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              {copy.fieldCasesSubtitle}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {copy.fieldCases.map((item) => (
-              <article
-                key={item.id}
-                className="rounded-2xl border border-slate-200 bg-white p-6 flex flex-col justify-between gap-5"
-              >
-                <div className="space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center rounded-md bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-[11px] font-bold text-[#047857]">
-                      {copy.fieldCasesBadge}
-                    </span>
-                  </div>
-
-                  <div className="space-y-2">
-                    <h3 className="text-base sm:text-lg font-extrabold text-[#1E293B] leading-snug">
-                      {item.business}
-                    </h3>
-                    <p className="text-sm text-slate-600 leading-relaxed">{item.quote}</p>
-                  </div>
-                </div>
-
-                <div className="pt-4 border-t border-slate-200/80 space-y-2.5">
-                  <p className="text-xs text-slate-600 flex items-start gap-2 leading-snug">
-                    <Clock className="w-3.5 h-3.5 text-[#2563EB] shrink-0 mt-0.5" aria-hidden="true" />
-                    <span>{item.routine}</span>
-                  </p>
-                  <p className="text-xs font-semibold text-[#065F46] bg-emerald-50 border border-emerald-200/80 rounded-lg px-3 py-2 flex items-center gap-1.5">
-                    <CheckCircle2
-                      className="w-3.5 h-3.5 text-[#10B981] shrink-0"
-                      aria-hidden="true"
-                    />
-                    <span>{item.resultTag}</span>
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. AVIS TRANSFORMÉS EN POSTS */}
-      <div data-home-section="reviews-to-posts">
-        <ReviewToPostShowcase
-          ctaHref="/avis-google-ia"
-          className="bg-white py-16 lg:py-20 border-b border-slate-200/80"
-        />
-      </div>
-
-      {/* 6. QR CODE COMPTOIR */}
-      <section
-        id="starter-pack"
-        data-home-section="qr-counter"
-        className="bg-[#F8FAFC] py-16 lg:py-20 border-b border-slate-200/80 scroll-mt-20"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-[0_20px_50px_-32px_rgba(30,41,59,0.2)]">
-            <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-              <div className="lg:col-span-5 bg-white p-7 sm:p-10 flex flex-col items-center justify-center border-b lg:border-b-0 lg:border-r border-slate-200/80">
-                <StarterPackVisual />
-              </div>
-
-              <div className="lg:col-span-7 bg-[#F8FAFC]/60 p-7 sm:p-10 lg:p-12 flex flex-col justify-center space-y-6">
-                <div className="space-y-3">
-                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#10B981] px-3.5 py-1.5 text-xs sm:text-sm font-bold text-white shadow-2xs">
-                    <Gift className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    {copy.starterBadge}
-                  </span>
-
-                  <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#1E293B] leading-[1.12] text-balance">
-                    {copy.starterTitle}
-                  </h2>
-
-                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                    {copy.starterSubtitle}
-                  </p>
-                </div>
-
-                <ol className="space-y-3.5">
-                  {starterSteps.map((item, idx) => {
-                    const StepIcon = STEP_ICONS[idx] ?? QrCode;
-                    return (
-                      <li
-                        key={item.step}
-                        className="flex items-center gap-4 rounded-xl bg-white border border-slate-200/90 px-4 py-4 sm:px-5 shadow-[0_6px_18px_-12px_rgba(30,41,59,0.16)]"
-                      >
-                        <span className="text-2xl sm:text-3xl font-extrabold text-[#10B981] tabular-nums w-7 text-center shrink-0">
-                          {item.step}
-                        </span>
-
-                        <span className="w-10 h-10 rounded-xl bg-[#F8FAFC] border border-slate-200 text-[#1E293B] flex items-center justify-center shrink-0">
-                          <StepIcon className="w-5 h-5" aria-hidden="true" />
-                        </span>
-
-                        <div className="min-w-0 space-y-0.5">
-                          <h3 className="text-sm sm:text-base font-bold text-[#1E293B]">
-                            {item.title}
-                          </h3>
-                          <p className="text-xs sm:text-sm text-slate-600 leading-snug">
-                            {item.description}
-                          </p>
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ol>
-
-                <div className="rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-center text-xs sm:text-sm font-semibold text-[#065F46]">
-                  {copy.starterBanner}
-                </div>
-
-                <div className="flex flex-wrap items-center justify-end gap-3 pt-1">
-                  <Link
-                    to="/tarifs"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8] transition-colors"
-                  >
-                    {copy.starterLinkPricing}
-                    <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 7. ÉQUIPE */}
-      <section
-        data-home-section="team"
-        aria-label={teamCopy.kicker}
-        className="bg-white border-b border-slate-200/80 py-14 lg:py-16"
-      >
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 sm:p-8 lg:p-10 space-y-6">
-            <div className="space-y-2.5 max-w-3xl">
-              <p className="text-xs sm:text-sm font-semibold text-[#2563EB]">{teamCopy.kicker}</p>
-              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#1E293B] text-balance">
-                {teamCopy.heading}
-              </h2>
-              <p className="text-sm text-slate-600 leading-relaxed">{teamCopy.summary}</p>
-            </div>
-
-            <div className="pt-5 border-t border-slate-200/80 flex flex-col md:flex-row md:items-center justify-between gap-6">
-              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-8">
-                <div className="flex items-center gap-3.5">
-                  <TeamAvatar
-                    src="/images/olivier-pasquier.jpg"
-                    webpSrc="/images/olivier-pasquier.webp"
-                    alt={teamCopy.olivierAlt}
-                    size="sm"
-                  />
-                  <div>
-                    <p className="text-sm font-bold text-[#1E293B]">Olivier Pasquier</p>
-                    <p className="text-xs font-medium text-slate-600">{teamCopy.olivierRole}</p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3.5">
-                  <TeamAvatar
-                    src="/images/mathieu-guillemot.jpg"
-                    webpSrc="/images/mathieu-guillemot.webp"
-                    alt={teamCopy.mathieuAlt}
-                    size="sm"
-                  />
-                  <div>
-                    <p className="text-sm font-bold text-[#1E293B]">Mathieu Guillemot</p>
-                    <p className="text-xs font-medium text-slate-600">{teamCopy.mathieuRole}</p>
-                  </div>
-                </div>
-              </div>
-
-              <Link
-                to="/qui-sommes-nous"
-                className="inline-flex items-center gap-1.5 text-sm font-bold text-[#2563EB] hover:text-[#1D4ED8] transition-colors shrink-0 whitespace-nowrap"
-              >
-                {teamCopy.cta}
-                <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 8. TARIFS EN CHF */}
-      <section
-        data-home-section="pricing"
-        aria-labelledby="home-pricing-heading"
-        className="bg-[#F8FAFC] py-16 lg:py-20 border-b border-slate-200/80"
-      >
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto space-y-2.5 mb-10">
-            <p className="text-sm font-semibold text-[#2563EB]">{homePricingCopy.kicker}</p>
-            <h2
-              id="home-pricing-heading"
-              className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#1E293B] text-balance"
-            >
-              {homePricingCopy.h2}
-            </h2>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              {homePricingCopy.subtitle}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-            {pricingPlans.map((plan) => {
-              const isPremium = plan.id === 'premium';
-              return (
-                <article
-                  key={plan.id}
-                  className={`rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6 bg-white ${
-                    isPremium
-                      ? 'border-2 border-[#2563EB] shadow-[0_20px_48px_-30px_rgba(37,99,235,0.32)]'
-                      : 'border border-slate-200'
-                  }`}
-                >
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-xl font-extrabold text-[#1E293B]">{plan.name}</h3>
-                      {plan.badgeLabel && (
-                        <span className="inline-flex items-center rounded-md bg-blue-50 border border-blue-200 px-2.5 py-1 text-xs font-bold text-[#2563EB]">
-                          {plan.badgeLabel}
-                        </span>
-                      )}
-                    </div>
-
-                    <p className="text-sm text-slate-600">{plan.objective}</p>
-
-                    <div>
-                      <div className="flex items-baseline gap-1.5">
-                        <span className="text-4xl font-extrabold text-[#1E293B] tabular-nums">
-                          {plan.price}
-                        </span>
-                        <span className="text-sm font-medium text-slate-500">
-                          {plan.period}
-                        </span>
-                      </div>
-                      <p className="mt-1 text-xs font-medium text-slate-500">
-                        {plan.dailyPriceNote
-                          ? `${plan.dailyPriceNote} · ${homePricingCopy.noCommitment}`
-                          : homePricingCopy.noCommitment}
-                      </p>
-                    </div>
-
-                    <ul className="space-y-2.5 pt-2 border-t border-slate-100">
-                      {plan.features.slice(0, 5).map((feat) => (
-                        <li
-                          key={feat}
-                          className="flex items-start gap-2 text-sm text-slate-700"
-                        >
-                          <Check
-                            className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5"
-                            aria-hidden="true"
-                          />
-                          <span className="leading-snug">{feat}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="space-y-2.5">
-                    <Link
-                      to="/lancement"
-                      onClick={() => trackReserveSpotClick(`home_pricing_${plan.id}`)}
-                      className={`w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl text-sm font-bold transition-colors ${
-                        isPremium
-                          ? 'bg-[#2563EB] hover:bg-[#1D4ED8] text-white'
-                          : 'bg-[#1E293B] hover:bg-slate-800 text-white'
-                      }`}
-                    >
-                      <span>{homePricingCopy.trialCta}</span>
-                      <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    </Link>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-
-          <div className="mt-6 text-center">
-            <Link
-              to="/tarifs"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8] transition-colors"
-            >
-              <span>{homePricingCopy.detailLink}</span>
-              <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 9. FAQ (5 QUESTIONS ESSENTIELLES) */}
-      <section
-        id="faq"
-        data-home-section="faq"
-        aria-labelledby="home-faq-heading"
-        className="bg-white py-16 lg:py-20 border-b border-slate-200/80"
-      >
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center space-y-2.5 mb-10">
-            <p className="text-sm font-semibold text-[#2563EB]">{faqCopy.kicker}</p>
-            <h2
-              id="home-faq-heading"
-              className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E293B]"
-            >
-              {faqCopy.h2}
-            </h2>
-          </div>
-
-          <div className="space-y-3">
-            {homeFaq.map((item) => {
-              const isOpen = openFaqId === item.id;
-              return (
-                <div
-                  key={item.id}
-                  data-testid={`home-faq-item-${item.id}`}
-                  className="rounded-xl border border-slate-200 bg-[#F8FAFC] overflow-hidden"
-                >
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={`home-faq-panel-${item.id}`}
-                    onClick={() => setOpenFaqId(isOpen ? null : item.id)}
-                    className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left text-sm sm:text-base font-bold text-[#1E293B] hover:bg-slate-100/70 transition-colors cursor-pointer"
-                  >
-                    <span>{item.question}</span>
-                    <ChevronDown
-                      className={`w-4 h-4 text-slate-500 shrink-0 transition-transform duration-150 ${
-                        isOpen ? 'rotate-180 text-[#2563EB]' : ''
-                      }`}
-                      aria-hidden="true"
-                    />
-                  </button>
-                  {isOpen && (
-                    <div
-                      id={`home-faq-panel-${item.id}`}
-                      className="px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-200/70 pt-3 bg-white"
-                    >
-                      {item.answer}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="mt-6 text-center">
-            <Link
-              to="/tarifs"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8] transition-colors"
-            >
-              <span>{faqCopy.allFaqLink}</span>
-              <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 10. BLOG (NOS DERNIERS GUIDES) */}
-      <section
-        data-home-section="blog"
-        aria-labelledby="home-latest-guides-heading"
-        className="bg-[#F8FAFC] py-16 lg:py-20"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-            <h2
-              id="home-latest-guides-heading"
-              className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E293B]"
-            >
-              {guidesCopy.heading}
-            </h2>
-            <Link
-              to="/blog"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:underline"
-            >
-              <span>{guidesCopy.viewAll}</span>
-              <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
-            {latestGuides.map((article) => (
-              <article
-                key={article.path}
-                className="flex flex-col rounded-2xl border border-slate-200 bg-white overflow-hidden transition-colors hover:border-slate-300"
-              >
-                <Link
-                  to={article.path}
-                  className="block aspect-[16/9] bg-[#F8FAFC] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2563EB]"
-                >
-                  <img
-                    src={article.headerImage.src}
-                    alt={article.headerImage.alt}
-                    width={article.headerImage.width}
-                    height={article.headerImage.height}
-                    loading="lazy"
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover block"
-                  />
-                </Link>
-
-                <div className="flex flex-col flex-1 p-6">
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
-                    <span className="font-medium text-[#2563EB]">{article.category}</span>
-                    <span aria-hidden="true">·</span>
-                    <time dateTime={article.datePublished}>{article.dateLabelFr}</time>
-                    <span aria-hidden="true">·</span>
-                    <span className="tabular-nums">{article.readingTimeMinutes} min</span>
-                  </div>
-
-                  <h3 className="mt-3 text-lg font-bold text-[#1E293B] leading-snug">
-                    <Link
-                      to={article.path}
-                      className="hover:text-[#2563EB] transition-colors focus-visible:outline-none focus-visible:underline"
-                    >
-                      {article.h1}
-                    </Link>
-                  </h3>
-
-                  <p className="mt-2.5 text-sm text-slate-600 leading-relaxed line-clamp-2">
-                    {article.excerpt}
-                  </p>
-
-                  <div className="mt-auto pt-5">
-                    <div className="pt-4 border-t border-slate-100">
-                      <Link
-                        to={article.path}
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-sm"
-                      >
-                        <span>{guidesCopy.readArticle}</span>
-                        <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-    </div>
+    <HomeView
+      key={language}
+      copy={copy}
+      reportId="audit-gratuit"
+      form={<RadarInlineForm />}
+      plans={plans}
+      billingNote={planCopy.billing}
+      faq={faq}
+      guides={getFeaturedLatestBlogArticles().map((article) => ({
+        href: article.path,
+        title: article.h1,
+      }))}
+      onTrialClick={(location) =>
+        trackReserveSpotClick(location === 'hero' ? 'home_hero' : location)
+      }
+    />
   );
 }

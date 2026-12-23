@@ -552,6 +552,11 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
     de: 'Ein Retail-Experte, ein Software-Spezialist: ein Werkzeug, gemacht für Ihr Geschäft.',
     en: 'A retail expert and a software specialist: a tool designed for your shop.',
   } as const;
+  const homeTeamTitleByLang = {
+    fr: 'Un gestionnaire de magasin et un spécialiste de l’informatique',
+    de: 'Ein Ladenprofi und ein Informatikspezialist',
+    en: 'A shop manager and an IT specialist',
+  } as const;
 
   const teamHtmlFr = renderToString(
     React.createElement(App, { initialPath: '/qui-sommes-nous', initialLanguage: 'fr' })
@@ -577,12 +582,8 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
       /<section[^>]*data-home-section="team"[^>]*>[\s\S]*?<\/section>/
     );
     assert.ok(teamSectionMatch, `Expected team section on [${lang}] /`);
-    const taglineIdx = teamSectionMatch[0].indexOf(teamTaglineByLang[lang]);
-    const olivierIdx = teamSectionMatch[0].indexOf('Olivier Pasquier');
-    assert.ok(
-      taglineIdx > 0 && olivierIdx > taglineIdx,
-      `Expected team tagline above founders on [${lang}] /`
-    );
+    assert.ok(teamSectionMatch[0].includes(homeTeamTitleByLang[lang]));
+    assert.ok(!teamSectionMatch[0].includes('<img'), `No portrait expected on [${lang}] /`);
     assert.ok(
       teamSectionMatch[0].includes('Vésenaz'),
       `Expected Geneva/Vésenaz mention preserved in [${lang}] HomePage team section`
@@ -592,15 +593,15 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
   // Key H1 assertions (CRO homepage H1 across FR/DE/EN + Swiss-differentiated pages)
   assert.equal(
     TRANSLATIONS.fr.home.h1,
-    'Un appel manqué ? Votre client reçoit un SMS aussitôt.'
+    'Avis Google, posts, appels manqués : Komero s’en charge pendant que vous servez vos clients.'
   );
   assert.equal(
     TRANSLATIONS.de.home.h1,
-    'Ein verpasster Anruf? Ihr Kunde erhält sofort eine SMS.'
+    'Google-Bewertungen, Beiträge, verpasste Anrufe: Komero kümmert sich darum, während Sie Ihre Kundschaft bedienen.'
   );
   assert.equal(
     TRANSLATIONS.en.home.h1,
-    'Missed a call? Your customer gets an SMS right away.'
+    'Google reviews, posts, missed calls: Komero handles them while you serve your customers.'
   );
   assert.equal(
     TRANSLATIONS.fr.googleProfile.h1,
@@ -628,7 +629,7 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
   );
   assert.ok(
     homeHtmlFr.includes(
-      'Komero prépare aussi vos réponses aux avis Google et vos posts. Vous validez depuis votre téléphone.'
+      'Komero prépare vos réponses et vos publications. Vous validez sur votre téléphone, entre deux clients. À partir de 24 CHF par mois, sans engagement.'
     )
   );
   assert.ok(
@@ -639,10 +640,10 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
         "SMS d'appel manqué inclus dans Premium, 59 CHF/mois, sans engagement."
       )
   );
-  assert.ok(homeHtmlFr.includes('Voir ma position face à mes voisins'));
+  assert.ok(homeHtmlFr.includes('Recevoir mon bilan Google gratuit'));
   assert.ok(homeHtmlFr.includes('href="/#audit-gratuit"'));
-  assert.ok(homeHtmlFr.includes('ou essayer 30 jours gratuitement'));
-  assert.ok(homeHtmlFr.includes('data-testid="hero-mobile-mockup"'));
+  assert.ok(homeHtmlFr.includes('Essayer 30 jours gratuitement'));
+  assert.ok(homeHtmlFr.includes('data-testid="home-demo"'));
   assert.ok(homeHtmlFr.includes('Exemple'));
   assert.ok(!homeHtmlFr.includes('Vue PC'));
   assert.ok(!homeHtmlFr.includes('+148'));
@@ -655,9 +656,9 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
   assert.ok(!bannerMatch[0].includes('href="/lancement"'));
 
   // Short non-clipping header CTA in all 3 languages + mobile sticky bar
-  assert.equal(TRANSLATIONS.fr.nav.primaryCta, 'Voir ma position');
-  assert.equal(TRANSLATIONS.de.nav.primaryCta, 'Meine Position');
-  assert.equal(TRANSLATIONS.en.nav.primaryCta, 'See my position');
+  assert.equal(TRANSLATIONS.fr.nav.primaryCta, 'Mon bilan gratuit');
+  assert.equal(TRANSLATIONS.de.nav.primaryCta, 'Mein Gratis-Check');
+  assert.equal(TRANSLATIONS.en.nav.primaryCta, 'My free report');
   const stickyBarMatch = homeHtmlFr.match(
     /<nav[^>]*data-testid="mobile-sticky-bar"[^>]*>[\s\S]*?<\/nav>/
   );
@@ -665,18 +666,17 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
   assert.ok(stickyBarMatch[0].includes('href="tel:+33768496626"'));
   assert.ok(stickyBarMatch[0].includes('href="/#audit-gratuit"'));
 
-  // Exact 10-section order on HomePage
+  // Exact section order on HomePage
   const expectedHomeSectionOrder = [
     'hero',
-    'benefits',
-    'radar',
-    'situations',
-    'reviews-to-posts',
-    'qr-counter',
+    'offer',
+    'control',
+    'report',
     'team',
     'pricing',
     'faq',
     'blog',
+    'final',
   ];
   let prevSectionIdx = -1;
   for (const sectionName of expectedHomeSectionOrder) {
@@ -687,7 +687,7 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
   }
 
   // Inline Radar form directly in #audit-gratuit (Google-only scope, zero ChatGPT)
-  assert.ok(homeHtmlFr.includes('Voyez votre position face à vos voisins sur Google'));
+  assert.ok(homeHtmlFr.includes('Sur Google, où en êtes\u2011vous face à vos voisins\u00a0?'));
   assert.ok(!homeHtmlFr.includes('sur Google Maps et ChatGPT'));
   const radarSectionMatch = homeHtmlFr.match(
     /<section[^>]*id="audit-gratuit"[^>]*>[\s\S]*?<\/section>/
@@ -750,13 +750,13 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
   const homeHtmlDe = renderToString(
     React.createElement(App, { initialPath: '/', initialLanguage: 'de' })
   );
-  assert.ok(homeHtmlDe.includes('Sehen Sie Ihre Position gegenüber Ihren Nachbarn auf Google'));
+  assert.ok(homeHtmlDe.includes('Wo stehen Sie auf Google im Vergleich zu Ihren Nachbarn?'));
   assert.ok(homeHtmlDe.includes('Cookies verwalten'));
 
   const homeHtmlEn = renderToString(
     React.createElement(App, { initialPath: '/', initialLanguage: 'en' })
   );
-  assert.ok(homeHtmlEn.includes('See your position vs. your neighbors on Google'));
+  assert.ok(homeHtmlEn.includes('Where do you stand on Google compared to your neighbors?'));
   assert.ok(homeHtmlEn.includes('Manage cookies'));
 
   // GoogleProfileShowcase moved off HomePage onto /gestion-fiche-google
@@ -766,11 +766,12 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
   );
   assert.ok(gbpHtmlFr.includes('role="tablist"'));
 
-  // 5-question HomePage FAQ (price, trial end, kept number, approval, nLPD data protection)
+  // HomePage FAQ (price, trial end, kept number, approval, nLPD data protection)
   for (const faqId of [
-    'combien-coute',
-    'fin-essai',
     'changer-numero',
+    'aise-informatique',
+    'fin-essai',
+    'combien-coute',
     'publie-a-ma-place',
     'hebergement-donnees',
   ]) {
@@ -779,7 +780,6 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
       `Missing homepage FAQ item ${faqId}`
     );
   }
-  assert.ok(homeHtmlFr.includes('id="avis-en-post"'));
 
   // CRO verification on /lancement (FR, DE, EN)
   const launchHtmlFr = renderToString(
@@ -846,19 +846,19 @@ test('every prerendered route renders exactly one H1 across FR, DE, and EN, and 
       if (lang === 'fr' && entry.routePath === '/') {
         assert.equal(
           plainH1,
-          'Un appel manqué ? Votre client reçoit un SMS aussitôt.'
+          'Avis Google, posts, appels manqués : Komero s’en charge pendant que vous servez vos clients.'
         );
       }
       if (lang === 'de' && entry.routePath === '/') {
         assert.equal(
           plainH1,
-          'Ein verpasster Anruf? Ihr Kunde erhält sofort eine SMS.'
+          'Google-Bewertungen, Beiträge, verpasste Anrufe: Komero kümmert sich darum, während Sie Ihre Kundschaft bedienen.'
         );
       }
       if (lang === 'en' && entry.routePath === '/') {
         assert.equal(
           plainH1,
-          'Missed a call? Your customer gets an SMS right away.'
+          'Google reviews, posts, missed calls: Komero handles them while you serve your customers.'
         );
       }
       if (lang === 'fr' && entry.routePath === '/gestion-fiche-google') {
