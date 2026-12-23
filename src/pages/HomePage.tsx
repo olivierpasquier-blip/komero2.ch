@@ -41,7 +41,7 @@ const HOME_COPY: Record<Language, LocalCopy> = {
       post: '«\u00a0Nouvelle coupe, nouvelle énergie. Il reste deux créneaux vendredi. »',
       callTitle: 'Appel manqué, SMS envoyé',
       callTime: '16\u00a0h 05',
-      sms: 'Bonjour, nous sommes avec un client. Réservez votre créneau ici\u00a0: monsalon.ch/rdv. À très vite\u00a0!',
+      sms: 'Bonjour, en quoi consistait votre appel\u00a0? Pouvons-nous vous aider\u00a0?',
     },
     premiumTag: 'Premium',
     offerTitle:
@@ -195,7 +195,7 @@ const HOME_COPY: Record<Language, LocalCopy> = {
       post: '«Neuer Schnitt, neue Energie. Am Freitag sind noch zwei Termine frei.»',
       callTitle: 'Verpasster Anruf, SMS gesendet',
       callTime: '16.05 Uhr',
-      sms: 'Guten Tag, wir bedienen gerade Kundschaft. Buchen Sie Ihren Termin hier: meinsalon.ch/termin. Bis bald!',
+      sms: 'Guten Tag, worum ging es bei Ihrem Anruf? Können wir Ihnen helfen?',
     },
     premiumTag: 'Premium',
     offerTitle:
@@ -347,7 +347,7 @@ const HOME_COPY: Record<Language, LocalCopy> = {
       post: '“New cut, new energy. Two slots left on Friday.”',
       callTitle: 'Missed call, SMS sent',
       callTime: '16:05',
-      sms: 'Hello, we are with a customer. Book your slot here: mysalon.ch/book. See you soon!',
+      sms: 'Hello, what was your call about? Can we help you?',
     },
     premiumTag: 'Premium',
     offerTitle:
