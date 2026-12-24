@@ -600,22 +600,23 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
     slug: 'repondre-avis-google-lausanne',
     city: 'Lausanne',
     category: 'Avis Google',
-    seoTitle: 'Avis Google à Lausanne : répondre avec méthode',
+    seoTitle: 'Gestion des avis Google à Lausanne : méthode et modèles | Komero',
     seoDescription:
-      'Comment répondre aux avis Google, bons ou mauvais, quand on tient un commerce à Lausanne : méthode en 4 étapes et trois modèles de réponses.',
+      'Commerçant à Lausanne ? Gérez vos avis Google en quinze minutes par semaine : méthode, huit modèles de réponses et que faire d’un faux avis.',
     keywords: [
+      'gestion avis Google Lausanne',
       'avis Google Lausanne',
       'répondre avis Google commerce',
       'modèles réponses avis Google',
-      'visibilité locale Lausanne',
+      'faux avis Google commerce',
     ],
-    h1: 'Avis Google à Lausanne : répondre avec méthode, sans y passer vos soirées',
+    h1: 'Gestion des avis Google à Lausanne : la méthode pour les commerçants',
     excerpt:
-      'Une méthode courte en quatre étapes et trois modèles prêts à adapter pour répondre aux avis Google positifs, critiques ou mitigés sans y passer vos soirées.',
+      'Une routine de quinze minutes par semaine, huit modèles de réponses à adapter et la marche à suivre face à un avis injuste, pour les commerces lausannois.',
     datePublished: '2026-11-18',
-    dateModified: '2026-12-20',
+    dateModified: '2026-12-24',
     dateLabelFr: '18 novembre 2026',
-    readingTimeMinutes: 3,
+    readingTimeMinutes: 6,
     headerImage: {
       src: '/images/blog/lausanne-cathedrale-vue-ville.png',
       alt: 'Illustration de Lausanne avec sa cathédrale, la colline et le lac Léman',
@@ -623,48 +624,101 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
       width: 1600,
       height: 900,
     },
+    transparencyNotice: "Transparence : Komero publie l'un des outils évoqués.",
     intro:
-      'Entre Saint-François, le Flon et Ouchy, les commerçants lausannois partagent la même réalité : un avis Google arrive pendant le service, et personne n’a le temps d’y répondre. Le soir, on n’a plus l’énergie. Trois jours plus tard, la réponse paraît tardive. Voici une méthode courte pour répondre bien, vite et sans fausse note, avec trois modèles à adapter.',
+      'Entre Saint-François, le Flon et Ouchy, un avis Google arrive souvent en plein service, quand personne n’a le temps d’y répondre. Le soir, l’énergie manque, et trois jours plus tard la réponse paraît tardive. Gérer ses avis Google à Lausanne demande surtout une habitude : un créneau fixe, une méthode courte et quelques modèles. Voici les trois.',
     sections: [
       {
         id: 'pourquoi-repondre-meme-a-un-bon-avis',
         heading: 'Pourquoi répondre, même à un bon avis',
         paragraphs: [
-          'Une réponse ne s’adresse pas seulement à l’auteur de l’avis. Elle est lue par ceux qui hésitent à pousser votre porte. Elle montre que le commerce est tenu par quelqu’un qui écoute, ce que les étoiles seules ne disent pas. Une bonne réponse prend moins d’une minute à écrire quand on a une méthode.',
+          'Votre réponse s’adresse à l’auteur de l’avis, mais aussi à tous ceux qui hésitent encore à pousser votre porte. Elle montre que quelqu’un tient la maison et écoute, ce que les étoiles seules ne disent pas.',
+          'Avant de commencer, vérifiez que votre fiche Google est bien validée : sans cette étape, Google ne permet pas de répondre aux avis.',
         ],
         optionalStorefrontImage: {
           src: '/images/blog/commerce-lausanne-comptoir.jpg',
           alt: 'Commerçant lausannois qui consulte un avis Google sur son téléphone',
-          caption: 'Une réponse prend moins d’une minute avec une méthode',
+          caption: 'Quelques minutes suffisent avec une méthode',
           available: false,
         },
       },
       {
-        id: 'la-methode-en-quatre-etapes',
-        heading: 'La méthode en quatre étapes',
+        id: 'quels-clients-selon-votre-quartier',
+        heading: 'Adaptez vos réponses à votre clientèle lausannoise',
+        paragraphs: [
+          'À Lausanne, 43 % des habitants sont de nationalité étrangère (Ville de Lausanne, chiffres 2025), et la ville accueille aussi des étudiants et des visiteurs. Vos avis n’arrivent donc pas tous en français. Le bon réflexe : répondre dans la langue du client quand vous le pouvez, sinon en français simple.',
+        ],
+        table: {
+          headers: ['Votre clientèle', 'Ce qu’il faut préparer'],
+          rows: [
+            ['Des habitués du quartier', 'Un ton chaleureux et un détail personnel, jamais un texte passe-partout.'],
+            ['Des clients de passage au centre-ville', 'Des réponses courtes, et des horaires toujours justes sur votre fiche.'],
+            ['Des touristes, à Ouchy ou près de la gare', 'Un modèle court en anglais, prêt à adapter.'],
+            ['Des étudiants', 'Une réponse simple et directe, en français ou en anglais.'],
+          ],
+        },
+      },
+      {
+        id: 'gerer-ses-avis-en-quinze-minutes-par-semaine',
+        heading: 'Gérer ses avis Google en quinze minutes par semaine',
         listOrdered: true,
         listItems: [
-          'Remerciez en citant un détail. « Merci pour votre passage » ne suffit pas. Reprenez un mot du client : la coupe, le plat, l’accueil.',
-          'Reconnaissez un problème sans vous justifier. Face à une critique, dites ce que vous avez compris, sans accuser le client ni vous défendre point par point.',
-          'Proposez une suite concrète. Un contact direct, un geste, une invitation à revenir. Une promesse que vous pouvez tenir.',
-          'Restez court. Trois à cinq phrases. Pas de coordonnées personnelles du client, pas de détails sur sa visite.',
+          'Choisissez un créneau fixe et calme, par exemple le mardi matin avant l’ouverture.',
+          'Commencez par les avis critiques : ce sont ceux qui inquiètent le plus un futur client.',
+          'Répondez ensuite aux avis positifs, en reprenant un mot du client.',
+          'Notez ce qui revient souvent (attente, horaires, accueil au téléphone) : vous tenez votre liste d’améliorations.',
+          'Terminez en demandant un avis à quelques clients satisfaits de la semaine, sans rien offrir en échange. Voir [récolter des avis Google en Suisse romande](/blog/recolter-avis-google-suisse-romande).',
         ],
       },
       {
-        id: 'trois-modeles-a-adapter',
-        heading: 'Trois modèles à adapter',
+        id: 'la-methode-en-quatre-etapes',
+        heading: 'Écrire une bonne réponse en quatre étapes',
+        listOrdered: true,
+        listItems: [
+          'Remerciez en citant un détail. « Merci pour votre passage » ne suffit pas. Reprenez un mot du client : la coupe, le plat, l’accueil.',
+          'Reconnaissez le problème sans vous justifier. Dites ce que vous avez compris, sans accuser le client ni vous défendre point par point.',
+          'Proposez une suite concrète : un contact direct, un geste, une invitation à revenir. Ne promettez que ce que vous pouvez tenir.',
+          'Restez court : trois à cinq phrases, sans coordonnées du client ni détails sur sa visite.',
+        ],
+      },
+      {
+        id: 'huit-modeles-a-adapter',
+        heading: 'Huit modèles de réponses à adapter',
+        paragraphs: [
+          'Ces textes sont des points de départ. Changez au moins un détail à chaque fois : une réponse copiée-collée se repère vite.',
+        ],
         models: [
           {
-            heading: 'Avis positif (exemple).',
-            text: 'Merci beaucoup pour votre retour. Nous sommes ravis que l’accueil et la qualité vous aient plu. Au plaisir de vous revoir bientôt dans notre boutique.',
+            heading: 'Avis positif',
+            text: '« Merci beaucoup pour votre message. Votre mot sur l’accueil fera plaisir à toute l’équipe. Au plaisir de vous revoir bientôt ! »',
           },
           {
-            heading: 'Avis critique sur l’attente (exemple).',
-            text: 'Merci d’avoir pris le temps de nous écrire. Nous sommes désolés que l’attente ait été longue ce jour-là. Nous regardons comment mieux gérer les heures de pointe. Si vous le souhaitez, écrivez-nous directement : nous aimerions vous accueillir dans de meilleures conditions.',
+            heading: 'Étoiles seules, sans commentaire',
+            text: '« Merci d’avoir pris un instant pour nous noter. Si quelque chose vous a particulièrement plu, ou manqué, nous serons heureux de le savoir. À bientôt ! »',
           },
           {
-            heading: 'Avis mitigé (exemple).',
-            text: 'Merci pour votre avis, qui nous aide à progresser. Nous retenons votre remarque sur les horaires. Nous sommes heureux que le reste de votre visite se soit bien passé et nous espérons vous revoir.',
+            heading: 'Restaurant ou café, attente trop longue',
+            text: '« Merci de nous l’avoir écrit. L’attente a été trop longue ce jour-là, et nous en sommes désolés. Nous revoyons notre organisation aux heures de pointe et espérons vous accueillir dans de meilleures conditions. »',
+          },
+          {
+            heading: 'Boutique, article indisponible',
+            text: '« Merci pour votre retour, et désolés que vous soyez reparti sans votre article. Appelez-nous avant votre prochaine visite : nous vérifierons le stock et le mettrons de côté si nous l’avons. »',
+          },
+          {
+            heading: 'Salon de coiffure ou institut, résultat décevant',
+            text: '« Merci pour votre franchise. Nous sommes désolés que le résultat ne corresponde pas à votre attente. Contactez-nous directement : nous aimerions en parler avec vous et trouver une solution. »',
+          },
+          {
+            heading: 'Avis mitigé',
+            text: '« Merci pour cet avis, qui nous aide à progresser. Nous retenons votre remarque sur les horaires. Contents que le reste de votre visite se soit bien passé, et à bientôt nous l’espérons. »',
+          },
+          {
+            heading: 'Avis positif en anglais',
+            text: '« Thank you for your kind words! We are delighted you enjoyed your visit. We hope to see you again next time you are in Lausanne. »',
+          },
+          {
+            heading: 'Avis critique en anglais',
+            text: '« Thank you for your feedback. We are sorry your visit did not meet your expectations. Please contact us directly so that we can make things right. »',
           },
         ],
         inlineImage: {
@@ -676,21 +730,63 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
         },
       },
       {
+        id: 'que-faire-face-a-un-faux-avis',
+        heading: 'Que faire face à un avis injuste ou faux ?',
+        paragraphs: [
+          'Un avis sévère n’est pas forcément un faux avis. Google ne retire pas un avis parce qu’il déplaît, seulement s’il ne respecte pas son règlement. Vous pouvez alors le signaler depuis votre fiche.',
+        ],
+        listOrdered: true,
+        listItems: [
+          'Cherchez d’abord s’il correspond à une vraie visite : date, produit, membre de l’équipe cité.',
+          'Si rien ne correspond, répondez calmement : « Nous ne retrouvons pas votre visite. Pouvez-vous nous contacter directement ? »',
+          'Signalez l’avis à Google s’il est injurieux, hors sujet ou manifestement faux, et gardez une capture d’écran.',
+          'N’accusez jamais l’auteur en public. Les prochains clients jugeront votre calme.',
+        ],
+      },
+      {
         id: 'les-erreurs-a-eviter',
         heading: 'Les erreurs à éviter',
         listItems: [
-          'Répondre avec le même texte à tous les avis : les clients et Google le voient.',
+          'Coller le même texte sous tous les avis.',
           'Répondre à chaud, le soir d’une mauvaise journée.',
-          'Citer le nom complet du client ou des détails de sa commande, ce qui pose un problème de protection des données.',
-          'Laisser un avis sans réponse pendant des semaines.',
+          'Citer le nom complet du client ou les détails de sa commande : c’est une question de protection des données.',
+          'Offrir une remise contre un avis, ce que Google interdit.',
+          'Laisser un avis critique sans réponse pendant des semaines.',
         ],
       },
       {
         id: 'ce-que-komero-prend-en-charge',
         heading: 'Ce que Komero prend en charge',
         paragraphs: [
-          'Komero prépare une réponse personnalisée et courtoise à chaque avis Google, en anonymisant les informations selon la nLPD et le RGPD. Vous relisez, vous ajustez si besoin, et vous publiez en un clic. Rien n’est publié sans votre validation.',
+          'Komero prépare un brouillon de réponse pour chaque avis Google. Vous relisez, vous ajustez si besoin et vous publiez. Rien ne part sans votre validation. Voir [les réponses aux avis Google](/avis-google-ia) et [les tarifs](/tarifs).',
+          'Pour aller plus loin, suivez aussi nos [7 actions pour mieux ressortir sur Google Maps à Lausanne](/blog/referencement-google-maps-lausanne).',
         ],
+      },
+    ],
+    faq: [
+      {
+        id: 'repondre-a-tous-les-avis',
+        question: 'Faut-il répondre à tous les avis Google ?',
+        answer:
+          'Oui, dans la mesure du possible. Si le temps manque, commencez par les avis critiques, puis par les plus récents.',
+      },
+      {
+        id: 'delai-pour-repondre',
+        question: 'En combien de temps faut-il répondre ?',
+        answer:
+          'Visez deux jours pour un avis critique et une semaine pour les autres. Une réponse tardive vaut mieux que pas de réponse.',
+      },
+      {
+        id: 'supprimer-un-avis-negatif',
+        question: 'Peut-on faire supprimer un avis négatif ?',
+        answer:
+          'Seulement s’il ne respecte pas le règlement de Google, et c’est Google qui décide. Sinon, une réponse posée reste votre meilleure option.',
+      },
+      {
+        id: 'avis-et-classement-google-maps',
+        question: 'Répondre aux avis améliore-t-il ma place sur Google Maps ?',
+        answer:
+          'Personne ne peut garantir une position. Des avis réguliers et des réponses soignées rendent surtout votre fiche plus convaincante pour ceux qui la consultent.',
       },
     ],
   },
