@@ -436,9 +436,9 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  },
  home: {
  heroBadge: "✨ L'assistant IA clé en main des commerces de proximité",
- h1: 'L’assistant IA qui simplifie le quotidien et propulse le référencement des commerçants et artisans indépendants.',
+ h1: 'Votre commerce mérite plus de clients. Pas plus de travail.',
  baseline:
- 'Avis Google, posts, appels manqués\u00a0: Komero prépare, vous validez sur votre téléphone entre deux clients. À partir de 24\u00a0CHF par mois, sans engagement.',
+ 'Komero est l’assistant IA des commerçants indépendants. Il prépare vos réponses aux avis, vos posts et vos rappels, tout en favorisant votre référencement. Vous validez entre deux clients.',
  heroHighlights: ['30 jours offerts (sans carte)', 'Arrêt automatique', 'Conforme nLPD & RGPD'],
  primaryCta: 'Recevoir mon bilan Google gratuit',
  secondaryCta: 'Recevoir mon bilan Google gratuit',
@@ -1239,9 +1239,9 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  },
  home: {
  heroBadge: '✨ Der schlüsselfertige KI-Assistent für lokale Geschäfte',
- h1: 'Der KI-Assistent, der unabhängigen Geschäften und Handwerksbetrieben den Alltag erleichtert und ihre Sichtbarkeit auf Google stärkt.',
+ h1: 'Ihr Geschäft verdient mehr Kundschaft. Nicht mehr Arbeit.',
  baseline:
- 'Google-Bewertungen, Beiträge, verpasste Anrufe: Komero bereitet vor, Sie geben zwischen zwei Kunden am Handy frei. Ab 24 CHF pro Monat, ohne Vertragsbindung.',
+ 'Komero ist der KI-Assistent für unabhängige Geschäfte. Er bereitet Ihre Antworten auf Bewertungen, Ihre Beiträge und Ihre Rückmeldungen vor und stärkt dabei Ihre Sichtbarkeit auf Google. Sie geben zwischen zwei Kunden frei.',
  heroHighlights: ['30 Tage gratis (ohne Karte)', 'Automatischer Stopp', 'revDSG- & DSGVO-konform'],
  primaryCta: 'Kostenlosen Google-Check erhalten',
  secondaryCta: 'Kostenlosen Google-Check erhalten',
@@ -2040,9 +2040,9 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  },
  home: {
  heroBadge: '✨ The turnkey AI assistant for local independent shops',
- h1: 'The AI assistant that simplifies the day and boosts the local ranking of independent shops and trades.',
+ h1: 'Your shop deserves more customers. Not more work.',
  baseline:
- 'Google reviews, posts, missed calls: Komero prepares, you approve on your phone between two customers. From 24 CHF per month, no commitment.',
+ 'Komero is the AI assistant for independent shops. It prepares your review replies, your posts and your callbacks, while helping your local ranking. You approve between two customers.',
  heroHighlights: ['30 days free (no card)', 'Automatic stop', 'FADP & GDPR compliant'],
  primaryCta: 'Get my free Google report',
  secondaryCta: 'Get my free Google report',
