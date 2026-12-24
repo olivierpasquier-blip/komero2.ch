@@ -79,6 +79,11 @@
       "statusCode": 301
     },
     {
+      "source": "/informations-legales",
+      "destination": "/mentions-legales",
+      "statusCode": 301
+    },
+    {
       "source": "/radar-quartier",
       "destination": "/veille-concurrence",
       "statusCode": 301
