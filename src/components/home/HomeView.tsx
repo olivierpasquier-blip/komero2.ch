@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { MessageCircle } from 'lucide-react';
 import { Link } from '../Router';
 
 /**
@@ -98,6 +99,9 @@ export interface HomeCopy {
   questionText: string;
   phoneDisplay: string;
   phoneE164: string;
+  /** Lien WhatsApp de l’équipe : bouton affiché seulement s’il est fourni. */
+  whatsappUrl?: string;
+  whatsappLabel?: string;
   aboutLink: string;
   pricingTitle: string;
   pricingIntro: string;
@@ -405,6 +409,18 @@ export function HomeView({
               {copy.aboutLink}
             </Link>
           </p>
+          {copy.whatsappUrl && (
+            <a
+              href={copy.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="home-whatsapp"
+              className="inline-flex items-center gap-2.5 rounded-lg bg-[#047857] px-5 py-3.5 text-base font-bold text-white hover:bg-[#065F46] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#1D4ED8]"
+            >
+              <MessageCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
+              {copy.whatsappLabel}
+            </a>
+          )}
         </div>
       </section>
 

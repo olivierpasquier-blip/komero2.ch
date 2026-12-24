@@ -5,10 +5,12 @@ import {
   Mail,
   MapPin,
   Menu,
+  MessageCircle,
   Phone,
   ShieldCheck,
   X,
 } from 'lucide-react';
+import { WHATSAPP_COPY, getWhatsAppUrl } from '../lib/whatsapp';
 import { SITE_CONFIG, getSubscriptionPortalAction } from '../config/siteConfig';
 import { isBlogArticlePath, isBlogRoutePath } from '../data/blogArticles';
 import { ASSETS, getFeaturesOverview } from '../data/komeroContent';
@@ -689,6 +691,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 </li>
                 <li>
                   <a
+                    href={getWhatsAppUrl(language)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-white font-semibold hover:text-blue-300 transition-colors"
+                  >
+                    <MessageCircle className="w-4 h-4 text-[#10B981] shrink-0" aria-hidden="true" />
+                    <span>{WHATSAPP_COPY[language].long}</span>
+                  </a>
+                </li>
+                <li>
+                  <a
                     href={`mailto:${SITE_CONFIG.contactEmail}`}
                     className="inline-flex items-center gap-2 hover:text-white transition-colors font-medium"
                   >
@@ -889,13 +902,22 @@ export function Layout({ children }: { children: React.ReactNode }) {
           data-testid="mobile-sticky-bar"
           className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-8px_24px_-12px_rgba(15,23,42,0.18)] px-3 py-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] print:hidden"
         >
-          <div className="grid grid-cols-2 gap-2.5 max-w-md mx-auto">
+          <div className="grid grid-cols-[1fr_1fr_1.35fr] gap-2 max-w-md mx-auto">
             <a
               href={`tel:${SITE_CONFIG.contactPhoneE164}`}
               className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-[#1E293B] text-xs font-bold hover:bg-slate-50 transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
             >
               <Phone className="w-3.5 h-3.5 text-[#10B981] shrink-0" aria-hidden="true" />
               <span>{mobileStickyCallLabel}</span>
+            </a>
+            <a
+              href={getWhatsAppUrl(language)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-1.5 px-2 py-2.5 rounded-lg border border-[#047857] bg-emerald-50 text-[#065F46] text-xs font-bold hover:bg-emerald-100 transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+            >
+              <MessageCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>{WHATSAPP_COPY[language].short}</span>
             </a>
             <Link
               to="/#audit-gratuit"
