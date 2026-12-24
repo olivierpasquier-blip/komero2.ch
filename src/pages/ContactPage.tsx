@@ -8,12 +8,14 @@ import {
   Loader2,
   Mail,
   MapPin,
+  MessageCircle,
   Phone,
   Plus,
   RefreshCw,
   Send,
   ShieldCheck,
 } from 'lucide-react';
+import { WHATSAPP_COPY, getWhatsAppUrl } from '../lib/whatsapp';
 import { ASSETS } from '../data/komeroContent';
 import { SITE_CONFIG, type Language } from '../config/siteConfig';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -321,6 +323,25 @@ export function ContactPage() {
               <h2 className="text-base font-bold text-[#1E293B]">{copy.directHeading}</h2>
 
               <div className="space-y-3">
+                <a
+                  href={getWhatsAppUrl(language)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3.5 p-3.5 rounded-xl bg-white border border-[#047857] hover:bg-emerald-50 transition-colors"
+                >
+                  <span className="w-10 h-10 rounded-lg bg-emerald-50 text-[#047857] flex items-center justify-center shrink-0">
+                    <MessageCircle className="w-5 h-5" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <p className="text-xs font-medium text-slate-500">
+                      {WHATSAPP_COPY[language].cardLabel}
+                    </p>
+                    <p className="text-base font-bold text-[#1E293B]">
+                      {WHATSAPP_COPY[language].cardText}
+                    </p>
+                  </div>
+                </a>
+
                 <a
                   href={`tel:${SITE_CONFIG.contactPhoneE164}`}
                   className="flex items-center gap-3.5 p-3.5 rounded-xl bg-white border border-slate-200 hover:border-[#2563EB] transition-colors"

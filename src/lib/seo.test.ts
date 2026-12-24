@@ -664,6 +664,7 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
   );
   assert.ok(stickyBarMatch, 'Expected mobile sticky bottom bar');
   assert.ok(stickyBarMatch[0].includes('href="tel:+33768496626"'));
+  assert.ok(stickyBarMatch[0].includes('href="https://wa.me/33768496626?text='));
   assert.ok(stickyBarMatch[0].includes('href="/#audit-gratuit"'));
 
   // Exact section order on HomePage

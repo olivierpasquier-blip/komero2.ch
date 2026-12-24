@@ -6,8 +6,9 @@ import { getPricingFaq, getPricingPlans } from '../data/komeroContent';
 import { useLanguage } from '../i18n/LanguageContext';
 import { TRANSLATIONS } from '../i18n/translations';
 import { trackReserveSpotClick } from '../lib/analytics';
+import { WHATSAPP_COPY, getWhatsAppUrl } from '../lib/whatsapp';
 
-type LocalCopy = Omit<HomeCopy, 'h1' | 'intro' | 'premiumLine' | 'primaryCta' | 'trialCta'>;
+type LocalCopy = Omit<HomeCopy, 'h1' | 'intro' | 'premiumLine' | 'primaryCta' | 'trialCta' | 'whatsappUrl' | 'whatsappLabel'>;
 
 const OFFER_MEDIA = {
   quotidien: { image: '/assets/komero-salon-coiffure-repondeur-sms.webp' },
@@ -600,6 +601,8 @@ export function HomePage() {
     premiumLine: home.heroOfferLine,
     primaryCta: home.primaryCta,
     trialCta: home.trialCta,
+    whatsappUrl: getWhatsAppUrl(language),
+    whatsappLabel: WHATSAPP_COPY[language].long,
   };
 
   const plans: HomePlanView[] = getPricingPlans(language).map((plan) => ({
