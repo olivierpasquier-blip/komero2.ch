@@ -139,7 +139,7 @@ export function RadarInlineForm() {
       onSubmit={handleSubmit}
       noValidate
       data-testid="radar-inline-form"
-      className="rounded-2xl bg-white p-4 sm:p-6 space-y-4 text-[#1E293B]"
+      className="space-y-4 text-[#1E293B]"
     >
       <div className="space-y-1.5">
         <label htmlFor="radar-commerce" className="block text-sm font-semibold text-[#1E293B]">

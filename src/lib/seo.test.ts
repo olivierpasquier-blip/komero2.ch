@@ -553,9 +553,9 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
     en: 'A retail expert and a software specialist: a tool designed for your shop.',
   } as const;
   const homeTeamTitleByLang = {
-    fr: 'Un gestionnaire de magasin et un spécialiste de l’informatique',
-    de: 'Ein Ladenprofi und ein Informatikspezialist',
-    en: 'A shop manager and an IT specialist',
+    fr: 'L’un a tenu la boutique. L’autre a construit l’outil.',
+    de: 'Der eine führte den Laden. Der andere baute das Werkzeug.',
+    en: 'One ran the shop. The other built the tool.',
   } as const;
 
   const teamHtmlFr = renderToString(
@@ -593,15 +593,15 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
   // Key H1 assertions (CRO homepage H1 across FR/DE/EN + Swiss-differentiated pages)
   assert.equal(
     TRANSLATIONS.fr.home.h1,
-    'L’assistant IA qui simplifie le quotidien et propulse le référencement des commerçants et artisans indépendants.'
+    'Votre commerce mérite plus de clients. Pas plus de travail.'
   );
   assert.equal(
     TRANSLATIONS.de.home.h1,
-    'Der KI-Assistent, der unabhängigen Geschäften und Handwerksbetrieben den Alltag erleichtert und ihre Sichtbarkeit auf Google stärkt.'
+    'Ihr Geschäft verdient mehr Kundschaft. Nicht mehr Arbeit.'
   );
   assert.equal(
     TRANSLATIONS.en.home.h1,
-    'The AI assistant that simplifies the day and boosts the local ranking of independent shops and trades.'
+    'Your shop deserves more customers. Not more work.'
   );
   assert.equal(
     TRANSLATIONS.fr.googleProfile.h1,
@@ -629,7 +629,7 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
   );
   assert.ok(
     homeHtmlFr.includes(
-      'Avis Google, posts, appels manqués\u00a0: Komero prépare, vous validez sur votre téléphone entre deux clients. À partir de 24\u00a0CHF par mois, sans engagement.'
+      'Komero est l’assistant IA des commerçants indépendants. Il prépare vos réponses aux avis, vos posts et vos rappels, tout en favorisant votre référencement. Vous validez entre deux clients.'
     )
   );
   assert.ok(
@@ -642,7 +642,7 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
   );
   assert.ok(homeHtmlFr.includes('Recevoir mon bilan Google gratuit'));
   assert.ok(homeHtmlFr.includes('href="/#audit-gratuit"'));
-  assert.ok(homeHtmlFr.includes('Essayer 30 jours gratuitement'));
+  assert.ok(homeHtmlFr.includes('Essayer Essentiel 30 jours'));
   assert.ok(homeHtmlFr.includes('data-testid="home-demo"'));
   assert.ok(homeHtmlFr.includes('Exemple'));
   assert.ok(!homeHtmlFr.includes('Vue PC'));
@@ -670,10 +670,11 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
   // Exact section order on HomePage
   const expectedHomeSectionOrder = [
     'hero',
-    'offer',
-    'control',
-    'report',
+    'steps',
+    'day',
+    'listing',
     'team',
+    'proof',
     'pricing',
     'faq',
     'blog',
@@ -769,11 +770,11 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
 
   // HomePage FAQ (price, trial end, kept number, approval, nLPD data protection)
   for (const faqId of [
+    'temps-demarrer',
     'changer-numero',
-    'aise-informatique',
+    'ton-des-reponses',
+    'premier-sur-google',
     'fin-essai',
-    'combien-coute',
-    'publie-a-ma-place',
     'hebergement-donnees',
   ]) {
     assert.ok(
@@ -847,19 +848,19 @@ test('every prerendered route renders exactly one H1 across FR, DE, and EN, and 
       if (lang === 'fr' && entry.routePath === '/') {
         assert.equal(
           plainH1,
-          'L’assistant IA qui simplifie le quotidien et propulse le référencement des commerçants et artisans indépendants.'
+          'Votre commerce mérite plus de clients. Pas plus de travail.'
         );
       }
       if (lang === 'de' && entry.routePath === '/') {
         assert.equal(
           plainH1,
-          'Der KI-Assistent, der unabhängigen Geschäften und Handwerksbetrieben den Alltag erleichtert und ihre Sichtbarkeit auf Google stärkt.'
+          'Ihr Geschäft verdient mehr Kundschaft. Nicht mehr Arbeit.'
         );
       }
       if (lang === 'en' && entry.routePath === '/') {
         assert.equal(
           plainH1,
-          'The AI assistant that simplifies the day and boosts the local ranking of independent shops and trades.'
+          'Your shop deserves more customers. Not more work.'
         );
       }
       if (lang === 'fr' && entry.routePath === '/gestion-fiche-google') {
