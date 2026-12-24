@@ -23,7 +23,7 @@ const PHONE = {
 const HOME_COPY: Record<Language, LocalCopy> = {
   fr: {
     proof: 
-      'Imaginé près de Lyon par deux associés complémentaires\u00a0: 10 ans à la tête d’un magasin et un expert logiciel qui rend l’outil invisible.',
+      'Imaginé près de Lyon par deux associés complémentaires\u00a0: 15 ans d’expérience dans le commerce et un expert logiciel qui rend l’outil invisible.',
     demo: {
       label: 'Exemple\u00a0: la journée d’un salon de coiffure',
       dailyLabel: 'Votre quotidien, simplifié',
@@ -150,7 +150,7 @@ const HOME_COPY: Record<Language, LocalCopy> = {
     team: [
       {
         title: 'Le magasin\u00a0: un outil qui suit votre rythme',
-        text: 'Olivier a dirigé des magasins pendant dix ans, puis des commerces à Genève et à Vésenaz. Il sait qu’entre la caisse, les livraisons et les clients, les avis et les posts passent toujours après.',
+        text: 'Olivier a 15 ans d’expérience dans le commerce spécialisé\u00a0: des magasins en France, puis des commerces à Genève et à Vésenaz. Il sait qu’entre la caisse, les livraisons et les clients, les avis et les posts passent toujours après.',
         benefit:
           'seulement les fonctions utiles, des mots simples, et des textes qui parlent à vos clients comme vous le feriez.',
       },
@@ -177,7 +177,7 @@ const HOME_COPY: Record<Language, LocalCopy> = {
   },
   de: {
     proof: 
-      'In der Nähe von Lyon erdacht von zwei Partnern, die sich ergänzen: 10 Jahre Ladenleitung und ein Software-Experte, der die Technik unsichtbar macht.',
+      'In der Nähe von Lyon erdacht von zwei Partnern, die sich ergänzen: 15 Jahre Erfahrung im Detailhandel und ein Software-Experte, der die Technik unsichtbar macht.',
     demo: {
       label: 'Beispiel: ein Tag im Coiffeursalon',
       dailyLabel: 'Ihr Alltag, vereinfacht',
@@ -304,7 +304,7 @@ const HOME_COPY: Record<Language, LocalCopy> = {
     team: [
       {
         title: 'Der Laden: ein Werkzeug in Ihrem Rhythmus',
-        text: 'Olivier hat zehn Jahre lang Filialen geleitet, danach Geschäfte in Genf und Vésenaz. Er weiss: Zwischen Kasse, Lieferungen und Kundschaft kommen Bewertungen und Beiträge immer zuletzt.',
+        text: 'Olivier hat 15 Jahre Erfahrung im Fachhandel: Filialen in Frankreich, danach Geschäfte in Genf und Vésenaz. Er weiss: Zwischen Kasse, Lieferungen und Kundschaft kommen Bewertungen und Beiträge immer zuletzt.',
         benefit:
           'nur nützliche Funktionen, einfache Worte und Texte, die Ihre Kundschaft so ansprechen, wie Sie es tun würden.',
       },
@@ -330,7 +330,7 @@ const HOME_COPY: Record<Language, LocalCopy> = {
   },
   en: {
     proof: 
-      'Created near Lyon by two complementary partners: 10 years running a shop, and a software expert who makes the tool invisible.',
+      'Created near Lyon by two complementary partners: 15 years of retail experience, and a software expert who makes the tool invisible.',
     demo: {
       label: 'Example: a day at a hair salon',
       dailyLabel: 'Your day, made simpler',
@@ -456,7 +456,7 @@ const HOME_COPY: Record<Language, LocalCopy> = {
     team: [
       {
         title: 'The shop: a tool that follows your pace',
-        text: 'Olivier managed stores for ten years, then shops in Geneva and Vésenaz. He knows that between the till, deliveries and customers, reviews and posts always come last.',
+        text: 'Olivier has 15 years of experience in specialty retail: stores in France, then shops in Geneva and Vésenaz. He knows that between the till, deliveries and customers, reviews and posts always come last.',
         benefit:
           'only the features you need, plain words, and texts that speak to your customers the way you would.',
       },
