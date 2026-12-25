@@ -135,7 +135,7 @@ export function buildLegalContent(
           id: 'donnees-collectees',
           heading: '2. Bearbeitete Daten & Zwecke',
           paragraphs: [
-            'Über das Kontakt- und Demo-Formular erhebt Komero ausschliesslich die von Ihnen eingegebenen Daten (Geschäftsname, PLZ/Ort, Telefonnummer sowie optional Branche, E-Mail, Anliegen und Nachricht), um Ihre Anfrage zu bearbeiten und Ihre Demo vorzubereiten.',
+            'Über das Kontakt- und Demo-Formular erhebt Komero ausschliesslich die von Ihnen eingegebenen Daten (Geschäftsname, PLZ/Ort, Telefonnummer oder E-Mail je nach Formular sowie optional Branche, Anliegen und Nachricht), um Ihre Anfrage zu bearbeiten und Ihre Demo vorzubereiten.',
             'Im Rahmen des laufenden Dienstes werden die für Google-Bewertungen, Social-Media-Beiträge und SMS erforderlichen Daten gemäss revDSG (Schweiz) und DSGVO mit aktiver Anonymisierung vor der KI-Verarbeitung behandelt.',
           ],
         },
@@ -285,7 +285,7 @@ export function buildLegalContent(
           id: 'donnees-collectees',
           heading: '2. Data Collected & Purposes',
           paragraphs: [
-            'Through the contact and demo request form, Komero only collects the details you submit (business name, postal code/city, mobile phone, plus optional sector, email, topic, and message) to handle your inquiry and prepare your demonstration.',
+            'Through the contact and demo request form, Komero only collects the details you submit (business name, postal code/city, mobile phone or email depending on the form, plus optional sector, topic, and message) to handle your inquiry and prepare your demonstration.',
             'Within the active platform, data needed for Google reviews, social posts, and SMS is processed strictly under the Swiss FADP and GDPR, with active anonymization before AI processing.',
           ],
         },
@@ -434,7 +434,7 @@ export function buildLegalContent(
         id: 'donnees-collectees',
         heading: '2. Données collectées et finalités',
         paragraphs: [
-          'Via le formulaire de contact et de demande de démo, Komero collecte uniquement les données que vous transmettez (nom du commerce, NPA/ville, téléphone portable, et de façon facultative secteur, e-mail, sujet et message) afin de traiter votre demande et préparer votre démonstration.',
+          'Via le formulaire de contact et de demande de démo, Komero collecte uniquement les données que vous transmettez (nom du commerce, NPA/ville, téléphone portable ou e-mail selon le formulaire, et de façon facultative secteur, sujet et message) afin de traiter votre demande et préparer votre démonstration.',
           'Dans le cadre de l’utilisation du service, les données nécessaires à la gestion de vos avis Google, réseaux sociaux et SMS sont traitées conformément à la Loi fédérale suisse sur la protection des données (nLPD) et au RGPD, avec anonymisation active avant traitement par l’IA.',
         ],
       },

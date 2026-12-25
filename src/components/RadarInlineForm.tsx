@@ -23,9 +23,16 @@ import {
 } from '../lib/prospect';
 import { Link } from './Router';
 
+const EMAIL_COPY = {
+  fr: { label: 'Votre e-mail', done: 'Votre demande est partie.' },
+  de: { label: 'Ihre E-Mail', done: 'Ihre Anfrage ist unterwegs.' },
+  en: { label: 'Your email', done: 'Your request has been sent.' },
+} as const;
+
 export function RadarInlineForm() {
   const { language } = useLanguage();
   const contactCopy = TRANSLATIONS[language].contact;
+  const emailCopy = EMAIL_COPY[language];
   const homeCopy = TRANSLATIONS[language].home;
   const auditSubject = getContactSubjects(language)[1];
 
@@ -68,7 +75,7 @@ export function RadarInlineForm() {
       sujet: getContactSubjects(language)[1],
     };
 
-    const validation = validateProspectForm(payloadInput, language);
+    const validation = validateProspectForm(payloadInput, language, { contactBy: 'email' });
     if (Object.keys(validation).length > 0) {
       setErrors(validation);
       return;
@@ -115,7 +122,7 @@ export function RadarInlineForm() {
           </span>
           <div className="space-y-1">
             <h3 className="text-lg font-extrabold text-[#1E293B]">
-              {contactCopy.step1DoneTitle}
+              {emailCopy.done}
             </h3>
             <p className="text-sm text-slate-700 leading-relaxed">
               {homeCopy.radarFormCallbackNote}
@@ -202,27 +209,27 @@ export function RadarInlineForm() {
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor="radar-tel" className="block text-sm font-semibold text-[#1E293B]">
-            {contactCopy.labels.tel} <span className="text-red-600">*</span>
+          <label htmlFor="radar-email" className="block text-sm font-semibold text-[#1E293B]">
+            {emailCopy.label} <span className="text-red-600">*</span>
           </label>
           <input
-            id="radar-tel"
-            name="tel"
-            type="tel"
+            id="radar-email"
+            name="email"
+            type="email"
             required
-            autoComplete="tel"
-            placeholder={contactCopy.labels.telPlaceholder}
-            value={formState.tel}
-            onChange={(e) => handleFieldChange('tel', e.target.value)}
-            aria-invalid={Boolean(errors.tel)}
-            aria-describedby={errors.tel ? 'radar-error-tel' : undefined}
+            autoComplete="email"
+            placeholder={contactCopy.labels.emailPlaceholder}
+            value={formState.email}
+            onChange={(e) => handleFieldChange('email', e.target.value)}
+            aria-invalid={Boolean(errors.email)}
+            aria-describedby={errors.email ? 'radar-error-email' : undefined}
             className={`w-full rounded-xl border bg-white px-4 py-3 text-base sm:text-sm text-[#1E293B] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2563EB] ${
-              errors.tel ? 'border-red-500' : 'border-slate-300'
+              errors.email ? 'border-red-500' : 'border-slate-300'
             }`}
           />
-          {errors.tel && (
-            <p id="radar-error-tel" role="alert" className="text-xs font-medium text-red-600">
-              {errors.tel}
+          {errors.email && (
+            <p id="radar-error-email" role="alert" className="text-xs font-medium text-red-600">
+              {errors.email}
             </p>
           )}
         </div>

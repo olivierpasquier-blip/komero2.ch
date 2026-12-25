@@ -214,6 +214,7 @@ const VALIDATION_MESSAGES: Record<
     postalInvalid: string;
     telEmpty: string;
     telInvalid: string;
+    emailEmpty: string;
     emailInvalid: string;
     metier: string;
     sujet: string;
@@ -226,6 +227,7 @@ const VALIDATION_MESSAGES: Record<
     postalInvalid: 'Indiquez une ville ou un NPA suisse à 4 chiffres (ex. 1003).',
     telEmpty: 'Indiquez votre numéro de téléphone portable.',
     telInvalid: 'Format attendu : numéro suisse ou international (ex. +41 79 123 45 67).',
+    emailEmpty: 'Indiquez votre adresse e-mail.',
     emailInvalid: 'Vérifiez le format de votre adresse e-mail.',
     metier: "Sélectionnez votre secteur d'activité.",
     sujet: 'Sélectionnez le sujet ou la formule souhaitée.',
@@ -238,6 +240,7 @@ const VALIDATION_MESSAGES: Record<
     postalInvalid: 'Bitte geben Sie einen Ort oder eine 4-stellige Schweizer PLZ an (z. B. 8001).',
     telEmpty: 'Bitte geben Sie Ihre Mobilnummer an.',
     telInvalid: 'Erwartetes Format: Schweizer oder internationale Nummer (z. B. +41 79 123 45 67).',
+    emailEmpty: 'Bitte geben Sie Ihre E-Mail-Adresse an.',
     emailInvalid: 'Bitte prüfen Sie Ihre E-Mail-Adresse.',
     metier: 'Bitte wählen Sie Ihre Branche aus.',
     sujet: 'Bitte wählen Sie Ihr Anliegen oder gewünschtes Paket aus.',
@@ -250,6 +253,7 @@ const VALIDATION_MESSAGES: Record<
     postalInvalid: 'Please enter a city or a 4-digit Swiss postal code (e.g. 8001).',
     telEmpty: 'Please enter your mobile phone number.',
     telInvalid: 'Expected format: Swiss or international number (e.g. +41 79 123 45 67).',
+    emailEmpty: 'Please enter your email address.',
     emailInvalid: 'Please check your email address format.',
     metier: 'Please select your business sector.',
     sujet: 'Please select your topic or preferred plan.',
@@ -261,7 +265,7 @@ const VALIDATION_MESSAGES: Record<
 export function validateProspectForm(
   input: ProspectFormInput,
   lang: Language = 'fr',
-  options?: { requireDetails?: boolean }
+  options?: { requireDetails?: boolean; contactBy?: 'tel' | 'email' }
 ): ProspectValidationErrors {
   const msg = VALIDATION_MESSAGES[lang];
   const errors: ProspectValidationErrors = {};
@@ -276,9 +280,12 @@ export function validateProspectForm(
     errors.code_postal = msg.postalInvalid;
   }
 
-  if (!input.tel.trim()) {
+  if (options?.contactBy === 'email') {
+    if (!input.email.trim()) errors.email = msg.emailEmpty;
+  } else if (!input.tel.trim()) {
     errors.tel = msg.telEmpty;
-  } else if (!isValidSwissOrEuropeanPhone(input.tel)) {
+  }
+  if (input.tel.trim() && !isValidSwissOrEuropeanPhone(input.tel)) {
     errors.tel = msg.telInvalid;
   }
 
@@ -356,7 +363,7 @@ export function buildProspectMailtoUrl(
     `- Secteur : ${payload.metier}`,
     `- NPA / PLZ / Ville : ${payload.code_postal}`,
     `- Nom : ${payload.nom}`,
-    `- Téléphone : ${payload.tel}`,
+    `- Téléphone : ${payload.tel || '—'}`,
     `- Email : ${payload.email || '—'}`,
     `- Besoin : ${payload.besoin}`,
     `- Langue : ${payload.langue.toUpperCase()}`,

@@ -699,11 +699,12 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
   assert.ok(homeHtmlFr.includes('data-testid="radar-inline-form"'));
   assert.ok(homeHtmlFr.includes('id="radar-commerce"'));
   assert.ok(homeHtmlFr.includes('id="radar-code-postal"'));
-  assert.ok(homeHtmlFr.includes('id="radar-tel"'));
+  assert.ok(homeHtmlFr.includes('id="radar-email"'));
+  assert.ok(!homeHtmlFr.includes('id="radar-tel"'));
   assert.ok(homeHtmlFr.includes('id="radar-consent"'));
   assert.ok(
     homeHtmlFr.includes(
-      'Olivier vous rappelle pour vous présenter le résultat en 5 minutes. Gratuit et sans engagement.'
+      'Vous recevez votre bilan par e-mail sous 24 h. Gratuit et sans engagement.'
     )
   );
   assert.ok(homeHtmlFr.includes('data-testid="footer-manage-cookies"'));
