@@ -35,10 +35,10 @@ const HOME_COPY: Record<Language, LocalCopy> = {
     steps: [
       {
         title: 'D’abord\u00a0: votre bilan',
-        text: 'Votre place dans le quartier, noir sur blanc. Olivier le relit avant de vous en parler.',
+        text: 'Votre place dans le quartier, noir sur blanc. Olivier le relit, puis vous l’envoie par e-mail.',
       },
       {
-        title: 'Puis\u00a0: 5 minutes au téléphone',
+        title: 'Puis, si vous voulez\u00a0: 5 minutes au téléphone',
         text: 'Olivier vous présente le résultat et répond à vos questions. Vous ne vous engagez à rien.',
       },
       {
@@ -165,10 +165,10 @@ const HOME_COPY: Record<Language, LocalCopy> = {
     steps: [
       {
         title: 'Zuerst: Ihr Google-Check',
-        text: 'Ihr Platz im Quartier, schwarz auf weiss. Olivier prüft ihn, bevor er mit Ihnen spricht.',
+        text: 'Ihr Platz im Quartier, schwarz auf weiss. Olivier prüft ihn und schickt ihn Ihnen per E-Mail.',
       },
       {
-        title: 'Dann: 5 Minuten am Telefon',
+        title: 'Dann, wenn Sie möchten: 5 Minuten am Telefon',
         text: 'Olivier zeigt Ihnen das Ergebnis und beantwortet Ihre Fragen. Ganz unverbindlich.',
       },
       {
@@ -294,10 +294,10 @@ const HOME_COPY: Record<Language, LocalCopy> = {
     steps: [
       {
         title: 'First: your report',
-        text: 'Your place in the neighborhood, in black and white. Olivier checks it before he talks to you.',
+        text: 'Your place in the neighborhood, in black and white. Olivier checks it, then emails it to you.',
       },
       {
-        title: 'Then: 5 minutes by phone',
+        title: 'Then, if you like: 5 minutes by phone',
         text: 'Olivier walks you through the result and answers your questions. No strings attached.',
       },
       {

@@ -112,6 +112,12 @@ test('validateProspectForm enforces Step 1 (3 essential fields + nLPD/revDSG/FAD
   assert.deepEqual(validateProspectForm(expressValid, 'de'), {});
   assert.deepEqual(validateProspectForm(expressValid, 'en'), {});
 
+  // Bilan gratuit : l'e-mail suffit, le téléphone n'est plus demandé
+  const parEmail = { ...expressValid, tel: '', email: 'claire@exemple.ch' };
+  assert.deepEqual(validateProspectForm(parEmail, 'fr', { contactBy: 'email' }), {});
+  assert.ok(validateProspectForm({ ...parEmail, email: '' }, 'de', { contactBy: 'email' }).email);
+  assert.ok(validateProspectForm(parEmail, 'fr').tel);
+
   assert.ok(validateProspectForm(invalidInput, 'de').rgpdConsent?.includes('revDSG'));
   assert.ok(validateProspectForm(invalidInput, 'en').rgpdConsent?.includes('FADP'));
 });

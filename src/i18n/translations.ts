@@ -448,7 +448,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  "SMS d'appel manqué inclus dans Premium, 59 CHF/mois, sans engagement.",
  heroFounderLine: 'Pensé pour le comptoir, pas pour le bureau. Vous validez entre deux clients.',
  radarFormCallbackNote:
- 'Olivier vous rappelle pour vous présenter le résultat en 5 minutes. Gratuit et sans engagement.',
+ 'Vous recevez votre bilan par e-mail sous 24 h. Gratuit et sans engagement.',
  sectorsLine:
  'Boulangers · Coiffeurs · Restaurateurs · Cavistes · Boutiques · Artisans de quartier en Suisse',
  reassuranceAria: 'Engagements Komero Suisse',
@@ -1251,7 +1251,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  'SMS bei verpasstem Anruf in Premium enthalten, 59 CHF/Monat, ohne Vertragsbindung.',
  heroFounderLine: 'Für die Ladentheke gemacht, nicht fürs Büro. Sie geben zwischen zwei Kunden frei.',
  radarFormCallbackNote:
- 'Olivier ruft Sie zurück, um Ihnen das Ergebnis in 5 Minuten vorzustellen. Kostenlos und unverbindlich.',
+ 'Sie erhalten Ihren Google-Check innert 24 Stunden per E-Mail. Kostenlos und unverbindlich.',
  sectorsLine:
  'Bäckereien · Coiffeursalons · Restaurants · Weinhandlungen · Boutiquen · Quartierläden in der Schweiz',
  reassuranceAria: 'Komero Schweiz Versprechen',
@@ -2052,7 +2052,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  'Missed-call SMS included in Premium, 59 CHF/month, no commitment.',
  heroFounderLine: 'Built for the shop counter, not the office. You approve between two customers.',
  radarFormCallbackNote:
- 'Olivier calls you back to walk you through the result in 5 minutes. Free and with no obligation.',
+ 'You receive your report by email within 24 hours. Free and with no obligation.',
  sectorsLine:
  'Bakeries · Hair Salons · Restaurants · Wine Shops · Boutiques · Local Artisans in Switzerland',
  reassuranceAria: 'Komero Switzerland commitments',
