@@ -1,10 +1,9 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   ArrowRight,
   Check,
   ChevronDown,
   Gift,
-  Lock,
   MessageSquare,
   Minus,
   ShieldCheck,
@@ -26,6 +25,18 @@ const FRANCE_PRICING_LABEL = {
   en: 'Is your shop in France? See prices in euros',
 } as const;
 
+const DIRECT_PAYMENT_LABEL = {
+  fr: 'Déjà décidé ? Payer directement',
+  de: 'Schon entschieden? Direkt bezahlen',
+  en: 'Already decided? Pay directly',
+} as const;
+
+const CGV_REMINDER_LABEL = {
+  fr: 'Cochez d’abord la case des Conditions Générales de Vente, puis cliquez de nouveau.',
+  de: 'Bitte akzeptieren Sie zuerst die AGB und klicken Sie dann erneut.',
+  en: 'Please accept the Terms of Sale first, then click again.',
+} as const;
+
 export function PricingPage() {
   const { language } = useLanguage();
   const copy = TRANSLATIONS[language].pricing;
@@ -34,6 +45,14 @@ export function PricingPage() {
   const pricingFaq = getPricingFaq(language);
 
   const [directCgvAccepted, setDirectCgvAccepted] = useState(false);
+  const [cgvReminder, setCgvReminder] = useState(false);
+  const cgvCheckboxRef = useRef<HTMLInputElement>(null);
+
+  /** Bouton cliqué sans les CGV : on explique et on place le curseur sur la case. */
+  const remindCgv = () => {
+    setCgvReminder(true);
+    cgvCheckboxRef.current?.focus();
+  };
   const [openFaqId, setOpenFaqId] = useState<string | null>(pricingFaq[0]?.id ?? null);
 
   const toggleFaq = (id: string) => {
@@ -164,6 +183,15 @@ export function PricingPage() {
                     <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                   </Link>
                   <p className="text-center text-xs text-slate-500">{copy.trialCardNote}</p>
+                  <p className="text-center text-sm">
+                    <a
+                      href="#paiement-direct"
+                      data-direct-link={plan.id}
+                      className="inline-block py-1 font-semibold text-[#2563EB] underline underline-offset-2 hover:text-[#1D4ED8]"
+                    >
+                      {DIRECT_PAYMENT_LABEL[language]}
+                    </a>
+                  </p>
                 </div>
               </article>
             ))}
@@ -345,8 +373,9 @@ export function PricingPage() {
 
           {/* 5. BLOC DISCRET PAIEMENT DIRECT STRIPE (CGV OBLIGATOIRES) */}
           <div
+            id="paiement-direct"
             data-testid="direct-checkout-block"
-            className="mt-10 rounded-2xl border border-slate-200/90 bg-[#F8FAFC]/80 p-6 sm:p-7 space-y-5"
+            className="scroll-mt-28 mt-10 rounded-2xl border border-slate-200/90 bg-[#F8FAFC]/80 p-6 sm:p-7 space-y-5"
           >
             <div className="space-y-1">
               <h3 className="text-base sm:text-lg font-bold text-[#1E293B]">
@@ -371,7 +400,9 @@ export function PricingPage() {
               className={`rounded-xl border p-3.5 transition-colors ${
                 directCgvAccepted
                   ? 'border-emerald-300 bg-emerald-50/70'
-                  : 'border-slate-200 bg-white'
+                  : cgvReminder
+                    ? 'border-amber-500 bg-amber-50'
+                    : 'border-slate-200 bg-white'
               }`}
             >
               <label
@@ -379,10 +410,14 @@ export function PricingPage() {
                 className="flex items-start gap-3 cursor-pointer select-none"
               >
                 <input
+                  ref={cgvCheckboxRef}
                   id="cgv-consent-direct"
                   type="checkbox"
                   checked={directCgvAccepted}
-                  onChange={(e) => setDirectCgvAccepted(e.target.checked)}
+                  onChange={(e) => {
+                    setDirectCgvAccepted(e.target.checked);
+                    setCgvReminder(false);
+                  }}
                   className="mt-0.5 h-4.5 w-4.5 rounded border-slate-300 text-[#2563EB] focus:ring-[#2563EB] shrink-0 cursor-pointer"
                 />
                 <span className="text-xs sm:text-sm text-[#1E293B] leading-snug">
@@ -416,20 +451,22 @@ export function PricingPage() {
                   <button
                     key={plan.id}
                     type="button"
-                    disabled
+                    onClick={remindCgv}
                     data-plan-cta={plan.id}
-                    aria-describedby="cgv-consent-direct"
-                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-200 text-slate-500 text-xs sm:text-sm font-semibold cursor-not-allowed opacity-85"
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#1E293B] bg-white hover:bg-slate-50 text-[#1E293B] text-xs sm:text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#1E293B]"
                   >
-                    <Lock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span>{plan.ctaLabel}</span>
+                    <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                   </button>
                 )
               )}
             </div>
 
-            <p className="text-xs text-slate-500">
-              {directCgvAccepted ? copy.stripeRedirectNote : copy.stripeLockedNote}
+            <p
+              role="status"
+              className={cgvReminder ? 'text-sm font-semibold text-amber-800' : 'text-xs text-slate-500'}
+            >
+              {cgvReminder ? CGV_REMINDER_LABEL[language] : directCgvAccepted ? copy.stripeRedirectNote : copy.stripeLockedNote}
             </p>
           </div>
         </div>
