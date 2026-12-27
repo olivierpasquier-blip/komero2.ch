@@ -87,6 +87,54 @@
       "source": "/radar-quartier",
       "destination": "/veille-concurrence",
       "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "de"
+        }
+      ],
+      "destination": "/de",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path((?!(?:blog|de|en)(?:/|$)).+)",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "de"
+        }
+      ],
+      "destination": "/de/:path",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path((?!(?:blog|de|en)(?:/|$)).+)",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en/:path",
+      "statusCode": 301
     }
   ],
   "headers": [
@@ -151,6 +199,14 @@
     {
       "source": "/llms.txt",
       "destination": "/llms.txt"
+    },
+    {
+      "source": "/de/(.*)",
+      "destination": "/de/index.html"
+    },
+    {
+      "source": "/en/(.*)",
+      "destination": "/en/index.html"
     },
     {
       "source": "/(.*)",

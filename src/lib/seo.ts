@@ -53,7 +53,7 @@ export const OG_IMAGE_URL = `${SITE_ORIGIN}/assets/komero-og-1200x630.png`;
 export const LOGO_IMAGE_URL = `${SITE_ORIGIN}/assets/komero-logo-header.png`;
 
 export interface HreflangAlternate {
-  hrefLang: 'fr-CH' | 'fr-FR' | 'x-default';
+  hrefLang: 'fr-CH' | 'fr-FR' | 'de-CH' | 'en-CH' | 'x-default';
   href: string;
 }
 
@@ -750,10 +750,41 @@ export function normalizeRoutePath(pathname: string): RoutePath {
  return '/';
 }
 
-export function getCanonicalUrl(path: RoutePath): string {
+/** Le blog n'est pas traduit : il n'existe qu'en français, sans préfixe. */
+export function isBlogRoutePath(path: RoutePath): boolean {
+ return path === '/blog' || isBlogArticlePath(path);
+}
+
+/**
+ * L'URL seule décide de la langue : /de/... = allemand, /en/... = anglais, sinon français.
+ */
+export function parseLocalizedPath(pathname: string): { path: RoutePath; language: Language } {
+ const match = /^\/(de|en)(?=\/|$)/.exec(pathname);
+ if (!match) {
+ return { path: normalizeRoutePath(pathname), language: 'fr' };
+ }
+ const path = normalizeRoutePath(pathname.slice(match[0].length) || '/');
+ return { path, language: isBlogRoutePath(path) ? 'fr' : (match[1] as Language) };
+}
+
+/** Chemin public d'une page dans une langue : ('/tarifs', 'de') -> '/de/tarifs'. */
+export function getLocalizedPath(path: RoutePath, lang: Language = 'fr'): string {
+ if (lang === 'fr' || isBlogRoutePath(path)) return path;
+ return path === '/' ? `/${lang}` : `/${lang}${path}`;
+}
+
+/** Ajoute le préfixe de langue à un lien interne, en gardant ses paramètres et son ancre. */
+export function localizeHref(href: string, lang: Language): string {
+ if (lang === 'fr' || !href.startsWith('/') || href.startsWith('//')) return href;
+ const [, pathname, rest] = /^([^?#]*)(.*)$/.exec(href)!;
+ if (/^\/(de|en)(\/|$)/.test(pathname)) return href;
+ return `${getLocalizedPath(normalizeRoutePath(pathname), lang)}${rest}`;
+}
+
+export function getCanonicalUrl(path: RoutePath, lang: Language = 'fr'): string {
  const canonicalPath =
  path === '/repondeur-sms' ? '/repondeur-sms-whatsapp' : path;
- return canonicalPath === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${canonicalPath}`;
+ return `${SITE_ORIGIN}${getLocalizedPath(canonicalPath, lang)}`;
 }
 
 export function getPageOgImage(path: RoutePath): string {
@@ -780,6 +811,12 @@ export function getHreflangAlternates(path: RoutePath): HreflangAlternate[] {
  return [
  { hrefLang: 'fr-FR', href: frUrl },
  { hrefLang: 'fr-CH', href: chUrl },
+ ...(isBlogRoutePath(path)
+ ? []
+ : ([
+ { hrefLang: 'de-CH', href: getCanonicalUrl(path, 'de') },
+ { hrefLang: 'en-CH', href: getCanonicalUrl(path, 'en') },
+ ] as const)),
  { hrefLang: 'x-default', href: frUrl },
  ];
 }
@@ -849,7 +886,7 @@ export function buildSoftwareApplicationJsonLd(lang: Language = 'fr'): Record<st
  name: 'Komero',
  applicationCategory: 'BusinessApplication',
  operatingSystem: 'Web, iOS, Android',
- url: `${SITE_ORIGIN}/`,
+ url: getCanonicalUrl('/', lang),
  description: copy.description,
  offers: [
  {
@@ -857,7 +894,7 @@ export function buildSoftwareApplicationJsonLd(lang: Language = 'fr'): Record<st
  name: copy.essentielName,
  price: SITE_CONFIG.priceEssentielValue,
  priceCurrency: 'CHF',
- url: `${SITE_ORIGIN}/tarifs`,
+ url: getCanonicalUrl('/tarifs', lang),
  description: copy.essentielDesc,
  },
  {
@@ -865,7 +902,7 @@ export function buildSoftwareApplicationJsonLd(lang: Language = 'fr'): Record<st
  name: copy.premiumName,
  price: SITE_CONFIG.pricePremiumValue,
  priceCurrency: 'CHF',
- url: `${SITE_ORIGIN}/tarifs`,
+ url: getCanonicalUrl('/tarifs', lang),
  description: copy.premiumDesc,
  },
  ],
@@ -966,7 +1003,7 @@ export function buildBreadcrumbJsonLd(
  '@type': 'ListItem',
  position: 1,
  name: homeLabel,
- item: `${SITE_ORIGIN}/`,
+ item: getCanonicalUrl('/', lang),
  },
  ];
 
@@ -990,7 +1027,7 @@ export function buildBreadcrumbJsonLd(
  '@type': 'ListItem',
  position: 2,
  name: pageMeta.breadcrumbLabel,
- item: getCanonicalUrl(path),
+ item: getCanonicalUrl(path, lang),
  });
  }
 

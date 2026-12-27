@@ -25,11 +25,15 @@ import {
   buildTeamPersonsJsonLd,
   getCanonicalUrl,
   getHreflangAlternates,
+  getLocalizedPath,
   getPageOgImage,
   getPageOgType,
   getPageSeo,
+  isBlogRoutePath,
   isLegalRoutePath,
+  localizeHref,
   normalizeRoutePath,
+  parseLocalizedPath,
   type RoutePath,
 } from './seo';
 import {
@@ -40,6 +44,7 @@ import {
   type BlogArticlePath,
 } from '../data/blogArticles';
 import {
+  LOCALIZED_PRERENDER_ROUTES,
   PRERENDER_ROUTES,
   buildRouteHeadTags,
   injectPrerenderedPage,
@@ -163,7 +168,7 @@ test('SoftwareApplication JSON-LD contains 24 and 59 CHF plans, launch offer des
     assert.equal(schema['@type'], 'SoftwareApplication');
     assert.equal(schema.name, 'Komero');
     assert.equal(schema.applicationCategory, 'BusinessApplication');
-    assert.equal(schema.url, 'https://www.komero.ch/');
+    assert.equal(schema.url, getCanonicalUrl('/', lang));
     assert.ok(/30 (jours|Tage|days)/i.test(schema.description));
     assert.equal(schema.aggregateRating, undefined);
     assert.equal(schema.review, undefined);
@@ -172,8 +177,8 @@ test('SoftwareApplication JSON-LD contains 24 and 59 CHF plans, launch offer des
     assert.equal(schema.offers[0].priceCurrency, 'CHF');
     assert.equal(schema.offers[1].price, '59');
     assert.equal(schema.offers[1].priceCurrency, 'CHF');
-    assert.equal(schema.offers[0].url, 'https://www.komero.ch/tarifs');
-    assert.equal(schema.offers[1].url, 'https://www.komero.ch/tarifs');
+    assert.equal(schema.offers[0].url, getCanonicalUrl('/tarifs', lang));
+    assert.equal(schema.offers[1].url, getCanonicalUrl('/tarifs', lang));
     assert.ok(!JSON.stringify(schema).toLowerCase().includes('whatsapp'));
     assert.ok(!JSON.stringify(schema).toLowerCase().includes('roue de la chance'));
   }
@@ -326,9 +331,9 @@ test('FAQPage, BreadcrumbList, Person (/qui-sommes-nous), and hreflang build val
   };
   assert.equal(crumb.itemListElement.length, 2);
   assert.equal(crumb.itemListElement[0].name, 'Startseite');
-  assert.equal(crumb.itemListElement[0].item, 'https://www.komero.ch/');
+  assert.equal(crumb.itemListElement[0].item, 'https://www.komero.ch/de');
   assert.equal(crumb.itemListElement[1].name, getPageSeo('/tarifs', 'de').breadcrumbLabel);
-  assert.equal(crumb.itemListElement[1].item, getCanonicalUrl('/tarifs'));
+  assert.equal(crumb.itemListElement[1].item, 'https://www.komero.ch/de/tarifs');
 
   const teamGraph = buildTeamPersonsJsonLd('fr') as {
     '@context': string;
@@ -348,11 +353,15 @@ test('FAQPage, BreadcrumbList, Person (/qui-sommes-nous), and hreflang build val
   assert.deepEqual(getHreflangAlternates('/'), [
     { hrefLang: 'fr-FR', href: 'https://www.komero.fr/' },
     { hrefLang: 'fr-CH', href: 'https://www.komero.ch/' },
+    { hrefLang: 'de-CH', href: 'https://www.komero.ch/de' },
+    { hrefLang: 'en-CH', href: 'https://www.komero.ch/en' },
     { hrefLang: 'x-default', href: 'https://www.komero.fr/' },
   ]);
   assert.deepEqual(getHreflangAlternates('/tarifs'), [
     { hrefLang: 'fr-FR', href: 'https://www.komero.fr/tarifs' },
     { hrefLang: 'fr-CH', href: 'https://www.komero.ch/tarifs' },
+    { hrefLang: 'de-CH', href: 'https://www.komero.ch/de/tarifs' },
+    { hrefLang: 'en-CH', href: 'https://www.komero.ch/en/tarifs' },
     { hrefLang: 'x-default', href: 'https://www.komero.fr/tarifs' },
   ]);
   assert.deepEqual(getHreflangAlternates('/blog'), [
@@ -1140,7 +1149,14 @@ test('public/sitemap.xml, public/llms.txt, public/robots.txt, and vercel.json ma
   ];
 
   const locMatches = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.deepEqual(locMatches, expectedSitemapUrls);
+  const translatedUrls = (['de', 'en'] as const).flatMap((lang) =>
+    expectedSitemapUrls
+      .map((url) => normalizeRoutePath(new URL(url).pathname))
+      .filter((route) => !isBlogRoutePath(route))
+      .map((route) => getCanonicalUrl(route, lang))
+  );
+  assert.equal(translatedUrls.length, 32);
+  assert.deepEqual(locMatches, [...expectedSitemapUrls, ...translatedUrls]);
   assert.ok(!sitemapXml.includes('/mentions-legales'));
   assert.ok(!sitemapXml.includes('/cgv'));
   assert.ok(!sitemapXml.includes('/confidentialite'));
@@ -1214,4 +1230,72 @@ test('public/sitemap.xml, public/llms.txt, public/robots.txt, and vercel.json ma
     !vercelJson.redirects.some((r) => r.source === '/repondeur-sms-whatsapp'),
     'Sitemap URL /repondeur-sms-whatsapp must stay preserved'
   );
+});
+
+test('/de and /en URLs carry their own language, canonical, hreflang, and internal links', () => {
+  assert.deepEqual(parseLocalizedPath('/de'), { path: '/', language: 'de' });
+  assert.deepEqual(parseLocalizedPath('/en/tarifs/'), { path: '/tarifs', language: 'en' });
+  assert.deepEqual(parseLocalizedPath('/tarifs'), { path: '/tarifs', language: 'fr' });
+  assert.deepEqual(parseLocalizedPath('/demo'), { path: '/', language: 'fr' });
+  assert.deepEqual(parseLocalizedPath('/de/blog'), { path: '/blog', language: 'fr' });
+  assert.equal(localizeHref('/#audit-gratuit', 'de'), '/de#audit-gratuit');
+  assert.equal(localizeHref('/contact?motif=audit#form', 'en'), '/en/contact?motif=audit#form');
+  assert.equal(localizeHref('/blog', 'de'), '/blog');
+  assert.equal(localizeHref('/tarifs', 'fr'), '/tarifs');
+  assert.equal(localizeHref('https://www.komero.fr/', 'de'), 'https://www.komero.fr/');
+
+  // 26 pages françaises + 19 (16 publiques et 3 légales) par langue traduite
+  assert.equal(LOCALIZED_PRERENDER_ROUTES.length, 64);
+  assert.equal(new Set(LOCALIZED_PRERENDER_ROUTES.map((entry) => entry.urlPath)).size, 64);
+
+  for (const { urlPath, routePath, language } of LOCALIZED_PRERENDER_ROUTES) {
+    assert.deepEqual(parseLocalizedPath(urlPath), { path: routePath, language });
+    const head = buildRouteHeadTags(routePath, language);
+    assert.ok(head.includes(`<link rel="canonical" href="https://www.komero.ch${urlPath}" />`));
+    assert.ok(head.includes(`<meta property="og:url" content="https://www.komero.ch${urlPath}" />`));
+
+    if (language === 'fr') continue;
+    assert.equal(head.includes('hreflang="de-CH"'), !isLegalRoutePath(routePath));
+
+    const html = renderToString(
+      React.createElement(App, { initialPath: routePath, initialLanguage: language })
+    );
+    const internal = [...html.matchAll(/<a\b[^>]*href="(\/[^"]*)"[^>]*>/g)].filter(
+      ([tag]) => !tag.includes('data-lang-option')
+    );
+    assert.ok(internal.length > 10);
+    for (const [, href] of internal) {
+      assert.ok(
+        href.startsWith('/blog') || new RegExp(`^/${language}([/#?]|$)`).test(href),
+        `Link ${href} leaves /${language} on ${urlPath}`
+      );
+    }
+    for (const lang of SUPPORTED_LANGUAGES) {
+      assert.ok(html.includes(`href="${getLocalizedPath(routePath, lang)}" hrefLang="${lang}-CH"`));
+    }
+  }
+});
+
+test('old ?lang= addresses redirect to /de and /en without looping, and never touch the blog', () => {
+  const { redirects } = JSON.parse(
+    fs.readFileSync(path.join(process.cwd(), 'vercel.json'), 'utf8')
+  ) as {
+    redirects: Array<{ source: string; destination: string; has?: Array<{ key?: string; value: string }> }>;
+  };
+  const resolve = (pathname: string, lang: string) => {
+    for (const rule of redirects) {
+      if (!rule.has?.some((h) => h.key === 'lang' && h.value === lang)) continue;
+      const match = new RegExp(`^${rule.source.replace(':path', '')}$`).exec(pathname);
+      if (match) return rule.destination.replace(':path', match[1] ?? '');
+    }
+    return null;
+  };
+  assert.equal(resolve('/', 'de'), '/de');
+  assert.equal(resolve('/tarifs', 'en'), '/en/tarifs');
+  assert.equal(resolve('/metiers/restaurant-cafe', 'de'), '/de/metiers/restaurant-cafe');
+  for (const stable of ['/de', '/en', '/de/tarifs', '/en/tarifs', '/blog']) {
+    assert.equal(resolve(stable, 'de'), null);
+    assert.equal(resolve(stable, 'en'), null);
+  }
+  assert.ok(BLOG_ARTICLE_PATHS.every((p) => isBlogRoutePath(p) && resolve(p, 'de') === null));
 });

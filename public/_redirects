@@ -15,4 +15,6 @@
 /sitemap.xml /sitemap.xml 200
 /robots.txt /robots.txt 200
 /llms.txt /llms.txt 200
+/de/* /de/index.html 200
+/en/* /en/index.html 200
 /* /index.html 200

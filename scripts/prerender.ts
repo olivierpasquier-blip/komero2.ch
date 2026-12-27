@@ -3,7 +3,7 @@ import path from 'node:path';
 import React from 'react';
 import { renderToString } from 'react-dom/server';
 import App from '../src/App';
-import { PRERENDER_ROUTES, injectPrerenderedPage } from '../src/lib/prerenderUtils';
+import { LOCALIZED_PRERENDER_ROUTES, injectPrerenderedPage } from '../src/lib/prerenderUtils';
 
 const DIST_DIR = path.resolve(process.cwd(), 'dist');
 
@@ -13,11 +13,11 @@ async function prerenderAllRoutes() {
 
   let generatedCount = 0;
 
-  for (const entry of PRERENDER_ROUTES) {
+  for (const entry of LOCALIZED_PRERENDER_ROUTES) {
     const renderedAppHtml = renderToString(
       React.createElement(App, {
         initialPath: entry.routePath,
-        initialLanguage: 'fr',
+        initialLanguage: entry.language,
       })
     );
 
@@ -25,7 +25,7 @@ async function prerenderAllRoutes() {
       templateHtml,
       entry.routePath,
       renderedAppHtml,
-      'fr'
+      entry.language
     );
 
     const outPath =

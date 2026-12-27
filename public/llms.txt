@@ -25,6 +25,10 @@
 - Qui sommes-nous : [https://www.komero.ch/qui-sommes-nous](https://www.komero.ch/qui-sommes-nous)
 - Contact : [https://www.komero.ch/contact](https://www.komero.ch/contact)
 
+## Deutsch / English
+- Deutsch : [https://www.komero.ch/de](https://www.komero.ch/de) (alle Hauptseiten und Branchen unter /de/..., z. B. [Preise](https://www.komero.ch/de/tarifs))
+- English : [https://www.komero.ch/en](https://www.komero.ch/en) (all main and industry pages under /en/..., e.g. [Pricing](https://www.komero.ch/en/tarifs))
+
 ## Solutions par métier / Branchen / Industries
 - Boulangerie & Pâtisserie / Bäckerei & Konditorei : [https://www.komero.ch/metiers/boulangerie-patisserie](https://www.komero.ch/metiers/boulangerie-patisserie)
 - Salon de Coiffure & Beauté / Coiffeur & Kosmetikstudio : [https://www.komero.ch/metiers/salon-coiffure-beaute](https://www.komero.ch/metiers/salon-coiffure-beaute)

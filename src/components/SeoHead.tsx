@@ -64,7 +64,7 @@ export function SeoHead() {
 
   useEffect(() => {
     const meta = getPageSeo(path, language);
-    const canonicalUrl = getCanonicalUrl(path);
+    const canonicalUrl = getCanonicalUrl(path, language);
     const hreflangAlternates = getHreflangAlternates(path);
     const ogImageUrl = getPageOgImage(path);
     const ogType = getPageOgType(path);
