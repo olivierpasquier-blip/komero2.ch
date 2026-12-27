@@ -6,6 +6,7 @@ import { ResilientImage } from '../components/DeviceFrames';
 import { FeaturePageTemplate } from '../components/FeaturePageTemplate';
 import { GoogleReviewsHeroVisual } from '../components/mockups/FeatureHeroMockups';
 import { GoogleReviewsMockup } from '../components/mockups/GoogleReviewsMockup';
+import { ReviewGuides } from '../components/ReviewGuides';
 import { ReviewToPostShowcase } from '../components/ReviewToPostShowcase';
 
 const BULLET_ICONS = [MapPin, QrCode, Star, ShieldCheck] as const;
@@ -85,6 +86,7 @@ export function GoogleReviewsPage() {
           </div>
         </div>
       </section>
+      <ReviewGuides />
     </FeaturePageTemplate>
   );
 }
