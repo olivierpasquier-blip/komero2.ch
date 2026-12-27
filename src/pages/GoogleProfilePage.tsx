@@ -16,6 +16,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { TRANSLATIONS } from '../i18n/translations';
 import { trackReserveSpotClick } from '../lib/analytics';
 import { Link } from '../components/Router';
+import { ReviewGuides } from '../components/ReviewGuides';
 import { GoogleProfileShowcase } from '../components/mockups/GoogleProfileShowcase';
 
 const PILLAR_ICONS = [Calendar, Sparkles, Share2] as const;
@@ -342,6 +343,8 @@ export function GoogleProfilePage() {
           </div>
         </div>
       </section>
+
+      <ReviewGuides />
 
       {/* 5. NAVIGATION ENTRE FONCTIONNALITÉS */}
       <section className="bg-white border-t border-slate-200/80 py-8">

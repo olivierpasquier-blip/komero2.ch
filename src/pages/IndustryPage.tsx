@@ -19,6 +19,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { Link } from '../components/Router';
+import { ReviewGuides } from '../components/ReviewGuides';
 import {
   getIndustryList,
   type IndustryIconId,
@@ -503,6 +504,8 @@ export function IndustryPage({ path }: { path: IndustryRoutePath }) {
           </div>
         </div>
       </section>
+
+      <ReviewGuides className="bg-[#F8FAFC]" />
     </div>
   );
 }

@@ -147,7 +147,7 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
         id: 'recoltez-des-avis-et-repondez-a-chacun',
         heading: '4. Récoltez des avis et répondez à chacun',
         paragraphs: [
-          "Les avis sont l'un des signaux de visibilité locale. Demandez-les à tous vos clients sans contrepartie et répondez à chaque avis. Voir [répondre aux avis Google à Lausanne](/blog/repondre-avis-google-lausanne).",
+          "Les avis sont l'un des signaux de visibilité locale. Demandez-les à tous vos clients sans contrepartie et répondez à chaque avis. Voir notre guide : [gestion des avis Google à Lausanne](/blog/repondre-avis-google-lausanne).",
         ],
       },
       {
@@ -419,7 +419,7 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
         id: 'repondez-a-chaque-avis',
         heading: '5. Répondez à chaque avis',
         paragraphs: [
-          'Remerciez, citez un détail, restez calme. Voir [répondre aux avis Google à Lausanne](/blog/repondre-avis-google-lausanne).',
+          'Remerciez, citez un détail, restez calme. Voir notre guide : [gestion des avis Google à Lausanne](/blog/repondre-avis-google-lausanne).',
         ],
       },
       {
@@ -826,7 +826,7 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
         heading: 'Un canton à deux langues',
         paragraphs: [
           'Le canton de Fribourg a deux langues officielles, le français et l’allemand. En 2024, 68,3 % de sa population avait le français comme langue principale et 25,1 % l’allemand ou le suisse allemand. Un quart des clients potentiels lit donc en allemand, et le canton est l’un des trois cantons officiellement bilingues de Suisse, avec Berne et le Valais.',
-          'Pour un commerce, cela veut dire une chose simple : répondre dans la langue du client est la marque d’attention la plus visible que vous puissiez faire.',
+          'Pour un commerce, cela veut dire une chose simple : répondre dans la langue du client est la marque d’attention la plus visible que vous puissiez faire. Pour vous organiser au quotidien, reprenez la méthode de notre guide sur la [gestion des avis Google à Lausanne](/blog/repondre-avis-google-lausanne) : elle vaut aussi à Fribourg.',
         ],
       },
       {
@@ -940,9 +940,9 @@ const RELATED_BLOG_ARTICLE_PATHS: Record<
     '/blog/avis-google-valais-commerces-bilingues',
   ],
   '/blog/jours-feries-geneve-horaires-google': [
+    '/blog/repondre-avis-google-lausanne',
     '/blog/referencement-google-maps-lausanne',
     '/blog/recolter-avis-google-suisse-romande',
-    '/blog/commerce-fribourg-francais-allemand',
   ],
   '/blog/repondre-avis-google-lausanne': [
     '/blog/recolter-avis-google-suisse-romande',
