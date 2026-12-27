@@ -602,7 +602,7 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
     category: 'Avis Google',
     seoTitle: 'Gestion des avis Google à Lausanne : méthode et modèles | Komero',
     seoDescription:
-      'Commerçant à Lausanne ? Gérez vos avis Google en quinze minutes par semaine : méthode, huit modèles de réponses et que faire d’un faux avis.',
+      'Gérer vos avis Google à Lausanne : seul, avec un outil ou une agence ? Méthode en quinze minutes par semaine, huit modèles et faux avis.',
     keywords: [
       'gestion avis Google Lausanne',
       'avis Google Lausanne',
@@ -614,9 +614,9 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
     excerpt:
       'Une routine de quinze minutes par semaine, huit modèles de réponses à adapter et la marche à suivre face à un avis injuste, pour les commerces lausannois.',
     datePublished: '2026-11-18',
-    dateModified: '2026-12-24',
+    dateModified: '2026-12-27',
     dateLabelFr: '18 novembre 2026',
-    readingTimeMinutes: 6,
+    readingTimeMinutes: 8,
     headerImage: {
       src: '/images/blog/lausanne-cathedrale-vue-ville.png',
       alt: 'Illustration de Lausanne avec sa cathédrale, la colline et le lac Léman',
@@ -628,6 +628,37 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
     intro:
       'Entre Saint-François, le Flon et Ouchy, un avis Google arrive souvent en plein service, quand personne n’a le temps d’y répondre. Le soir, l’énergie manque, et trois jours plus tard la réponse paraît tardive. Gérer ses avis Google à Lausanne demande surtout une habitude : un créneau fixe, une méthode courte et quelques modèles. Voici les trois.',
     sections: [
+      {
+        id: 'en-bref',
+        heading: 'La gestion des avis Google, en bref',
+        paragraphs: [
+          'Gérer ses avis Google, c’est faire quatre choses régulièrement. Pour un commerce de quartier, quinze minutes par semaine suffisent souvent.',
+        ],
+        listItems: [
+          'Suivre : savoir qu’un avis vient d’arriver, sans ouvrir votre fiche dix fois par jour.',
+          'Répondre : à tous si possible, aux avis critiques d’abord.',
+          'Récolter : demander un avis à vos clients, sans rien offrir en échange.',
+          'Signaler : les avis qui ne respectent pas le règlement de Google, et seulement ceux-là.',
+        ],
+      },
+      {
+        id: 'seul-avec-un-outil-ou-une-agence',
+        heading: 'Seul, avec un outil ou avec une agence : que choisir à Lausanne ?',
+        paragraphs: [
+          'Tout dépend du nombre d’avis que vous recevez et du temps dont vous disposez. Commencez par la solution la plus simple : vous pourrez toujours en changer.',
+        ],
+        table: {
+          headers: ['Votre situation', 'Ce qui convient le mieux'],
+          rows: [
+            ['Quelques avis par mois, et un moment calme dans la semaine', 'Le faire vous-même. C’est gratuit depuis votre fiche Google, avec la méthode et les modèles de cet article.'],
+            ['Des avis chaque semaine, mais plus de temps pour écrire', 'Un outil qui prépare les réponses. Vous gardez la main : vous relisez et vous validez. Komero en fait partie, dès 24 CHF par mois.'],
+            ['Plusieurs adresses, ou une réputation à redresser', 'Une agence qui s’occupe de tout. C’est plus cher en général, mais vous déléguez aussi la stratégie.'],
+          ],
+        },
+        paragraphsAfterTable: [
+          'Avant de signer avec un prestataire, posez trois questions. Qui valide les réponses avant leur publication ? Restez-vous propriétaire de votre fiche Google ? Pouvez-vous arrêter quand vous voulez ? Et passez votre chemin si l’on vous propose d’acheter des avis ou si l’on vous garantit la première place.',
+        ],
+      },
       {
         id: 'pourquoi-repondre-meme-a-un-bon-avis',
         heading: 'Pourquoi répondre, même à un bon avis',
@@ -668,6 +699,18 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
           'Répondez ensuite aux avis positifs, en reprenant un mot du client.',
           'Notez ce qui revient souvent (attente, horaires, accueil au téléphone) : vous tenez votre liste d’améliorations.',
           'Terminez en demandant un avis à quelques clients satisfaits de la semaine, sans rien offrir en échange. Voir [récolter des avis Google en Suisse romande](/blog/recolter-avis-google-suisse-romande).',
+        ],
+      },
+      {
+        id: 'repondre-depuis-votre-fiche-google',
+        heading: 'Où répondre à un avis sur Google, pas à pas',
+        listOrdered: true,
+        listItems: [
+          'Connectez-vous au compte Google qui gère votre commerce, puis ouvrez votre fiche d’établissement.',
+          'Choisissez « Voir les avis ».',
+          'À côté de l’avis, sélectionnez « Répondre », écrivez votre texte, puis validez.',
+          'Patientez : Google vérifie chaque réponse avant de l’afficher. C’est souvent l’affaire de quelques minutes, parfois beaucoup plus. Vous pourrez ensuite la corriger ou la supprimer.',
+          'Le client est prévenu de votre réponse et peut modifier sa note. Un mot juste peut donc tout changer.',
         ],
       },
       {
@@ -744,6 +787,18 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
         ],
       },
       {
+        id: 'chantage-aux-avis',
+        heading: 'On vous réclame de l’argent pour retirer des avis ?',
+        paragraphs: [
+          'Une série d’avis à une étoile tombe d’un coup, puis un message propose de les effacer contre paiement : c’est du chantage. Google demande de ne pas payer et de ne pas répondre à l’auteur du message.',
+        ],
+        listItems: [
+          'Faites tout de suite des captures d’écran des messages, avec la date, l’heure et l’expéditeur.',
+          'Copiez le lien de chaque avis suspect.',
+          'Remplissez le formulaire de Google réservé à l’extorsion, dans l’aide de Google Business Profile.',
+        ],
+      },
+      {
         id: 'les-erreurs-a-eviter',
         heading: 'Les erreurs à éviter',
         listItems: [
@@ -764,6 +819,12 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
       },
     ],
     faq: [
+      {
+        id: 'cout-gestion-avis-google-lausanne',
+        question: 'Combien coûte la gestion des avis Google à Lausanne ?',
+        answer:
+          'Rien si vous le faites vous-même : répondre depuis votre fiche Google est gratuit. Un outil comme Komero coûte dès 24 CHF par mois, sans engagement. Pour une agence, demandez un devis qui précise le nombre de réponses et qui les valide.',
+      },
       {
         id: 'repondre-a-tous-les-avis',
         question: 'Faut-il répondre à tous les avis Google ?',
