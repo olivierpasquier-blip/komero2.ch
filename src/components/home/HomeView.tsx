@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { MessageCircle } from 'lucide-react';
-import { Link } from '../Router';
+import { localizeHref } from '../../lib/seo';
+import { Link, useRouter } from '../Router';
 
 /**
  * Page d’accueil : présentation seule. Les textes, prix et formulaires viennent de HomePage,
@@ -152,6 +153,7 @@ export function HomeView({
   onReportClick,
   onTrialClick,
 }: HomeViewProps) {
+  const { language } = useRouter();
   const goToReport = (location: string) => (event: React.MouseEvent<HTMLAnchorElement>) => {
     onReportClick?.(location);
     const target = document.getElementById(reportId);
@@ -177,7 +179,7 @@ export function HomeView({
             </h1>
             <p className="text-lg sm:text-xl text-[#DCE5F2] max-w-[32em]">{copy.intro}</p>
             <a
-              href={`/#${reportId}`}
+              href={localizeHref(`/#${reportId}`, language)}
               onClick={goToReport('hero')}
               className="lg:hidden w-full inline-flex items-center justify-center text-center min-h-[58px] px-5 rounded-xl bg-[#10B981] hover:bg-[#34D399] text-[#06281D] text-lg font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#11223E] focus-visible:ring-white"
             >
@@ -555,7 +557,7 @@ export function HomeView({
         >
           <h2 className={`${H2} max-w-[16em]`}>{copy.finalTitle}</h2>
           <a
-            href={`/#${reportId}`}
+            href={localizeHref(`/#${reportId}`, language)}
             onClick={goToReport('home_final')}
             className="w-full sm:w-auto inline-flex items-center justify-center text-center min-h-[58px] px-6 rounded-xl bg-white hover:bg-emerald-50 text-[#11223E] text-lg font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#047857] focus-visible:ring-white"
           >

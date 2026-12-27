@@ -1,5 +1,7 @@
 import type { Language } from '../config/siteConfig';
 import { useLanguage } from '../i18n/LanguageContext';
+import { getLocalizedPath, isBlogRoutePath } from '../lib/seo';
+import { useRouter } from './Router';
 
 interface FlagOption {
   code: Language;
@@ -79,7 +81,8 @@ interface LanguageSwitcherProps {
 }
 
 export function LanguageSwitcher({ compact = false, onSelect }: LanguageSwitcherProps) {
-  const { language, setLanguage } = useLanguage();
+  const { language } = useLanguage();
+  const { path, navigate } = useRouter();
 
   return (
     <div
@@ -96,16 +99,27 @@ export function LanguageSwitcher({ compact = false, onSelect }: LanguageSwitcher
     >
       {FLAG_OPTIONS.map((option) => {
         const isActive = language === option.code;
+        // Le blog n'existe qu'en français : DE et EN y mènent à l'accueil traduit.
+        const href = getLocalizedPath(
+          option.code !== 'fr' && isBlogRoutePath(path) ? '/' : path,
+          option.code
+        );
         return (
-          <button
+          <a
             key={option.code}
-            type="button"
+            href={href}
+            hrefLang={`${option.code}-CH`}
             title={option.title}
             aria-label={option.ariaLabel}
-            aria-pressed={isActive}
+            aria-current={isActive ? 'true' : undefined}
             data-lang-option={option.code}
-            onClick={() => {
-              setLanguage(option.code);
+            onClick={(event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              event.preventDefault();
+              const params = new URLSearchParams(window.location.search);
+              params.delete('lang');
+              const query = params.toString();
+              navigate(`${href}${query ? `?${query}` : ''}${window.location.hash}`);
               onSelect?.();
             }}
             className={`inline-flex items-center justify-center gap-1 rounded-md transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
@@ -120,7 +134,7 @@ export function LanguageSwitcher({ compact = false, onSelect }: LanguageSwitcher
             {!compact && (
               <span className="text-[11px] font-bold tracking-tight">{option.shortLabel}</span>
             )}
-          </button>
+          </a>
         );
       })}
     </div>

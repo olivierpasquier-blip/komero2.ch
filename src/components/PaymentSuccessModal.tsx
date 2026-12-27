@@ -3,6 +3,7 @@ import { CheckCircle2, Clock, Gift, Mail, Phone, ShieldCheck, X } from 'lucide-r
 import { SITE_CONFIG } from '../config/siteConfig';
 import { useLanguage } from '../i18n/LanguageContext';
 import { TRANSLATIONS } from '../i18n/translations';
+import { getLocalizedPath } from '../lib/seo';
 import { useRouter } from './Router';
 
 export function PaymentSuccessModal() {
@@ -17,7 +18,7 @@ export function PaymentSuccessModal() {
     const nextParams = new URLSearchParams(search);
     nextParams.delete('paiement');
     const qs = nextParams.toString();
-    navigate(`${path}${qs ? `?${qs}` : ''}`);
+    navigate(`${getLocalizedPath(path, language)}${qs ? `?${qs}` : ''}`);
   };
 
   useEffect(() => {

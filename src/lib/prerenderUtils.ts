@@ -1,4 +1,4 @@
-import type { Language } from '../config/siteConfig';
+import { SUPPORTED_LANGUAGES, type Language } from '../config/siteConfig';
 import { getBlogArticle, isBlogArticlePath } from '../data/blogArticles';
 import { getPricingFaq } from '../data/komeroContent';
 import { getIndustryFaq, isIndustryRoutePath } from '../i18n/industryTranslations';
@@ -11,9 +11,11 @@ import {
   buildTeamPersonsJsonLd,
   getCanonicalUrl,
   getHreflangAlternates,
+  getLocalizedPath,
   getPageOgImage,
   getPageOgType,
   getPageSeo,
+  isBlogRoutePath,
   type RoutePath,
 } from './seo';
 
@@ -75,6 +77,22 @@ export const PRERENDER_ROUTES: readonly PrerenderRouteEntry[] = [
   { urlPath: '/confidentialite', routePath: '/confidentialite' },
 ];
 
+export interface LocalizedPrerenderEntry extends PrerenderRouteEntry {
+  language: Language;
+}
+
+/** Toutes les pages générées : le français, puis /de/... et /en/... (le blog reste en français). */
+export const LOCALIZED_PRERENDER_ROUTES: readonly LocalizedPrerenderEntry[] =
+  SUPPORTED_LANGUAGES.flatMap((language) =>
+    PRERENDER_ROUTES.filter(
+      ({ routePath }) => language === 'fr' || !isBlogRoutePath(routePath)
+    ).map(({ routePath }) => ({
+      urlPath: getLocalizedPath(routePath, language),
+      routePath,
+      language,
+    }))
+  );
+
 export function escapeHtmlAttr(value: string): string {
   return value
     .replace(/&/g, '&amp;')
@@ -88,7 +106,7 @@ export function buildRouteHeadTags(
   lang: Language = 'fr'
 ): string {
   const meta = getPageSeo(routePath, lang);
-  const canonicalUrl = getCanonicalUrl(routePath);
+  const canonicalUrl = getCanonicalUrl(routePath, lang);
   const hreflangAlternates = getHreflangAlternates(routePath);
   const ogImageUrl = getPageOgImage(routePath);
   const ogType = getPageOgType(routePath);

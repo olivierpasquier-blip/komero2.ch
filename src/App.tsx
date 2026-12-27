@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { CookieConsentBanner } from './components/CookieConsentBanner';
 import { CookieConsentProvider, useCookieConsent } from './components/CookieConsentContext';
 import { Layout } from './components/Layout';
@@ -8,7 +8,7 @@ import { SeoHead } from './components/SeoHead';
 import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
 import type { Language } from './config/siteConfig';
 import { captureUtmParams, trackPageView } from './lib/analytics';
-import { getCanonicalUrl, getPageSeo, type RoutePath } from './lib/seo';
+import { getCanonicalUrl, getLocalizedPath, getPageSeo, type RoutePath } from './lib/seo';
 import { BlogArticlePage } from './pages/BlogArticlePage';
 import { BlogIndexPage } from './pages/BlogIndexPage';
 import { ContactPage } from './pages/ContactPage';
@@ -91,9 +91,9 @@ function AppShell() {
     if (!analyticsGranted) return;
     const meta = getPageSeo(path, language);
     trackPageView({
-      pagePath: path,
+      pagePath: getLocalizedPath(path, language),
       pageTitle: meta.title,
-      pageLocation: getCanonicalUrl(path),
+      pageLocation: getCanonicalUrl(path, language),
     });
   }, [path, language, analyticsGranted]);
 
@@ -117,14 +117,23 @@ export interface AppProps {
 
 export function App({ initialPath, initialSearch, initialLanguage }: AppProps) {
   return (
-    <LanguageProvider initialLanguage={initialLanguage}>
-      <CookieConsentProvider>
-        <RouterProvider initialPath={initialPath} initialSearch={initialSearch}>
+    <RouterProvider
+      initialPath={initialPath}
+      initialLanguage={initialLanguage}
+      initialSearch={initialSearch}
+    >
+      <UrlLanguageProvider>
+        <CookieConsentProvider>
           <AppShell />
-        </RouterProvider>
-      </CookieConsentProvider>
-    </LanguageProvider>
+        </CookieConsentProvider>
+      </UrlLanguageProvider>
+    </RouterProvider>
   );
+}
+
+function UrlLanguageProvider({ children }: { children: ReactNode }) {
+  const { language } = useRouter();
+  return <LanguageProvider language={language}>{children}</LanguageProvider>;
 }
 
 export default App;

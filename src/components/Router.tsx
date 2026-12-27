@@ -1,14 +1,19 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { normalizeRoutePath, type RoutePath } from '../lib/seo';
+import type { Language } from '../config/siteConfig';
+import { getLocalizedPath, localizeHref, parseLocalizedPath, type RoutePath } from '../lib/seo';
 
 interface RouterContextValue {
+  /** Page demandée, sans le préfixe de langue. */
   path: RoutePath;
+  language: Language;
   search: string;
+  /** Reçoit une URL publique complète, préfixe de langue compris (Link l'ajoute lui-même). */
   navigate: (to: string) => void;
 }
 
 const RouterContext = createContext<RouterContextValue>({
   path: '/',
+  language: 'fr',
   search: '',
   navigate: () => {},
 });
@@ -16,35 +21,42 @@ const RouterContext = createContext<RouterContextValue>({
 export function RouterProvider({
   children,
   initialPath,
+  initialLanguage = 'fr',
   initialSearch = '',
 }: {
   children: React.ReactNode;
   initialPath?: RoutePath;
+  initialLanguage?: Language;
   initialSearch?: string;
 }) {
-  const [locationState, setLocationState] = useState<{ path: RoutePath; search: string }>(() => {
+  const [locationState, setLocationState] = useState<{
+    path: RoutePath;
+    language: Language;
+    search: string;
+  }>(() => {
     if (initialPath) {
-      return { path: initialPath, search: initialSearch };
+      return { path: initialPath, language: initialLanguage, search: initialSearch };
     }
     if (typeof window === 'undefined') {
-      return { path: '/', search: '' };
+      return { path: '/', language: 'fr', search: '' };
     }
     return {
-      path: normalizeRoutePath(window.location.pathname),
+      ...parseLocalizedPath(window.location.pathname),
       search: window.location.search,
     };
   });
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    const normalizedOnLoad = normalizeRoutePath(window.location.pathname);
+    const current = parseLocalizedPath(window.location.pathname);
+    const normalizedOnLoad = getLocalizedPath(current.path, current.language);
     const cleanedCurrent = window.location.pathname.replace(/\/+$/, '') || '/';
     if (normalizedOnLoad !== cleanedCurrent) {
       window.history.replaceState({}, '', `${normalizedOnLoad}${window.location.search}${window.location.hash}`);
     }
     const handlePopState = () => {
       setLocationState({
-        path: normalizeRoutePath(window.location.pathname),
+        ...parseLocalizedPath(window.location.pathname),
         search: window.location.search,
       });
     };
@@ -54,12 +66,13 @@ export function RouterProvider({
 
   const navigate = useCallback((to: string) => {
     const url = new URL(to, window.location.origin);
-    const nextPath = normalizeRoutePath(url.pathname);
+    const next = parseLocalizedPath(url.pathname);
+    const nextPath = getLocalizedPath(next.path, next.language);
     const nextSearch = url.search;
     const hash = url.hash;
 
     window.history.pushState({}, '', `${nextPath}${nextSearch}${hash}`);
-    setLocationState({ path: nextPath, search: nextSearch });
+    setLocationState({ ...next, search: nextSearch });
 
     if (hash) {
       const targetId = hash.slice(1);
@@ -75,7 +88,7 @@ export function RouterProvider({
   }, []);
 
   return (
-    <RouterContext.Provider value={{ path: locationState.path, search: locationState.search, navigate }}>
+    <RouterContext.Provider value={{ ...locationState, navigate }}>
       {children}
     </RouterContext.Provider>
   );
@@ -90,7 +103,8 @@ interface LinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
 }
 
 export function Link({ to, onClick, children, ...rest }: LinkProps) {
-  const { navigate } = useRouter();
+  const { navigate, language } = useRouter();
+  const href = localizeHref(to, language);
 
   const handleClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (onClick) onClick(event);
@@ -105,11 +119,11 @@ export function Link({ to, onClick, children, ...rest }: LinkProps) {
       return;
     }
     event.preventDefault();
-    navigate(to);
+    navigate(href);
   };
 
   return (
-    <a href={to} onClick={handleClick} {...rest}>
+    <a href={href} onClick={handleClick} {...rest}>
       {children}
     </a>
   );
