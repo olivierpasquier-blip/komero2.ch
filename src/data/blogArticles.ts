@@ -651,7 +651,7 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
           headers: ['Votre situation', 'Ce qui convient le mieux'],
           rows: [
             ['Quelques avis par mois, et un moment calme dans la semaine', 'Le faire vous-même. C’est gratuit depuis votre fiche Google, avec la méthode et les modèles de cet article.'],
-            ['Des avis chaque semaine, mais plus de temps pour écrire', 'Un outil qui prépare les réponses. Vous gardez la main : vous relisez et vous validez. Komero en fait partie, dès 24 CHF par mois.'],
+            ['Des avis chaque semaine, mais pas le temps d’y répondre', 'Un outil qui prépare les réponses. Vous gardez la main : vous relisez et vous validez. Komero en fait partie, dès 24 CHF par mois.'],
             ['Plusieurs adresses, ou une réputation à redresser', 'Une agence qui s’occupe de tout. C’est plus cher en général, mais vous déléguez aussi la stratégie.'],
           ],
         },
