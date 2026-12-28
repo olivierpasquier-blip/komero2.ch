@@ -668,7 +668,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  fieldImageAlt:
  'Artisan boulanger présentant la fiche Google Maps de sa boutique sur smartphone à une cliente souriante',
  editorialKicker: 'Référencement local Google Business Profile',
- editorialTitle: 'Comment vos réponses aux avis Google font remonter votre fiche sur Maps',
+ editorialTitle: 'Pourquoi répondre à vos avis Google rend votre fiche plus convaincante',
  editorialCards: [
  {
  title: 'Régularité appréciée par l’algorithme local',

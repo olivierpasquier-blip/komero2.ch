@@ -46,6 +46,7 @@ export interface BlogArticleSection {
   listOrdered?: boolean;
   table?: BlogTableData;
   paragraphsAfterTable?: string[];
+  paragraphsAfterList?: string[];
   models?: BlogSampleModel[];
   inlineImage?: BlogImageAsset;
   optionalStorefrontImage?: OptionalStorefrontImage;
@@ -76,6 +77,8 @@ export interface BlogArticle {
   /** Encart affiché juste après l'introduction, vers le bilan gratuit de l'accueil. */
   topCallout?: { title: string; text: string; ctaLabel: string };
   intro: string;
+  /** Mot de l'auteur, affiché juste après l'introduction. */
+  authorNote?: string;
   sections: BlogArticleSection[];
   faq?: BlogFaqItem[];
 }
@@ -742,9 +745,9 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
     excerpt:
       'Une routine de quinze minutes par semaine, huit modèles de réponses à adapter et la marche à suivre face à un avis injuste, pour les commerces lausannois.',
     datePublished: '2026-12-19',
-    dateModified: '2026-12-27',
+    dateModified: '2026-12-28',
     dateLabelFr: '19 décembre 2026',
-    readingTimeMinutes: 8,
+    readingTimeMinutes: 10,
     headerImage: {
       src: '/images/blog/lausanne-cathedrale-vue-ville.png',
       alt: 'Illustration de Lausanne avec sa cathédrale, la colline et le lac Léman',
@@ -755,6 +758,8 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
     transparencyNotice: "Transparence : Komero publie l'un des outils évoqués.",
     intro:
       'Entre Saint-François, le Flon et Ouchy, un avis Google arrive souvent en plein service, quand personne n’a le temps d’y répondre. Le soir, l’énergie manque, et trois jours plus tard la réponse paraît tardive. Gérer ses avis Google à Lausanne demande surtout une habitude : un créneau fixe, une méthode courte et quelques modèles. Voici les trois.',
+    authorNote:
+      'Je suis Olivier, cofondateur de Komero. J’ai passé quinze ans dans le commerce spécialisé et j’ai encadré des magasins en Suisse romande, à Genève et à Vésenaz. Je sais ce qu’est une journée où l’on n’a pas une minute pour ouvrir Google. La méthode ci-dessous part de là : peu de temps, mais chaque semaine.',
     sections: [
       {
         id: 'en-bref',
@@ -818,6 +823,26 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
         },
       },
       {
+        id: 'avis-selon-votre-quartier',
+        heading: 'Vos avis changent selon votre quartier',
+        paragraphs: [
+          'Un commerce d’Ouchy et un salon de Sous-Gare ne parlent pas aux mêmes clients. Voici où porter votre attention.',
+        ],
+        table: {
+          headers: ['Votre emplacement et vos clients', 'Ce que votre réponse doit montrer'],
+          rows: [
+            ['Centre, Palud, rue de Bourg : passants, clients des jours de marché', 'Vos horaires et vos moments calmes'],
+            ['Flon : sorties, soirées, groupes', 'L’accueil et l’attente aux heures de pointe'],
+            ['Ouchy : touristes, promeneurs du week-end', 'Une réponse dans la langue du client'],
+            ['Sous-Gare : habitués du quartier', 'Un ton personnel, un détail de la visite'],
+            ['Proche des hautes écoles : étudiants, clientèle internationale', 'Une réponse courte, en français ou en anglais'],
+          ],
+        },
+        paragraphsAfterTable: [
+          'Citez votre quartier quand c’est naturel, par exemple « au plaisir de vous revoir à Ouchy ». Inutile de le répéter dans chaque réponse : vos clients le remarqueraient.',
+        ],
+      },
+      {
         id: 'gerer-ses-avis-en-quinze-minutes-par-semaine',
         heading: 'Gérer ses avis Google en quinze minutes par semaine',
         listOrdered: true,
@@ -827,6 +852,21 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
           'Répondez ensuite aux avis positifs, en reprenant un mot du client.',
           'Notez ce qui revient souvent (attente, horaires, accueil au téléphone) : vous tenez votre liste d’améliorations.',
           'Terminez en demandant un avis à quelques clients satisfaits de la semaine, sans rien offrir en échange. Voir [récolter des avis Google en Suisse romande](/blog/recolter-avis-google-suisse-romande).',
+        ],
+      },
+      {
+        id: 'exemple-quinze-minutes',
+        heading: 'Exemple : quinze minutes un lundi matin',
+        paragraphs: ['Prenons une boutique fictive du centre, avec quatre nouveaux avis.'],
+        listOrdered: true,
+        listItems: [
+          'Deux étoiles, « personne pour me conseiller samedi ». On commence par lui : « Merci de nous l’avoir dit. Samedi, nous n’étions pas assez nombreux pour bien vous conseiller, et j’en suis désolé. Passez me voir en semaine, je prendrai le temps qu’il faut. »',
+          'Cinq étoiles, avec un commentaire sur un cadeau. On reprend le détail : « Ravi que le cadeau ait plu ! Merci d’avoir pris le temps de nous l’écrire. »',
+          'Cinq étoiles en anglais. On répond en anglais, en une ou deux phrases.',
+          'Quatre étoiles sans texte. Un simple merci suffit.',
+        ],
+        paragraphsAfterList: [
+          'Reste une note à garder : si l’attente du samedi revient trois fois dans le mois, le problème n’est plus l’avis, c’est le planning.',
         ],
       },
       {
@@ -976,6 +1016,18 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
         question: 'Répondre aux avis améliore-t-il ma place sur Google Maps ?',
         answer:
           'Personne ne peut garantir une position. Des avis réguliers et des réponses soignées rendent surtout votre fiche plus convaincante pour ceux qui la consultent.',
+      },
+      {
+        id: 'confier-avis-a-un-collaborateur',
+        question: 'Puis-je confier mes avis Google à un collaborateur ?',
+        answer:
+          'Oui. Ajoutez-le comme gestionnaire de votre fiche Google : il répond avec son propre compte, sans connaître votre mot de passe. Vous pouvez retirer son accès à tout moment. Convenez avec lui des avis qu’il traite seul et de ceux qu’il vous montre avant.',
+      },
+      {
+        id: 'langue-de-reponse-lausanne',
+        question: 'Dans quelle langue répondre à Lausanne ?',
+        answer:
+          'Dans celle de l’avis, si vous le pouvez. Sinon, répondez en français simple : la plupart des clients pourront le traduire. Relisez toujours une traduction automatique avant de publier.',
       },
     ],
   },

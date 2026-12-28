@@ -151,6 +151,12 @@ export function BlogArticlePage({ path }: { path: BlogArticlePath }) {
               {renderInlineLinks(article.intro)}
             </p>
 
+            {article.authorNote && (
+              <p className="mt-5 text-base sm:text-[18px] text-slate-700 leading-[1.75]">
+                {renderInlineLinks(article.authorNote)}
+              </p>
+            )}
+
             {article.topCallout && (
               <aside
                 aria-label="Bilan Google gratuit"
@@ -285,6 +291,15 @@ export function BlogArticlePage({ path }: { path: BlogArticlePath }) {
                         ))}
                       </ul>
                     ))}
+
+                  {section.paragraphsAfterList?.map((paragraph, pIdx) => (
+                    <p
+                      key={pIdx}
+                      className="text-base sm:text-[17px] text-slate-700 leading-[1.75]"
+                    >
+                      {renderInlineLinks(paragraph)}
+                    </p>
+                  ))}
 
                   {section.models && (
                     <div className="space-y-4 pt-1">
