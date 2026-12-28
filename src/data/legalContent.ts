@@ -67,8 +67,8 @@ export function buildLegalContent(
           id: 'art-2',
           heading: 'Artikel 2 — Beschreibung der Pakete',
           paragraphs: [
-            'Paket Basis: KI-Antworten auf Google-Bewertungen mit 1-Klick-Freigabe, Pflege Ihres Google-Unternehmensprofils (reguläre & Sonderöffnungszeiten, Schweizer Feiertage, KI-Beschreibung bis 750 Zeichen), Social Media Express (Instagram & Facebook), Zugang auf PC & Smartphone (PWA) sowie gratis Starter Pack Kontakte & Google-Bewertungen (QR-Code zum Ausdrucken und Aufstellen an der Theke).',
-            'Paket Premium: gesamter Umfang des Pakets Basis inklusive gratis Starter Pack + Vollständigkeits-Audit & Google-Beiträge + automatische Begrüssungs-SMS bei verpassten Anrufen mit vom Geschäft gewähltem Text, Flash-SMS-Aktionen mit STOP-Hinweis, lokale Marktbeobachtung im Quartier und monatlicher Aktivitätsbericht in CHF.',
+            'Paket Basis: KI-Antworten auf Google-Bewertungen mit 1-Klick-Freigabe, Pflege Ihres Google-Unternehmensprofils (reguläre & Sonderöffnungszeiten, Schweizer Feiertage, KI-Beschreibung bis 750 Zeichen), Social Media Express (Instagram & Facebook), Zugang auf PC & Smartphone (PWA) sowie QR-Code zum Ausdrucken und Aufstellen an der Theke, gratis.',
+            'Paket Premium: gesamter Umfang des Pakets Basis inklusive gratis Theken-QR-Code + Vollständigkeits-Audit & Google-Beiträge + automatische Begrüssungs-SMS bei verpassten Anrufen mit vom Geschäft gewähltem Text, Flash-SMS-Aktionen mit STOP-Hinweis, lokale Marktbeobachtung im Quartier und monatlicher Aktivitätsbericht in CHF.',
           ],
         },
         {
@@ -77,7 +77,7 @@ export function buildLegalContent(
           paragraphs: [
             `Die Preise werden in Schweizer Franken (CHF) angegeben: Paket Basis zu 24 CHF/Monat und Paket Premium zu 59 CHF/Monat. ${config.legalVatMention}.`,
             'Im Rahmen des Schweizer Startangebots erhalten die ersten 5 Schweizer Geschäfte 30 Tage gratis Testphase ohne Kreditkarte und mit automatischem Ende nach 30 Tagen. Danach erfolgt bei freiwilliger Weiterführung die monatliche Zahlung in CHF per Kreditkarte über den sicheren Zahlungsdienst Stripe.',
-            'Bei direktem Abschluss über die Zahlungsschaltflächen auf der Preisseite beginnt das Monatsabo mit einer kostenlosen Testphase von 14 Tagen. Dafür ist eine Kreditkarte erforderlich. Ohne Kündigung vor Ablauf der 14 Tage wird der Monatspreis automatisch abgebucht und danach jeden Monat. Dieses Angebot ist nicht mit dem Startangebot von 30 Tagen kombinierbar.',
+            'Wenn der Kunde sich entscheidet fortzufahren, sendet Komero ihm einen Zahlungslink. Das Abonnement beginnt an dem Tag, an dem der Kunde diese Zahlung bestätigt, ohne neue Testphase: Der Preis wird an diesem Tag abgebucht und danach jeden Monat.',
             'Nach jeder Zahlung wird automatisch eine Geschäftsrechnung in CHF per E-Mail versendet.',
           ],
         },
@@ -217,8 +217,8 @@ export function buildLegalContent(
           id: 'art-2',
           heading: 'Article 2 — Description of Plans',
           paragraphs: [
-            'Essential Plan: AI Google Review replies with 1-click approval, Google Business Profile management (regular & special hours, Swiss public holidays, AI description up to 750 characters), Express Social Media (Instagram & Facebook), Desktop & Mobile PWA access, plus the free Contacts & Google Reviews Starter Pack (printable QR code to place on your counter).',
-            'Premium Plan: Full Essential Plan including the free Starter Pack + Completeness audit & Google Posts + automatic missed-call SMS with a text chosen by the shopkeeper, Flash SMS campaigns with STOP opt-out, local competitor watch, and monthly activity report in CHF.',
+            'Essential Plan: AI Google Review replies with 1-click approval, Google Business Profile management (regular & special hours, Swiss public holidays, AI description up to 750 characters), Express Social Media (Instagram & Facebook), Desktop & Mobile PWA access, plus a free printable QR code to place on your counter.',
+            'Premium Plan: Full Essential Plan including the free counter QR code + Completeness audit & Google Posts + automatic missed-call SMS with a text chosen by the shopkeeper, Flash SMS campaigns with STOP opt-out, local competitor watch, and monthly activity report in CHF.',
           ],
         },
         {
@@ -227,7 +227,7 @@ export function buildLegalContent(
           paragraphs: [
             `Prices are displayed in Swiss Francs (CHF): Essential Plan at 24 CHF/month and Premium Plan at 59 CHF/month. ${config.legalVatMention}.`,
             'Under the Switzerland launch offer, the first 5 Swiss shops receive 30 days free with no credit card required and automatic termination after 30 days. Afterwards, if the Client chooses to continue, payments are billed monthly in CHF by credit card via Stripe.',
-            'When subscribing directly through the payment buttons on the pricing page, the monthly subscription starts with a 14-day free trial. A credit card is required. Unless cancelled before the 14 days end, the monthly price is charged automatically, then every month. This trial cannot be combined with the 30-day launch offer.',
+            'When the Client chooses to continue, Komero sends a payment link. The subscription starts on the day the Client completes this payment, with no new trial period: the price is charged on that day, and every month thereafter.',
             'A professional business invoice in CHF is automatically emailed after each payment.',
           ],
         },
@@ -366,8 +366,8 @@ export function buildLegalContent(
         id: 'art-2',
         heading: 'Article 2 — Description des formules',
         paragraphs: [
-          'Formule Essentiel : Réponses aux Avis Google avec validation en 1 clic, Gestion de votre Fiche Google (horaires réguliers et exceptionnels, jours fériés suisses, description IA jusqu’à 750 caractères), Réseaux Sociaux Express (Instagram & Facebook), accès PC & Mobile (PWA) et Starter Pack Contacts & Avis Google offert (QR code à imprimer et à poser au comptoir).',
-          'Formule Premium : intégralité de la Formule Essentiel (incluant Réponses aux Avis Google, Gestion de votre Fiche Google et Starter Pack offert) + Audit de complétude & Google Posts + Rattrapage d’appels manqués par SMS automatique (texte choisi par le commerçant), Campagnes Promo Flash SMS avec mention STOP, Visibilité IA & Bilan d’activité mensuel.',
+          'Formule Essentiel : Réponses aux Avis Google avec validation en 1 clic, Gestion de votre Fiche Google (horaires réguliers et exceptionnels, jours fériés suisses, description IA jusqu’à 750 caractères), Réseaux Sociaux Express (Instagram & Facebook), accès PC & Mobile (PWA) et QR code à imprimer et à poser au comptoir, offert.',
+          'Formule Premium : intégralité de la Formule Essentiel (incluant Réponses aux Avis Google, Gestion de votre Fiche Google et QR code de comptoir offert) + Audit de complétude & Google Posts + Rattrapage d’appels manqués par SMS automatique (texte choisi par le commerçant), Campagnes Promo Flash SMS avec mention STOP, Visibilité IA & Bilan d’activité mensuel.',
         ],
       },
       {
@@ -376,7 +376,7 @@ export function buildLegalContent(
         paragraphs: [
           `Les tarifs sont indiqués en francs suisses (CHF) : Formule Essentiel à 24 CHF/mois et Formule Premium à 59 CHF/mois. ${config.legalVatMention}.`,
           'Dans le cadre de l’offre de lancement, les 5 premiers commerces suisses bénéficient de 30 jours offerts, sans carte bancaire, avec arrêt automatique à la fin des 30 jours. Ensuite, si le Client choisit librement de continuer, le paiement s’effectue mensuellement en francs suisses (CHF) par carte bancaire via la plateforme de paiement sécurisée Stripe.',
-          'En cas de souscription directe depuis les boutons de paiement de la page Tarifs, l’abonnement mensuel débute par un essai gratuit de 14 jours. Une carte bancaire est demandée. Sans résiliation avant la fin des 14 jours, le prix mensuel est prélevé automatiquement, puis chaque mois. Cet essai n’est pas cumulable avec l’offre de lancement de 30 jours.',
+          "Lorsque le Client choisit de continuer, Komero lui envoie un lien de paiement. L'abonnement démarre le jour où le Client valide ce paiement, sans nouvelle période d'essai : le prix est prélevé ce jour-là, puis chaque mois.",
           'Une facture professionnelle en CHF est transmise automatiquement par email après chaque échéance.',
         ],
       },

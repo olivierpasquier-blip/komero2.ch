@@ -886,44 +886,44 @@ const SMS_FLASH_HERO_COPY: Record<
   fr: {
     browserUrl: 'app.komero.ch/campagnes-sms',
     headerTitle: 'Komero · Campagne SMS Flash',
-    audienceLabel: '245 clients du quartier (opt-in)',
-    messageLabel: 'Message SMS (modifiable)',
+    audienceLabel: 'Exemple · 120 clients inscrits volontairement',
+    messageLabel: 'Votre SMS (vous relisez avant envoi)',
     defaultMessage:
       'Promo Flash ! Il nous reste 8 paniers de viennoiseries à -50% ce soir. Venez avant 19h ! STOP 36007',
-    sendBtn: 'Envoyer à 245 clients',
-    sentBtn: 'Envoyé à 245 clients',
+    sendBtn: 'Valider et envoyer à 120 clients inscrits',
+    sentBtn: 'Exemple envoyé à 120 clients inscrits',
     phoneSender: 'La Boulangerie du Soleil',
     phoneTime: "À l'instant",
-    receivedTag: 'SMS reçu en direct',
-    openRate: 'SMS direct · STOP inclus',
+    receivedTag: 'Exemple · SMS reçu',
+    openRate: '150 SMS/mois inclus · mention STOP comprise',
   },
   de: {
     browserUrl: 'app.komero.ch/sms-kampagnen',
     headerTitle: 'Komero · Flash-SMS-Kampagne',
-    audienceLabel: '245 Quartierkunden (Opt-in)',
-    messageLabel: 'SMS-Nachricht (bearbeitbar)',
+    audienceLabel: 'Beispiel · 120 freiwillig angemeldete Kunden',
+    messageLabel: 'Ihre SMS (Sie prüfen vor dem Versand)',
     defaultMessage:
       'Flash-Aktion! Heute Abend noch 8 Gebäckkörbe zu -50%. Kommen Sie vor 19 Uhr vorbei! STOP 36007',
-    sendBtn: 'An 245 Kunden senden',
-    sentBtn: 'An 245 Kunden gesendet',
+    sendBtn: 'Prüfen & an 120 angemeldete Kunden senden',
+    sentBtn: 'Beispiel an 120 angemeldete Kunden gesendet',
     phoneSender: 'La Boulangerie du Soleil',
     phoneTime: 'Gerade eben',
-    receivedTag: 'SMS live erhalten',
-    openRate: 'Direkt-SMS · STOP inkl.',
+    receivedTag: 'Beispiel · SMS erhalten',
+    openRate: '150 SMS/Mt. inkl. · STOP-Hinweis inbegriffen',
   },
   en: {
     browserUrl: 'app.komero.ch/sms-campaigns',
     headerTitle: 'Komero · Flash SMS Campaign',
-    audienceLabel: '245 local customers (opt-in)',
-    messageLabel: 'SMS message (editable)',
+    audienceLabel: 'Example · 120 voluntarily subscribed customers',
+    messageLabel: 'Your SMS (reviewed before sending)',
     defaultMessage:
       'Flash Deal! 8 pastry baskets left at 50% off tonight. Come by before 7 PM! STOP 36007',
-    sendBtn: 'Send to 245 customers',
-    sentBtn: 'Sent to 245 customers',
+    sendBtn: 'Approve & send to 120 subscribed customers',
+    sentBtn: 'Example sent to 120 subscribed customers',
     phoneSender: 'La Boulangerie du Soleil',
     phoneTime: 'Just now',
-    receivedTag: 'SMS delivered live',
-    openRate: 'Direct SMS · STOP included',
+    receivedTag: 'Example · SMS received',
+    openRate: '150 SMS/mo included · STOP notice included',
   },
 };
 
@@ -1043,7 +1043,7 @@ export function SmsFlashHeroVisual() {
                 <div className="flex items-center justify-between text-[10px] text-slate-500 pt-1 border-t border-slate-100">
                   <span>{language === 'de' ? 'Beispiel-SMS' : language === 'en' ? 'Example SMS' : 'SMS exemple'}</span>
                   <span className="font-bold text-[#2563EB] tabular-nums">
-                    {sent ? '245 / 245' : language === 'de' ? 'Beispiel' : language === 'en' ? 'Example' : 'Exemple'}
+                    {sent ? '120 / 120' : language === 'de' ? 'Beispiel' : language === 'en' ? 'Example' : 'Exemple'}
                   </span>
                 </div>
               </div>

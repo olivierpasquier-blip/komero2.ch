@@ -172,7 +172,7 @@ const FEATURES_OVERVIEW_BY_LANG: Record<Language, FeatureOverviewItem[]> = {
  shortTitle: 'Rattrapage d’appels manqués',
  title: 'Rattrapage d’appels manqués',
  subtitle: 'Votre numéro & SMS automatique sur appel manqué',
- hook: 'Un appel manqué en plein rush ? Le client reçoit aussitôt un SMS chaleureux.',
+ hook: 'Un appel manqué au comptoir ? Votre client reçoit aussitôt un SMS avec votre texte.',
  description:
  'Dès qu’un appel est manqué en boutique, Komero envoie automatiquement un SMS d’accueil et prépare vos réponses par SMS aux questions fréquentes.',
  proofLabel: 'SMS automatique sur appel manqué',
@@ -368,7 +368,7 @@ const FEATURES_OVERVIEW_BY_LANG: Record<Language, FeatureOverviewItem[]> = {
  shortTitle: 'Missed-Call Recovery',
  title: 'Missed-Call Recovery',
  subtitle: 'Your number & automatic SMS reply',
- hook: 'Missed a call during the rush? Your caller gets a warm SMS automatically.',
+ hook: 'Missed a call at the counter? Your caller gets an SMS with your text automatically.',
  description:
  'Whenever a call goes unanswered, Komero sends a friendly welcome SMS and drafts smart answers to common customer questions.',
  proofLabel: 'Automatic missed-call SMS',

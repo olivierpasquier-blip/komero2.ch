@@ -107,17 +107,17 @@ export function SmsFlashMockup() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 rounded-xl bg-[#F8FAFC] border border-slate-200/80 p-3.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-xl bg-[#F8FAFC] border border-slate-200/80 p-3.5">
                 <div>
                   <p className="text-[11px] text-slate-500">{copy.opensLabel}</p>
-                  <p className="text-lg font-bold text-[#1E293B] tabular-nums">
-                    ~{metrics.estimatedOpens} {copy.opensUnit}
+                  <p className="text-xs sm:text-sm font-bold text-[#1E293B] mt-0.5 leading-snug">
+                    {copy.opensUnit}
                   </p>
                 </div>
                 <div>
                   <p className="text-[11px] text-slate-500">{copy.visitsLabel}</p>
-                  <p className="text-lg font-bold text-[#047857] tabular-nums">
-                    +{metrics.estimatedShopVisits} {copy.visitsUnit}
+                  <p className="text-xs sm:text-sm font-bold text-[#047857] mt-0.5 leading-snug">
+                    {copy.visitsUnit}
                   </p>
                 </div>
               </div>

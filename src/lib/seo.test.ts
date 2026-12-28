@@ -1406,7 +1406,7 @@ test('copy consistency: SMS FAQ + JSON-LD, bilan Google naming, 15 min demo, zer
     assert.ok(!/Il reste \d+ place/i.test(html));
   }
 
-  // 5) Rewritten coiffure & restaurant pages: no jargon, counter QR code, validation vs automatic SMS
+  // 5) All 5 rewritten industry pages: no jargon, counter QR code, validation vs automatic SMS, <= 150 recipients
   const forbiddenIndustryTerms = [
     /Starter Pack/i,
     /\bPWA\b/,
@@ -1415,11 +1415,21 @@ test('copy consistency: SMS FAQ + JSON-LD, bilan Google naming, 15 min demo, zer
     /\b15\s*s\b/i,
     /15\s*Sek\./i,
     /SEO local/i,
-    /opt-in/i,
+    /opt-in|opted-in/i,
+    /\bVIP\b/i,
+    /en 10 minutes|10 Minuten|10-minute|10-minütigen/i,
+    /calibr[ée]|calibrated/i,
     /ChatGPT/i,
     /Radar Quartier/i,
   ];
-  for (const industryPath of ['/metiers/salon-coiffure-beaute', '/metiers/restaurant-cafe'] as const) {
+  const allIndustryPaths = [
+    '/metiers/salon-coiffure-beaute',
+    '/metiers/restaurant-cafe',
+    '/metiers/boulangerie-patisserie',
+    '/metiers/caviste-epicerie-fine',
+    '/metiers/boutique-independante',
+  ] as const;
+  for (const industryPath of allIndustryPaths) {
     for (const lang of SUPPORTED_LANGUAGES) {
       const html = decode(
         renderToString(
@@ -1430,7 +1440,15 @@ test('copy consistency: SMS FAQ + JSON-LD, bilan Google naming, 15 min demo, zer
       for (const pattern of forbiddenIndustryTerms) {
         assert.ok(
           !pattern.test(visibleText),
-          `Forbidden jargon ${pattern} found on [${lang}] ${industryPath}`
+          `Forbidden term ${pattern} found on [${lang}] ${industryPath}`
+        );
+      }
+      // Ensure no SMS recipient list example exceeds 150 recipients
+      for (const match of visibleText.matchAll(/\b(\d{3,})\s*(clients?\s+inscrits?|clientes?\s+inscrites?|angemeldete\s+Kund|eingetragene\s+Kund|subscribed\s+customers?)/gi)) {
+        const count = Number(match[1]);
+        assert.ok(
+          count <= 150,
+          `Recipient count ${count} exceeds 150 on [${lang}] ${industryPath}`
         );
       }
       if (lang === 'fr') {
@@ -1443,15 +1461,19 @@ test('copy consistency: SMS FAQ + JSON-LD, bilan Google naming, 15 min demo, zer
       } else if (lang === 'de') {
         assert.ok(visibleText.includes('QR-Code für die Theke, gratis'));
         assert.ok(visibleText.includes('Beispiel'));
+        assert.ok(visibleText.includes('24 CHF'));
+        assert.ok(visibleText.includes('59 CHF'));
       } else {
         assert.ok(visibleText.includes('free counter QR code'));
         assert.ok(visibleText.includes('Example'));
+        assert.ok(visibleText.includes('24 CHF'));
+        assert.ok(visibleText.includes('59 CHF'));
       }
     }
   }
 });
 
-test('Starter Pack is absent from all visible copy, head tags, JSON-LD, and llms.txt outside CGV and blog; GSM-7 and PWA are absent on /tarifs and /repondeur-sms-whatsapp', () => {
+test('Starter Pack is absent from all visible copy, head tags, JSON-LD, and llms.txt outside blog (including /cgv); GSM-7 and PWA are absent on /tarifs and /repondeur-sms-whatsapp', () => {
   const decode = (html: string) =>
     html
       .replace(/&#x27;|&apos;/g, "'")
@@ -1459,7 +1481,7 @@ test('Starter Pack is absent from all visible copy, head tags, JSON-LD, and llms
       .replace(/&amp;/g, '&');
 
   for (const { urlPath, routePath, language } of LOCALIZED_PRERENDER_ROUTES) {
-    const isExempt = routePath === '/cgv' || isBlogRoutePath(routePath);
+    const isExempt = isBlogRoutePath(routePath);
     const head = buildRouteHeadTags(routePath, language);
     const html = decode(
       renderToString(
@@ -1506,5 +1528,98 @@ test('Starter Pack is absent from all visible copy, head tags, JSON-LD, and llms
   assert.ok(llmsTxt.includes('QR code à poser au comptoir, offert'));
   assert.ok(llmsTxt.includes('sur ordinateur et sur téléphone'));
 });
+
+test('CGV Articles 2 & 3 and /campagnes-sms-flash copy meet trilingual accuracy and tone requirements', () => {
+  const decode = (html: string) =>
+    html
+      .replace(/&#x27;|&apos;/g, "'")
+      .replace(/&quot;/g, '"')
+      .replace(/&amp;/g, '&');
+
+  // 1) /cgv in FR, DE, EN
+  for (const lang of SUPPORTED_LANGUAGES) {
+    const cgvHtml = decode(
+      renderToString(React.createElement(App, { initialPath: '/cgv', initialLanguage: lang }))
+    );
+    const cgvText = cgvHtml.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+
+    assert.ok(!/Starter[\s-]*Pack/i.test(cgvText), `Starter Pack found on [${lang}] /cgv`);
+    assert.ok(cgvText.includes('24 CHF') && cgvText.includes('59 CHF'));
+
+    if (lang === 'fr') {
+      assert.ok(cgvText.includes('QR code à imprimer et à poser au comptoir, offert'));
+      assert.ok(cgvText.includes('QR code de comptoir offert'));
+      assert.ok(
+        cgvText.includes(
+          "Lorsque le Client choisit de continuer, Komero lui envoie un lien de paiement. L'abonnement démarre le jour où le Client valide ce paiement, sans nouvelle période d'essai : le prix est prélevé ce jour-là, puis chaque mois."
+        )
+      );
+      assert.ok(!/souscription directe/i.test(cgvText));
+      assert.ok(!/14 jours/i.test(cgvText));
+    } else if (lang === 'de') {
+      assert.ok(cgvText.includes('QR-Code zum Ausdrucken und Aufstellen an der Theke, gratis'));
+      assert.ok(cgvText.includes('gratis Theken-QR-Code'));
+      assert.ok(cgvText.includes('Zahlungslink'));
+      assert.ok(!/14 Tagen/i.test(cgvText));
+    } else {
+      assert.ok(cgvText.includes('free printable QR code to place on your counter'));
+      assert.ok(cgvText.includes('free counter QR code'));
+      assert.ok(cgvText.includes('payment link'));
+      assert.ok(!/14-day/i.test(cgvText));
+    }
+  }
+
+  // 2) /campagnes-sms-flash in FR, DE, EN
+  const forbiddenSmsFlashTerms = [
+    /\brush\b/i,
+    /calibr[ée]|calibrated/i,
+    /opt-in|opted-in/i,
+    /\bVIP\b/i,
+    /en 10 minutes|10 Minuten|10 minutes|10-minute/i,
+    /Lectures estimées|Passages estimés|Geschätzte Leser|Geschätzte Besuche|Estimated reads|Estimated visits/i,
+    /~\s*\d{2,3}/,
+    /\+34\s+clients/i,
+    /\b(240|245|165|310)\b/,
+  ];
+
+  for (const lang of SUPPORTED_LANGUAGES) {
+    const html = decode(
+      renderToString(
+        React.createElement(App, { initialPath: '/campagnes-sms-flash', initialLanguage: lang })
+      )
+    );
+    const visibleText = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    const head = buildRouteHeadTags('/campagnes-sms-flash', lang);
+
+    for (const pattern of forbiddenSmsFlashTerms) {
+      assert.ok(
+        !pattern.test(visibleText),
+        `Forbidden term ${pattern} found on [${lang}] /campagnes-sms-flash`
+      );
+      assert.ok(
+        !pattern.test(head),
+        `Forbidden term ${pattern} found in head on [${lang}] /campagnes-sms-flash`
+      );
+    }
+
+    if (lang === 'fr') {
+      assert.ok(visibleText.includes('150 SMS par mois inclus, sans dépassement facturé'));
+      assert.ok(visibleText.includes('mention STOP comprise'));
+      assert.ok(visibleText.includes('120 clients inscrits'));
+      assert.ok(visibleText.includes('Exemple'));
+    } else if (lang === 'de') {
+      assert.ok(visibleText.includes('150 SMS pro Monat inklusive, ohne Zusatzkosten'));
+      assert.ok(visibleText.includes('STOP-Hinweis inbegriffen'));
+      assert.ok(visibleText.includes('120 angemeldete Kunden'));
+      assert.ok(visibleText.includes('Beispiel'));
+    } else {
+      assert.ok(visibleText.includes('150 SMS per month included, no extra charges'));
+      assert.ok(visibleText.includes('STOP notice included'));
+      assert.ok(visibleText.includes('120 subscribed customers'));
+      assert.ok(visibleText.includes('Example'));
+    }
+  }
+});
+
 
 

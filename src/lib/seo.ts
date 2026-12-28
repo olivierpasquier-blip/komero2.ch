@@ -164,7 +164,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/campagnes-sms-flash',
  title: 'Campagnes SMS flash pour commerces suisses | Komero',
  description:
- 'Remplissez vos créneaux creux en Romandie grâce aux campagnes SMS flash conformes nLPD : 150 SMS/mois plafonnés et mention STOP automatique.',
+ 'Prévenez vos clients inscrits par SMS flash conformes nLPD : 150 SMS par mois inclus, sans dépassement facturé et mention STOP comprise.',
  breadcrumbLabel: 'Campagnes Promo Flash SMS',
  robots: 'index, follow',
  keywords: [
@@ -188,7 +188,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/metiers/boulangerie-patisserie',
  title: 'Komero pour boulangeries et pâtisseries en Romandie',
  description:
- 'Boulangeries et pâtisseries en Romandie : rattrapez vos appels au rush par SMS, vendez vos invendus par SMS flash nLPD et soignez vos avis Google.',
+ 'Boulangeries et pâtisseries en Romandie : SMS d’appel manqué, invendus par SMS flash (nLPD) et avis Google validés avant publication.',
  breadcrumbLabel: 'Boulangerie & Pâtisserie',
  robots: 'index, follow',
  keywords: ['boulangerie Suisse romande', 'SMS invendus boulangerie Romandie'],
@@ -371,7 +371,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/campagnes-sms-flash',
  title: 'Flash-SMS-Aktionen für Schweizer Geschäfte | Komero',
  description:
- 'Beleben Sie ruhige Tage in der Schweiz mit revDSG-konformen Flash-SMS an Stammkunden: 150 SMS pro Monat gedeckelt und automatischer STOP-Hinweis.',
+ 'Informieren Sie angemeldete Kunden in der Schweiz per Flash-SMS (revDSG): 150 SMS pro Monat inklusive, ohne Zusatzkosten, mit STOP-Hinweis.',
  breadcrumbLabel: 'Flash-SMS-Aktionen',
  robots: 'index, follow',
  keywords: ['SMS-Kampagne Geschäft Schweiz', 'Flash-SMS revDSG'],
@@ -572,7 +572,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/campagnes-sms-flash',
  title: 'Flash SMS Campaigns for Swiss Local Shops | Komero',
  description:
- 'Fill quiet hours in Switzerland with FADP-compliant Flash SMS campaigns to loyal regulars: 150 capped SMS/month and automatic STOP opt-out.',
+ 'Reach your subscribed customers in Switzerland by FADP-compliant Flash SMS: 150 SMS per month included, no extra charges, with STOP notice.',
  breadcrumbLabel: 'Flash SMS Promo Campaigns',
  robots: 'index, follow',
  keywords: ['Flash SMS campaign Switzerland', 'Swiss FADP SMS marketing'],
@@ -590,7 +590,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  path: '/metiers/boulangerie-patisserie',
  title: 'Komero for Bakeries & Pastry Shops in Switzerland',
  description:
- 'For Swiss bakeries & pastry shops: catch rush-hour calls by SMS, sell evening extras via FADP Flash SMS, and manage Google reviews effortlessly.',
+ 'For Swiss bakeries & pastry shops: missed-call SMS, evening extras via FADP Flash SMS, and Google review replies approved by you.',
  breadcrumbLabel: 'Bakery & Pastry Shop',
  robots: 'index, follow',
  keywords: ['bakery marketing Switzerland', 'pastry shop SMS Switzerland'],
