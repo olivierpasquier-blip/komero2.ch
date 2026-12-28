@@ -741,9 +741,9 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
     h1: 'Gestion des avis Google à Lausanne : la méthode pour les commerçants',
     excerpt:
       'Une routine de quinze minutes par semaine, huit modèles de réponses à adapter et la marche à suivre face à un avis injuste, pour les commerces lausannois.',
-    datePublished: '2026-11-18',
+    datePublished: '2026-12-19',
     dateModified: '2026-12-27',
-    dateLabelFr: '18 novembre 2026',
+    dateLabelFr: '19 décembre 2026',
     readingTimeMinutes: 8,
     headerImage: {
       src: '/images/blog/lausanne-cathedrale-vue-ville.png',
