@@ -268,9 +268,9 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  ...BLOG_ARTICLE_SEO_ENTRIES,
  '/contact': {
  path: '/contact',
- title: 'Contact et démo de 5 minutes | Komero Suisse',
+ title: 'Contact et démo de 15 minutes | Komero Suisse',
  description:
- 'Commerçants en Suisse romande : demandez votre diagnostic visibilité gratuit ou une démo de 5 minutes via contact@komero.fr ou au +33 7 68 49 66 26.',
+ 'Commerçants en Suisse romande : demandez votre bilan Google gratuit ou une démo de 15 minutes via contact@komero.fr ou au +33 7 68 49 66 26.',
  breadcrumbLabel: 'Contact & Démo',
  robots: 'index, follow',
  keywords: ['démo Komero Suisse', 'contact@komero.fr'],
@@ -469,9 +469,9 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  ...BLOG_ARTICLE_SEO_ENTRIES,
  '/contact': {
  path: '/contact',
- title: 'Kontakt & 5-Minuten-Demo | Komero Schweiz',
+ title: 'Kontakt & 15-Minuten-Demo | Komero Schweiz',
  description:
- 'Für Geschäfte in der Schweiz: fordern Sie Ihren kostenlosen Quartier-Radar oder eine 5-Min.-Demo über contact@komero.fr oder +33 7 68 49 66 26 an.',
+ 'Für Geschäfte in der Schweiz: fordern Sie Ihren kostenlosen Google-Check oder eine 15-Min.-Demo über contact@komero.fr oder +33 7 68 49 66 26 an.',
  breadcrumbLabel: 'Kontakt & Demo',
  robots: 'index, follow',
  keywords: ['Komero Demo Schweiz', 'contact@komero.fr'],
@@ -670,9 +670,9 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  ...BLOG_ARTICLE_SEO_ENTRIES,
  '/contact': {
  path: '/contact',
- title: 'Contact & 5-Minute Demo | Komero Switzerland',
+ title: 'Contact & 15-Minute Demo | Komero Switzerland',
  description:
- 'Swiss local shopkeepers: request your free Neighborhood Radar or a 5-minute video demo via contact@komero.fr or by calling +33 7 68 49 66 26.',
+ 'Swiss local shopkeepers: request your free Google report or a 15-minute video demo via contact@komero.fr or by calling +33 7 68 49 66 26.',
  breadcrumbLabel: 'Contact & Demo',
  robots: 'index, follow',
  keywords: ['Komero demo Switzerland', 'contact@komero.fr'],
@@ -855,7 +855,7 @@ export function buildSoftwareApplicationJsonLd(lang: Language = 'fr'): Record<st
  description: homeDescription,
  essentielName: 'Komero Paket Basis (24 CHF/Monat)',
  essentielDesc:
- 'Antworten auf Google-Bewertungen + Pflege Ihres Google-Unternehmensprofils + Social Media Express + Starter Pack Kontakte inklusive.',
+ 'Antworten auf Google-Bewertungen + Pflege Ihres Google-Unternehmensprofils + Social Media Express + QR-Code für die Theke, gratis.',
  premiumName: 'Komero Paket Premium (59 CHF/Monat)',
  premiumDesc:
  'Komplettes Basis-Paket + automatische SMS bei verpasstem Anruf + Flash-SMS-Aktionen + KI-Sichtbarkeit & Monatsbericht in CHF.',
@@ -865,7 +865,7 @@ export function buildSoftwareApplicationJsonLd(lang: Language = 'fr'): Record<st
  description: homeDescription,
  essentielName: 'Komero Essential Plan (24 CHF/month)',
  essentielDesc:
- 'Google Review Replies + Google Business Profile management + Express Social Media + Contacts Starter Pack included.',
+ 'Google Review Replies + Google Business Profile management + Express Social Media + free counter QR code.',
  premiumName: 'Komero Premium Plan (59 CHF/month)',
  premiumDesc:
  'Full Essential Plan + automatic missed-call SMS + Flash SMS Campaigns + AI Visibility & Monthly Report in CHF.',
@@ -874,7 +874,7 @@ export function buildSoftwareApplicationJsonLd(lang: Language = 'fr'): Record<st
  description: homeDescription,
  essentielName: 'Komero Formule Essentiel (24 CHF/mois)',
  essentielDesc:
- 'Réponses aux Avis Google + Gestion de votre Fiche Google + Réseaux Sociaux Express + Starter Pack Contacts offert.',
+ 'Réponses aux Avis Google + Gestion de votre Fiche Google + Réseaux Sociaux Express + QR code à poser au comptoir, offert.',
  premiumName: 'Komero Formule Premium (59 CHF/mois)',
  premiumDesc:
  'Tout le pack Essentiel + Rattrapage d’appels manqués par SMS + Campagnes Promo Flash SMS + Visibilité IA & Bilan mensuel en CHF.',

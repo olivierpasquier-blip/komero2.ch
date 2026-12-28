@@ -38,7 +38,7 @@ const HOME_COPY: Record<Language, LocalCopy> = {
         text: 'Votre place dans le quartier, noir sur blanc. Olivier le relit, puis vous l’envoie par e-mail.',
       },
       {
-        title: 'Puis, si vous voulez\u00a0: 5 minutes au téléphone',
+        title: 'Puis, si vous voulez\u00a0: 15 minutes au téléphone',
         text: 'Olivier vous présente le résultat et répond à vos questions. Vous ne vous engagez à rien.',
       },
       {
@@ -74,7 +74,7 @@ const HOME_COPY: Record<Language, LocalCopy> = {
       title: '16\u00a0h\u00a005. Le téléphone sonne, vous encaissez',
       text: 'Un SMS part tout de suite, avec votre texte. Vous gardez votre numéro.',
       premium: 'Formule Premium',
-      sms: 'Bonjour, en quoi consistait votre appel\u00a0? Pouvons-nous vous aider\u00a0?',
+      sms: "Bonjour, ici La Boutique de Claire. Je suis avec un client, je n'ai pas pu décrocher. Écrivez-moi ici, je vous réponds dès que possible.",
       link: { label: 'Le SMS d’appel manqué', href: '/repondeur-sms-whatsapp' },
     },
     closing: {
@@ -168,7 +168,7 @@ const HOME_COPY: Record<Language, LocalCopy> = {
         text: 'Ihr Platz im Quartier, schwarz auf weiss. Olivier prüft ihn und schickt ihn Ihnen per E-Mail.',
       },
       {
-        title: 'Dann, wenn Sie möchten: 5 Minuten am Telefon',
+        title: 'Dann, wenn Sie möchten: 15 Minuten am Telefon',
         text: 'Olivier zeigt Ihnen das Ergebnis und beantwortet Ihre Fragen. Ganz unverbindlich.',
       },
       {
@@ -203,7 +203,7 @@ const HOME_COPY: Record<Language, LocalCopy> = {
       title: '16.05 Uhr. Das Telefon klingelt, Sie stehen an der Kasse',
       text: 'Sofort geht eine SMS mit Ihrem Text raus. Sie behalten Ihre Nummer.',
       premium: 'Paket Premium',
-      sms: 'Guten Tag, worum ging es bei Ihrem Anruf? Können wir Ihnen helfen?',
+      sms: 'Guten Tag, hier ist Claires Lädeli. Ich bin gerade bei einem Kunden und konnte nicht abnehmen. Schreiben Sie mir hier, ich antworte Ihnen so bald wie möglich.',
       link: { label: 'Die SMS bei verpasstem Anruf', href: '/repondeur-sms-whatsapp' },
     },
     closing: {
@@ -297,7 +297,7 @@ const HOME_COPY: Record<Language, LocalCopy> = {
         text: 'Your place in the neighborhood, in black and white. Olivier checks it, then emails it to you.',
       },
       {
-        title: 'Then, if you like: 5 minutes by phone',
+        title: 'Then, if you like: 15 minutes by phone',
         text: 'Olivier walks you through the result and answers your questions. No strings attached.',
       },
       {
@@ -332,7 +332,7 @@ const HOME_COPY: Record<Language, LocalCopy> = {
       title: '16:05. The phone rings while you are at the till',
       text: 'An SMS goes out right away, with your text. You keep your number.',
       premium: 'Premium plan',
-      sms: 'Hello, what was your call about? Can we help you?',
+      sms: "Hello, this is Claire's Boutique. I am with a customer and could not answer. Write to me here, I will reply as soon as possible.",
       link: { label: 'The missed-call SMS', href: '/repondeur-sms-whatsapp' },
     },
     closing: {

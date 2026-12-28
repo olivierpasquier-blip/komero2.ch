@@ -1,19 +1,19 @@
 # Komero Suisse (FR / DE / EN)
 
-> Assistant IA clé en main sur PC et mobile (PWA) pour les commerçants et artisans indépendants en Suisse : réponses aux avis Google en 1 clic, gestion de votre fiche Google, réseaux sociaux, rattrapage d'appels manqués par SMS et visibilité locale gérés en 2 minutes par jour (disponible en Français, Allemand et Anglais).
-> Schlüsselfertiger KI-Assistent auf PC und Smartphone für unabhängige Geschäfte und Handwerker in der Schweiz: Google-Bewertungen mit 1 Klick, Unternehmensprofil, Social Media, verpasste Anrufe per SMS sowie lokale Sichtbarkeit (DE / FR / EN).
-> Turnkey AI assistant on PC and mobile (PWA) for independent local shops and artisans in Switzerland: 1-click Google review replies, Google Business Profile, social media, missed-call SMS, and local visibility managed in 2 minutes a day (EN / FR / DE).
+> Assistant IA clé en main sur ordinateur et sur téléphone pour les commerçants et artisans indépendants en Suisse : réponses aux avis Google en 1 clic, gestion de votre fiche Google, réseaux sociaux, rattrapage d'appels manqués par SMS et visibilité locale gérés en 2 minutes par jour (disponible en Français, Allemand et Anglais).
+> Schlüsselfertiger KI-Assistent auf Computer und Smartphone für unabhängige Geschäfte und Handwerker in der Schweiz: Google-Bewertungen mit 1 Klick, Unternehmensprofil, Social Media, verpasste Anrufe per SMS sowie lokale Sichtbarkeit (DE / FR / EN).
+> Turnkey AI assistant on computer and phone for independent local shops and artisans in Switzerland: 1-click Google review replies, Google Business Profile, social media, missed-call SMS, and local visibility managed in 2 minutes a day (EN / FR / DE).
 
-## Diagnostic gratuit / Kostenloser Quartier-Radar / Free Neighborhood Radar
-- Radar Quartier / Quartier-Radar / Neighborhood Radar : comparaison gratuite de la note Google, du nombre d'avis et de l'état de la fiche Google d'un commerce face aux commerces voisins du même type (présentation en 5 minutes par téléphone avec Olivier, sans engagement).
+## Bilan Google gratuit / Kostenloser Google-Check / Free Google Report
+- Bilan Google gratuit / Kostenloser Google-Check / Free Google Report : comparaison gratuite de la note Google, du nombre d'avis et de l'état de la fiche Google d'un commerce face aux commerces voisins du même type (présentation en 15 minutes par téléphone avec Olivier, sans engagement).
 
 ## Offres et tarifs / Preise / Pricing (CHF)
 - Offre de lancement Suisse : 30 jours offerts aux 5 premiers commerces suisses, sans carte bancaire, arrêt automatique à la fin des 30 jours (mise en route accompagnée en 10 minutes).
-- Formule Essentiel / Basis / Essential : 24 CHF / mois (sans engagement). Inclut : Réponses aux Avis Google (jusqu'à 100/mois, anonymisation nLPD/RGPD), Gestion de votre Fiche Google (horaires exceptionnels, jours fériés et description IA), Réseaux Sociaux Express (30 posts/mois Instagram & Facebook), accès PC & Mobile PWA, et Starter Pack Contacts & Avis Express offert (QR code à imprimer et à poser au comptoir pour inviter tous vos clients à laisser un avis Google, avec inscription SMS facultative et séparée).
+- Formule Essentiel / Basis / Essential : 24 CHF / mois (sans engagement). Inclut : Réponses aux Avis Google (jusqu'à 100/mois, anonymisation nLPD/RGPD), Gestion de votre Fiche Google (horaires exceptionnels, jours fériés et description IA), Réseaux Sociaux Express (30 posts/mois Instagram & Facebook), accès sur ordinateur et sur téléphone, et QR code à poser au comptoir, offert (un QR code à imprimer et à poser au comptoir, pour récolter des avis Google et, si vos clients le souhaitent, leur inscription à vos SMS).
 - Formule Premium : 59 CHF / mois (sans engagement). Inclut tout le pack Essentiel + Rattrapage d'appels manqués par SMS automatique (texte choisi par le commerçant), Campagnes Promo Flash SMS (150 SMS/mois inclus plafonnés par défaut, zéro hors-forfait surprise, mention STOP), Visibilité IA & Bilan d'activité mensuel en CHF envoyé chaque 1er du mois.
 
 ## Pages principales / Hauptseiten / Main Pages
-- Accueil & Radar Quartier : [https://www.komero.ch/](https://www.komero.ch/)
+- Accueil & Bilan Google gratuit : [https://www.komero.ch/](https://www.komero.ch/)
 - Offre de lancement (30 jours offerts) : [https://www.komero.ch/lancement](https://www.komero.ch/lancement)
 - Tarifs / Preise / Pricing : [https://www.komero.ch/tarifs](https://www.komero.ch/tarifs)
 - Gestion de votre Fiche Google : [https://www.komero.ch/gestion-fiche-google](https://www.komero.ch/gestion-fiche-google)

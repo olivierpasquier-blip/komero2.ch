@@ -19,6 +19,15 @@ import { TRANSLATIONS } from '../i18n/translations';
 import { trackReserveSpotClick } from '../lib/analytics';
 import { Link } from '../components/Router';
 
+/** Gardé dans le code pour réactiver facilement le paiement direct Stripe plus tard. */
+const SHOW_DIRECT_CHECKOUT = false;
+
+const TRIAL_END_COPY = {
+  fr: "Au bout de 30 jours, tout s'arrête. Si Komero vous a servi, nous vous envoyons un lien pour continuer. Sinon, vous n'avez rien à faire.",
+  de: 'Nach 30 Tagen endet alles automatisch. Wenn Ihnen Komero geholfen hat, schicken wir Ihnen einen Link zum Weitermachen. Sonst müssen Sie nichts tun.',
+  en: 'After 30 days, everything stops. If Komero was useful to you, we send you a link to continue. Otherwise, you have nothing to do.',
+} as const;
+
 const FRANCE_PRICING_LABEL = {
   fr: 'Votre commerce est en France ? Voir les tarifs en euros',
   de: 'Ihr Geschäft ist in Frankreich? Preise in Euro ansehen',
@@ -183,21 +192,29 @@ export function PricingPage() {
                     <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                   </Link>
                   <p className="text-center text-xs text-slate-500">{copy.trialCardNote}</p>
-                  <p className="text-center text-sm">
-                    <a
-                      href="#paiement-direct"
-                      data-direct-link={plan.id}
-                      className="inline-block py-1 font-semibold text-[#2563EB] underline underline-offset-2 hover:text-[#1D4ED8]"
-                    >
-                      {DIRECT_PAYMENT_LABEL[language]}
-                    </a>
-                  </p>
+                  {SHOW_DIRECT_CHECKOUT && (
+                    <p className="text-center text-sm">
+                      <a
+                        href="#paiement-direct"
+                        data-direct-link={plan.id}
+                        className="inline-block py-1 font-semibold text-[#2563EB] underline underline-offset-2 hover:text-[#1D4ED8]"
+                      >
+                        {DIRECT_PAYMENT_LABEL[language]}
+                      </a>
+                    </p>
+                  )}
                 </div>
               </article>
             ))}
           </div>
 
-          <div className="space-y-1.5 text-center max-w-3xl mx-auto">
+          <div className="space-y-2.5 text-center max-w-3xl mx-auto">
+            <p
+              data-testid="pricing-trial-end-note"
+              className="text-sm sm:text-base text-[#1E293B] font-semibold leading-relaxed"
+            >
+              {TRIAL_END_COPY[language]}
+            </p>
             <p className="text-xs sm:text-sm text-slate-700 font-medium flex flex-wrap items-center justify-center gap-2">
               <ShieldCheck className="w-4 h-4 text-[#10B981] shrink-0" aria-hidden="true" />
               <span>{copy.reassuranceStripe}</span>
@@ -371,104 +388,107 @@ export function PricingPage() {
             </Link>
           </div>
 
-          {/* 5. BLOC DISCRET PAIEMENT DIRECT STRIPE (CGV OBLIGATOIRES) */}
-          <div
-            id="paiement-direct"
-            data-testid="direct-checkout-block"
-            className="scroll-mt-28 mt-10 rounded-2xl border border-slate-200/90 bg-[#F8FAFC]/80 p-6 sm:p-7 space-y-5"
-          >
-            <div className="space-y-1">
-              <h3 className="text-base sm:text-lg font-bold text-[#1E293B]">
-                {copy.directCheckoutTitle}
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                {copy.directCheckoutSubtitle}
-              </p>
-              <p className="text-xs text-slate-500">
-                <a
-                  href="https://www.komero.fr/tarifs"
-                  hrefLang="fr-FR"
-                  data-testid="pricing-france-site"
-                  className="font-semibold text-[#2563EB] underline underline-offset-2"
-                >
-                  {FRANCE_PRICING_LABEL[language]}
-                </a>
-              </p>
-            </div>
+          <p className="mt-6 text-center text-xs sm:text-sm text-slate-600">
+            <a
+              href="https://www.komero.fr/tarifs"
+              hrefLang="fr-FR"
+              data-testid="pricing-france-site"
+              className="font-semibold text-[#2563EB] underline underline-offset-2 hover:text-[#1D4ED8]"
+            >
+              {FRANCE_PRICING_LABEL[language]}
+            </a>
+          </p>
 
+          {/* 5. BLOC DISCRET PAIEMENT DIRECT STRIPE (CONSERVÉ DANS LE CODE, NON AFFICHÉ) */}
+          {SHOW_DIRECT_CHECKOUT && (
             <div
-              className={`rounded-xl border p-3.5 transition-colors ${
-                directCgvAccepted
-                  ? 'border-emerald-300 bg-emerald-50/70'
-                  : cgvReminder
-                    ? 'border-amber-500 bg-amber-50'
-                    : 'border-slate-200 bg-white'
-              }`}
+              id="paiement-direct"
+              data-testid="direct-checkout-block"
+              className="scroll-mt-28 mt-10 rounded-2xl border border-slate-200/90 bg-[#F8FAFC]/80 p-6 sm:p-7 space-y-5"
             >
-              <label
-                htmlFor="cgv-consent-direct"
-                className="flex items-start gap-3 cursor-pointer select-none"
+              <div className="space-y-1">
+                <h3 className="text-base sm:text-lg font-bold text-[#1E293B]">
+                  {copy.directCheckoutTitle}
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  {copy.directCheckoutSubtitle}
+                </p>
+              </div>
+
+              <div
+                className={`rounded-xl border p-3.5 transition-colors ${
+                  directCgvAccepted
+                    ? 'border-emerald-300 bg-emerald-50/70'
+                    : cgvReminder
+                      ? 'border-amber-500 bg-amber-50'
+                      : 'border-slate-200 bg-white'
+                }`}
               >
-                <input
-                  ref={cgvCheckboxRef}
-                  id="cgv-consent-direct"
-                  type="checkbox"
-                  checked={directCgvAccepted}
-                  onChange={(e) => {
-                    setDirectCgvAccepted(e.target.checked);
-                    setCgvReminder(false);
-                  }}
-                  className="mt-0.5 h-4.5 w-4.5 rounded border-slate-300 text-[#2563EB] focus:ring-[#2563EB] shrink-0 cursor-pointer"
-                />
-                <span className="text-xs sm:text-sm text-[#1E293B] leading-snug">
-                  {copy.cgvPrefix.trim()}{' '}
-                  <Link
-                    to="/cgv"
-                    className="font-semibold text-[#2563EB] underline underline-offset-2 hover:text-[#1D4ED8]"
-                  >
-                    {copy.cgvLinkText}
-                  </Link>
-                  {copy.cgvSuffix}
-                </span>
-              </label>
-            </div>
+                <label
+                  htmlFor="cgv-consent-direct"
+                  className="flex items-start gap-3 cursor-pointer select-none"
+                >
+                  <input
+                    ref={cgvCheckboxRef}
+                    id="cgv-consent-direct"
+                    type="checkbox"
+                    checked={directCgvAccepted}
+                    onChange={(e) => {
+                      setDirectCgvAccepted(e.target.checked);
+                      setCgvReminder(false);
+                    }}
+                    className="mt-0.5 h-4.5 w-4.5 rounded border-slate-300 text-[#2563EB] focus:ring-[#2563EB] shrink-0 cursor-pointer"
+                  />
+                  <span className="text-xs sm:text-sm text-[#1E293B] leading-snug">
+                    {copy.cgvPrefix.trim()}{' '}
+                    <Link
+                      to="/cgv"
+                      className="font-semibold text-[#2563EB] underline underline-offset-2 hover:text-[#1D4ED8]"
+                    >
+                      {copy.cgvLinkText}
+                    </Link>
+                    {copy.cgvSuffix}
+                  </span>
+                </label>
+              </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {pricingPlans.map((plan) =>
-                directCgvAccepted ? (
-                  <a
-                    key={plan.id}
-                    href={plan.stripeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-plan-cta={plan.id}
-                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#1E293B] bg-white hover:bg-slate-50 text-[#1E293B] text-xs sm:text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#1E293B]"
-                  >
-                    <span>{plan.ctaLabel}</span>
-                    <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  </a>
-                ) : (
-                  <button
-                    key={plan.id}
-                    type="button"
-                    onClick={remindCgv}
-                    data-plan-cta={plan.id}
-                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#1E293B] bg-white hover:bg-slate-50 text-[#1E293B] text-xs sm:text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#1E293B]"
-                  >
-                    <span>{plan.ctaLabel}</span>
-                    <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  </button>
-                )
-              )}
-            </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {pricingPlans.map((plan) =>
+                  directCgvAccepted ? (
+                    <a
+                      key={plan.id}
+                      href={plan.stripeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-plan-cta={plan.id}
+                      className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#1E293B] bg-white hover:bg-slate-50 text-[#1E293B] text-xs sm:text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#1E293B]"
+                    >
+                      <span>{plan.ctaLabel}</span>
+                      <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <button
+                      key={plan.id}
+                      type="button"
+                      onClick={remindCgv}
+                      data-plan-cta={plan.id}
+                      className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#1E293B] bg-white hover:bg-slate-50 text-[#1E293B] text-xs sm:text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#1E293B]"
+                    >
+                      <span>{plan.ctaLabel}</span>
+                      <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    </button>
+                  )
+                )}
+              </div>
 
-            <p
-              role="status"
-              className={cgvReminder ? 'text-sm font-semibold text-amber-800' : 'text-xs text-slate-500'}
-            >
-              {cgvReminder ? CGV_REMINDER_LABEL[language] : directCgvAccepted ? copy.stripeRedirectNote : copy.stripeLockedNote}
-            </p>
-          </div>
+              <p
+                role="status"
+                className={cgvReminder ? 'text-sm font-semibold text-amber-800' : 'text-xs text-slate-500'}
+              >
+                {cgvReminder ? CGV_REMINDER_LABEL[language] : directCgvAccepted ? copy.stripeRedirectNote : copy.stripeLockedNote}
+              </p>
+            </div>
+          )}
         </div>
       </section>
     </div>

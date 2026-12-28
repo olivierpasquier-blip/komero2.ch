@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { SITE_CONFIG } from '../config/siteConfig';
 import {
   formatIsoDateToFrNumeric,
   getBlogArticle,
@@ -78,9 +77,7 @@ function OptionalStorefrontFigure({ image }: { image?: OptionalStorefrontImage }
 export function BlogArticlePage({ path }: { path: BlogArticlePath }) {
   const article = getBlogArticle(path);
   const relatedArticles = getRelatedBlogArticles(path);
-  const remaining = SITE_CONFIG.launchOfferRemainingSpots;
-  const total = SITE_CONFIG.launchOfferTotalSpots;
-  const spotsLabel = `Il reste ${remaining} ${remaining > 1 ? 'places' : 'place'} sur ${total}`;
+  const spotsLabel = 'Offre réservée aux 5 premiers commerces suisses';
 
   return (
     <div className="bg-white">

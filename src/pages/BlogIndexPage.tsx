@@ -1,13 +1,10 @@
 import { ArrowRight } from 'lucide-react';
-import { SITE_CONFIG } from '../config/siteConfig';
 import { BLOG_ARTICLES } from '../data/blogArticles';
 import { trackReserveSpotClick } from '../lib/analytics';
 import { Link } from '../components/Router';
 
 export function BlogIndexPage() {
-  const remaining = SITE_CONFIG.launchOfferRemainingSpots;
-  const total = SITE_CONFIG.launchOfferTotalSpots;
-  const spotsLabel = `Il reste ${remaining} ${remaining > 1 ? 'places' : 'place'} sur ${total}`;
+  const spotsLabel = 'Offre réservée aux 5 premiers commerces suisses';
 
   return (
     <div className="bg-white">

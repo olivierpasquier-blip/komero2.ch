@@ -1,6 +1,6 @@
 import { SUPPORTED_LANGUAGES, type Language } from '../config/siteConfig';
 import { getBlogArticle, isBlogArticlePath } from '../data/blogArticles';
-import { getPricingFaq } from '../data/komeroContent';
+import { getPricingFaq, getSmsResponderFaq } from '../data/komeroContent';
 import { getIndustryFaq, isIndustryRoutePath } from '../i18n/industryTranslations';
 import {
   buildArticleJsonLd,
@@ -139,6 +139,11 @@ export function buildRouteHeadTags(
     jsonLdScripts.push({
       id: 'komero-ld-faq',
       payload: buildFaqPageJsonLd(getPricingFaq(lang)),
+    });
+  } else if (routePath === '/repondeur-sms-whatsapp' || routePath === '/repondeur-sms') {
+    jsonLdScripts.push({
+      id: 'komero-ld-faq',
+      payload: buildFaqPageJsonLd(getSmsResponderFaq(lang)),
     });
   } else if (isIndustryRoutePath(routePath)) {
     jsonLdScripts.push({

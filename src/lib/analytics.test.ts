@@ -30,6 +30,7 @@ import {
   getPricingComparisonRows,
   getPricingFaq,
   getPricingPlans,
+  getSmsResponderFaq,
 } from '../data/komeroContent';
 import { SITE_CONFIG, buildSiteConfig } from '../config/siteConfig';
 
@@ -119,7 +120,7 @@ test('GTM container ID, Swiss CHF Stripe links, pricing plans, and contact coord
   assert.equal(PRICING_FAQ[5].question, 'Dois-je changer de numéro ?');
   assert.equal(
     PRICING_FAQ[5].answer,
-    'Non, vous gardez votre numéro actuel. Olivier vous aide à tout brancher.'
+    "Non, vous gardez le vôtre. Quand vous ne décrochez pas, votre ligne renvoie l'appel vers Komero et un SMS part avec votre texte. Nous activons ce renvoi d'appel avec vous à la mise en route, et vous pouvez le couper quand vous voulez."
   );
   assert.equal(PRICING_FAQ[6].id, 'hebergement-donnees');
   assert.ok(PRICING_FAQ[6].answer.includes('Vercel Inc.'));
@@ -142,6 +143,13 @@ test('GTM container ID, Swiss CHF Stripe links, pricing plans, and contact coord
     const faqList = getPricingFaq(lang);
     assert.equal(faqList.length, 8);
     assert.ok(faqList.some((item) => item.id === 'changer-numero'));
+    const smsFaq = getSmsResponderFaq(lang);
+    assert.ok(smsFaq.length >= 1);
+    assert.equal(smsFaq[0].id, 'changer-numero');
+    assert.equal(
+      smsFaq[0].answer,
+      faqList.find((item) => item.id === 'changer-numero')?.answer
+    );
     assert.ok(
       faqList.some((item) => item.id === 'hebergement-donnees' && item.answer.includes('Vercel Inc.'))
     );
@@ -222,7 +230,7 @@ test('trackPageView pushes page_view events only after analytics consent and ded
   const second = trackPageView(
     {
       pagePath: '/contact',
-      pageTitle: 'Contact & Démo 5 min — Komero Suisse',
+      pageTitle: 'Contact & Démo 15 min — Komero Suisse',
       pageLocation: 'https://www.komero.ch/contact',
     },
     dataLayer

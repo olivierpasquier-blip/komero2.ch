@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { getBlogArticle, isBlogArticlePath } from '../data/blogArticles';
-import { getPricingFaq } from '../data/komeroContent';
+import { getPricingFaq, getSmsResponderFaq } from '../data/komeroContent';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getIndustryFaq, isIndustryRoutePath } from '../i18n/industryTranslations';
 import {
@@ -134,6 +134,8 @@ export function SeoHead() {
 
     if (path === '/tarifs') {
       upsertJsonLd('komero-ld-faq', buildFaqPageJsonLd(getPricingFaq(language)));
+    } else if (path === '/repondeur-sms-whatsapp' || path === '/repondeur-sms') {
+      upsertJsonLd('komero-ld-faq', buildFaqPageJsonLd(getSmsResponderFaq(language)));
     } else if (isIndustryRoutePath(path)) {
       upsertJsonLd('komero-ld-faq', buildFaqPageJsonLd(getIndustryFaq(path, language)));
     } else if (isBlogArticlePath(path)) {

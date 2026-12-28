@@ -56,6 +56,24 @@ function findMatchingIndex(
   return -1;
 }
 
+const SUBJECT_DISPLAY_OVERRIDES: Record<Language, Record<number, string>> = {
+  fr: {
+    0: 'Demande de démo 15 min',
+    1: 'Bilan Google gratuit',
+    4: 'Question sur le QR code de comptoir',
+  },
+  de: {
+    0: '15-Min.-Demo anfragen',
+    1: 'Kostenloser Google-Check',
+    4: 'Frage zum Theken-QR-Code',
+  },
+  en: {
+    0: 'Request a 15-min demo',
+    1: 'Free Google report',
+    4: 'Question about the counter QR code',
+  },
+};
+
 export function ContactPage() {
   const { search } = useRouter();
   const { language } = useLanguage();
@@ -275,9 +293,9 @@ export function ContactPage() {
             onChange={(e) => handleFieldChange('sujet', e.target.value)}
             className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base sm:text-sm text-[#1E293B] focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
           >
-            {subjects.map((subject) => (
+            {subjects.map((subject, idx) => (
               <option key={subject} value={subject}>
-                {subject}
+                {SUBJECT_DISPLAY_OVERRIDES[language][idx] ?? subject}
               </option>
             ))}
           </select>

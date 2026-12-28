@@ -636,11 +636,23 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
   const homeHtmlFr = renderToString(
     React.createElement(App, { initialPath: '/', initialLanguage: 'fr' })
   );
+  const normalizeEntities = (s: string) =>
+    s
+      .replace(/&#x27;|&apos;/g, "'")
+      .replace(/&quot;/g, '"')
+      .replace(/&amp;/g, '&');
+  const homeFrDecoded = normalizeEntities(homeHtmlFr);
   assert.ok(
-    homeHtmlFr.includes(
-      'Komero est l’assistant IA des commerçants indépendants. Il prépare vos réponses aux avis, vos posts et vos rappels, tout en favorisant votre référencement. Vous validez entre deux clients.'
+    homeFrDecoded.includes(
+      'Komero prépare vos réponses aux avis Google, vos posts et, avec Premium, un SMS à chaque appel manqué. Vous relisez, vous validez, vous retournez à vos clients.'
     )
   );
+  assert.ok(
+    homeFrDecoded.includes(
+      "Bonjour, ici La Boutique de Claire. Je suis avec un client, je n'ai pas pu décrocher. Écrivez-moi ici, je vous réponds dès que possible."
+    )
+  );
+  assert.ok(homeFrDecoded.includes('Puis, si vous voulez\u00a0: 15 minutes au téléphone'));
   assert.ok(
     homeHtmlFr.includes(
       "SMS d&#x27;appel manqué inclus dans Premium, 59 CHF/mois, sans engagement."
@@ -821,20 +833,30 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
   assert.ok(launchHtmlEn.includes('Offer reserved for the first 5 Swiss shops'));
   assert.ok(!launchHtmlEn.includes('5 / 5'));
 
-  // CRO verification on /tarifs
+  // CRO verification on /tarifs (single 30-day free trial shown; direct Stripe checkout hidden while links stay in code)
   const pricingHtmlFr = renderToString(
     React.createElement(App, { initialPath: '/tarifs', initialLanguage: 'fr' })
   );
+  const pricingFrDecoded = normalizeEntities(pricingHtmlFr);
   assert.ok(pricingHtmlFr.includes('Essayer 30 jours gratuitement'));
   assert.ok(pricingHtmlFr.includes('Être visible et répondre à vos avis'));
   assert.ok(pricingHtmlFr.includes('Tout Essentiel, et chaque appel manqué reçoit un SMS'));
   assert.ok(pricingHtmlFr.includes('0,80 CHF par jour'));
-  assert.ok(pricingHtmlFr.includes('Déjà décidé ? Souscrire directement'));
-  assert.ok(pricingHtmlFr.includes('id="cgv-consent-direct"'));
-  assert.ok(pricingHtmlFr.includes('Souscrire Essentiel (24 CHF/mois)'));
-  assert.ok(pricingHtmlFr.includes('Souscrire Premium (59 CHF/mois)'));
-  // Stripe links remain gated behind mandatory CGV checkbox on initial render
+  assert.ok(pricingHtmlFr.includes('data-testid="pricing-trial-end-note"'));
+  assert.ok(
+    pricingFrDecoded.includes(
+      "Au bout de 30 jours, tout s'arrête. Si Komero vous a servi, nous vous envoyons un lien pour continuer. Sinon, vous n'avez rien à faire."
+    )
+  );
+  assert.ok(pricingHtmlFr.includes('data-testid="pricing-france-site"'));
+  assert.ok(pricingHtmlFr.includes('https://www.komero.fr/tarifs'));
+  assert.ok(!pricingFrDecoded.includes('Déjà décidé ? Souscrire directement'));
+  assert.ok(!pricingFrDecoded.includes('Déjà décidé ? Payer directement'));
+  assert.ok(!pricingHtmlFr.includes('id="cgv-consent-direct"'));
+  assert.ok(!pricingHtmlFr.includes('Souscrire Essentiel (24 CHF/mois)'));
+  assert.ok(!pricingHtmlFr.includes('Souscrire Premium (59 CHF/mois)'));
   assert.ok(!pricingHtmlFr.includes('https://buy.stripe.com/dRm28s8ym6VK3Na31x6Ri0g'));
+  assert.ok(!pricingHtmlFr.includes('https://buy.stripe.com/fZu28s4i67ZObfC9pV6Ri0h'));
 });
 
 test('every prerendered route renders exactly one H1 across FR, DE, and EN, and homepage renders the CRO H1', () => {
@@ -1301,3 +1323,188 @@ test('old ?lang= addresses redirect to /de and /en without looping, and never to
   }
   assert.ok(BLOG_ARTICLE_PATHS.every((p) => isBlogRoutePath(p) && resolve(p, 'de') === null));
 });
+
+test('copy consistency: SMS FAQ + JSON-LD, bilan Google naming, 15 min demo, zero spot counters, and clean coiffure/restaurant pages in FR/DE/EN', () => {
+  const decode = (html: string) =>
+    html
+      .replace(/&#x27;|&apos;/g, "'")
+      .replace(/&quot;/g, '"')
+      .replace(/&amp;/g, '&');
+
+  const expectedSmsAnswerFr =
+    "Non, vous gardez le vôtre. Quand vous ne décrochez pas, votre ligne renvoie l'appel vers Komero et un SMS part avec votre texte. Nous activons ce renvoi d'appel avec vous à la mise en route, et vous pouvez le couper quand vous voulez.";
+
+  // 1) SMS FAQ visible on /repondeur-sms-whatsapp and emitted in FAQPage JSON-LD (FR/DE/EN)
+  for (const lang of SUPPORTED_LANGUAGES) {
+    const smsHtml = decode(
+      renderToString(
+        React.createElement(App, {
+          initialPath: '/repondeur-sms-whatsapp',
+          initialLanguage: lang,
+        })
+      )
+    );
+    const smsHead = buildRouteHeadTags('/repondeur-sms-whatsapp', lang);
+    assert.ok(
+      smsHead.includes('"@type":"FAQPage"'),
+      `Missing FAQPage JSON-LD on [${lang}] /repondeur-sms-whatsapp`
+    );
+    if (lang === 'fr') {
+      assert.ok(smsHtml.includes('Dois-je changer de numéro ?'));
+      assert.ok(smsHtml.includes(expectedSmsAnswerFr));
+      assert.ok(smsHead.includes(expectedSmsAnswerFr));
+    } else if (lang === 'de') {
+      assert.ok(smsHtml.includes('Muss ich meine Nummer wechseln?'));
+      assert.ok(smsHtml.includes('Rufumleitung'));
+    } else {
+      assert.ok(smsHtml.includes('Do I need to change my phone number?'));
+      assert.ok(smsHtml.includes('call forwarding'));
+    }
+  }
+
+  // 2) /tarifs single trial & French link across DE and EN too
+  for (const lang of ['de', 'en'] as const) {
+    const pricingHtml = decode(
+      renderToString(
+        React.createElement(App, { initialPath: '/tarifs', initialLanguage: lang })
+      )
+    );
+    assert.ok(pricingHtml.includes('data-testid="pricing-trial-end-note"'));
+    assert.ok(pricingHtml.includes('data-testid="pricing-france-site"'));
+    assert.ok(!pricingHtml.includes('id="cgv-consent-direct"'));
+    assert.ok(!pricingHtml.includes('https://buy.stripe.com/'));
+  }
+
+  // 3) Single name ("bilan Google") and single duration ("15 minutes" / "15 min") on /contact & llms.txt
+  for (const lang of SUPPORTED_LANGUAGES) {
+    const contactHtml = decode(
+      renderToString(
+        React.createElement(App, { initialPath: '/contact', initialLanguage: lang })
+      )
+    );
+    assert.ok(!/Radar Quartier/i.test(contactHtml), `Unexpected Radar Quartier on [${lang}] /contact`);
+    assert.ok(!/\b5\s*min\b|\b5\s*minutes\b|\b5\s*Minuten\b/i.test(contactHtml));
+    assert.ok(/15\s*(min|minutes|Minuten|Min\.)/i.test(contactHtml));
+  }
+  const llmsTxt = fs.readFileSync(path.join(process.cwd(), 'public/llms.txt'), 'utf8');
+  assert.ok(!/Radar Quartier/i.test(llmsTxt));
+  assert.ok(!/\b5\s*minutes/i.test(llmsTxt));
+  assert.ok(llmsTxt.includes('Bilan Google gratuit'));
+  assert.ok(llmsTxt.includes('15 minutes'));
+
+  // 4) Zero remaining spot counters on /blog and blog articles
+  const blogIndexHtml = decode(
+    renderToString(React.createElement(App, { initialPath: '/blog', initialLanguage: 'fr' }))
+  );
+  assert.ok(blogIndexHtml.includes('Offre réservée aux 5 premiers commerces suisses'));
+  assert.ok(!/Il reste \d+ place/i.test(blogIndexHtml));
+  for (const article of BLOG_ARTICLES) {
+    const html = decode(
+      renderToString(React.createElement(App, { initialPath: article.path, initialLanguage: 'fr' }))
+    );
+    assert.ok(html.includes('Offre réservée aux 5 premiers commerces suisses'));
+    assert.ok(!/Il reste \d+ place/i.test(html));
+  }
+
+  // 5) Rewritten coiffure & restaurant pages: no jargon, counter QR code, validation vs automatic SMS
+  const forbiddenIndustryTerms = [
+    /Starter Pack/i,
+    /\bPWA\b/,
+    /zéro jargon/i,
+    /\brush\b/i,
+    /\b15\s*s\b/i,
+    /15\s*Sek\./i,
+    /SEO local/i,
+    /opt-in/i,
+    /ChatGPT/i,
+    /Radar Quartier/i,
+  ];
+  for (const industryPath of ['/metiers/salon-coiffure-beaute', '/metiers/restaurant-cafe'] as const) {
+    for (const lang of SUPPORTED_LANGUAGES) {
+      const html = decode(
+        renderToString(
+          React.createElement(App, { initialPath: industryPath, initialLanguage: lang })
+        )
+      );
+      const visibleText = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+      for (const pattern of forbiddenIndustryTerms) {
+        assert.ok(
+          !pattern.test(visibleText),
+          `Forbidden jargon ${pattern} found on [${lang}] ${industryPath}`
+        );
+      }
+      if (lang === 'fr') {
+        assert.ok(visibleText.includes('QR code à poser au comptoir, offert'));
+        assert.ok(visibleText.includes('Exemple'));
+        assert.ok(visibleText.includes('24 CHF'));
+        assert.ok(visibleText.includes('59 CHF'));
+        assert.ok(/relisez|validez/i.test(visibleText));
+        assert.ok(/SMS d'appel manqué|appel manqué/i.test(visibleText));
+      } else if (lang === 'de') {
+        assert.ok(visibleText.includes('QR-Code für die Theke, gratis'));
+        assert.ok(visibleText.includes('Beispiel'));
+      } else {
+        assert.ok(visibleText.includes('free counter QR code'));
+        assert.ok(visibleText.includes('Example'));
+      }
+    }
+  }
+});
+
+test('Starter Pack is absent from all visible copy, head tags, JSON-LD, and llms.txt outside CGV and blog; GSM-7 and PWA are absent on /tarifs and /repondeur-sms-whatsapp', () => {
+  const decode = (html: string) =>
+    html
+      .replace(/&#x27;|&apos;/g, "'")
+      .replace(/&quot;/g, '"')
+      .replace(/&amp;/g, '&');
+
+  for (const { urlPath, routePath, language } of LOCALIZED_PRERENDER_ROUTES) {
+    const isExempt = routePath === '/cgv' || isBlogRoutePath(routePath);
+    const head = buildRouteHeadTags(routePath, language);
+    const html = decode(
+      renderToString(
+        React.createElement(App, { initialPath: routePath, initialLanguage: language })
+      )
+    );
+    const visibleText = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+
+    if (!isExempt) {
+      assert.ok(
+        !/Starter[\s-]*Pack/i.test(visibleText),
+        `Unexpected visible "Starter Pack" on [${language}] ${urlPath}`
+      );
+      assert.ok(
+        !/Starter[\s-]*Pack/i.test(head),
+        `Unexpected head/JSON-LD "Starter Pack" on [${language}] ${urlPath}`
+      );
+    }
+
+    if (routePath === '/tarifs' || routePath === '/repondeur-sms-whatsapp') {
+      assert.ok(
+        !/GSM[\s-]*7|\bPWA\b/i.test(visibleText),
+        `Unexpected GSM-7 or PWA on [${language}] ${urlPath}`
+      );
+    }
+
+    if (routePath === '/tarifs') {
+      if (language === 'fr') {
+        assert.ok(visibleText.includes('QR code à poser au comptoir, offert'));
+        assert.ok(visibleText.includes('sur ordinateur et sur téléphone'));
+      } else if (language === 'de') {
+        assert.ok(visibleText.includes('QR-Code für die Theke, gratis'));
+        assert.ok(visibleText.includes('auf Computer und Smartphone'));
+      } else {
+        assert.ok(visibleText.includes('Free counter QR code'));
+        assert.ok(visibleText.includes('on computer and phone'));
+      }
+    }
+  }
+
+  const llmsTxt = fs.readFileSync(path.join(process.cwd(), 'public/llms.txt'), 'utf8');
+  assert.ok(!/Starter[\s-]*Pack/i.test(llmsTxt));
+  assert.ok(!/\bPWA\b/i.test(llmsTxt));
+  assert.ok(llmsTxt.includes('QR code à poser au comptoir, offert'));
+  assert.ok(llmsTxt.includes('sur ordinateur et sur téléphone'));
+});
+
+

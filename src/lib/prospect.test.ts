@@ -329,3 +329,62 @@ test('/lancement reservation validates fields without canton, supports optional 
   assert.equal(fallback.savedLocally, true);
   assert.ok(fallback.mailtoUrl.startsWith('mailto:contact@komero.fr'));
 });
+
+test('inline bilan Google form preserves the exact Make webhook payload across FR, DE, and EN (no network call)', async () => {
+  const fixedDate = new Date('2026-12-28T09:00:00.000Z');
+  const expectedByLang = {
+    fr: { besoin: 'Diagnostic visibilité gratuit', fallback: 'Non précisé' },
+    de: { besoin: 'Gratis Sichtbarkeits-Analyse', fallback: 'Nicht angegeben' },
+    en: { besoin: 'Free local visibility check', fallback: 'Not specified' },
+  } as const;
+
+  for (const lang of ['fr', 'de', 'en'] as const) {
+    const radarInput = {
+      nom: '',
+      commerce: 'Boulangerie du Lac',
+      code_postal: '1204 Genève',
+      email: 'claire@boulangeriedulac.ch',
+      tel: '',
+      metier: '',
+      sujet: getContactSubjects(lang)[1],
+      message: '',
+      rgpdConsent: true,
+    };
+
+    assert.deepEqual(validateProspectForm(radarInput, lang, { contactBy: 'email' }), {});
+
+    const payload = buildProspectPayload(radarInput, fixedDate, lang);
+    assert.deepEqual(payload, {
+      horodatage: '2026-12-28T09:00:00.000Z',
+      date_fr: payload.date_fr,
+      source: 'komero.ch',
+      langue: lang,
+      besoin: expectedByLang[lang].besoin,
+      nom: expectedByLang[lang].fallback,
+      commerce: 'Boulangerie du Lac',
+      code_postal: '1204 Genève',
+      email: 'claire@boulangeriedulac.ch',
+      tel: '',
+      metier: expectedByLang[lang].fallback,
+      message: expectedByLang[lang].besoin,
+      rgpd_consent: true,
+    });
+    assert.match(payload.date_fr, /^\d{2}\/\d{2}\/\d{4} \d{2}:\d{2}$/);
+
+    let capturedBody = '';
+    const mockFetch = (async (_url: string | URL | Request, init?: RequestInit) => {
+      capturedBody = String(init?.body ?? '');
+      return new Response('OK', { status: 200 });
+    }) as typeof fetch;
+
+    const result = await submitProspectLead(radarInput, {
+      webhookUrl: PROSPECT_WEBHOOK_URL,
+      fetchImpl: mockFetch,
+      now: fixedDate,
+      lang,
+    });
+    assert.equal(result.ok, true);
+    assert.deepEqual(JSON.parse(capturedBody), payload);
+  }
+});
+

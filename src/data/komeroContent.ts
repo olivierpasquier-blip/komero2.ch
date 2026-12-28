@@ -19,8 +19,8 @@ export const ASSETS = {
 
 export const REASSURANCE_ITEMS = [
  'Sans engagement',
- 'PC & Mobile inclus',
- 'Starter Pack Contacts offert',
+ 'Sur ordinateur et sur téléphone',
+ 'QR code à poser au comptoir, offert',
  'Conforme nLPD & RGPD',
 ] as const;
 
@@ -126,7 +126,7 @@ const FEATURES_OVERVIEW_BY_LANG: Record<Language, FeatureOverviewItem[]> = {
  subtitle: 'Visibilité locale & réponses rapides',
  hook: 'Répondez à tous vos avis Google simplement et suivez votre visibilité locale.',
  description:
- 'Réponses personnalisées simplement (prénom, produit cité, note), alertes par SMS et collecte facilitée grâce au Starter Pack Contacts & Avis Google offert.',
+ 'Réponses personnalisées simplement (prénom, produit cité, note), alertes par SMS et collecte facilitée grâce à votre QR code de comptoir.',
  proofLabel: 'Validation avant publication',
  image: ASSETS.bakeryCounter,
  imageAlt:
@@ -224,7 +224,7 @@ const FEATURES_OVERVIEW_BY_LANG: Record<Language, FeatureOverviewItem[]> = {
  subtitle: 'Lokale Sichtbarkeit & schnelle Antworten',
  hook: 'Beantworten Sie alle Google-Bewertungen direkt und verfolgen Sie Ihre lokale Sichtbarkeit.',
  description:
- 'Persönliche schnelle Antworten, sofortige SMS-Warnungen und einfache Sammlung dank dem gratis Starter Pack Kontakte & Google-Bewertungen.',
+ 'Persönliche schnelle Antworten, sofortige SMS-Warnungen und einfache Sammlung dank Ihrem Theken-QR-Code.',
  proofLabel: 'Persönliche Freigabe',
  image: ASSETS.bakeryCounter,
  imageAlt:
@@ -322,7 +322,7 @@ const FEATURES_OVERVIEW_BY_LANG: Record<Language, FeatureOverviewItem[]> = {
  subtitle: 'Local visibility & fast replies',
  hook: 'Reply to every Google review effortlessly and monitor your local visibility.',
  description:
- 'Personalized fast replies, instant SMS alerts, and effortless review collection with the free Contacts & Google Reviews Starter Pack.',
+ 'Personalized fast replies, instant SMS alerts, and effortless review collection with your counter QR code.',
  proofLabel: 'human approval',
  image: ASSETS.bakeryCounter,
  imageAlt:
@@ -497,7 +497,7 @@ export function getPricingComparisonRows(lang: Language = 'fr'): PricingComparis
  },
  {
  id: 'starter-pack',
- label: 'Starter Pack Kontakte & Express-Bewertungen (QR-Code zum Ausdrucken und Aufstellen an der Theke)',
+ label: 'QR-Code für die Theke, gratis (Google-Bewertungen und freiwillige SMS-Anmeldung)',
  essentiel: 'Gratis inklusive',
  premium: 'Gratis inklusive',
  },
@@ -530,7 +530,7 @@ export function getPricingComparisonRows(lang: Language = 'fr'): PricingComparis
  },
  {
  id: 'pwa',
- label: 'Zugang auf PC & Smartphone (PWA) · revDSG & DSGVO konform',
+ label: 'Zugang auf Computer und Smartphone · revDSG- & DSGVO-konform',
  essentiel: true,
  premium: true,
  },
@@ -569,7 +569,7 @@ export function getPricingComparisonRows(lang: Language = 'fr'): PricingComparis
  },
  {
  id: 'starter-pack',
- label: 'Contacts & Express Reviews Starter Pack (printable QR code to place on your counter)',
+ label: 'Free counter QR code (Google reviews and optional SMS signup)',
  essentiel: 'Included free',
  premium: 'Included free',
  },
@@ -602,7 +602,7 @@ export function getPricingComparisonRows(lang: Language = 'fr'): PricingComparis
  },
  {
  id: 'pwa',
- label: 'Desktop & Mobile PWA access · Swiss FADP & GDPR compliant',
+ label: 'Access on computer and phone · Swiss FADP & GDPR compliant',
  essentiel: true,
  premium: true,
  },
@@ -640,7 +640,7 @@ export function getPricingComparisonRows(lang: Language = 'fr'): PricingComparis
  },
  {
  id: 'starter-pack',
- label: 'Starter Pack Contacts & Avis Express offert (QR code à imprimer et à poser au comptoir)',
+ label: 'QR code à poser au comptoir, offert (avis Google et inscription SMS facultative)',
  essentiel: 'Offert',
  premium: 'Offert',
  },
@@ -673,7 +673,7 @@ export function getPricingComparisonRows(lang: Language = 'fr'): PricingComparis
  },
  {
  id: 'pwa',
- label: 'Accès PC & Mobile (PWA) · Conforme nLPD (Suisse) & RGPD',
+ label: 'Accès sur ordinateur et sur téléphone · Conforme nLPD (Suisse) & RGPD',
  essentiel: true,
  premium: true,
  },
@@ -692,9 +692,9 @@ export function getPricingPlans(lang: Language = 'fr'): PricingPlan[] {
  dailyPriceNote: '0,80 CHF pro Tag',
  popular: false,
  badgeLabel: '',
- bonusTitle: 'GRATIS: Starter Pack Kontakte & Express-Bewertungen',
+ bonusTitle: 'QR-Code für die Theke, gratis',
  bonusDetail:
- 'QR-Code zum Ausdrucken und Aufstellen an der Theke, um alle Ihre Kunden zu einer Google-Bewertung einzuladen, plus separate, freiwillige SMS-Anmeldung (revDSG-konform)',
+ 'Ein QR-Code zum Ausdrucken und Aufstellen an der Theke, um Google-Bewertungen zu sammeln und — wenn Ihre Kunden es wünschen — ihre Anmeldung für Ihre SMS.',
  ctaLabel: 'Abonnement Basis wählen (24 CHF/Mt.)',
  stripeUrl: SITE_CONFIG.stripeLinkEssentiel,
  features: [
@@ -702,7 +702,7 @@ export function getPricingPlans(lang: Language = 'fr'): PricingPlan[] {
  'Pflege Ihres Google-Unternehmensprofils (Sonderöffnungszeiten, Feiertage, KI-Beschreibung)',
  'Social Media Express (30 Posts/Monat auf Instagram & Facebook)',
  '5-Sterne-Bewertungen automatisch als Beitrag vorbereitet (zählen zu den 30 Beiträgen, Freigabe vor Veröffentlichung)',
- 'Starter Pack Kontakte & Express-Bewertungen gratis (QR-Code zum Ausdrucken und Aufstellen an der Theke)',
+ 'QR-Code für die Theke, gratis',
  ],
  featureLinks: {
  0: '/avis-google-ia',
@@ -719,13 +719,13 @@ export function getPricingPlans(lang: Language = 'fr'): PricingPlan[] {
  period: '/ Monat',
  popular: true,
  badgeLabel: 'Das umfassendste',
- bonusTitle: 'Komplettes Basis-Paket + Starter Pack gratis inklusive',
+ bonusTitle: 'Komplettes Basis-Paket + QR-Code für die Theke, gratis',
  bonusDetail:
- 'QR-Code zum Ausdrucken und Aufstellen an der Theke gratis + verpasste Anrufe per SMS, 150 SMS/Monat und KI-Sichtbarkeit inklusive',
+ 'Ihr Theken-QR-Code inklusive + verpasste Anrufe per SMS, 150 SMS/Monat und KI-Sichtbarkeit.',
  ctaLabel: 'Abonnement Premium wählen (59 CHF/Mt.)',
  stripeUrl: SITE_CONFIG.stripeLinkPremium,
  features: [
- 'Komplettes Basis-Paket inklusive (Antworten auf Google-Bewertungen, Google-Profil, Social Media Express & Starter Pack)',
+ 'Komplettes Basis-Paket inklusive (Antworten auf Google-Bewertungen, Google-Profil, Social Media Express und Ihr Theken-QR-Code)',
  'Verpasste Anrufe auffangen (automatische Begrüssungs-SMS)',
  'Flash-SMS-Aktionen (150 SMS/Monat inklusive, standardmässig gedeckelt, keine Überraschungskosten, STOP)',
  'KI-Sichtbarkeit & Monatsbericht (lokale Sichtbarkeit + Quartier-Beobachtung)',
@@ -751,9 +751,9 @@ export function getPricingPlans(lang: Language = 'fr'): PricingPlan[] {
  dailyPriceNote: '0.80 CHF per day',
  popular: false,
  badgeLabel: '',
- bonusTitle: 'FREE: Contacts & Express Reviews Starter Pack',
+ bonusTitle: 'Free counter QR code',
  bonusDetail:
- 'Printable QR code to place on your counter to invite all your customers to leave a Google review, plus a separate, optional SMS signup (Swiss FADP compliant)',
+ 'A printable QR code to place on your counter, to collect Google reviews and, if your customers wish, their signup to your SMS list.',
  ctaLabel: 'Choose Essential (24 CHF/mo)',
  stripeUrl: SITE_CONFIG.stripeLinkEssentiel,
  features: [
@@ -761,7 +761,7 @@ export function getPricingPlans(lang: Language = 'fr'): PricingPlan[] {
  'Google Business Profile management (special hours, public holidays, AI description)',
  'Express Social Media (30 Instagram & Facebook posts/month)',
  '5-star reviews automatically turned into posts (counted in the 30 posts, approval before publishing)',
- 'Free Contacts & Express Reviews Starter Pack (printable QR code to place on your counter)',
+ 'Free counter QR code included',
  ],
  featureLinks: {
  0: '/avis-google-ia',
@@ -778,13 +778,13 @@ export function getPricingPlans(lang: Language = 'fr'): PricingPlan[] {
  period: '/ month',
  popular: true,
  badgeLabel: 'Most complete',
- bonusTitle: 'Full Essential Plan + Free Starter Pack included',
+ bonusTitle: 'Full Essential Plan + free counter QR code',
  bonusDetail:
- 'Free printable QR code to place on your counter + Missed-Call Recovery SMS, 150 SMS/month, and AI Visibility included',
+ 'Your counter QR code included + Missed-Call Recovery SMS, 150 SMS/month, and AI Visibility.',
  ctaLabel: 'Choose Premium (59 CHF/mo)',
  stripeUrl: SITE_CONFIG.stripeLinkPremium,
  features: [
- 'Full Essential plan included (Google Review Replies, Google Business Profile, Express Social Media & Starter Pack)',
+ 'Full Essential plan included (Google Review Replies, Google Business Profile, Express Social Media, and your counter QR code)',
  'Missed-Call Recovery (automatic welcome SMS)',
  'Flash SMS Promo Campaigns (150 SMS/month included, capped by default, zero surprise overages, STOP)',
  'AI Visibility & Monthly Report (local visibility + Neighborhood Watch)',
@@ -809,9 +809,9 @@ export function getPricingPlans(lang: Language = 'fr'): PricingPlan[] {
  dailyPriceNote: '0,80 CHF par jour',
  popular: false,
  badgeLabel: '',
- bonusTitle: 'OFFERT : Starter Pack Contacts & Avis Express',
+ bonusTitle: 'QR code à poser au comptoir, offert',
  bonusDetail:
- 'QR code à imprimer et à poser au comptoir pour inviter tous vos clients à laisser un avis Google, avec inscription SMS facultative séparée (conforme nLPD)',
+ 'Un QR code à imprimer et à poser au comptoir, pour récolter des avis Google et, si vos clients le souhaitent, leur inscription à vos SMS.',
  ctaLabel: 'Souscrire Essentiel (24 CHF/mois)',
  stripeUrl: SITE_CONFIG.stripeLinkEssentiel,
  features: [
@@ -819,7 +819,7 @@ export function getPricingPlans(lang: Language = 'fr'): PricingPlan[] {
  'Gestion de votre Fiche Google (horaires exceptionnels, jours fériés, description IA)',
  'Réseaux Sociaux Express (30 posts/mois Instagram & Facebook)',
  'Vos avis 5 étoiles transformés en posts (dans les 30 publications, validation avant publication)',
- 'Starter Pack Contacts & Avis Express offert (QR code à imprimer et à poser au comptoir)',
+ 'QR code à poser au comptoir, offert',
  ],
  featureLinks: {
  0: '/avis-google-ia',
@@ -836,13 +836,13 @@ export function getPricingPlans(lang: Language = 'fr'): PricingPlan[] {
  period: '/ mois',
  popular: true,
  badgeLabel: 'La plus complète',
- bonusTitle: 'Tout le pack Essentiel inclus + Starter Pack offert',
+ bonusTitle: 'Tout Essentiel inclus + QR code à poser au comptoir, offert',
  bonusDetail:
- 'QR code à imprimer et à poser au comptoir offert + Rattrapage d’appels manqués par SMS, 150 SMS/mois et Visibilité IA inclus',
+ 'Votre QR code de comptoir offert + Rattrapage d’appels manqués par SMS, 150 SMS/mois et Visibilité IA inclus.',
  ctaLabel: 'Souscrire Premium (59 CHF/mois)',
  stripeUrl: SITE_CONFIG.stripeLinkPremium,
  features: [
- 'Tout le pack Essentiel inclus (Réponses aux Avis Google, Gestion de votre Fiche Google, Réseaux Sociaux Express et Starter Pack)',
+ 'Tout le pack Essentiel inclus (Réponses aux Avis Google, Gestion de votre Fiche Google, Réseaux Sociaux Express et votre QR code de comptoir)',
  'Rattrapage d’appels manqués (SMS d’accueil automatique)',
  'Campagnes Promo Flash SMS (150 SMS/mois inclus plafonnés par défaut, zéro hors-forfait surprise, mention STOP)',
  'Visibilité IA & Bilan mensuel (suivi visibilité locale + veille quartier)',
@@ -894,7 +894,7 @@ const PRICING_FAQ_BY_LANG: Record<Language, FaqEntry[]> = {
  id: 'changer-numero',
  question: 'Dois-je changer de numéro ?',
  answer:
- 'Non, vous gardez votre numéro actuel. Olivier vous aide à tout brancher.',
+ "Non, vous gardez le vôtre. Quand vous ne décrochez pas, votre ligne renvoie l'appel vers Komero et un SMS part avec votre texte. Nous activons ce renvoi d'appel avec vous à la mise en route, et vous pouvez le couper quand vous voulez.",
  },
  {
  id: 'hebergement-donnees',
@@ -943,7 +943,7 @@ const PRICING_FAQ_BY_LANG: Record<Language, FaqEntry[]> = {
  id: 'changer-numero',
  question: 'Muss ich meine Nummer wechseln?',
  answer:
- 'Nein, Sie behalten Ihre aktuelle Nummer. Olivier hilft Ihnen beim Einrichten.',
+ 'Nein, Sie behalten Ihre eigene Nummer. Wenn Sie nicht abnehmen, leitet Ihr Anschluss den Anruf an Komero weiter und eine SMS geht mit Ihrem Text raus. Wir richten diese Rufumleitung bei der Einrichtung gemeinsam mit Ihnen ein, und Sie können sie jederzeit wieder abschalten.',
  },
  {
  id: 'hebergement-donnees',
@@ -992,7 +992,7 @@ const PRICING_FAQ_BY_LANG: Record<Language, FaqEntry[]> = {
  id: 'changer-numero',
  question: 'Do I need to change my phone number?',
  answer:
- 'No, you keep your current number. Olivier helps you connect everything.',
+ 'No, you keep your own number. When you do not answer, your line forwards the call to Komero and an SMS goes out with your text. We set up this call forwarding with you during onboarding, and you can turn it off whenever you like.',
  },
  {
  id: 'hebergement-donnees',
@@ -1011,6 +1011,13 @@ const PRICING_FAQ_BY_LANG: Record<Language, FaqEntry[]> = {
 
 export function getPricingFaq(lang: Language = 'fr'): FaqEntry[] {
  return PRICING_FAQ_BY_LANG[lang];
+}
+
+export function getSmsResponderFaq(lang: Language = 'fr'): FaqEntry[] {
+ const byId = new Map(PRICING_FAQ_BY_LANG[lang].map((item) => [item.id, item]));
+ return (['changer-numero', 'sms-appel-manque'] as const)
+  .map((id) => byId.get(id))
+  .filter((item): item is FaqEntry => Boolean(item));
 }
 
 export const PRICING_FAQ: FaqEntry[] = PRICING_FAQ_BY_LANG.fr;
