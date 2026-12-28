@@ -72,6 +72,8 @@ export interface BlogArticle {
   readingTimeMinutes: number;
   headerImage: BlogImageAsset;
   transparencyNotice?: string;
+  /** Encart affiché juste après l'introduction, vers le bilan gratuit de l'accueil. */
+  topCallout?: { title: string; text: string; ctaLabel: string };
   intro: string;
   sections: BlogArticleSection[];
   faq?: BlogFaqItem[];
@@ -95,7 +97,7 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
     slug: 'referencement-google-maps-lausanne',
     city: 'Lausanne',
     category: 'Fiche Google',
-    seoTitle: 'Google Maps à Lausanne : 7 actions pour mieux ressortir | Komero',
+    seoTitle: 'Google Maps à Lausanne : 7 actions pour mieux ressortir',
     seoDescription:
       'Commerçant à Lausanne ? 7 actions concrètes pour optimiser votre fiche Google et apparaître plus souvent dans Google Maps.',
     keywords: [
@@ -205,7 +207,7 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
     slug: 'avis-google-valais-commerces-bilingues',
     city: 'Valais',
     category: 'Avis Google',
-    seoTitle: 'Gestion des avis Google en Valais : français et allemand | Komero',
+    seoTitle: 'Gestion des avis Google en Valais : français et allemand',
     seoDescription:
       'Commerçant en Valais ? Une méthode simple pour gérer vos avis Google en français et en allemand, avec 8 modèles prêts à adapter.',
     keywords: [
@@ -360,7 +362,7 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
     slug: 'recolter-avis-google-suisse-romande',
     city: 'Suisse romande',
     category: 'Avis Google',
-    seoTitle: 'Récolter des avis Google en Suisse romande : guide pratique | Komero',
+    seoTitle: 'Récolter des avis Google en Suisse romande : guide pratique',
     seoDescription:
       'Comment demander des avis Google à vos clients en Suisse romande : lien, QR code, bon moment et règles de Google.',
     keywords: [
@@ -476,7 +478,7 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
     excerpt:
       'Le 31 décembre est férié à Genève. Ce que cela change pour votre commerce, les neuf jours fériés du canton, les dates 2027 et une méthode pour garder des horaires Google exacts.',
     datePublished: '2026-12-19',
-    dateModified: '2026-12-22',
+    dateModified: '2026-12-28',
     dateLabelFr: '19 décembre 2026',
     readingTimeMinutes: 3,
     headerImage: {
@@ -485,6 +487,11 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
       caption: 'Genève, d’où viennent vos clients',
       width: 1600,
       height: 900,
+    },
+    topCallout: {
+      title: 'Vous tenez un commerce à Genève\u00a0?',
+      text: 'Vos clients vérifient vos horaires sur Google avant de se déplacer. Demandez un bilan gratuit de votre fiche : vous le recevez par e-mail sous 24 h, sans engagement.',
+      ctaLabel: 'Recevoir mon bilan Google gratuit',
     },
     intro:
       'Oui, le 31 décembre est un jour férié officiel dans le canton de Genève : on y célèbre la Restauration de la République. Les magasins ont tout de même le droit d’ouvrir ce jour-là, jusqu’à 17 h. Pour un commerçant, le piège est ailleurs : un client qui se déplace pour trouver une porte fermée alors que Google annonçait « ouvert » ne revient pas toujours. À Genève, le risque est plus grand qu’ailleurs en Suisse : le canton a deux jours fériés qu’on ne trouve pas chez ses voisins, le Jeûne genevois et le 31 décembre. Cet article fait le tour des jours fériés qui comptent pour un commerce genevois et d’une méthode simple pour que votre fiche Google ne vous trahisse pas.',
@@ -600,7 +607,7 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
     slug: 'repondre-avis-google-lausanne',
     city: 'Lausanne',
     category: 'Avis Google',
-    seoTitle: 'Gestion des avis Google à Lausanne : méthode et modèles | Komero',
+    seoTitle: 'Gestion des avis Google à Lausanne : méthode et modèles',
     seoDescription:
       'Gérer vos avis Google à Lausanne : seul, avec un outil ou une agence ? Méthode en quinze minutes par semaine, huit modèles et faux avis.',
     keywords: [
@@ -868,9 +875,9 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
     h1: 'Commerce à Fribourg : répondre en français et en allemand, sans doubler votre travail',
     excerpt:
       'La règle d’or pour répondre aux avis Google et publier sur Instagram et Facebook en français et en allemand à Fribourg, sans doubler votre charge de travail.',
-    datePublished: '2026-10-15',
+    datePublished: '2026-12-19',
     dateModified: '2026-12-20',
-    dateLabelFr: '15 octobre 2026',
+    dateLabelFr: '19 décembre 2026',
     readingTimeMinutes: 3,
     headerImage: {
       src: '/images/blog/fribourg-vieille-ville-pont.png',

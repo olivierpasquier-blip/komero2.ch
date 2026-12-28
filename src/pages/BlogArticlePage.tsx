@@ -151,6 +151,27 @@ export function BlogArticlePage({ path }: { path: BlogArticlePath }) {
               {renderInlineLinks(article.intro)}
             </p>
 
+            {article.topCallout && (
+              <aside
+                aria-label="Bilan Google gratuit"
+                className="mt-6 rounded-xl border border-[#2563EB]/25 bg-[#EFF6FF] p-5 sm:p-6"
+              >
+                <p className="text-lg font-bold text-[#1E293B] leading-snug">
+                  {article.topCallout.title}
+                </p>
+                <p className="mt-1.5 text-base text-slate-700 leading-relaxed">
+                  {article.topCallout.text}
+                </p>
+                <Link
+                  to="/#audit-gratuit"
+                  className="mt-4 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#2563EB]"
+                >
+                  <span>{article.topCallout.ctaLabel}</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                </Link>
+              </aside>
+            )}
+
             {/* Clickable Table of Contents */}
             <nav
               aria-label="Sommaire de l’article"
