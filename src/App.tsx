@@ -54,6 +54,7 @@ function PageContent() {
       return <PricingPage />;
     case '/blog':
       return <BlogIndexPage />;
+    case '/blog/jours-feries-vaud-lausanne-horaires-google':
     case '/blog/referencement-google-maps-lausanne':
     case '/blog/avis-google-valais-commerces-bilingues':
     case '/blog/recolter-avis-google-suisse-romande':

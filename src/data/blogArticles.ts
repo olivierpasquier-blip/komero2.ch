@@ -1,4 +1,5 @@
 export type BlogArticlePath =
+  | '/blog/jours-feries-vaud-lausanne-horaires-google'
   | '/blog/referencement-google-maps-lausanne'
   | '/blog/avis-google-valais-commerces-bilingues'
   | '/blog/recolter-avis-google-suisse-romande'
@@ -92,6 +93,126 @@ export function formatIsoDateToFrNumeric(isoDate: string): string {
 }
 
 export const BLOG_ARTICLES: readonly BlogArticle[] = [
+  {
+    path: '/blog/jours-feries-vaud-lausanne-horaires-google',
+    slug: 'jours-feries-vaud-lausanne-horaires-google',
+    city: 'Vaud',
+    category: 'Fiche Google',
+    seoTitle: 'Jours fériés 2027 dans le canton de Vaud : dates et magasins',
+    seoDescription:
+      'Les neuf jours fériés vaudois de 2027, dont le 2 janvier et le lundi du Jeûne. Ouverture des magasins à Lausanne et horaires Google à jour.',
+    keywords: [
+      'jours fériés Vaud 2027',
+      '2 janvier férié Vaud',
+      'lundi du Jeûne 2027',
+      'magasins ouverts jour férié Lausanne',
+      'horaires Google Lausanne',
+    ],
+    h1: 'Jours fériés 2027 dans le canton de Vaud : les dates, les magasins et vos horaires Google',
+    excerpt:
+      'Le 2 janvier est férié dans le canton de Vaud, le 31 décembre ne l’est pas. Les neuf dates de 2027, les règles à Lausanne et une méthode pour garder des horaires Google exacts.',
+    datePublished: '2026-12-28',
+    dateModified: '2026-12-28',
+    dateLabelFr: '28 décembre 2026',
+    readingTimeMinutes: 3,
+    headerImage: {
+      src: '/images/blog/vaud-jours-feries-2027.png',
+      alt: 'Illustration du vignoble de Lavaux au bord du Léman avec un calendrier au 2 janvier 2027',
+      caption: 'Dans le canton de Vaud, l’année commence par deux jours fériés',
+      width: 1600,
+      height: 900,
+    },
+    transparencyNotice: "Transparence : Komero publie l'un des outils évoqués.",
+    topCallout: {
+      title: 'Vous tenez un commerce dans le canton de Vaud\u00a0?',
+      text: 'Vos clients vérifient vos horaires sur Google avant de se déplacer. Demandez un bilan gratuit de votre fiche : vous le recevez par e-mail sous 24 h, sans engagement.',
+      ctaLabel: 'Recevoir mon bilan Google gratuit',
+    },
+    intro:
+      'Le canton de Vaud compte neuf jours fériés en 2027. Les deux premiers se suivent : le vendredi 1er et le samedi 2 janvier. Le 31 décembre, lui, n’est pas férié dans le canton, contrairement à Genève. Voici les dates, ce qu’elles changent pour un commerce à Lausanne et comment mettre votre fiche Google à jour.',
+    sections: [
+      {
+        id: 'les-neuf-jours-feries-2027',
+        heading: 'Les neuf jours fériés vaudois en 2027',
+        table: {
+          headers: ['Jour férié', 'Date en 2027'],
+          rows: [
+            ['Nouvel An', 'vendredi 1er janvier'],
+            ['2 janvier', 'samedi 2 janvier'],
+            ['Vendredi saint', 'vendredi 26 mars'],
+            ['Lundi de Pâques', 'lundi 29 mars'],
+            ['Ascension', 'jeudi 6 mai'],
+            ['Lundi de Pentecôte', 'lundi 17 mai'],
+            ['Fête nationale', 'dimanche 1er août'],
+            ['Lundi du Jeûne', 'lundi 20 septembre'],
+            ['Noël', 'samedi 25 décembre'],
+          ],
+        },
+        paragraphsAfterTable: [
+          'Ces dates sont celles publiées par l’Etat de Vaud, page consultée le 28 décembre 2026.',
+        ],
+      },
+      {
+        id: 'les-dates-qui-piegent',
+        heading: 'Les trois dates qui piègent les commerçants',
+        listItems: [
+          'Le 2 janvier est férié. En 2027, il tombe un samedi, un jour où beaucoup de clients comptent faire leurs achats.',
+          'Le lundi du Jeûne est férié, le jeudi du Jeûne genevois ne l’est pas. Si vous avez aussi une boutique à Genève, les deux calendriers diffèrent : voir [les jours fériés à Genève](/blog/jours-feries-geneve-horaires-google).',
+          'Le 26 décembre et le 31 décembre ne figurent pas dans la liste vaudoise. En 2027, le 26 tombe toutefois un dimanche.',
+        ],
+      },
+      {
+        id: 'magasins-a-lausanne',
+        heading: 'À Lausanne, quels magasins peuvent ouvrir un jour férié ?',
+        paragraphs: [
+          'Les horaires dépendent du règlement de chaque commune. À Lausanne, la Ville indique que les magasins sont fermés les dimanches et les jours fériés. Les autres jours, ils peuvent ouvrir de 6 h à 19 h du lundi au vendredi, et de 6 h à 18 h le samedi.',
+          'Certains commerces ont un régime plus souple. Toujours selon la Ville, les boulangeries, pâtisseries et confiseries, ainsi que les magasins de fleurs, peuvent ouvrir de 6 h à 19 h les dimanches et les jours fériés.',
+          'Votre commerce est ailleurs dans le canton, ou vous employez du personnel ce jour-là ? Vérifiez auprès de votre commune et de l’inspection du travail avant de fixer vos horaires.',
+        ],
+      },
+      {
+        id: 'mettre-a-jour-votre-fiche-google',
+        heading: 'Mettre à jour votre fiche Google, étape par étape',
+        listOrdered: true,
+        listItems: [
+          'Maintenant : ajoutez un horaire exceptionnel pour le 1er et le 2 janvier, « fermé » ou vos heures réelles.',
+          'En janvier : reportez les sept autres dates dans votre agenda, avec un rappel une semaine avant chacune.',
+          'Une semaine avant chaque date : saisissez l’horaire exceptionnel dans votre fiche, puis vérifiez-le sur Google Maps depuis votre téléphone.',
+          'Le lendemain : lisez les nouveaux avis. Un client qui a trouvé porte close mérite une réponse rapide. Notre guide sur la [gestion des avis Google à Lausanne](/blog/repondre-avis-google-lausanne) propose des modèles.',
+        ],
+      },
+      {
+        id: 'ou-komero-vous-aide',
+        heading: 'Où Komero vous aide',
+        paragraphs: [
+          'Komero tient un calendrier cantonal et vous alerte à l’avance pour confirmer vos horaires Google. Rien n’est publié sans votre validation. Voir [la gestion de la fiche Google](/gestion-fiche-google) et [les tarifs](/tarifs).',
+        ],
+      },
+    ],
+    faq: [
+      {
+        id: 'le-2-janvier-est-il-ferie-vaud',
+        question: 'Le 2 janvier est-il férié dans le canton de Vaud ?',
+        answer: 'Oui. L’Etat de Vaud compte le 1er et le 2 janvier parmi ses jours fériés officiels.',
+      },
+      {
+        id: 'le-31-decembre-est-il-ferie-vaud',
+        question: 'Le 31 décembre est-il férié dans le canton de Vaud ?',
+        answer:
+          'Non, il ne figure pas dans la liste officielle vaudoise. Il est férié à Genève, où l’on célèbre la Restauration de la République.',
+      },
+      {
+        id: 'date-lundi-du-jeune-2027',
+        question: 'Quand tombe le lundi du Jeûne en 2027 ?',
+        answer: 'Le lundi 20 septembre 2027, au lendemain du Jeûne fédéral.',
+      },
+      {
+        id: 'boulangeries-jours-feries-lausanne',
+        question: 'Les boulangeries peuvent-elles ouvrir un jour férié à Lausanne ?',
+        answer: 'Oui, de 6 h à 19 h selon la Ville de Lausanne. Chaque commerce choisit ses heures.',
+      },
+    ],
+  },
   {
     path: '/blog/referencement-google-maps-lausanne',
     slug: 'referencement-google-maps-lausanne',
@@ -962,12 +1083,13 @@ export const BLOG_ROUTE_PATHS: readonly BlogRoutePath[] = [
 ];
 
 const BLOG_ARTICLE_BY_PATH: Record<BlogArticlePath, BlogArticle> = {
-  '/blog/referencement-google-maps-lausanne': BLOG_ARTICLES[0],
-  '/blog/avis-google-valais-commerces-bilingues': BLOG_ARTICLES[1],
-  '/blog/recolter-avis-google-suisse-romande': BLOG_ARTICLES[2],
-  '/blog/jours-feries-geneve-horaires-google': BLOG_ARTICLES[3],
-  '/blog/repondre-avis-google-lausanne': BLOG_ARTICLES[4],
-  '/blog/commerce-fribourg-francais-allemand': BLOG_ARTICLES[5],
+  '/blog/jours-feries-vaud-lausanne-horaires-google': BLOG_ARTICLES[0],
+  '/blog/referencement-google-maps-lausanne': BLOG_ARTICLES[1],
+  '/blog/avis-google-valais-commerces-bilingues': BLOG_ARTICLES[2],
+  '/blog/recolter-avis-google-suisse-romande': BLOG_ARTICLES[3],
+  '/blog/jours-feries-geneve-horaires-google': BLOG_ARTICLES[4],
+  '/blog/repondre-avis-google-lausanne': BLOG_ARTICLES[5],
+  '/blog/commerce-fribourg-francais-allemand': BLOG_ARTICLES[6],
 };
 
 export function isBlogArticlePath(path: string): path is BlogArticlePath {
@@ -992,6 +1114,11 @@ const RELATED_BLOG_ARTICLE_PATHS: Record<
   BlogArticlePath,
   readonly [BlogArticlePath, BlogArticlePath, BlogArticlePath]
 > = {
+  '/blog/jours-feries-vaud-lausanne-horaires-google': [
+    '/blog/jours-feries-geneve-horaires-google',
+    '/blog/repondre-avis-google-lausanne',
+    '/blog/referencement-google-maps-lausanne',
+  ],
   '/blog/referencement-google-maps-lausanne': [
     '/blog/jours-feries-geneve-horaires-google',
     '/blog/repondre-avis-google-lausanne',
@@ -1008,7 +1135,7 @@ const RELATED_BLOG_ARTICLE_PATHS: Record<
     '/blog/avis-google-valais-commerces-bilingues',
   ],
   '/blog/jours-feries-geneve-horaires-google': [
-    '/blog/repondre-avis-google-lausanne',
+    '/blog/jours-feries-vaud-lausanne-horaires-google',
     '/blog/referencement-google-maps-lausanne',
     '/blog/recolter-avis-google-suisse-romande',
   ],

@@ -47,6 +47,10 @@ export const PRERENDER_ROUTES: readonly PrerenderRouteEntry[] = [
   { urlPath: '/lancement', routePath: '/lancement' },
   { urlPath: '/blog', routePath: '/blog' },
   {
+    urlPath: '/blog/jours-feries-vaud-lausanne-horaires-google',
+    routePath: '/blog/jours-feries-vaud-lausanne-horaires-google',
+  },
+  {
     urlPath: '/blog/referencement-google-maps-lausanne',
     routePath: '/blog/referencement-google-maps-lausanne',
   },
