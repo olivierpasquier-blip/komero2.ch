@@ -908,7 +908,7 @@ test('blog index has hreflang and all 6 Romandie articles emit Person author Art
     '2026-12-20T09:00:00+01:00',
     '2026-12-19',
     '2026-11-18',
-    '2026-10-15',
+    '2026-12-19',
   ];
   assert.deepEqual(
     BLOG_ARTICLES.map((item) => item.datePublished),
