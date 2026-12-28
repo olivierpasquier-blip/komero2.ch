@@ -60,9 +60,9 @@ import { TRANSLATIONS } from '../i18n/translations';
 import { INDUSTRY_ROUTE_PATHS } from '../i18n/industryTranslations';
 import { MOCKUP_TRANSLATIONS } from '../i18n/mockupTranslations';
 
-test('all 28 routes across FR, DE, and EN have clean metadata, canonical https://www.komero.ch, and optimized /assets/ paths', () => {
+test('all 29 routes across FR, DE, and EN have clean metadata, canonical https://www.komero.ch, and optimized /assets/ paths', () => {
   const routes = Object.keys(PAGE_SEO) as RoutePath[];
-  assert.equal(routes.length, 28);
+  assert.equal(routes.length, 29);
   assert.equal(SITE_ORIGIN, 'https://www.komero.ch');
   assert.equal(FR_SITE_ORIGIN, 'https://www.komero.fr');
 
@@ -81,7 +81,7 @@ test('all 28 routes across FR, DE, and EN have clean metadata, canonical https:/
 
   for (const lang of SUPPORTED_LANGUAGES) {
     const seoMap = PAGE_SEO_BY_LANG[lang];
-    assert.equal(Object.keys(seoMap).length, 28);
+    assert.equal(Object.keys(seoMap).length, 29);
 
     for (const route of routes) {
       const meta = seoMap[route];
@@ -376,7 +376,7 @@ test('FAQPage, BreadcrumbList, Person (/qui-sommes-nous), and hreflang build val
 });
 
 test('SSG prerendering emits www.komero.ch canonicals, hreflang, twitter:url, scoped JSON-LD, and marks legal routes noindex', () => {
-  assert.equal(PRERENDER_ROUTES.length, 26);
+  assert.equal(PRERENDER_ROUTES.length, 27);
   assert.ok(PRERENDER_ROUTES.some((r) => r.urlPath === '/lancement'));
   assert.ok(PRERENDER_ROUTES.some((r) => r.urlPath === '/qui-sommes-nous'));
   assert.ok(!PRERENDER_ROUTES.some((r) => r.urlPath === '/a-propos'));
@@ -892,7 +892,7 @@ test('every prerendered route renders exactly one H1 across FR, DE, and EN, and 
   }
 });
 
-test('blog index has hreflang and all 6 Romandie articles emit Person author Article + H1 BreadcrumbList + conditional FAQPage JSON-LD, matching DD/MM/YYYY dates, and zero hreflang', () => {
+test('blog index has hreflang and all 7 Romandie articles emit Person author Article + H1 BreadcrumbList + conditional FAQPage JSON-LD, matching DD/MM/YYYY dates, and zero hreflang', () => {
   const blogIndexHead = buildRouteHeadTags('/blog', 'fr');
   assert.ok(blogIndexHead.includes('<link rel="canonical" href="https://www.komero.ch/blog" />'));
   assert.ok(blogIndexHead.includes('<link rel="alternate" hreflang="fr-FR" href="https://www.komero.fr/blog" />'));
@@ -901,8 +901,9 @@ test('blog index has hreflang and all 6 Romandie articles emit Person author Art
   assert.ok(!blogIndexHead.includes('"@type":"Article"'));
   assert.ok(!blogIndexHead.includes('"@type":"FAQPage"'));
 
-  assert.equal(BLOG_ARTICLES.length, 6);
+  assert.equal(BLOG_ARTICLES.length, 7);
   const expectedDates = [
+    '2026-12-28',
     '2026-12-20T09:00:00+01:00',
     '2026-12-20T09:00:00+01:00',
     '2026-12-20T09:00:00+01:00',
@@ -1140,6 +1141,7 @@ test('public/sitemap.xml, public/llms.txt, public/robots.txt, and vercel.json ma
     'https://www.komero.ch/qui-sommes-nous',
     'https://www.komero.ch/contact',
     'https://www.komero.ch/blog',
+    'https://www.komero.ch/blog/jours-feries-vaud-lausanne-horaires-google',
     'https://www.komero.ch/blog/referencement-google-maps-lausanne',
     'https://www.komero.ch/blog/avis-google-valais-commerces-bilingues',
     'https://www.komero.ch/blog/recolter-avis-google-suisse-romande',
@@ -1244,9 +1246,9 @@ test('/de and /en URLs carry their own language, canonical, hreflang, and intern
   assert.equal(localizeHref('/tarifs', 'fr'), '/tarifs');
   assert.equal(localizeHref('https://www.komero.fr/', 'de'), 'https://www.komero.fr/');
 
-  // 26 pages françaises + 19 (16 publiques et 3 légales) par langue traduite
-  assert.equal(LOCALIZED_PRERENDER_ROUTES.length, 64);
-  assert.equal(new Set(LOCALIZED_PRERENDER_ROUTES.map((entry) => entry.urlPath)).size, 64);
+  // 27 pages françaises + 19 (16 publiques et 3 légales) par langue traduite
+  assert.equal(LOCALIZED_PRERENDER_ROUTES.length, 65);
+  assert.equal(new Set(LOCALIZED_PRERENDER_ROUTES.map((entry) => entry.urlPath)).size, 65);
 
   for (const { urlPath, routePath, language } of LOCALIZED_PRERENDER_ROUTES) {
     assert.deepEqual(parseLocalizedPath(urlPath), { path: routePath, language });
