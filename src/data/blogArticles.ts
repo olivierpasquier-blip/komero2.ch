@@ -101,21 +101,23 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
     slug: 'jours-feries-vaud-lausanne-horaires-google',
     city: 'Vaud',
     category: 'Fiche Google',
-    seoTitle: 'Jours fériés 2027 dans le canton de Vaud : dates et magasins',
+    seoTitle: '2 janvier 2027 férié dans le canton de Vaud : magasins fermés',
     seoDescription:
-      'Les neuf jours fériés vaudois de 2027, dont le 2 janvier et le lundi du Jeûne. Ouverture des magasins à Lausanne et horaires Google à jour.',
+      'Magasins ouverts le 31 décembre, le 1er et le 2 janvier 2027 à Lausanne ? La réponse date par date, puis les neuf jours fériés vaudois de 2027.',
     keywords: [
       'jours fériés Vaud 2027',
       '2 janvier férié Vaud',
+      'magasins ouverts 2 janvier 2027',
+      'magasins 31 décembre Lausanne',
       'lundi du Jeûne 2027',
       'magasins ouverts jour férié Lausanne',
       'horaires Google Lausanne',
     ],
-    h1: 'Jours fériés 2027 dans le canton de Vaud : les dates, les magasins et vos horaires Google',
+    h1: 'Jours fériés dans le canton de Vaud : le 2 janvier, les dates 2027 et vos horaires Google',
     excerpt:
       'Le 2 janvier est férié dans le canton de Vaud, le 31 décembre ne l’est pas. Les neuf dates de 2027, les règles à Lausanne et une méthode pour garder des horaires Google exacts.',
     datePublished: '2026-12-28',
-    dateModified: '2026-12-28',
+    dateModified: '2026-12-30',
     dateLabelFr: '28 décembre 2026',
     readingTimeMinutes: 3,
     headerImage: {
@@ -132,8 +134,26 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
       ctaLabel: 'Recevoir mon bilan Google gratuit',
     },
     intro:
-      'Le canton de Vaud compte neuf jours fériés en 2027. Les deux premiers se suivent : le vendredi 1er et le samedi 2 janvier. Le 31 décembre, lui, n’est pas férié dans le canton, contrairement à Genève. Voici les dates, ce qu’elles changent pour un commerce à Lausanne et comment mettre votre fiche Google à jour.',
+      'Oui, le samedi 2 janvier 2027 est férié dans le canton de Vaud, comme le vendredi 1er : à Lausanne, la plupart des magasins sont fermés ces deux jours. Le jeudi 31 décembre 2026, lui, n’est pas férié et les magasins ouvrent. Voici la réponse date par date, les neuf jours fériés de 2027 et comment mettre votre fiche Google à jour.',
     sections: [
+      {
+        id: 'magasins-31-decembre-1er-et-2-janvier',
+        heading: 'Magasins ouverts le 31 décembre, le 1er et le 2 janvier ?',
+        table: {
+          headers: ['Date', 'Magasins à Lausanne'],
+          rows: [
+            ['Jeudi 31 décembre 2026 (non férié)', 'Ouverts, fermeture souvent avancée vers 17 h ou 18 h'],
+            ['Vendredi 1er janvier 2027 (férié)', 'Fermés en règle générale'],
+            ['Samedi 2 janvier 2027 (férié)', 'Fermés en règle générale'],
+            ['Dimanche 3 janvier 2027', 'Fermés en règle générale'],
+          ],
+        },
+        paragraphsAfterTable: [
+          'Exemple : à Lausanne, Globus annonce une fermeture à 17 h le 31 décembre et Coop City à 18 h. Les deux enseignes sont fermées le 1er et le 2 janvier. Horaires relevés le 30 décembre 2026 : vérifiez-les avant de vous déplacer.',
+          'Les boulangeries, les pâtisseries et les magasins de fleurs peuvent ouvrir les jours fériés à Lausanne. Certains magasins, notamment en gare, suivent d’autres horaires.',
+          'À Genève, c’est l’inverse : le 31 décembre est férié, le 2 janvier ne l’est pas. Voir [les horaires des magasins à Genève](/blog/jours-feries-geneve-horaires-google).',
+        ],
+      },
       {
         id: 'les-neuf-jours-feries-2027',
         heading: 'Les neuf jours fériés vaudois en 2027',
@@ -193,6 +213,12 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
       },
     ],
     faq: [
+      {
+        id: 'magasins-ouverts-2-janvier-lausanne',
+        question: 'Les magasins sont-ils ouverts le 2 janvier 2027 à Lausanne ?',
+        answer:
+          'Non, en règle générale : le samedi 2 janvier est férié dans le canton de Vaud. Les boulangeries, pâtisseries et magasins de fleurs peuvent ouvrir.',
+      },
       {
         id: 'le-2-janvier-est-il-ferie-vaud',
         question: 'Le 2 janvier est-il férié dans le canton de Vaud ?',
