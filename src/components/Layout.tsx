@@ -17,7 +17,7 @@ import { ASSETS, getFeaturesOverview } from '../data/komeroContent';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getIndustryList, isIndustryRoutePath } from '../i18n/industryTranslations';
 import { TRANSLATIONS } from '../i18n/translations';
-import { trackReserveSpotClick } from '../lib/analytics';
+import { trackReportClick, trackReserveSpotClick } from '../lib/analytics';
 import { getHreflangAlternates, getPageSeo, type FeatureRoutePath, type RoutePath } from '../lib/seo';
 import { useCookieConsent } from './CookieConsentContext';
 import { LanguageSwitcher } from './LanguageSwitcher';
@@ -117,24 +117,46 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const industriesDropdownRef = useRef<HTMLDivElement>(null);
 
   const t = TRANSLATIONS[language];
-  const launchBannerText =
-    language === 'de'
-      ? 'Startangebot in der Westschweiz: 30 Tage gratis für die ersten 5 Geschäfte. Ohne Kreditkarte, automatisches Ende.'
-      : language === 'en'
-        ? 'Switzerland launch offer: 30 days free for the first 5 shops. No credit card, stops automatically.'
-        : 'Offre de lancement en Suisse romande : 30 jours offerts aux 5 premiers commerces. Sans carte bancaire, arrêt automatique.';
-  const launchBannerAria =
-    language === 'de'
-      ? 'Startangebot'
-      : language === 'en'
-        ? 'Launch offer'
-        : 'Offre de lancement';
-  const launchBannerDismissAria =
-    language === 'de'
-      ? 'Startangebot-Banner schliessen'
-      : language === 'en'
-        ? 'Dismiss launch offer banner'
-        : 'Fermer le bandeau d’offre de lancement';
+  // Bandeau du haut : bilan gratuit partout, essai sur les tarifs, rien sur la page de lancement.
+  const isPricingRoute = path === '/tarifs';
+  const showTopBanner = path !== '/lancement';
+  const topBanner = isPricingRoute
+    ? {
+        href: '/lancement',
+        ...{
+          de: {
+            text: 'Startangebot in der Westschweiz: 30 Tage gratis für die ersten 5 Geschäfte, ohne Kreditkarte.',
+            cta: 'Jetzt sichern',
+          },
+          en: {
+            text: 'Switzerland launch offer: 30 days free for the first 5 shops, no credit card.',
+            cta: 'Claim it',
+          },
+          fr: {
+            text: 'Offre de lancement en Suisse romande : 30 jours offerts aux 5 premiers commerces, sans carte bancaire.',
+            cta: 'J’en profite',
+          },
+        }[language],
+      }
+    : {
+        href: '/#audit-gratuit',
+        ...{
+          de: {
+            text: 'Wie steht Ihre Google-Bewertung im Vergleich zu Ihren Nachbarn?',
+            cta: 'Gratis-Check in 24 Std.',
+          },
+          en: {
+            text: 'How does your Google rating compare with your neighbours?',
+            cta: 'Free report within 24 h',
+          },
+          fr: {
+            text: 'Votre note Google face à vos voisins\u00a0?',
+            cta: 'Bilan gratuit sous 24 h',
+          },
+        }[language],
+      };
+  const topBannerDismissAria =
+    language === 'de' ? 'Banner schliessen' : language === 'en' ? 'Dismiss banner' : 'Fermer le bandeau';
   const mobileStickyCallLabel =
     language === 'de' ? 'Anrufen' : language === 'en' ? 'Call' : 'Appeler';
   const mobileStickyPositionLabel =
@@ -245,22 +267,33 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#1E293B]">
-      {/* Top Dismissible Launch Offer Banner (text only, no button) */}
-      {bannerVisible && (
+      {/* Bandeau du haut, cliquable et fermable */}
+      {showTopBanner && bannerVisible && (
         <div
           role="region"
-          aria-label={launchBannerAria}
-          data-testid="launch-offer-banner"
+          aria-label={topBanner.cta}
+          data-testid="top-banner"
           className="bg-[#11223E] text-white border-b border-slate-700/80 print:hidden"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3">
             <p className="flex-1 min-w-0 text-center sm:text-left text-xs sm:text-sm font-medium text-slate-100 leading-snug">
-              {launchBannerText}
+              <Link
+                to={topBanner.href}
+                onClick={() =>
+                  isPricingRoute ? trackReserveSpotClick('top_banner') : trackReportClick('top_banner')
+                }
+                className="inline-block py-1 text-white rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                {topBanner.text}{' '}
+                <span className="font-bold underline underline-offset-4 whitespace-nowrap">
+                  {topBanner.cta}&nbsp;→
+                </span>
+              </Link>
             </p>
             <button
               type="button"
               onClick={() => setBannerVisible(false)}
-              aria-label={launchBannerDismissAria}
+              aria-label={topBannerDismissAria}
               data-testid="dismiss-launch-banner"
               className="inline-flex items-center justify-center w-7 h-7 rounded-md text-slate-300 hover:text-white hover:bg-slate-700/70 transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >

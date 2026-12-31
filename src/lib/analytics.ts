@@ -297,6 +297,11 @@ export function trackReserveSpotClick(
   );
 }
 
+/** Clic vers le formulaire du bilan Google gratuit. */
+export function trackReportClick(ctaLocation: string): Record<string, unknown> | null {
+  return pushGa4Event('radar_quartier', { cta_location: ctaLocation });
+}
+
 /**
  * Fires GA4 `generate_lead` event strictly after a successful form submission AND
  * visitor analytics consent, carrying ONLY `form_name` and persisted UTM parameters
