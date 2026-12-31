@@ -371,7 +371,7 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
     excerpt:
       'Commerçant en Valais ? Comment répondre aux avis Google en français et en allemand, avec huit modèles prêts à adapter et les bonnes pratiques saisonnières.',
     datePublished: '2026-12-20T09:00:00+01:00',
-    dateModified: '2026-12-23T21:30:00+01:00',
+    dateModified: '2026-12-31T18:00:00+01:00',
     dateLabelFr: '20 décembre 2026',
     readingTimeMinutes: 6,
     headerImage: {
@@ -382,6 +382,11 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
       height: 768,
     },
     transparencyNotice: "Transparence : Komero publie l'un des outils évoqués.",
+    topCallout: {
+      title: 'Vous tenez un commerce en Valais\u00a0?',
+      text: 'Recevez gratuitement votre note et votre nombre d’avis Google, comparés à ceux des commerces proches. Le bilan arrive par e-mail sous 24 h, sans engagement.',
+      ctaLabel: 'Recevoir mon bilan Google gratuit',
+    },
     intro:
       'Le Valais est un canton bilingue, et vos clients, locaux comme touristes, écrivent leurs avis dans la langue qui leur vient. Répondre dans la bonne langue montre du respect et rassure les prochains visiteurs. Voici comment faire sans y passer des heures.',
     sections: [
@@ -788,7 +793,7 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
     excerpt:
       'Une routine de quinze minutes par semaine, huit modèles de réponses à adapter et la marche à suivre face à un avis injuste, pour les commerces lausannois.',
     datePublished: '2026-12-19',
-    dateModified: '2026-12-28',
+    dateModified: '2026-12-31',
     dateLabelFr: '19 décembre 2026',
     readingTimeMinutes: 10,
     headerImage: {
@@ -799,6 +804,11 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
       height: 900,
     },
     transparencyNotice: "Transparence : Komero publie l'un des outils évoqués.",
+    topCallout: {
+      title: 'Vous tenez un commerce à Lausanne\u00a0?',
+      text: 'Recevez gratuitement votre note et votre nombre d’avis Google, comparés à ceux des commerces proches. Le bilan arrive par e-mail sous 24 h, sans engagement.',
+      ctaLabel: 'Recevoir mon bilan Google gratuit',
+    },
     intro:
       'Entre Saint-François, le Flon et Ouchy, un avis Google arrive souvent en plein service, quand personne n’a le temps d’y répondre. Le soir, l’énergie manque, et trois jours plus tard la réponse paraît tardive. Gérer ses avis Google à Lausanne demande surtout une habitude : un créneau fixe, une méthode courte et quelques modèles. Voici les trois.',
     authorNote:
@@ -1024,7 +1034,9 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
         id: 'ce-que-komero-prend-en-charge',
         heading: 'Ce que Komero prend en charge',
         paragraphs: [
-          'Komero prépare un brouillon de réponse pour chaque avis Google. Vous relisez, vous ajustez si besoin et vous publiez. Rien ne part sans votre validation. Voir [les réponses aux avis Google](/avis-google-ia) et [les tarifs](/tarifs).',
+          'Komero est un outil de gestion des avis Google pour les commerces indépendants, à Lausanne et en Suisse romande. Il prépare un brouillon de réponse pour chaque avis. Vous relisez, vous ajustez si besoin et vous publiez. Rien ne part sans votre validation. Voir [les réponses aux avis Google](/avis-google-ia) et [les tarifs](/tarifs).',
+          'Concrètement, cela se passe en trois temps. Vous recevez d’abord [un bilan gratuit](/#audit-gratuit) par e-mail, sous 24 h. Nous en parlons ensuite quinze minutes au téléphone, si vous le souhaitez. Vous pouvez alors essayer Komero : les 5 premiers commerces suisses ont [30 jours offerts](/lancement), sans carte bancaire, et l’essai s’arrête tout seul.',
+          'Komero démarre : nous n’avons pas encore de résultats de clients à vous montrer. L’essai sert à juger avec vos propres chiffres.',
           'Pour aller plus loin, suivez aussi nos [7 actions pour mieux ressortir sur Google Maps à Lausanne](/blog/referencement-google-maps-lausanne).',
         ],
       },

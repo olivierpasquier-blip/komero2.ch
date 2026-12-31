@@ -669,11 +669,12 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
   assert.ok(!homeHtmlFr.includes('Vue PC'));
   assert.ok(!homeHtmlFr.includes('+148'));
 
-  // Top banner keeps text & close button, without any CTA link inside it
+  // Le bandeau du haut mène au bilan gratuit
   const bannerMatch = homeHtmlFr.match(
-    /<div[^>]*data-testid="launch-offer-banner"[^>]*>[\s\S]*?<\/div>\s*<\/div>/
+    /<div[^>]*data-testid="top-banner"[^>]*>[\s\S]*?<\/div>\s*<\/div>/
   );
-  assert.ok(bannerMatch, 'Expected top launch offer banner');
+  assert.ok(bannerMatch, 'Expected top banner');
+  assert.ok(bannerMatch[0].includes('href="/#audit-gratuit"'));
   assert.ok(!bannerMatch[0].includes('href="/lancement"'));
 
   // Short non-clipping header CTA in all 3 languages + mobile sticky bar
