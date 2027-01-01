@@ -4,11 +4,10 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { TRANSLATIONS } from '../i18n/translations';
 import { ResilientImage } from '../components/DeviceFrames';
 import { FeaturePageTemplate } from '../components/FeaturePageTemplate';
-import { MarketWatchHeroVisual } from '../components/mockups/FeatureHeroMockups';
+import { MonthlyReportPreview } from '../components/MonthlyReportPreview';
 import { RadarContents } from '../components/RadarContents';
-import { RADAR_BOX, RADAR_HOME } from '../data/radarCopy';
+import { MONTHLY_REPORT, RADAR_BOX, RADAR_HOME } from '../data/radarCopy';
 import { trackReportClick } from '../lib/analytics';
-import { MarketWatchMockup } from '../components/mockups/MarketWatchMockup';
 
 const BULLET_ICONS = [TrendingUp, Sparkles, Compass] as const;
 
@@ -28,8 +27,7 @@ export function MarketWatchPage() {
       problemPoints={copy.problemPoints}
       solutionTitle={copy.solutionTitle}
       solutionPoints={copy.solutionPoints}
-      heroVisual={<MarketWatchHeroVisual />}
-      mockup={<MarketWatchMockup />}
+      heroVisual={<MonthlyReportPreview copy={MONTHLY_REPORT[language]} />}
     >
       <section className="bg-white py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

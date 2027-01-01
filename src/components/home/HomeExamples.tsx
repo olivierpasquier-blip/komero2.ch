@@ -89,7 +89,7 @@ export function TradeTabs({ copy }: { copy: TradesCopy }) {
   };
 
   return (
-    <section data-home-section="trades" className="bg-white">
+    <section id="fonctionnalites" data-home-section="trades" className="scroll-mt-20 bg-white">
       <div className={`${WRAP} py-12 lg:py-20 space-y-6`}>
         <h2 className={H2}>{copy.title}</h2>
         <div role="tablist" aria-label={copy.tabsLabel} className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">

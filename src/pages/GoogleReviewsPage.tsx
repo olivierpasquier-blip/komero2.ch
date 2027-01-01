@@ -5,15 +5,14 @@ import { TRANSLATIONS } from '../i18n/translations';
 import { ResilientImage } from '../components/DeviceFrames';
 import { FeaturePageTemplate } from '../components/FeaturePageTemplate';
 import { GoogleReviewsHeroVisual } from '../components/mockups/FeatureHeroMockups';
-import { GoogleReviewsMockup } from '../components/mockups/GoogleReviewsMockup';
 import { ReviewGuides } from '../components/ReviewGuides';
 import { TryDemo } from '../components/home/TryDemo';
 import { trackDemo } from '../lib/analytics';
 
 const DEMO_INTRO = {
-  fr: ['Un avis arrive. Et après\u00a0?', 'Choisissez un avis et répondez. S’il a 5 étoiles, faites-en un post Instagram et Facebook.'],
-  de: ['Eine Bewertung kommt. Und dann?', 'Wählen Sie eine Bewertung und antworten Sie. Hat sie 5 Sterne, machen Sie daraus einen Beitrag für Instagram und Facebook.'],
-  en: ['A review comes in. Then what?', 'Pick a review and reply. If it has 5 stars, turn it into an Instagram and Facebook post.'],
+  fr: ['Essayez\u00a0: un avis arrive', 'Choisissez un avis et répondez. S’il a 5 étoiles, faites-en un post Instagram et Facebook.'],
+  de: ['Probieren Sie es aus: Eine Bewertung kommt', 'Wählen Sie eine Bewertung und antworten Sie. Hat sie 5 Sterne, machen Sie daraus einen Beitrag für Instagram und Facebook.'],
+  en: ['Try it: a review comes in', 'Pick a review and reply. If it has 5 stars, turn it into an Instagram and Facebook post.'],
 } as const;
 
 const BULLET_ICONS = [MapPin, QrCode, Star, ShieldCheck] as const;
@@ -35,17 +34,14 @@ export function GoogleReviewsPage() {
       solutionTitle={copy.solutionTitle}
       solutionPoints={copy.solutionPoints}
       heroVisual={<GoogleReviewsHeroVisual />}
-      mockup={<GoogleReviewsMockup />}
-      beforeHero={
-        <section id="avis-en-post" className="scroll-mt-20 border-y border-slate-200/80 bg-[#F6F8FB] py-12 lg:py-16">
-          <div className="mx-auto max-w-[1100px] space-y-7 px-5">
-            <div className="max-w-[44em] space-y-3">
-              <h2 className="text-3xl font-extrabold leading-[1.14] tracking-tight text-[#11223E] sm:text-4xl">{DEMO_INTRO[language][0]}</h2>
-              <p className="text-lg text-[#475569]">{DEMO_INTRO[language][1]}</p>
-            </div>
-            <TryDemo key={language} reviewsOnly onTry={() => trackDemo()} />
+      mockup={
+        <div id="avis-en-post" className="scroll-mt-20 space-y-7">
+          <div className="max-w-[44em] space-y-3">
+            <h2 className="text-2xl font-extrabold leading-[1.14] tracking-tight text-[#11223E] sm:text-3xl">{DEMO_INTRO[language][0]}</h2>
+            <p className="text-lg text-[#475569]">{DEMO_INTRO[language][1]}</p>
           </div>
-        </section>
+          <TryDemo key={language} reviewsOnly onTry={() => trackDemo()} />
+        </div>
       }
     >
       <section className="bg-white py-16 lg:py-20">

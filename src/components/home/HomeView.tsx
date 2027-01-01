@@ -37,10 +37,6 @@ interface TitledText {
   text: string;
 }
 
-interface DayMoment extends TitledText {
-  link: { label: string; href: string };
-}
-
 export interface HomeCopy {
   h1Start: string;
   h1End: string;
@@ -62,13 +58,6 @@ export interface HomeCopy {
   reportText: string;
   stepsTitle: string;
   steps: readonly TitledText[];
-  dayTitle: string;
-  dayText: string;
-  dayImageAlt: string;
-  review: DayMoment & { reply: string; approve: string; approved: string };
-  post: DayMoment & { account: string; imageAlt: string; caption: string; hashtags: string };
-  call: DayMoment & { premium: string; sms: string };
-  closing: TitledText;
   listingTitle: string;
   listingLead: string;
   listingText: string;
@@ -281,83 +270,6 @@ export function HomeView({
                 <p>{step.text}</p>
               </li>
             ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* 3. Une journée avec Komero */}
-      <section id="fonctionnalites" data-home-section="day" className="scroll-mt-20">
-        <div
-          className={`${WRAP} py-14 lg:py-[88px] grid grid-cols-1 lg:grid-cols-[9fr_11fr] gap-11 lg:gap-[72px] items-start`}
-        >
-          <div className="min-w-0 space-y-5 lg:sticky lg:top-28">
-            <h2 className={`${H2} text-[#11223E]`}>{copy.dayTitle}</h2>
-            <p className="text-lg sm:text-[19px] text-[#475569]">{copy.dayText}</p>
-            <img
-              src="/assets/komero-commercant-boutique-reseaux.webp"
-              alt={copy.dayImageAlt}
-              width={1200}
-              height={896}
-              loading="lazy"
-              decoding="async"
-              className="w-full aspect-[4/3] lg:aspect-[4/5] lg:max-h-[calc(100vh-22rem)] object-cover rounded-2xl bg-slate-100"
-            />
-          </div>
-
-          <ol data-testid="home-demo" className="min-w-0 divide-y divide-[#D5DEEA]">
-            <li className="pb-7 flex flex-col gap-2.5">
-              <h3 className={H3}>{copy.review.title}</h3>
-              <p>{copy.review.text}</p>
-              <p className="rounded-xl bg-[#EEF4FF] px-4 py-3">{copy.review.reply}</p>
-              <OneTap label={copy.review.approve} done={copy.review.approved} />
-              <TextLink link={copy.review.link} />
-            </li>
-
-            <li className="py-7 flex flex-col gap-2.5">
-              <h3 className={H3}>{copy.post.title}</h3>
-              <p>{copy.post.text}</p>
-              <figure className="m-0 w-full max-w-[340px] rounded-2xl border border-[#CBD5E1] bg-white overflow-hidden">
-                <div className="flex items-center gap-2.5 px-3.5 py-3">
-                  <span
-                    aria-hidden="true"
-                    className="w-[34px] h-[34px] rounded-full bg-[#11223E] text-white text-base font-bold flex items-center justify-center"
-                  >
-                    C
-                  </span>
-                  <strong className="text-[15px] text-[#11223E]">{copy.post.account}</strong>
-                </div>
-                <img
-                  src="/assets/komero-exemple-tasses-gres.webp"
-                  alt={copy.post.imageAlt}
-                  width={864}
-                  height={1080}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full aspect-[4/5] object-cover bg-slate-100"
-                />
-                <figcaption className="p-3.5 space-y-2 text-base leading-normal">
-                  <p>
-                    <strong>{copy.post.account}</strong> {copy.post.caption}
-                  </p>
-                  <p className="text-[#1D4ED8] [overflow-wrap:anywhere]">{copy.post.hashtags}</p>
-                </figcaption>
-              </figure>
-              <TextLink link={copy.post.link} />
-            </li>
-
-            <li className="py-7 flex flex-col gap-2.5">
-              <h3 className={H3}>{copy.call.title}</h3>
-              <p>
-                {copy.call.text} <strong className="text-[#047857]">{copy.call.premium}</strong>
-              </p>
-              <p className="rounded-xl bg-[#E7F8F1] px-4 py-3">{copy.call.sms}</p>
-              <TextLink link={copy.call.link} />
-            </li>
-
-            <li className="pt-7 flex flex-col gap-2.5">
-              <h3 className={H3}>{copy.closing.title}</h3>
-              <p>{copy.closing.text}</p>
-            </li>
           </ol>
         </div>
       </section>

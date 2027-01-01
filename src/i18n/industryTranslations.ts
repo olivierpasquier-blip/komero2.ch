@@ -96,7 +96,7 @@ export interface IndustryTranslationsBundle {
 export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle> = {
  fr: {
  ui: {
- radarCta: 'Voir ma position face à mes voisins',
+ radarCta: 'Recevoir mon Radar Quartier gratuit',
  startCta: 'Essayer 30 jours gratuitement',
  previewBadge: 'Exemple',
  momentsKicker: '3 moments du quotidien · Avant / Avec Komero',
@@ -669,7 +669,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
 
  de: {
  ui: {
- radarCta: 'Meine Position gegenüber Nachbarn sehen',
+ radarCta: 'Kostenlosen Google-Check erhalten',
  startCta: '30 Tage kostenlos testen',
  previewBadge: 'Beispiel',
  momentsKicker: '3 Momente aus dem Alltag · Vorher / Mit Komero',
@@ -1242,7 +1242,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
 
  en: {
  ui: {
- radarCta: 'See my position vs. neighbors',
+ radarCta: 'Get my free Google report',
  startCta: 'Try 30 days free',
  previewBadge: 'Example',
  momentsKicker: '3 everyday moments · Before / With Komero',

@@ -403,13 +403,13 @@ export function GoogleReviewsHeroVisual() {
                     </p>
                   </div>
                   <div className="flex items-center gap-1">
-                    <span className="text-[10px] font-bold text-[#1E293B] tabular-nums">4,9</span>
+                    <span className="text-[10px] font-bold text-[#1E293B] tabular-nums">4,8</span>
                     <div className="flex items-center gap-0.5 text-amber-400">
                       {[0, 1, 2, 3, 4].map((i) => (
                         <Star key={i} className="w-2.5 h-2.5 fill-current" />
                       ))}
                     </div>
-                    <span className="text-[9px] text-slate-500 tabular-nums">(184)</span>
+                    <span className="text-[9px] text-slate-500 tabular-nums">(214)</span>
                   </div>
                   <p className="text-[9px] text-slate-500">{c.mapsCategory}</p>
                 </div>

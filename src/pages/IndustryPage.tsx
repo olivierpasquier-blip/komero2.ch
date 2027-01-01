@@ -5,19 +5,19 @@ import {
   CheckCircle2,
   ChevronDown,
   Clock,
-  Compass,
   Croissant,
   Gift,
   MapPin,
   Scissors,
   Send,
-  ShieldCheck,
   ShoppingBag,
   Sparkles,
   UtensilsCrossed,
   Wine,
   XCircle,
 } from 'lucide-react';
+import { RadarInlineForm } from '../components/RadarInlineForm';
+import { RADAR_BOX } from '../data/radarCopy';
 import { Link } from '../components/Router';
 import { ReviewGuides } from '../components/ReviewGuides';
 import {
@@ -27,7 +27,7 @@ import {
 } from '../i18n/industryTranslations';
 import { useLanguage } from '../i18n/LanguageContext';
 import { TRANSLATIONS } from '../i18n/translations';
-import { trackReserveSpotClick } from '../lib/analytics';
+import { trackReportClick, trackReserveSpotClick } from '../lib/analytics';
 
 const INDUSTRY_ICONS: Record<IndustryIconId, typeof Croissant> = {
   bakery: Croissant,
@@ -102,22 +102,21 @@ export function IndustryPage({ path }: { path: IndustryRoutePath }) {
                 ))}
               </ul>
 
-              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-2">
+              {/* Un bouton, puis un lien discret */}
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2">
+                <a
+                  href="#audit-gratuit"
+                  onClick={() => trackReportClick(`metier_haut_${copy.icon}`)}
+                  className="w-full sm:w-auto inline-flex items-center justify-center text-center min-h-[54px] px-6 py-3 rounded-xl bg-[#10B981] hover:bg-[#34D399] text-[#06281D] text-base sm:text-lg font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#1D4ED8]"
+                >
+                  {ui.radarCta}
+                </a>
                 <Link
                   to="/lancement"
                   onClick={() => trackReserveSpotClick(`industry_hero_${copy.icon}`)}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm sm:text-base font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#2563EB]"
+                  className="inline-flex items-center min-h-[44px] font-semibold text-[#1D4ED8] underline underline-offset-4"
                 >
-                  <span>{ui.startCta}</span>
-                  <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-                </Link>
-
-                <Link
-                  to="/#audit-gratuit"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl border border-[#1E293B] hover:bg-slate-50 bg-white text-[#1E293B] text-sm sm:text-base font-semibold transition-colors sm:whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#1E293B]"
-                >
-                  <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>{ui.radarCta}</span>
+                  {ui.startCta}
                 </Link>
               </div>
 
@@ -367,31 +366,16 @@ export function IndustryPage({ path }: { path: IndustryRoutePath }) {
                 </ul>
               </div>
 
-              <div className="lg:col-span-5 rounded-2xl bg-[#F8FAFC] border border-slate-200 p-6 space-y-4">
-                <p className="text-sm font-medium text-[#1E293B] leading-relaxed">
-                  {ui.offerRadarNote}
-                </p>
-                <div className="flex flex-col gap-3">
-                  <Link
-                    to="/lancement"
-                    onClick={() => trackReserveSpotClick(`industry_offer_${copy.icon}`)}
-                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-semibold transition-colors"
-                  >
-                    <span>{ui.startCta}</span>
-                    <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  </Link>
-                  <Link
-                    to="/#audit-gratuit"
-                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl border border-[#1E293B] bg-white hover:bg-slate-50 text-[#1E293B] text-sm font-semibold transition-colors"
-                  >
-                    <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    <span>{ui.radarCta}</span>
-                  </Link>
-                </div>
-                <p className="text-[11px] text-slate-500 flex items-center gap-1.5 pt-1">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#10B981] shrink-0" aria-hidden="true" />
-                  <span>{ui.offerFoot}</span>
-                </p>
+              <div id="audit-gratuit" className="scroll-mt-24 lg:col-span-5 rounded-2xl bg-[#F8FAFC] border border-slate-200 p-5 sm:p-6 space-y-4">
+                <h2 className="text-xl font-extrabold leading-tight text-[#1E293B]">{RADAR_BOX[language].contactTitle}</h2>
+                <RadarInlineForm />
+                <Link
+                  to="/lancement"
+                  onClick={() => trackReserveSpotClick(`industry_offer_${copy.icon}`)}
+                  className="inline-flex items-center min-h-[44px] font-semibold text-[#1D4ED8] underline underline-offset-4"
+                >
+                  {ui.startCta}
+                </Link>
               </div>
             </div>
           </div>

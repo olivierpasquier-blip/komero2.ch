@@ -5,7 +5,6 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { TRANSLATIONS } from '../i18n/translations';
 import { ResilientImage } from '../components/DeviceFrames';
 import { FeaturePageTemplate } from '../components/FeaturePageTemplate';
-import { SmsResponderHeroVisual } from '../components/mockups/FeatureHeroMockups';
 import { SmsResponderMockup } from '../components/mockups/SmsResponderMockup';
 
 const BULLET_ICONS = [PhoneMissed, Inbox, MessageSquare, Clock] as const;
@@ -14,6 +13,12 @@ const FAQ_HEADING = {
   fr: { kicker: 'Questions fréquentes', title: 'Comment fonctionne le SMS sur votre ligne' },
   de: { kicker: 'Häufige Fragen', title: 'So funktioniert die SMS mit Ihrer Nummer' },
   en: { kicker: 'Frequently asked questions', title: 'How missed-call SMS works on your line' },
+} as const;
+
+const PHOTO_ALT = {
+  fr: 'Téléphone qui sonne sur le comptoir d’un bistrot en plein service',
+  de: 'Klingelndes Telefon auf der Theke eines Bistros mitten im Service',
+  en: 'Phone ringing on a bistro counter during service',
 } as const;
 
 export function SmsResponderPage() {
@@ -35,7 +40,14 @@ export function SmsResponderPage() {
       problemPoints={copy.problemPoints}
       solutionTitle={copy.solutionTitle}
       solutionPoints={copy.solutionPoints}
-      heroVisual={<SmsResponderHeroVisual />}
+      heroVisual={
+        <img
+          src="/assets/komero-appel-manque-comptoir.jpg"
+          alt={PHOTO_ALT[language]}
+          decoding="async"
+          className="w-full aspect-[4/3] object-cover rounded-2xl bg-slate-100"
+        />
+      }
       mockup={<SmsResponderMockup />}
     >
       <section className="bg-white py-16 lg:py-20">

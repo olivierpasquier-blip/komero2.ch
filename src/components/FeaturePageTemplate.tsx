@@ -25,10 +25,9 @@ export interface FeaturePageTemplateProps {
   solutionTitle: string;
   solutionPoints: string[];
   heroVisual: React.ReactNode;
-  mockup: React.ReactNode;
+  /** Démonstration sous le bloc problème / solution, si elle apporte autre chose que le visuel du haut. */
+  mockup?: React.ReactNode;
   children?: React.ReactNode;
-  /** Contenu affiché tout en haut de la page, avant l'en-tête de la fonction. */
-  beforeHero?: React.ReactNode;
 }
 
 export function FeaturePageTemplate({
@@ -44,7 +43,6 @@ export function FeaturePageTemplate({
   heroVisual,
   mockup,
   children,
-  beforeHero,
 }: FeaturePageTemplateProps) {
   const { language } = useLanguage();
   const t = TRANSLATIONS[language].featureTemplate;
@@ -52,8 +50,6 @@ export function FeaturePageTemplate({
 
   return (
     <div>
-      {beforeHero}
-
       {/* 1. HERO BENEFICE CLIENT + VISUEL INTERACTIF DOUBLE ÉCRAN */}
       <section className="bg-white pt-10 pb-12 lg:pt-14 lg:pb-16 overflow-x-clip">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -142,11 +138,13 @@ export function FeaturePageTemplate({
       </section>
 
       {/* 3. MOCKUP DOUBLE ÉCRAN PC / MOBILE */}
+      {mockup && (
       <section className="bg-[#F8FAFC] pb-14 lg:pb-20 border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div>{mockup}</div>
         </div>
       </section>
+      )}
 
       {/* 4. CONTENU MÉTIER SPÉCIFIQUE */}
       {children}
