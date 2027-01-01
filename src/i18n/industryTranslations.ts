@@ -61,6 +61,8 @@ export interface IndustryPageCopy {
  kpiB: string;
  actions: readonly [IndustryMockupAction, IndustryMockupAction];
  };
+ momentsHeading: string;
+ momentsIntro: string;
  moments: readonly [IndustryDailyMoment, IndustryDailyMoment, IndustryDailyMoment];
  faqs: readonly [FaqEntry, FaqEntry, FaqEntry];
 }
@@ -70,8 +72,6 @@ export interface IndustrySectionUi {
  startCta: string;
  previewBadge: string;
  momentsKicker: string;
- momentsHeading: string;
- momentsSubtitle: string;
  beforeLabel: string;
  afterLabel: string;
  offerKicker: string;
@@ -100,9 +100,6 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  startCta: 'Essayer 30 jours gratuitement',
  previewBadge: 'Exemple',
  momentsKicker: '3 moments du quotidien · Avant / Avec Komero',
- momentsHeading: 'Ce qui change concrètement dans votre commerce',
- momentsSubtitle:
- 'Pensé pour les commerçants et artisans indépendants en Suisse. Vous gérez tout depuis votre ordinateur ou votre téléphone, entre deux clients.',
  beforeLabel: 'Avant Komero',
  afterLabel: 'Avec Komero',
  offerKicker: 'Offre de lancement Suisse · 30 jours offerts sans carte bancaire',
@@ -182,36 +179,32 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  },
  ],
  },
+ momentsHeading: 'Une journée au fournil, avec Komero',
+ momentsIntro: 'Ça sent bon depuis cinq heures, la file s’allonge à midi, et il reste trois pains ce soir. Komero prend le relais pendant que vous êtes au four ou en caisse.',
  moments: [
  {
  timeBadge: 'À midi au comptoir',
- title: 'Le téléphone sonne : votre client reçoit votre SMS aussitôt',
+ title: 'Le gâteau de samedi ne part pas chez le voisin',
  toolBadge: 'SMS d’appel manqué (Premium)',
- beforeText:
- 'La file s’allonge devant la caisse, vous servez au comptoir et vous ne pouvez pas décrocher. Le client raccroche sans pouvoir passer sa commande.',
- afterText:
- 'Seul le SMS d’appel manqué part seul, avec le texte que vous avez choisi, dans la formule Premium. Le client peut vous écrire sa demande par SMS et vous lui répondez quand la file se calme.',
- resultTag: 'Vous restez au comptoir sans couper le lien',
+ beforeText: 'Vous enfournez, le téléphone sonne. La cliente voulait un gâteau pour douze. Elle raccroche, et appelle ailleurs.',
+ afterText: 'Avec Premium, seul le SMS d’appel manqué part seul, avec votre texte. Elle vous écrit sa commande. Vous la confirmez dès que vous avez une main libre.',
+ resultTag: 'C’est vous qui confirmez la commande',
  },
  {
  timeBadge: 'En fin d’après-midi',
- title: 'Des paniers du soir à écouler : vous prévenez vos clients inscrits',
+ title: 'Il reste cinq pains, et des habitués qui rentrent du travail',
  toolBadge: 'SMS Flash (Premium)',
- beforeText:
- 'Il reste des pains spéciaux et des pâtisseries du jour en fin d’après-midi, et peu de temps pour prévenir les habitants du quartier avant la fermeture.',
- afterText:
- 'Vous rédigez un SMS court avec mention STOP comprise et vous le validez avant envoi auprès de vos clients inscrits volontairement au comptoir (150 SMS par mois inclus, sans dépassement facturé).',
- resultTag: 'Chaque campagne SMS est validée par vous avant envoi',
+ beforeText: 'Les pains spéciaux sont encore là en fin d’après-midi. Demain, ils seront perdus.',
+ afterText: 'Vous écrivez un SMS court à vos clients inscrits, avec la mention STOP. Vous relisez, vous validez, ils passent en rentrant.',
+ resultTag: 'Moins de pain jeté',
  },
  {
  timeBadge: 'Veille de jour férié',
- title: 'Horaires suisses sur Google et réponses aux avis prêts à valider',
+ title: 'Ouvert à l’Ascension ? Google le sait',
  toolBadge: 'Fiche Google & avis (Essentiel)',
- beforeText:
- 'À l’Ascension, à la Pentecôte ou au 1er Août, les horaires Google ne suivent pas toujours et les avis clients attendent le soir après la fermeture.',
- afterText:
- 'Vous ajustez vos horaires exceptionnels depuis votre téléphone et vous relisez chaque réponse aux avis Google et chaque post préparé par Komero avant publication.',
- resultTag: 'Chaque réponse et chaque post est validé par vous',
+ beforeText: 'Tout le quartier se pose la question. La réponse est sur votre porte, pas sur votre fiche.',
+ afterText: 'Vous confirmez l’horaire depuis votre téléphone. Et pour l’avis sur votre tresse au beurre, la réponse est prête : vous la validez avant publication.',
+ resultTag: 'Personne ne se déplace pour rien',
  },
  ],
  faqs: [
@@ -295,36 +288,32 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  },
  ],
  },
+ momentsHeading: 'Un jeudi au salon, avec Komero',
+ momentsIntro: 'Une couleur qui pose, une cliente au bac, une autre qui appelle. On vient chez vous pour être écoutée : Komero s’occupe de celles qui ne sont pas encore dans le fauteuil.',
  moments: [
  {
  timeBadge: 'Au bac à shampoing',
- title: 'Un appel manqué : votre cliente reçoit votre SMS aussitôt',
+ title: 'Elle voulait un balayage jeudi',
  toolBadge: 'SMS d’appel manqué (Premium)',
- beforeText:
- 'Les mains dans la couleur ou le shampoing, vous ne pouvez pas décrocher. La cliente raccroche et appelle un autre salon.',
- afterText:
- 'Seul le SMS d’appel manqué part automatiquement, avec le texte que vous avez choisi et votre lien de prise de rendez-vous. La cliente peut aussi vous écrire sa demande par SMS.',
- resultTag: 'Vous restez avec votre cliente, le lien ne se coupe pas',
+ beforeText: 'Vous avez les mains dans la couleur. Elle tombe sur la messagerie, et cherche un autre salon.',
+ afterText: 'Avec Premium, seul le SMS d’appel manqué part seul, avec votre texte ou votre lien de rendez-vous. Elle vous dit ce qu’elle veut, vous lui proposez un créneau entre deux clientes.',
+ resultTag: 'Le rendez-vous se prend quand vous êtes prête',
  },
  {
  timeBadge: 'Désistement de dernière minute',
- title: 'Un créneau se libère : vous prévenez vos clientes inscrites par SMS',
+ title: 'Une annulation, et un fauteuil vide',
  toolBadge: 'SMS Flash (Premium)',
- beforeText:
- 'Une cliente annule au dernier moment et le fauteuil reste vide une partie de l’après-midi.',
- afterText:
- 'Vous préparez un SMS court avec la mention STOP incluse et vous l’envoyez, après relecture, aux clientes qui se sont inscrites volontairement au comptoir.',
- resultTag: 'Envoi décidé par vous à votre liste volontaire (nLPD)',
+ beforeText: 'Deux clientes annulent le mardi après-midi. Les appeler une par une prendrait l’heure que vous venez de perdre.',
+ afterText: 'Vous prévenez par SMS vos clientes inscrites. Vous relisez et vous validez avant l’envoi.',
+ resultTag: 'Vos habituées sont prévenues en premier',
  },
  {
  timeBadge: 'Entre deux clientes',
- title: 'Vos photos avant/après et vos réponses aux avis prêtes à valider',
+ title: 'Ce blond-là mérite d’être vu',
  toolBadge: 'Avis Google & réseaux (Essentiel)',
- beforeText:
- 'Vos plus belles coupes restent dans votre téléphone et les avis Google attendent le soir, quand la journée est déjà finie.',
- afterText:
- 'Vous prenez une photo au salon : Komero prépare le texte du post et les réponses à vos avis Google. Vous relisez et vous validez chaque réponse et chaque post avant publication.',
- resultTag: 'Rien n’est publié sans votre validation',
+ beforeText: 'La photo est belle. Elle reste dans votre téléphone avec les trois cents autres.',
+ afterText: 'Vous l’envoyez à Komero, qui écrit la légende. Vous relisez et vous validez avant publication sur Instagram, Facebook et Google.',
+ resultTag: 'Votre travail se voit, avec l’accord de la cliente',
  },
  ],
  faqs: [
@@ -408,36 +397,32 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  },
  ],
  },
+ momentsHeading: 'Du premier café au dernier couvert',
+ momentsIntro: 'À midi, tout va vite. Une table qui appelle, une ardoise qui change, un avis qui tombe à 23 h. Komero suit le rythme, et attend votre feu vert.',
  moments: [
  {
  timeBadge: 'Avant le service',
- title: 'Une photo du plat du jour : votre post est prêt à relire',
+ title: 'L’ardoise est prête. Le quartier le sait',
  toolBadge: 'Réseaux sociaux (Essentiel)',
- beforeText:
- 'L’ardoise est écrite, la salle se met en place, mais personne n’a le temps de rédiger un post Instagram, Facebook et Google avant l’ouverture.',
- afterText:
- 'Vous prenez une photo au passe-plat : Komero rédige le texte avec les hashtags de votre quartier. Vous relisez et vous validez avant publication.',
- resultTag: 'Chaque post est validé par vous avant publication',
+ beforeText: 'La craie est à peine sèche, les premiers clients arrivent. Le post attendra demain, et les filets de perche seront finis.',
+ afterText: 'Une photo de l’assiette, et le texte est prêt. Vous relisez et vous validez avant publication, avant que les bureaux ne choisissent où dîner.',
+ resultTag: 'Votre plat du jour est vu le jour même',
  },
  {
  timeBadge: 'En plein service',
- title: 'Le téléphone sonne : votre client reçoit votre SMS aussitôt',
+ title: '12 h 40, trois assiettes en main',
  toolBadge: 'SMS d’appel manqué (Premium)',
- beforeText:
- 'En salle ou en cuisine, impossible de répondre au téléphone. Les clients qui veulent réserver pour le soir raccrochent et appellent ailleurs.',
- afterText:
- 'Seul le SMS d’appel manqué part automatiquement, avec le texte que vous avez choisi : votre lien de réservation ou une invitation à indiquer l’heure et le nombre de couverts par SMS.',
- resultTag: 'Vous restez concentré sur la salle et la cuisine',
+ beforeText: 'Le téléphone sonne. Quatre couverts pour ce soir, peut-être. Personne ne peut décrocher.',
+ afterText: 'Avec Premium, seul le SMS d’appel manqué part seul. Il invite le client à écrire le jour, l’heure et le nombre de couverts. Après le service, vous confirmez la table.',
+ resultTag: 'Aucune table réservée sans votre accord',
  },
  {
  timeBadge: 'Fin de service',
- title: 'Vos réponses aux avis Google préparées, prêtes à valider',
+ title: '23 h, un avis tombe',
  toolBadge: 'Avis Google & fiche Google (Essentiel)',
- beforeText:
- 'Les avis clients s’accumulent entre les deux services, et un avis mitigé peut rester sans réponse plusieurs jours.',
- afterText:
- 'Komero vous prévient par SMS en cas d’avis critique et prépare une réponse adaptée à chaque avis. Vous relisez, vous validez, puis vous retournez à votre équipe.',
- resultTag: 'Chaque réponse aux avis est validée par vous',
+ beforeText: '« Service un peu long. » Vous êtes debout depuis sept heures, ce n’est pas le moment d’écrire.',
+ afterText: 'La réponse est prête le lendemain matin, calme et précise. Vous la relisez et vous la validez avant publication.',
+ resultTag: 'Une réponse à froid, pas à chaud',
  },
  ],
  faqs: [
@@ -521,36 +506,32 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  },
  ],
  },
+ momentsHeading: 'Le conseil d’abord, du comptoir à l’écran',
+ momentsIntro: 'On vient chez vous pour une bouteille, on repart avec une histoire de vigneron. Komero vous aide à raconter ce que vous racontez déjà, à ceux qui ne sont pas encore entrés.',
  moments: [
  {
  timeBadge: 'Au déballage des caisses',
- title: 'Une photo de bouteille : votre post est prêt à relire',
+ title: 'Une caisse à ouvrir, une histoire à raconter',
  toolBadge: 'Réseaux sociaux (Essentiel)',
- beforeText:
- 'De belles cuvées et des produits du terroir arrivent chaque semaine, mais vous manquez de temps le soir pour rédiger vos publications.',
- afterText:
- 'Vous prenez une photo au comptoir : Komero prépare le texte avec les accords et les hashtags locaux. Vous relisez et vous validez avant publication sur Instagram, Facebook et Google.',
- resultTag: 'Chaque post est validé par vous avant publication',
+ beforeText: 'Un vigneron de Lavaux que vous suivez depuis des années, un gruyère d’alpage. Vous en parlez très bien, mais seulement à ceux qui sont là.',
+ afterText: 'Vous prenez la photo et vous dites l’essentiel : le lieu, le cépage, l’affinage. Komero écrit la légende. Vous relisez et vous validez avant publication.',
+ resultTag: 'Un texte factuel, relu par vous',
  },
  {
  timeBadge: 'En conseil en boutique',
- title: 'Un appel manqué : votre client reçoit votre SMS aussitôt',
+ title: 'Le téléphone sonne en plein conseil',
  toolBadge: 'SMS d’appel manqué (Premium)',
- beforeText:
- 'En plein conseil devant les rayons ou à la caisse, vous ne pouvez pas répondre au téléphone pour une demande de bouteille ou de panier garni.',
- afterText:
- 'Seul le SMS d’appel manqué part seul, avec le texte que vous avez choisi, dans la formule Premium. Le client peut vous écrire sa demande par SMS et vous répondez dès que vous êtes libre.',
- resultTag: 'Vous restez disponible pour le client devant vous',
+ beforeText: 'Vous êtes devant les rayons avec un client. On vous appelle pour un panier garni, et personne ne répond.',
+ afterText: 'Avec Premium, seul le SMS d’appel manqué part seul, avec votre texte. Le client vous écrit sa demande, vous répondez quand vous êtes libre.',
+ resultTag: 'Le client présent reste votre priorité',
  },
  {
  timeBadge: 'Avant une dégustation',
- title: 'Vous prévenez vos clients inscrits par SMS après relecture',
+ title: 'Les fromages arrivent vendredi',
  toolBadge: 'QR code de comptoir & SMS Flash (Premium)',
- beforeText:
- 'Les e-mails finissent souvent non lus et vos soirées dégustation ne touchent pas toujours vos habitués du quartier.',
- afterText:
- 'Votre QR code à poser au comptoir, offert, permet à tous vos clients de laisser un avis Google et, s’ils le souhaitent, de s’inscrire séparément à vos SMS. Vous validez chaque campagne SMS (mention STOP comprise) avant envoi.',
- resultTag: 'Liste volontaire (nLPD) & campagne relue avant envoi',
+ beforeText: 'Vos habitués ne l’apprennent qu’en passant devant la vitrine.',
+ afterText: 'Vous prévenez par SMS vos clients inscrits : fromages d’alpage, terrines, jus artisanaux. Vous relisez et vous validez avant l’envoi, mention STOP comprise.',
+ resultTag: 'Une invitation, à des clients inscrits',
  },
  ],
  faqs: [
@@ -634,36 +615,32 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  },
  ],
  },
+ momentsHeading: 'Les trois gestes d’une belle boutique',
+ momentsIntro: 'Une vitrine que l’on change, une pièce que l’on a choisie, une cliente que l’on reconnaît. Komero prolonge cela au-delà de votre rue.',
  moments: [
  {
  timeBadge: 'À l’ouverture',
- title: 'Une photo en vitrine : votre post est prêt à relire',
+ title: 'La vitrine est refaite. Elle se voit d’ici',
  toolBadge: 'Réseaux sociaux (Essentiel)',
- beforeText:
- 'Vous recevez de nouvelles pièces chaque semaine, mais le soir venu il reste peu d’énergie pour rédiger des posts sur tous vos réseaux.',
- afterText:
- 'Vous prenez une photo au téléphone dans la boutique : Komero prépare la légende avec les hashtags de votre ville. Vous relisez et vous validez avant publication sur Instagram, Facebook et Google.',
- resultTag: 'Chaque post est validé par vous avant publication',
+ beforeText: 'Vous y avez passé la matinée. Seuls les passants de la rue en profitent.',
+ afterText: 'Une photo, et Komero écrit une légende sobre, sur la pièce et son histoire. Vous relisez et vous validez avant publication.',
+ resultTag: 'Vos pièces sont vues avant la visite',
  },
  {
  timeBadge: 'Jours fériés et ouvertures spéciales',
- title: 'Horaires sur Google et réponses aux avis toujours suivis',
+ title: 'Le dimanche d’ouverture ne se devine pas',
  toolBadge: 'Fiche Google & avis (Essentiel)',
- beforeText:
- 'Ouverture spéciale avant Noël, pont férié cantonal ou fermeture d’inventaire : des horaires inexacts sur Google découragent les visites, et les avis attendent.',
- afterText:
- 'Vous mettez à jour vos horaires exceptionnels depuis votre téléphone, et Komero prépare chaque réponse aux avis Google. Vous relisez et vous validez avant publication.',
- resultTag: 'Horaires à jour et réponses aux avis validées par vous',
+ beforeText: 'Vous ouvrez exceptionnellement en décembre. Google vous affiche fermé, et la cliente reste chez elle.',
+ afterText: 'Vous confirmez vos horaires sur votre fiche depuis votre téléphone ou votre caisse.',
+ resultTag: 'Une adresse sur laquelle on peut compter',
  },
  {
  timeBadge: 'Conseil client ou jour calme',
- title: 'Appel manqué suivi par SMS, et campagnes SMS validées par vous',
+ title: 'Vos clientes fidèles, un jour avant les autres',
  toolBadge: 'SMS appel manqué & SMS Flash (Premium)',
- beforeText:
- 'Quand vous conseillez un client en boutique, le téléphone sonne sans réponse. Et un jour calme, il est difficile de prévenir vos habitués simplement.',
- afterText:
- 'Seul le SMS d’appel manqué part seul, avec votre texte, dans la formule Premium. Pour prévenir vos clients inscrits volontairement via votre QR code de comptoir, vous relisez et validez chaque SMS (mention STOP comprise, 150 SMS par mois inclus).',
- resultTag: 'SMS auto uniquement sur appel manqué · Campagnes validées',
+ beforeText: 'Elles aimeraient découvrir la collection en premier. Vous n’avez ni leurs numéros, ni le temps de les appeler.',
+ afterText: 'Elles s’inscrivent au comptoir, si elles le souhaitent. Vous les invitez par SMS, après relecture.',
+ resultTag: 'Une invitation, pas une publicité',
  },
  ],
  faqs: [
@@ -696,9 +673,6 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  startCta: '30 Tage kostenlos testen',
  previewBadge: 'Beispiel',
  momentsKicker: '3 Momente aus dem Alltag · Vorher / Mit Komero',
- momentsHeading: 'Was sich in Ihrem Geschäft konkret verändert',
- momentsSubtitle:
- 'Für unabhängige Geschäfte und Handwerksbetriebe in der Schweiz gemacht. Sie steuern alles am Computer oder am Handy, zwischen zwei Kunden.',
  beforeLabel: 'Ohne Komero',
  afterLabel: 'Mit Komero',
  offerKicker: 'Startangebot Schweiz · 30 Tage gratis ohne Kreditkarte',
@@ -708,7 +682,7 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  offerEssentielLine:
  'Basis (24 CHF / Monat): Google-Profil und Schweizer Feiertage, Antworten auf Google-Bewertungen, Instagram- und Facebook-Beiträge sowie QR-Code für die Theke, gratis.',
  offerPremiumLine:
- 'Premium (59 CHF / Monat): alles aus Basis + automatische SMS bei verpasstem Anruf, Flash-SMS-Aktionen (inkl. STOP) und monatlicher Aktivitätsbericht.',
+ 'Premium (59 CHF / Monat): alles aus Basis + automatische SMS bei verpasstem Anruf, SMS-Angebote (inkl. STOP) und monatlicher Aktivitätsbericht.',
  offerRadarNote:
  'Möchten Sie zuerst sehen, wo Ihr Geschäft in Ihrer PLZ gegenüber der Nachbarschaft steht? Fordern Sie Ihren kostenlosen Google-Check an.',
  offerFoot: 'Ohne Vertragsbindung · Jederzeit einfach kündbar · revDSG- & DSGVO-konform',
@@ -778,36 +752,32 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  },
  ],
  },
+ momentsHeading: 'Ein Tag in der Backstube, mit Komero',
+ momentsIntro: 'Seit fünf Uhr duftet es, am Mittag wird die Schlange länger, und heute Abend bleiben drei Brote. Komero übernimmt, während Sie am Ofen oder an der Kasse stehen.',
  moments: [
  {
  timeBadge: 'Mittags an der Theke',
- title: 'Das Telefon klingelt: Ihr Kunde erhält sofort Ihre SMS',
+ title: 'Die Torte für Samstag geht nicht zum Nachbarn',
  toolBadge: 'SMS bei verpasstem Anruf (Premium)',
- beforeText:
- 'Die Schlange steht an der Kasse, Sie bedienen an der Theke und können nicht abnehmen. Der Kunde legt auf, ohne bestellen zu können.',
- afterText:
- 'Nur die SMS bei verpasstem Anruf geht automatisch raus, mit Ihrem gewählten Text, im Paket Premium. Der Kunde kann seinen Wunsch per SMS schreiben und Sie antworten, sobald es ruhiger wird.',
- resultTag: 'Sie bleiben an der Theke, der Kontakt reisst nicht ab',
+ beforeText: 'Sie schieben ein, das Telefon klingelt. Die Kundin wollte eine Torte für zwölf. Sie legt auf und ruft woanders an.',
+ afterText: 'Mit Premium geht nur die SMS bei verpasstem Anruf automatisch raus, mit Ihrem Text. Die Kundin schreibt ihre Bestellung. Sie bestätigen, sobald Sie eine Hand frei haben.',
+ resultTag: 'Bestätigt wird erst durch Sie',
  },
  {
  timeBadge: 'Am späten Nachmittag',
- title: 'Übrige Säckli am Abend: Sie informieren Ihre angemeldeten Kunden',
+ title: 'Fünf Brote übrig, und Stammkunden auf dem Heimweg',
  toolBadge: 'Flash-SMS (Premium)',
- beforeText:
- 'Spezialbrote und Patisserie vom Tag bleiben am Nachmittag liegen, und vor Ladenschluss bleibt wenig Zeit, das Quartier zu informieren.',
- afterText:
- 'Sie schreiben eine kurze SMS mit STOP-Hinweis und geben sie vor dem Versand an Ihre freiwillig an der Theke angemeldeten Kunden frei (150 SMS pro Monat inklusive, ohne Zusatzkosten).',
- resultTag: 'Jede SMS-Aktion wird von Ihnen vor dem Versand freigegeben',
+ beforeText: 'Am späten Nachmittag sind die Spezialbrote noch da. Morgen sind sie verloren.',
+ afterText: 'Sie schreiben eine kurze SMS an Ihre angemeldeten Kunden, mit STOP-Hinweis. Sie lesen, geben frei, und sie kommen vorbei.',
+ resultTag: 'Weniger Brot im Abfall',
  },
  {
  timeBadge: 'Vor Feiertagen',
- title: 'Schweizer Feiertage auf Google und Antworten auf Bewertungen prüfbereit',
+ title: 'An Auffahrt offen? Google weiss es',
  toolBadge: 'Google-Profil & Bewertungen (Basis)',
- beforeText:
- 'An Auffahrt, Pfingsten oder am 1. August stimmen die Google-Zeiten nicht immer, und Bewertungen warten bis nach Feierabend.',
- afterText:
- 'Sie passen Ihre Sonderöffnungszeiten am Handy an und lesen jede Antwort auf Google-Bewertungen sowie jeden von Komero vorbereiteten Beitrag vor der Veröffentlichung gegen.',
- resultTag: 'Jede Antwort und jeder Beitrag wird von Ihnen freigegeben',
+ beforeText: 'Das ganze Quartier fragt sich das. Die Antwort hängt an Ihrer Tür, nicht in Ihrem Profil.',
+ afterText: 'Sie bestätigen die Zeiten am Handy. Und für die Bewertung Ihres Butterzopfs liegt die Antwort bereit: Sie geben sie vor der Veröffentlichung frei.',
+ resultTag: 'Niemand kommt vergebens',
  },
  ],
  faqs: [
@@ -891,36 +861,32 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  },
  ],
  },
+ momentsHeading: 'Ein Donnerstag im Salon, mit Komero',
+ momentsIntro: 'Eine Farbe wirkt ein, eine Kundin am Waschbecken, eine andere ruft an. Zu Ihnen kommt man, weil Sie zuhören: Komero kümmert sich um alle, die noch nicht im Stuhl sitzen.',
  moments: [
  {
  timeBadge: 'Am Waschbecken',
- title: 'Verpasster Anruf: Ihre Kundin erhält sofort Ihre SMS',
+ title: 'Sie wollte Strähnen am Donnerstag',
  toolBadge: 'SMS bei verpasstem Anruf (Premium)',
- beforeText:
- 'Mit Farbe oder Shampoo an den Händen können Sie nicht abnehmen. Die Kundin legt auf und ruft den nächsten Salon an.',
- afterText:
- 'Nur die SMS bei verpasstem Anruf geht automatisch raus, mit Ihrem gewählten Text und Ihrem Buchungslink. Die Kundin kann ihren Terminwunsch auch direkt per SMS schreiben.',
- resultTag: 'Sie bleiben bei Ihrer Kundin, der Kontakt reisst nicht ab',
+ beforeText: 'Ihre Hände sind voller Farbe. Die Kundin landet auf der Combox und sucht einen anderen Salon.',
+ afterText: 'Mit Premium geht nur die SMS bei verpasstem Anruf automatisch raus, mit Ihrem Text oder Ihrem Terminlink. Sie schreibt, was sie möchte, Sie schlagen zwischen zwei Kundinnen einen Termin vor.',
+ resultTag: 'Der Termin passt in Ihren Ablauf',
  },
  {
  timeBadge: 'Kurzfristige Absage',
- title: 'Ein Termin wird frei: Sie informieren angemeldete Kundinnen per SMS',
+ title: 'Eine Absage, und ein leerer Stuhl',
  toolBadge: 'Flash-SMS (Premium)',
- beforeText:
- 'Eine Kundin sagt kurzfristig ab und der Stuhl bleibt am Nachmittag leer.',
- afterText:
- 'Sie bereiten eine kurze SMS mit STOP-Hinweis vor und senden sie nach Ihrer Prüfung an die Kundinnen, die sich freiwillig an der Theke eingetragen haben.',
- resultTag: 'Sie entscheiden selbst über den Versand an Ihre freiwillige Liste (revDSG)',
+ beforeText: 'Zwei Kundinnen sagen den Dienstagnachmittag ab. Alle einzeln anzurufen würde die Stunde kosten, die Sie gerade verloren haben.',
+ afterText: 'Sie informieren Ihre angemeldeten Kundinnen per SMS. Sie lesen und geben vor dem Versand frei.',
+ resultTag: 'Stammkundinnen erfahren es zuerst',
  },
  {
  timeBadge: 'Zwischen zwei Kundinnen',
- title: 'Vorher/Nachher-Fotos und Antworten auf Bewertungen zur Freigabe bereit',
+ title: 'Dieses Blond darf man sehen',
  toolBadge: 'Google-Bewertungen & Social Media (Basis)',
- beforeText:
- 'Ihre schönsten Frisuren bleiben auf dem Handy liegen und Google-Bewertungen warten bis nach Feierabend.',
- afterText:
- 'Sie machen ein Foto im Salon: Komero bereitet den Beitragstext und die Antworten auf Ihre Google-Bewertungen vor. Sie lesen jede Antwort und jeden Beitrag gegen und geben sie vor der Veröffentlichung frei.',
- resultTag: 'Nichts wird ohne Ihre Freigabe veröffentlicht',
+ beforeText: 'Das Foto ist schön. Es bleibt bei den dreihundert anderen auf Ihrem Handy.',
+ afterText: 'Sie schicken es an Komero, das den Text schreibt. Sie lesen und geben vor der Veröffentlichung auf Instagram, Facebook und Google frei.',
+ resultTag: 'Ihre Arbeit wird sichtbar, mit Einverständnis der Kundin',
  },
  ],
  faqs: [
@@ -1004,36 +970,32 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  },
  ],
  },
+ momentsHeading: 'Vom ersten Kaffee bis zum letzten Gedeck',
+ momentsIntro: 'Am Mittag geht alles schnell. Ein Anruf für einen Tisch, eine neue Tagestafel, eine Bewertung um 23 Uhr. Komero hält Schritt und wartet auf Ihr Ja.',
  moments: [
  {
  timeBadge: 'Vor dem Service',
- title: 'Ein Foto vom Tagesmenü: Ihr Beitrag liegt bereit zum Gegenlesen',
+ title: 'Die Tafel steht. Das Quartier weiss es',
  toolBadge: 'Social Media (Basis)',
- beforeText:
- 'Die Tafel ist geschrieben, die Tische sind gedeckt, aber vor dem Mittagsservice fehlt die Zeit für Instagram, Facebook und Google.',
- afterText:
- 'Sie machen ein Foto am Pass: Komero schreibt den Text mit lokalen Hashtags. Sie lesen gegen und geben frei, bevor der Beitrag veröffentlicht wird.',
- resultTag: 'Jeder Beitrag wird von Ihnen vor der Veröffentlichung freigegeben',
+ beforeText: 'Die Kreide ist kaum trocken, die ersten Gäste kommen. Der Beitrag wartet bis morgen, und die Eglifilets sind weg.',
+ afterText: 'Ein Foto vom Teller, und der Text ist bereit. Sie lesen und geben vor der Veröffentlichung frei, bevor die Büros entscheiden, wo sie essen.',
+ resultTag: 'Ihr Tagesmenü wird am selben Tag gesehen',
  },
  {
  timeBadge: 'Mitten im Service',
- title: 'Das Telefon klingelt: Ihr Gast erhält sofort Ihre SMS',
+ title: '12.40 Uhr, drei Teller in der Hand',
  toolBadge: 'SMS bei verpasstem Anruf (Premium)',
- beforeText:
- 'Im Service oder in der Küche können Sie nicht ans Telefon gehen. Gäste für den Abend legen auf und reservieren anderswo.',
- afterText:
- 'Nur die SMS bei verpasstem Anruf geht automatisch raus, mit Ihrem gewählten Text: Ihrem Reservationslink oder der Einladung, Uhrzeit und Personenzahl per SMS zu schreiben.',
- resultTag: 'Sie bleiben ganz beim Service und bei der Küche',
+ beforeText: 'Das Telefon klingelt. Vielleicht vier Personen für heute Abend. Niemand kann abnehmen.',
+ afterText: 'Mit Premium geht nur die SMS bei verpasstem Anruf automatisch raus. Sie lädt den Gast ein, Tag, Uhrzeit und Personenzahl zu schreiben. Nach dem Service bestätigen Sie den Tisch.',
+ resultTag: 'Kein Tisch ohne Ihre Zusage',
  },
  {
  timeBadge: 'Nach dem Service',
- title: 'Ihre Antworten auf Google-Bewertungen vorbereitet und prüfbereit',
+ title: '23 Uhr, eine Bewertung kommt',
  toolBadge: 'Google-Bewertungen & Profil (Basis)',
- beforeText:
- 'Zwischen Mittag und Abend bleiben Bewertungen liegen, und eine kritische Rückmeldung fällt erst Tage später auf.',
- afterText:
- 'Bei einer kritischen Bewertung erhalten Sie sofort eine SMS, und Komero bereitet für jede Bewertung eine passende Antwort vor. Sie lesen gegen, Sie geben frei.',
- resultTag: 'Jede Bewertungsantwort wird von Ihnen freigegeben',
+ beforeText: '«Service etwas langsam.» Sie sind seit sieben Uhr auf den Beinen, das ist nicht der Moment zum Schreiben.',
+ afterText: 'Am nächsten Morgen liegt die Antwort bereit, ruhig und genau. Sie lesen sie und geben sie vor der Veröffentlichung frei.',
+ resultTag: 'Mit kühlem Kopf geantwortet',
  },
  ],
  faqs: [
@@ -1117,36 +1079,32 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  },
  ],
  },
+ momentsHeading: 'Zuerst die Beratung, von der Theke bis zum Bildschirm',
+ momentsIntro: 'Man kommt wegen einer Flasche und geht mit der Geschichte eines Winzers. Komero hilft Ihnen, das weiterzuerzählen, auch denen, die noch nicht im Laden waren.',
  moments: [
  {
  timeBadge: 'Beim Auspacken der Kisten',
- title: 'Ein Foto der Flasche: Ihr Beitrag liegt bereit zum Gegenlesen',
+ title: 'Eine Kiste zum Öffnen, eine Geschichte zum Erzählen',
  toolBadge: 'Social Media (Basis)',
- beforeText:
- 'Jede Woche treffen besondere Weine und Spezialitäten ein, aber am Abend fehlt die Zeit, Beiträge zu schreiben.',
- afterText:
- 'Sie machen ein Foto an der Theke: Komero bereitet den Text mit passenden Tipps und lokalen Hashtags vor. Sie lesen gegen und geben frei, bevor auf Instagram, Facebook und Google gepostet wird.',
- resultTag: 'Jeder Beitrag wird von Ihnen vor der Veröffentlichung freigegeben',
+ beforeText: 'Ein Winzer aus dem Lavaux, den Sie seit Jahren begleiten, ein Alpkäse. Sie erzählen wunderbar davon, aber nur denen, die gerade da sind.',
+ afterText: 'Sie machen das Foto und sagen das Wesentliche: Ort, Rebsorte, Reifung. Komero schreibt den Text. Sie lesen und geben vor der Veröffentlichung frei.',
+ resultTag: 'Ein sachlicher Text, von Ihnen geprüft',
  },
  {
  timeBadge: 'Während einer Beratung im Laden',
- title: 'Verpasster Anruf: Ihr Kunde erhält sofort Ihre SMS',
+ title: 'Das Telefon klingelt mitten in der Beratung',
  toolBadge: 'SMS bei verpasstem Anruf (Premium)',
- beforeText:
- 'Während Sie einen Kunden vor dem Regal beraten, können Sie nicht ans Telefon gehen, wenn jemand nach einem Wein oder Geschenkkorb fragt.',
- afterText:
- 'Nur die SMS bei verpasstem Anruf geht automatisch raus, mit Ihrem gewählten Text, im Paket Premium. Der Kunde kann sein Anliegen per SMS schreiben und Sie antworten in Ruhe danach.',
- resultTag: 'Sie bleiben ganz beim Kunden vor Ihnen',
+ beforeText: 'Sie stehen mit einem Kunden vor dem Regal. Jemand ruft wegen eines Geschenkkorbs an, und niemand antwortet.',
+ afterText: 'Mit Premium geht nur die SMS bei verpasstem Anruf automatisch raus, mit Ihrem Text. Der Kunde schreibt sein Anliegen, Sie antworten, sobald Sie frei sind.',
+ resultTag: 'Der Kunde vor Ihnen geht vor',
  },
  {
  timeBadge: 'Vor einer Degustation',
- title: 'Sie informieren Ihre angemeldeten Kunden nach Ihrer Prüfung per SMS',
+ title: 'Am Freitag kommt der Käse',
  toolBadge: 'Theken-QR-Code & Flash-SMS (Premium)',
- beforeText:
- 'E-Mails bleiben oft ungelesen und Degustationen erreichen nicht immer alle Stammkunden aus dem Quartier.',
- afterText:
- 'Ihr QR-Code für die Theke, gratis, lädt alle Kunden zu Google-Bewertungen ein und bietet separat eine freiwillige SMS-Anmeldung (revDSG). Jede SMS-Aktion (STOP-Hinweis inbegriffen) geben Sie vor dem Versand frei.',
- resultTag: 'Freiwillige Liste (revDSG) & Kampagne vor dem Versand geprüft',
+ beforeText: 'Stammkunden erfahren es nur, wenn sie am Schaufenster vorbeigehen.',
+ afterText: 'Sie informieren Ihre angemeldeten Kunden per SMS: Alpkäse, Terrinen, Säfte vom Hof. Sie lesen und geben vor dem Versand frei, mit STOP-Hinweis.',
+ resultTag: 'Eine Einladung an angemeldete Kunden',
  },
  ],
  faqs: [
@@ -1230,36 +1188,32 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  },
  ],
  },
+ momentsHeading: 'Die drei Handgriffe einer schönen Boutique',
+ momentsIntro: 'Ein Schaufenster, das man neu gestaltet, ein Stück, das man ausgesucht hat, eine Kundin, die man kennt. Komero trägt das über Ihre Strasse hinaus.',
  moments: [
  {
  timeBadge: 'Bei Ladenöffnung',
- title: 'Ein Foto im Schaufenster: Ihr Beitrag liegt bereit zum Gegenlesen',
+ title: 'Das Schaufenster ist neu. Man sieht es auch von weiter weg',
  toolBadge: 'Social Media (Basis)',
- beforeText:
- 'Jede Woche treffen neue Stücke ein, aber am Abend fehlt die Energie, Beiträge für alle Kanäle zu schreiben.',
- afterText:
- 'Sie machen ein Foto mit dem Handy im Geschäft: Komero bereitet den Text mit lokalen Hashtags vor. Sie lesen gegen und geben frei, bevor auf Instagram, Facebook und Google gepostet wird.',
- resultTag: 'Jeder Beitrag wird von Ihnen vor der Veröffentlichung freigegeben',
+ beforeText: 'Sie haben den ganzen Morgen daran gearbeitet. Nur wer vorbeigeht, hat etwas davon.',
+ afterText: 'Ein Foto, und Komero schreibt einen schlichten Text über das Stück und seine Geschichte. Sie lesen und geben vor der Veröffentlichung frei.',
+ resultTag: 'Ihre Stücke werden vor dem Besuch gesehen',
  },
  {
  timeBadge: 'Feiertage und Sonderöffnungen',
- title: 'Google-Öffnungszeiten und Antworten auf Bewertungen im Griff',
+ title: 'Ein offener Sonntag lässt sich nicht erraten',
  toolBadge: 'Google-Profil & Bewertungen (Basis)',
- beforeText:
- 'Sonntagsverkauf, kantonaler Feiertag oder Inventur: falsche Zeiten auf Google kosten Besuche, und Bewertungen bleiben liegen.',
- afterText:
- 'Sie passen Sonderöffnungszeiten am Smartphone an, und Komero bereitet jede Antwort auf Google-Bewertungen vor. Sie lesen gegen und geben vor der Veröffentlichung frei.',
- resultTag: 'Aktuelle Zeiten und von Ihnen freigegebene Antworten',
+ beforeText: 'Sie öffnen ausnahmsweise im Dezember. Google zeigt geschlossen an, und die Kundin bleibt zu Hause.',
+ afterText: 'Sie bestätigen die Zeiten in Ihrem Profil, am Handy oder an der Kasse.',
+ resultTag: 'Eine Adresse, auf die man zählen kann',
  },
  {
  timeBadge: 'Beratung oder ruhiger Tag',
- title: 'Verpasster Anruf per SMS beantwortet, Aktionen von Ihnen freigegeben',
+ title: 'Ihre treuen Kundinnen, einen Tag früher',
  toolBadge: 'Anruf-SMS & Flash-SMS (Premium)',
- beforeText:
- 'Während Sie im Laden beraten, bleibt das Telefon unbeantwortet. Und an ruhigen Tagen fehlt ein einfacher Weg zu Ihren Stammkunden.',
- afterText:
- 'Nur die SMS bei verpasstem Anruf geht automatisch raus, mit Ihrem Text, im Paket Premium. Für SMS-Aktionen an Kunden, die sich freiwillig über Ihren Theken-QR-Code angemeldet haben, prüfen und geben Sie jede SMS frei (STOP-Hinweis inbegriffen, 150 SMS pro Monat inklusive).',
- resultTag: 'Auto-SMS nur bei verpasstem Anruf · Aktionen freigegeben',
+ beforeText: 'Sie würden die Kollektion gern zuerst sehen. Ihnen fehlen die Nummern und die Zeit zum Anrufen.',
+ afterText: 'Wer möchte, meldet sich an der Theke an. Sie laden per SMS ein, nachdem Sie den Text gelesen haben.',
+ resultTag: 'Eine Einladung, keine Werbung',
  },
  ],
  faqs: [
@@ -1292,9 +1246,6 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  startCta: 'Try 30 days free',
  previewBadge: 'Example',
  momentsKicker: '3 everyday moments · Before / With Komero',
- momentsHeading: 'What concretely changes in your shop',
- momentsSubtitle:
- 'Designed for independent shops and artisans in Switzerland. Manage everything from your computer or phone, between two customers.',
  beforeLabel: 'Before Komero',
  afterLabel: 'With Komero',
  offerKicker: 'Switzerland launch offer · 30 days free, no credit card',
@@ -1374,36 +1325,32 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  },
  ],
  },
+ momentsHeading: 'A day in the bakehouse, with Komero',
+ momentsIntro: 'It has smelled good since five, the queue grows at noon, and three loaves are left tonight. Komero takes over while you are at the oven or the till.',
  moments: [
  {
  timeBadge: 'Midday at the counter',
- title: 'The phone rings: your customer receives your SMS right away',
+ title: 'Saturday’s cake does not go next door',
  toolBadge: 'Missed-call SMS (Premium)',
- beforeText:
- 'The line stretches across the shop while you serve at the counter and cannot answer the phone. The caller hangs up without placing their order.',
- afterText:
- 'Only the missed-call SMS goes out automatically, using the text you chose, on the Premium plan. The caller can text back their order and you reply once the queue clears.',
- resultTag: 'You stay at the counter without losing the thread',
+ beforeText: 'You are loading the oven, the phone rings. She wanted a cake for twelve. She hangs up and calls someone else.',
+ afterText: 'With Premium, only the missed-call SMS goes out by itself, with your text. She writes her order. You confirm it as soon as you have a hand free.',
+ resultTag: 'You are the one who confirms',
  },
  {
  timeBadge: 'Late afternoon',
- title: 'Evening bags left: let your subscribed customers know',
+ title: 'Five loaves left, and regulars on their way home',
  toolBadge: 'Flash SMS (Premium)',
- beforeText:
- 'Specialty loaves and pastries remain on the shelves in the late afternoon, with little time to let nearby regulars know before closing.',
- afterText:
- 'Write a short SMS with STOP notice included and approve it before sending to customers who voluntarily signed up at your counter (150 SMS per month included, no extra charges).',
- resultTag: 'Every SMS campaign is approved by you before sending',
+ beforeText: 'The specialty breads are still there in the late afternoon. Tomorrow they are lost.',
+ afterText: 'You write a short SMS to your subscribed customers, with the STOP notice. You read it, approve it, and they stop by.',
+ resultTag: 'Less bread thrown away',
  },
  {
  timeBadge: 'Before public holidays',
- title: 'Swiss holiday hours on Google and review replies ready to approve',
+ title: 'Open on Ascension Day? Google knows',
  toolBadge: 'Google profile & reviews (Essential)',
- beforeText:
- 'On Ascension, Whit Monday, or August 1, Google hours can lag behind and customer reviews wait until evening after closing.',
- afterText:
- 'Adjust special hours from your phone, and read over every Google review reply and post drafted by Komero before publication.',
- resultTag: 'Every reply and every post is approved by you',
+ beforeText: 'The whole neighborhood is asking. The answer is on your door, not on your profile.',
+ afterText: 'You confirm your hours from your phone. And the reply to the review of your butter plait is ready: you approve it before publication.',
+ resultTag: 'Nobody comes for nothing',
  },
  ],
  faqs: [
@@ -1487,36 +1434,32 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  },
  ],
  },
+ momentsHeading: 'A Thursday at the salon, with Komero',
+ momentsIntro: 'A color developing, a client at the basin, another one calling. People come to you to be listened to: Komero looks after those who are not in the chair yet.',
  moments: [
  {
  timeBadge: 'At the shampoo bowl',
- title: 'A missed call: your client receives your SMS right away',
+ title: 'She wanted highlights on Thursday',
  toolBadge: 'Missed-call SMS (Premium)',
- beforeText:
- 'With dye or shampoo on your hands, you cannot pick up. The caller hangs up and tries another salon.',
- afterText:
- 'Only the missed-call SMS goes out automatically, using the text you chose and your online booking link. Your client can also text back their preferred time.',
- resultTag: 'You stay with your client without losing the thread',
+ beforeText: 'Your hands are covered in color. She reaches voicemail, and looks for another salon.',
+ afterText: 'With Premium, only the missed-call SMS goes out by itself, with your text or your booking link. She says what she wants, you offer a slot between two clients.',
+ resultTag: 'Bookings happen when you are ready',
  },
  {
  timeBadge: 'Last-minute cancellation',
- title: 'A slot opens up: alert your subscribed clients by SMS',
+ title: 'A cancellation, and an empty chair',
  toolBadge: 'Flash SMS (Premium)',
- beforeText:
- 'A client cancels at the last minute and your chair sits empty for part of the afternoon.',
- afterText:
- 'You prepare a short SMS with STOP included and send it, after checking it, to clients who voluntarily signed up at your counter.',
- resultTag: 'You choose when to text your voluntary list (FADP)',
+ beforeText: 'Two clients cancel Tuesday afternoon. Calling everyone would take the hour you just lost.',
+ afterText: 'You let your subscribed clients know by SMS. You read it and approve it before it is sent.',
+ resultTag: 'Your regulars hear first',
  },
  {
  timeBadge: 'Between two clients',
- title: 'Your before/after photos and review replies ready to approve',
+ title: 'That blonde deserves to be seen',
  toolBadge: 'Google reviews & social (Essential)',
- beforeText:
- 'Your best cuts stay in your phone gallery and Google reviews wait until evening, when your day is already over.',
- afterText:
- 'Take a photo in the salon: Komero prepares the post text and your Google review replies. You read over and approve every reply and every post before publication.',
- resultTag: 'Nothing goes live without your approval',
+ beforeText: 'The photo is lovely. It stays on your phone with the other three hundred.',
+ afterText: 'You send it to Komero, which writes the caption. You read it and approve it before publication on Instagram, Facebook and Google.',
+ resultTag: 'Your work is seen, with the client’s consent',
  },
  ],
  faqs: [
@@ -1600,36 +1543,32 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  },
  ],
  },
+ momentsHeading: 'From the first coffee to the last table',
+ momentsIntro: 'At noon everything moves fast. A call for a table, a new daily special, a review at 11 p.m. Komero keeps pace, and waits for your go-ahead.',
  moments: [
  {
  timeBadge: 'Before service',
- title: 'One photo of your daily special: your post is ready to review',
+ title: 'The board is ready. The neighborhood knows',
  toolBadge: 'Social media (Essential)',
- beforeText:
- 'The chalkboard is written and tables are set, but nobody has time to write Instagram, Facebook, and Google posts before doors open.',
- afterText:
- 'Take a photo at the pass: Komero writes the caption with local hashtags. You read over and approve before anything is published.',
- resultTag: 'Every post is approved by you before publication',
+ beforeText: 'The chalk is barely dry, the first guests arrive. The post will wait until tomorrow, and the perch fillets will be gone.',
+ afterText: 'A photo of the plate, and the text is ready. You read it and approve it before publication, before the offices choose where to have lunch.',
+ resultTag: 'Your daily special is seen the same day',
  },
  {
  timeBadge: 'During service',
- title: 'The phone rings: your guest receives your SMS right away',
+ title: '12:40, three plates in hand',
  toolBadge: 'Missed-call SMS (Premium)',
- beforeText:
- 'On the floor or in the kitchen, you cannot answer the phone. Guests calling to book for the evening hang up and call elsewhere.',
- afterText:
- 'Only the missed-call SMS goes out automatically, using the text you chose: your booking link or an invitation to text back the time and party size.',
- resultTag: 'You stay focused on your dining room and kitchen',
+ beforeText: 'The phone rings. Four people for tonight, perhaps. Nobody can pick up.',
+ afterText: 'With Premium, only the missed-call SMS goes out by itself. It invites the guest to write the day, time and number of people. After service, you confirm the table.',
+ resultTag: 'No table booked without your say',
  },
  {
  timeBadge: 'After service',
- title: 'Your Google review replies drafted and ready to approve',
+ title: '11 p.m., a review comes in',
  toolBadge: 'Google reviews & profile (Essential)',
- beforeText:
- 'Customer reviews pile up between lunch and dinner, and a mixed review can sit unanswered for days.',
- afterText:
- 'Komero alerts you by SMS on critical reviews and drafts a tailored reply for every review. You read over, you approve, and you get back to your team.',
- resultTag: 'Every review reply is approved by you',
+ beforeText: '“Service a bit slow.” You have been on your feet since seven, this is no time to write.',
+ afterText: 'The reply is ready the next morning, calm and precise. You read it and approve it before publication.',
+ resultTag: 'Answered with a cool head',
  },
  ],
  faqs: [
@@ -1713,36 +1652,32 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  },
  ],
  },
+ momentsHeading: 'Advice first, from the counter to the screen',
+ momentsIntro: 'People come for a bottle and leave with a winemaker’s story. Komero helps you tell it to those who have not stepped in yet.',
  moments: [
  {
  timeBadge: 'Unpacking cases',
- title: 'One bottle photo: your post is ready to review',
+ title: 'A case to open, a story to tell',
  toolBadge: 'Social media (Essential)',
- beforeText:
- 'Great vintages and specialty foods arrive every week, yet you rarely have spare evening time to write posts.',
- afterText:
- 'Take a photo at the counter: Komero drafts the caption with pairing notes and local hashtags. You read over and approve before publishing to Instagram, Facebook, and Google.',
- resultTag: 'Every post is approved by you before publication',
+ beforeText: 'A Lavaux winemaker you have followed for years, an alpine cheese. You speak of them beautifully, but only to those who are there.',
+ afterText: 'You take the photo and say the essentials: the place, the grape, the ageing. Komero writes the caption. You read it and approve it before publication.',
+ resultTag: 'A factual text, checked by you',
  },
  {
  timeBadge: 'Advising a customer in-store',
- title: 'A missed call: your caller receives your SMS right away',
+ title: 'The phone rings while you are advising',
  toolBadge: 'Missed-call SMS (Premium)',
- beforeText:
- 'While advising a shopper by the shelves or at the register, you cannot pick up a call asking about a bottle or gift basket.',
- afterText:
- 'Only the missed-call SMS goes out automatically, using the text you chose, on the Premium plan. The caller can text back their question and you reply once you are free.',
- resultTag: 'You stay focused on the customer in front of you',
+ beforeText: 'You are at the shelves with a customer. Someone calls about a gift basket, and nobody answers.',
+ afterText: 'With Premium, only the missed-call SMS goes out by itself, with your text. The customer writes their request, you reply when you are free.',
+ resultTag: 'The customer in front of you comes first',
  },
  {
  timeBadge: 'Before a tasting evening',
- title: 'Alert your subscribed customers by SMS after review',
+ title: 'The cheeses arrive on Friday',
  toolBadge: 'Counter QR code & Flash SMS (Premium)',
- beforeText:
- 'Newsletters often go unread and tasting evenings do not always reach neighborhood regulars in time.',
- afterText:
- 'Your free counter QR code invites all customers to leave a Google review and separately offers a voluntary SMS signup (Swiss FADP). You approve every SMS campaign (STOP notice included) before sending.',
- resultTag: 'Voluntary list (FADP) & approval before every send',
+ beforeText: 'Your regulars only find out when they walk past the window.',
+ afterText: 'You let your subscribed customers know by SMS: alpine cheeses, terrines, craft juices. You read it and approve it before it is sent, STOP notice included.',
+ resultTag: 'An invitation to customers who signed up',
  },
  ],
  faqs: [
@@ -1826,36 +1761,32 @@ export const INDUSTRY_TRANSLATIONS: Record<Language, IndustryTranslationsBundle>
  },
  ],
  },
+ momentsHeading: 'The three gestures of a beautiful shop',
+ momentsIntro: 'A window you change, a piece you chose, a customer you recognize. Komero carries that beyond your street.',
  moments: [
  {
  timeBadge: 'At opening',
- title: 'One window photo: your post is ready to review',
+ title: 'The window is new. It can be seen from here',
  toolBadge: 'Social media (Essential)',
- beforeText:
- 'New pieces arrive every week, yet by evening there is little energy left to write posts for every channel.',
- afterText:
- 'Take a photo on your phone in the shop: Komero drafts the caption with local hashtags. You read over and approve before publishing to Instagram, Facebook, and Google.',
- resultTag: 'Every post is approved by you before publication',
+ beforeText: 'You spent the morning on it. Only people walking by enjoy it.',
+ afterText: 'One photo, and Komero writes a simple caption about the piece and its story. You read it and approve it before publication.',
+ resultTag: 'Your pieces are seen before the visit',
  },
  {
  timeBadge: 'Public holidays & special openings',
- title: 'Google hours and review replies always looked after',
+ title: 'Nobody guesses that you open on Sunday',
  toolBadge: 'Google profile & reviews (Essential)',
- beforeText:
- 'Special pre-Christmas hours, cantonal holidays, or stocktake closures: wrong hours on Google cost visits, and reviews wait unanswered.',
- afterText:
- 'Update special hours from your phone, and Komero drafts each Google review reply. You read over and approve before publication.',
- resultTag: 'Accurate hours and review replies approved by you',
+ beforeText: 'You open exceptionally in December. Google shows you closed, and the customer stays home.',
+ afterText: 'You confirm your hours on your profile from your phone or your till.',
+ resultTag: 'An address people can count on',
  },
  {
  timeBadge: 'Advising a customer or quiet weekday',
- title: 'Missed calls answered by SMS, and campaigns approved by you',
+ title: 'Your loyal customers, a day before the others',
  toolBadge: 'Missed-call SMS & Flash SMS (Premium)',
- beforeText:
- 'While helping a customer in store, the phone rings unanswered. And on a quiet weekday, it is hard to let regulars know simply.',
- afterText:
- 'Only the missed-call SMS goes out automatically, using your text, on the Premium plan. To message customers who voluntarily signed up via your counter QR code, you read over and approve every SMS (STOP notice included, 150 SMS per month included).',
- resultTag: 'Auto SMS only on missed calls · Campaigns approved by you',
+ beforeText: 'They would love to see the collection first. You have neither their numbers nor the time to call.',
+ afterText: 'They sign up at the counter, if they wish. You invite them by SMS, once you have read the text.',
+ resultTag: 'An invitation, not an advert',
  },
  ],
  faqs: [

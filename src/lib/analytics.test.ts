@@ -137,7 +137,7 @@ test('GTM container ID, Swiss CHF Stripe links, pricing plans, and contact coord
   assert.ok(essentielFr?.features[0].includes('Réponses aux Avis Google'));
   assert.ok(essentielFr?.features[1].includes('Gestion de votre Fiche Google'));
   assert.ok(premiumFr?.features.some((f) => f.includes('150 SMS')));
-  assert.ok(premiumFr?.features.some((f) => f.includes('Visibilité IA & Bilan mensuel')));
+  assert.ok(premiumFr?.features.some((f) => f.includes('Veille du quartier et bilan mensuel')));
 
   for (const lang of ['fr', 'de', 'en'] as const) {
     const faqList = getPricingFaq(lang);

@@ -275,6 +275,11 @@ export function trackPageView(
   return eventPayload;
 }
 
+/** Premier geste dans la démonstration. */
+export function trackDemo(): Record<string, unknown> | null {
+  return pushGa4Event('essai_demo', {});
+}
+
 /**
  * Fires GA4 `reserver_place` event when clicking a 30-day free trial link,
  * strictly after analytics consent has been granted.

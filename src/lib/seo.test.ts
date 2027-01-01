@@ -68,7 +68,7 @@ test('all 29 routes across FR, DE, and EN have clean metadata, canonical https:/
 
   assert.equal(
     PAGE_SEO['/'].title,
-    'Komero : avis Google, réseaux et SMS en Suisse romande'
+    'Komero : assistant IA avis et fiche Google en Suisse'
   );
   assert.equal(
     PAGE_SEO['/'].description,
@@ -602,15 +602,15 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
   // Key H1 assertions (CRO homepage H1 across FR/DE/EN + Swiss-differentiated pages)
   assert.equal(
     TRANSLATIONS.fr.home.h1,
-    'Votre commerce mérite plus de clients. Pas plus de travail.'
+    'L’assistant IA qui aide votre commerce à être trouvé et choisi sur Google'
   );
   assert.equal(
     TRANSLATIONS.de.home.h1,
-    'Ihr Geschäft verdient mehr Kundschaft. Nicht mehr Arbeit.'
+    'Der KI-Assistent, mit dem Ihr Geschäft auf Google gefunden und gewählt wird'
   );
   assert.equal(
     TRANSLATIONS.en.home.h1,
-    'Your shop deserves more customers. Not more work.'
+    'The AI assistant that helps your shop get found and chosen on Google'
   );
   assert.equal(
     TRANSLATIONS.fr.googleProfile.h1,
@@ -618,7 +618,7 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
   );
   assert.equal(
     TRANSLATIONS.fr.featurePages['/avis-google-ia'].headline,
-    'Répondez à vos avis Google en plusieurs langues, avec un suivi de votre visibilité locale'
+    'Réponses aux avis Google, en français, en allemand ou en anglais'
   );
 
   // Standardized 6 feature names in FR levers
@@ -627,9 +627,9 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
     'Réponses aux Avis Google',
     'Gestion de votre Fiche Google',
     'Rattrapage d’appels manqués',
-    'Réseaux Sociaux Express',
-    'Campagnes Promo Flash SMS',
-    'Visibilité IA & Bilan mensuel',
+    'Posts Instagram et Facebook',
+    'Offres par SMS',
+    'Veille du quartier et bilan mensuel',
   ]);
 
   // CRO & compliance verification on / (FR, DE, EN)
@@ -644,7 +644,7 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
   const homeFrDecoded = normalizeEntities(homeHtmlFr);
   assert.ok(
     homeFrDecoded.includes(
-      'Komero prépare vos réponses aux avis Google, vos posts et, avec Premium, un SMS à chaque appel manqué. Vous relisez, vous validez, vous retournez à vos clients.'
+      'Un avis, un appel manqué, une photo\u00a0: Komero prépare la réponse, vous validez.'
     )
   );
   assert.ok(
@@ -881,19 +881,19 @@ test('every prerendered route renders exactly one H1 across FR, DE, and EN, and 
       if (lang === 'fr' && entry.routePath === '/') {
         assert.equal(
           plainH1,
-          'Votre commerce mérite plus de clients. Pas plus de travail.'
+          'L’assistant IA qui aide votre commerce à être trouvé et choisi sur Google'
         );
       }
       if (lang === 'de' && entry.routePath === '/') {
         assert.equal(
           plainH1,
-          'Ihr Geschäft verdient mehr Kundschaft. Nicht mehr Arbeit.'
+          'Der KI-Assistent, mit dem Ihr Geschäft auf Google gefunden und gewählt wird'
         );
       }
       if (lang === 'en' && entry.routePath === '/') {
         assert.equal(
           plainH1,
-          'Your shop deserves more customers. Not more work.'
+          'The AI assistant that helps your shop get found and chosen on Google'
         );
       }
       if (lang === 'fr' && entry.routePath === '/gestion-fiche-google') {
@@ -902,7 +902,7 @@ test('every prerendered route renders exactly one H1 across FR, DE, and EN, and 
       if (lang === 'fr' && entry.routePath === '/avis-google-ia') {
         assert.equal(
           plainH1,
-          'Répondez à vos avis Google en plusieurs langues, avec un suivi de votre visibilité locale'
+          'Réponses aux avis Google, en français, en allemand ou en anglais'
         );
       }
       if (entry.routePath === '/blog') {

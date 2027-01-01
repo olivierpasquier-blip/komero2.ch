@@ -274,10 +274,10 @@ export function IndustryPage({ path }: { path: IndustryRoutePath }) {
           <div className="max-w-2xl space-y-2.5 mb-10 lg:mb-12">
             <p className="text-sm font-semibold text-[#2563EB]">{ui.momentsKicker}</p>
             <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#1E293B] leading-[1.12] text-balance">
-              {ui.momentsHeading}
+              {copy.momentsHeading}
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              {ui.momentsSubtitle}
+              {copy.momentsIntro}
             </p>
           </div>
 

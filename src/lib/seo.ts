@@ -86,7 +86,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  fr: {
  '/': {
  path: '/',
- title: 'Komero : avis Google, réseaux et SMS en Suisse romande',
+ title: 'Komero : assistant IA avis et fiche Google en Suisse',
  description:
  "Komero prépare vos réponses aux avis Google, vos posts et vos SMS d'appels manqués. Vous validez. 30 jours offerts aux 5 premiers commerces suisses.",
  breadcrumbLabel: 'Accueil',
@@ -129,7 +129,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  title: 'Posts Instagram et Facebook pour commerçants suisses',
  description:
  'Depuis une photo prise en boutique en Suisse romande, Komero prépare vos posts Instagram et Facebook avec hashtags locaux. Vous validez avant envoi.',
- breadcrumbLabel: 'Réseaux Sociaux Express',
+ breadcrumbLabel: 'Posts Instagram et Facebook',
  robots: 'index, follow',
  keywords: [
  'réseaux sociaux commerçant Suisse romande',
@@ -162,10 +162,10 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  },
  '/campagnes-sms-flash': {
  path: '/campagnes-sms-flash',
- title: 'Campagnes SMS flash pour commerces suisses | Komero',
+ title: 'Offres par SMS pour commerces suisses | Komero',
  description:
  'Prévenez vos clients inscrits par SMS flash conformes nLPD : 150 SMS par mois inclus, sans dépassement facturé et mention STOP comprise.',
- breadcrumbLabel: 'Campagnes Promo Flash SMS',
+ breadcrumbLabel: 'Offres par SMS',
  robots: 'index, follow',
  keywords: [
  'campagne SMS flash Suisse',
@@ -177,7 +177,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  title: 'Veille locale et bilan mensuel, commerces suisses | Komero',
  description:
  'Suivez votre visibilité locale en Suisse romande, observez les commerces de votre quartier et recevez chaque 1er du mois votre bilan clair en CHF.',
- breadcrumbLabel: 'Visibilité IA & Bilan mensuel',
+ breadcrumbLabel: 'Veille du quartier et bilan mensuel',
  robots: 'index, follow',
  keywords: [
  'veille locale commerçant Suisse',
@@ -315,7 +315,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  de: {
  '/': {
  path: '/',
- title: 'Komero: Google-Bewertungen, Social & SMS in der Schweiz',
+ title: 'Komero: KI-Assistent für Google-Profil & Bewertungen',
  description:
  'Komero bereitet Ihre Google-Antworten, Posts und SMS bei verpassten Anrufen vor. Sie geben frei. 30 Tage gratis für die ersten 5 Schweizer Geschäfte.',
  breadcrumbLabel: 'Startseite',
@@ -345,7 +345,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  title: 'Instagram- & Facebook-Posts für Schweizer Geschäfte',
  description:
  'Aus einem Foto im Laden erstellt Komero Instagram- und Facebook-Posts mit lokalen Schweizer Hashtags. Sie prüfen und geben vor dem Posten frei.',
- breadcrumbLabel: 'Social Media Express',
+ breadcrumbLabel: 'Instagram- und Facebook-Beiträge',
  robots: 'index, follow',
  keywords: ['Social Media Geschäft Schweiz', 'Instagram Facebook Lokalhandel'],
  },
@@ -369,10 +369,10 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  },
  '/campagnes-sms-flash': {
  path: '/campagnes-sms-flash',
- title: 'Flash-SMS-Aktionen für Schweizer Geschäfte | Komero',
+ title: 'SMS-Angebote für Schweizer Geschäfte | Komero',
  description:
  'Informieren Sie angemeldete Kunden in der Schweiz per Flash-SMS (revDSG): 150 SMS pro Monat inklusive, ohne Zusatzkosten, mit STOP-Hinweis.',
- breadcrumbLabel: 'Flash-SMS-Aktionen',
+ breadcrumbLabel: 'SMS-Angebote',
  robots: 'index, follow',
  keywords: ['SMS-Kampagne Geschäft Schweiz', 'Flash-SMS revDSG'],
  },
@@ -381,7 +381,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  title: 'Quartier-Beobachtung & CHF-Bericht Schweiz | Komero',
  description:
  'Verfolgen Sie Ihre lokale Sichtbarkeit in der Schweiz, beobachten Sie Ihr Quartier und erhalten Sie am 1. jedes Monats Ihren klaren Bericht in CHF.',
- breadcrumbLabel: 'KI-Sichtbarkeit & Monatsbericht',
+ breadcrumbLabel: 'Quartier-Ideen und Monatsbericht',
  robots: 'index, follow',
  keywords: ['lokale Sichtbarkeit Schweiz', 'Monatsbericht CHF'],
  },
@@ -516,7 +516,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  en: {
  '/': {
  path: '/',
- title: 'Komero: Google Reviews, Social & SMS in Switzerland',
+ title: 'Komero: AI Assistant for Google Reviews in Switzerland',
  description:
  'Komero drafts your Google review replies, social posts, and missed-call SMS. You approve. 30 days free for the first 5 Swiss shops, no credit card.',
  breadcrumbLabel: 'Home',
@@ -546,7 +546,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  title: 'Instagram & Facebook Posts for Swiss Local Shops',
  description:
  'From one photo taken in your Swiss shop, Komero drafts Instagram and Facebook posts with local hashtags. You review and approve before publishing.',
- breadcrumbLabel: 'Express Social Media',
+ breadcrumbLabel: 'Instagram and Facebook posts',
  robots: 'index, follow',
  keywords: ['social media local shop Switzerland', 'Instagram Facebook Swiss shop'],
  },
@@ -573,7 +573,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  title: 'Flash SMS Campaigns for Swiss Local Shops | Komero',
  description:
  'Reach your subscribed customers in Switzerland by FADP-compliant Flash SMS: 150 SMS per month included, no extra charges, with STOP notice.',
- breadcrumbLabel: 'Flash SMS Promo Campaigns',
+ breadcrumbLabel: 'SMS offers',
  robots: 'index, follow',
  keywords: ['Flash SMS campaign Switzerland', 'Swiss FADP SMS marketing'],
  },
@@ -582,7 +582,7 @@ export const PAGE_SEO_BY_LANG: Record<Language, Record<RoutePath, PageSeoMeta>> 
  title: 'Local Watch & Monthly CHF Report Switzerland | Komero',
  description:
  'Track your local visibility in Switzerland, monitor nearby competitors, and receive your clear monthly CHF summary on the 1st of every month.',
- breadcrumbLabel: 'AI Visibility & Monthly Report',
+ breadcrumbLabel: 'Neighborhood ideas and monthly report',
  robots: 'index, follow',
  keywords: ['local visibility Switzerland', 'monthly CHF report'],
  },
@@ -855,29 +855,29 @@ export function buildSoftwareApplicationJsonLd(lang: Language = 'fr'): Record<st
  description: homeDescription,
  essentielName: 'Komero Paket Basis (24 CHF/Monat)',
  essentielDesc:
- 'Antworten auf Google-Bewertungen + Pflege Ihres Google-Unternehmensprofils + Social Media Express + QR-Code für die Theke, gratis.',
+ 'Antworten auf Google-Bewertungen + Pflege Ihres Google-Unternehmensprofils + Instagram- und Facebook-Beiträge + QR-Code für die Theke, gratis.',
  premiumName: 'Komero Paket Premium (59 CHF/Monat)',
  premiumDesc:
- 'Komplettes Basis-Paket + automatische SMS bei verpasstem Anruf + Flash-SMS-Aktionen + KI-Sichtbarkeit & Monatsbericht in CHF.',
+ 'Komplettes Basis-Paket + automatische SMS bei verpasstem Anruf + SMS-Angebote + Quartier-Ideen und Monatsbericht in CHF.',
  }
  : lang === 'en'
  ? {
  description: homeDescription,
  essentielName: 'Komero Essential Plan (24 CHF/month)',
  essentielDesc:
- 'Google Review Replies + Google Business Profile management + Express Social Media + free counter QR code.',
+ 'Google Review Replies + Google Business Profile management + Instagram and Facebook posts + free counter QR code.',
  premiumName: 'Komero Premium Plan (59 CHF/month)',
  premiumDesc:
- 'Full Essential Plan + automatic missed-call SMS + Flash SMS Campaigns + AI Visibility & Monthly Report in CHF.',
+ 'Full Essential Plan + automatic missed-call SMS + Flash SMS Campaigns + Neighborhood ideas and monthly report in CHF.',
  }
  : {
  description: homeDescription,
  essentielName: 'Komero Formule Essentiel (24 CHF/mois)',
  essentielDesc:
- 'Réponses aux Avis Google + Gestion de votre Fiche Google + Réseaux Sociaux Express + QR code à poser au comptoir, offert.',
+ 'Réponses aux Avis Google + Gestion de votre Fiche Google + Posts Instagram et Facebook + QR code à poser au comptoir, offert.',
  premiumName: 'Komero Formule Premium (59 CHF/mois)',
  premiumDesc:
- 'Tout le pack Essentiel + Rattrapage d’appels manqués par SMS + Campagnes Promo Flash SMS + Visibilité IA & Bilan mensuel en CHF.',
+ 'Tout le pack Essentiel + Rattrapage d’appels manqués par SMS + Offres par SMS + Veille du quartier et bilan mensuel en CHF.',
  };
 
  return {

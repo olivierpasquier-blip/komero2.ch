@@ -1,3 +1,4 @@
+import type { Language } from '../config/siteConfig';
 import { useRef, useState } from 'react';
 import {
   ArrowRight,
@@ -17,6 +18,7 @@ import {
 import { useLanguage } from '../i18n/LanguageContext';
 import { TRANSLATIONS } from '../i18n/translations';
 import { trackReserveSpotClick } from '../lib/analytics';
+import { PaybackCalculator } from '../components/PaybackCalculator';
 import { Link } from '../components/Router';
 
 /** Gardé dans le code pour réactiver facilement le paiement direct Stripe plus tard. */
@@ -45,6 +47,33 @@ const CGV_REMINDER_LABEL = {
   de: 'Bitte akzeptieren Sie zuerst die AGB und klicken Sie dann erneut.',
   en: 'Please accept the Terms of Sale first, then click again.',
 } as const;
+
+const CHATGPT_COPY: Record<Language, { title: string; text: readonly string[] }> = {
+  fr: {
+    title: 'Et ChatGPT, gratuitement\u00a0?',
+    text: [
+      'ChatGPT écrit très bien une réponse, si vous allez chercher l’avis, lui expliquez votre boutique, puis recopiez le texte sur Google. Si vous le faites chaque semaine, continuez.',
+      'Komero s’occupe du reste. Il voit l’avis arriver, prépare la réponse et la publie après votre accord. Il fait de même pour Instagram, Facebook et vos horaires. Avec Premium, il écrit au client que vous n’avez pas pu prendre au téléphone.',
+      'Et quand quelque chose coince, vous nous appelez.',
+    ],
+  },
+  de: {
+    title: 'Und ChatGPT, gratis?',
+    text: [
+      'ChatGPT schreibt gute Antworten, wenn Sie die Bewertung holen, Ihren Laden erklären und den Text danach auf Google einfügen. Wenn Sie das jede Woche tun, bleiben Sie dabei.',
+      'Komero übernimmt den Rest. Es sieht die Bewertung, bereitet die Antwort vor und veröffentlicht sie nach Ihrer Freigabe. Ebenso bei Instagram, Facebook und Ihren Öffnungszeiten. Mit Premium schreibt es dem Kunden, dessen Anruf Sie nicht annehmen konnten.',
+      'Und wenn etwas klemmt, rufen Sie uns an.',
+    ],
+  },
+  en: {
+    title: 'What about ChatGPT, for free?',
+    text: [
+      'ChatGPT writes a good reply, if you fetch the review, explain your shop, then paste the text into Google. If you do that every week, carry on.',
+      'Komero takes care of the rest. It sees the review come in, drafts the reply and publishes it once you approve. It does the same for Instagram, Facebook and your hours. With Premium, it writes to the customer whose call you could not take.',
+      'And when something gets stuck, you call us.',
+    ],
+  },
+};
 
 export function PricingPage() {
   const { language } = useLanguage();
@@ -220,6 +249,21 @@ export function PricingPage() {
               <span>{copy.reassuranceStripe}</span>
             </p>
             <p className="text-xs text-slate-500">{copy.vatNote}</p>
+          </div>
+
+          <div className="max-w-5xl mx-auto pt-4">
+            <PaybackCalculator />
+          </div>
+
+          <div className="max-w-5xl mx-auto grid grid-cols-1 gap-4 pt-6 lg:grid-cols-[2fr_3fr] lg:gap-10">
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight text-[#1E293B]">
+              {CHATGPT_COPY[language].title}
+            </h2>
+            <div className="space-y-3 text-base sm:text-lg leading-relaxed text-slate-700">
+              {CHATGPT_COPY[language].text.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+            </div>
           </div>
 
           {/* TABLEAU COMPARATIF LIGNE PAR LIGNE */}

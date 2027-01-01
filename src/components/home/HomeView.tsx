@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { MessageCircle } from 'lucide-react';
 import { localizeHref } from '../../lib/seo';
 import { Link, useRouter } from '../Router';
+import { TryDemo } from './TryDemo';
 
 /**
  * Page d’accueil : présentation seule. Les textes, prix et formulaires viennent de HomePage,
@@ -42,6 +43,9 @@ interface DayMoment extends TitledText {
 export interface HomeCopy {
   h1Start: string;
   h1End: string;
+  tryCta: string;
+  tryTitle: string;
+  tryText: string;
   intro: string;
   primaryCta: string;
   benefits: readonly string[];
@@ -105,6 +109,7 @@ interface HomeViewProps {
   faq: readonly HomeFaqView[];
   guides: readonly HomeGuideView[];
   onReportClick?: (location: string) => void;
+  onDemoTry?: () => void;
   onTrialClick?: (location: string) => void;
 }
 
@@ -151,6 +156,7 @@ export function HomeView({
   faq,
   guides,
   onReportClick,
+  onDemoTry,
   onTrialClick,
 }: HomeViewProps) {
   const { language } = useRouter();
@@ -184,6 +190,12 @@ export function HomeView({
               className="lg:hidden w-full inline-flex items-center justify-center text-center min-h-[58px] px-5 rounded-xl bg-[#10B981] hover:bg-[#34D399] text-[#06281D] text-lg font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#11223E] focus-visible:ring-white"
             >
               {copy.primaryCta}
+            </a>
+            <a
+              href="#essayer"
+              className="w-full sm:w-auto inline-flex items-center justify-center min-h-[54px] px-6 rounded-xl border-2 border-white/70 hover:bg-white/10 text-white text-lg font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              {copy.tryCta}
             </a>
             <ul className="space-y-2.5 text-[17px] sm:text-lg font-semibold">
               {copy.benefits.map((benefit) => (
@@ -224,6 +236,17 @@ export function HomeView({
             <p className="text-[#475569]">{copy.reportText}</p>
             {form}
           </section>
+        </div>
+      </section>
+
+      {/* Démonstration à essayer */}
+      <section id="essayer" data-home-section="try" className="scroll-mt-20 bg-[#F6F8FB]">
+        <div className={`${WRAP} py-12 lg:py-20 space-y-7`}>
+          <div className="space-y-3 max-w-[44em]">
+            <h2 className={`${H2} text-[#11223E]`}>{copy.tryTitle}</h2>
+            <p className="text-lg sm:text-[19px] text-[#475569]">{copy.tryText}</p>
+          </div>
+          <TryDemo onTry={onDemoTry} />
         </div>
       </section>
 
