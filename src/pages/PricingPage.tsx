@@ -220,7 +220,7 @@ export function PricingPage() {
                     <span>{copy.trialCardCta}</span>
                     <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                   </Link>
-                  <p className="text-center text-xs text-slate-500">{copy.trialCardNote}</p>
+                  <p className="text-center text-sm font-semibold text-[#047857]">{copy.trialCardNote}</p>
                   {SHOW_DIRECT_CHECKOUT && (
                     <p className="text-center text-sm">
                       <a

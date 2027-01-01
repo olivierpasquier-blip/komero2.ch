@@ -15,6 +15,8 @@ import {
   Send,
   ShieldCheck,
 } from 'lucide-react';
+import { RadarInlineForm } from '../components/RadarInlineForm';
+import { RADAR_BOX } from '../data/radarCopy';
 import { WHATSAPP_COPY, getWhatsAppUrl } from '../lib/whatsapp';
 import { ASSETS } from '../data/komeroContent';
 import { SITE_CONFIG, type Language } from '../config/siteConfig';
@@ -828,6 +830,16 @@ export function ContactPage() {
                 </div>
               </div>
             )}
+
+            <section
+              aria-labelledby="contact-radar-title"
+              className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 space-y-4 text-[#1E293B]"
+            >
+              <h2 id="contact-radar-title" className="text-xl sm:text-2xl font-extrabold leading-tight">
+                {RADAR_BOX[language].contactTitle}
+              </h2>
+              <RadarInlineForm />
+            </section>
           </div>
         </div>
       </div>

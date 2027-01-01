@@ -5,6 +5,9 @@ import { TRANSLATIONS } from '../i18n/translations';
 import { ResilientImage } from '../components/DeviceFrames';
 import { FeaturePageTemplate } from '../components/FeaturePageTemplate';
 import { MarketWatchHeroVisual } from '../components/mockups/FeatureHeroMockups';
+import { RadarContents } from '../components/RadarContents';
+import { RADAR_BOX, RADAR_HOME } from '../data/radarCopy';
+import { trackReportClick } from '../lib/analytics';
 import { MarketWatchMockup } from '../components/mockups/MarketWatchMockup';
 
 const BULLET_ICONS = [TrendingUp, Sparkles, Compass] as const;
@@ -30,6 +33,15 @@ export function MarketWatchPage() {
     >
       <section className="bg-white py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-14">
+            <RadarContents
+              title={RADAR_BOX[language].title}
+              items={RADAR_BOX[language].items}
+              cta={TRANSLATIONS[language].home.primaryCta}
+              note={RADAR_HOME[language].reassurance}
+              onCtaClick={() => trackReportClick('veille_contenu')}
+            />
+          </div>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6">
               <div className="rounded-2xl overflow-hidden border border-slate-200 bg-white">

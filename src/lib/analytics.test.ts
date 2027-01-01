@@ -108,29 +108,29 @@ test('GTM container ID, Swiss CHF Stripe links, pricing plans, and contact coord
   assert.equal(plansEn[1].ctaLabel, 'Choose Premium (59 CHF/mo)');
   assert.equal(plansEn[1].badgeLabel, 'Most complete');
 
-  // Exact 8 FAQ accordion items in FR, DE, and EN
-  assert.equal(PRICING_FAQ.length, 8);
+  // Exact 10 FAQ accordion items in FR, DE, and EN
+  assert.equal(PRICING_FAQ.length, 10);
   assert.equal(PRICING_FAQ[0].id, 'publie-a-ma-place');
-  assert.ok(PRICING_FAQ[0].answer.includes('validez chaque réponse aux avis'));
+  assert.ok(PRICING_FAQ[0].answer.includes('vous validez avant publication'));
   assert.ok(PRICING_FAQ[1].answer.includes('sans carte bancaire'));
-  assert.ok(PRICING_FAQ[2].answer.includes('automatiquement'));
-  assert.ok(PRICING_FAQ[3].answer.includes('10 minutes'));
-  assert.ok(PRICING_FAQ[4].answer.includes('numéros suisses'));
-  assert.equal(PRICING_FAQ[5].id, 'changer-numero');
-  assert.equal(PRICING_FAQ[5].question, 'Dois-je changer de numéro ?');
+  assert.ok(PRICING_FAQ[5].answer.includes('automatiquement'));
+  assert.ok(PRICING_FAQ[2].answer.includes('10 minutes'));
+  assert.ok(PRICING_FAQ[6].answer.includes('numéros suisses'));
+  assert.equal(PRICING_FAQ[7].id, 'changer-numero');
+  assert.equal(PRICING_FAQ[7].question, 'Dois-je changer de numéro ?');
   assert.equal(
-    PRICING_FAQ[5].answer,
+    PRICING_FAQ[7].answer,
     "Non, vous gardez le vôtre. Quand vous ne décrochez pas, votre ligne renvoie l'appel vers Komero et un SMS part avec votre texte. Nous activons ce renvoi d'appel avec vous à la mise en route, et vous pouvez le couper quand vous voulez."
   );
-  assert.equal(PRICING_FAQ[6].id, 'hebergement-donnees');
-  assert.ok(PRICING_FAQ[6].answer.includes('Vercel Inc.'));
+  assert.equal(PRICING_FAQ[8].id, 'hebergement-donnees');
+  assert.ok(PRICING_FAQ[8].answer.includes('Vercel Inc.'));
   assert.ok(
-    PRICING_FAQ[6].answer.includes('440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis')
+    PRICING_FAQ[8].answer.includes('440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis')
   );
-  assert.ok(!/OVH/i.test(PRICING_FAQ[6].answer));
-  assert.ok(PRICING_FAQ[6].answer.includes('nLPD'));
-  assert.ok(PRICING_FAQ[6].answer.includes('RGPD'));
-  assert.equal(PRICING_FAQ[7].id, 'aise-informatique');
+  assert.ok(!/OVH/i.test(PRICING_FAQ[8].answer));
+  assert.ok(PRICING_FAQ[8].answer.includes('nLPD'));
+  assert.ok(PRICING_FAQ[8].answer.includes('RGPD'));
+  assert.equal(PRICING_FAQ[9].id, 'aise-informatique');
 
   assert.equal(essentielFr?.featureLinks?.[0], '/avis-google-ia');
   assert.equal(essentielFr?.featureLinks?.[1], '/gestion-fiche-google');
@@ -141,7 +141,7 @@ test('GTM container ID, Swiss CHF Stripe links, pricing plans, and contact coord
 
   for (const lang of ['fr', 'de', 'en'] as const) {
     const faqList = getPricingFaq(lang);
-    assert.equal(faqList.length, 8);
+    assert.equal(faqList.length, 10);
     assert.ok(faqList.some((item) => item.id === 'changer-numero'));
     const smsFaq = getSmsResponderFaq(lang);
     assert.ok(smsFaq.length >= 1);
