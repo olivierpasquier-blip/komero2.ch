@@ -191,7 +191,7 @@ export function TeamPage() {
               <Link
                 to="/lancement"
                 onClick={() => trackReserveSpotClick('team_page')}
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm sm:text-base font-bold transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm sm:text-base font-bold transition-colors sm:whitespace-nowrap"
               >
                 {copy.ctaLabel}
                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />

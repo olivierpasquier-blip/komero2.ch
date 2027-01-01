@@ -58,7 +58,7 @@ export function GoogleProfilePage() {
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link
                   to="/#audit-gratuit"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm sm:text-base font-semibold transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm sm:text-base font-semibold transition-colors sm:whitespace-nowrap sm:shrink-0"
                 >
                   {c.primaryCta}
                   <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -323,7 +323,7 @@ export function GoogleProfilePage() {
             <div className="flex flex-wrap gap-3 pt-1">
               <Link
                 to="/#audit-gratuit"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-semibold transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-semibold transition-colors sm:whitespace-nowrap"
               >
                 {c.primaryCta}
                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
