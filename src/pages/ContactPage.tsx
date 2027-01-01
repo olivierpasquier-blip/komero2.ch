@@ -76,7 +76,15 @@ const SUBJECT_DISPLAY_OVERRIDES: Record<Language, Record<number, string>> = {
   },
 };
 
+const CHOICE_COPY: Record<Language, { aria: string; rappel: string; radar: string }> = {
+  fr: { aria: 'Votre demande', rappel: 'Être rappelé', radar: 'Recevoir mon Radar Quartier' },
+  de: { aria: 'Ihre Anfrage', rappel: 'Rückruf erhalten', radar: 'Google-Check erhalten' },
+  en: { aria: 'Your request', rappel: 'Get a call back', radar: 'Get my Google report' },
+};
+
 export function ContactPage() {
+  /** Un seul formulaire à la fois : être rappelé, ou recevoir le bilan gratuit. */
+  const [choice, setChoice] = useState<'rappel' | 'radar'>('rappel');
   const { search } = useRouter();
   const { language } = useLanguage();
   const copy = TRANSLATIONS[language].contact;
@@ -418,6 +426,24 @@ export function ContactPage() {
 
           {/* COLONNE DROITE : FORMULAIRE EXPRESS MOBILE EN 2 ÉTAPES (order-1 mobile for instant conversion) */}
           <div className="lg:col-span-7 order-1 lg:order-2">
+            <div role="group" aria-label={CHOICE_COPY[language].aria} className="grid grid-cols-2 gap-2.5 mb-5">
+              {(['rappel', 'radar'] as const).map((id) => (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={choice === id}
+                  onClick={() => setChoice(id)}
+                  className={`min-h-[54px] rounded-xl border-2 px-2 py-2 text-base font-bold leading-tight cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#1D4ED8] ${
+                    choice === id
+                      ? 'border-[#11223E] bg-[#11223E] text-white'
+                      : 'border-[#CBD5E1] bg-white text-[#11223E] hover:border-[#11223E]'
+                  }`}
+                >
+                  {CHOICE_COPY[language][id]}
+                </button>
+              ))}
+            </div>
+            <div hidden={choice !== 'rappel'}>
             {step === 'step1' && (
               <form
                 onSubmit={handleStep1Submit}
@@ -831,9 +857,11 @@ export function ContactPage() {
               </div>
             )}
 
+            </div>
             <section
+              hidden={choice !== 'radar'}
               aria-labelledby="contact-radar-title"
-              className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 space-y-4 text-[#1E293B]"
+              className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 space-y-4 text-[#1E293B]"
             >
               <h2 id="contact-radar-title" className="text-xl sm:text-2xl font-extrabold leading-tight">
                 {RADAR_BOX[language].contactTitle}

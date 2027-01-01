@@ -660,14 +660,14 @@ export function getPricingComparisonRows(lang: Language = 'fr'): PricingComparis
  },
  {
  id: 'market-watch',
- label: 'Veille du quartier et bilan mensuel (visibilité locale + veille quartier)',
+ label: 'Veille du quartier (votre place face à 3 voisins, idées de posts)',
  path: '/veille-concurrence',
  essentiel: false,
  premium: true,
  },
  {
  id: 'monthly-report',
- label: 'Bilan d’activité mensuel en CHF envoyé chaque 1er du mois',
+ label: 'Bilan mensuel envoyé par e-mail chaque 1er du mois',
  essentiel: false,
  premium: true,
  },
@@ -846,7 +846,7 @@ export function getPricingPlans(lang: Language = 'fr'): PricingPlan[] {
  'Rattrapage d’appels manqués (SMS d’accueil automatique)',
  'Offres par SMS (150 SMS/mois inclus plafonnés par défaut, sans dépassement facturé, mention STOP)',
  'Veille du quartier et bilan mensuel (suivi visibilité locale + veille quartier)',
- 'Bilan d’activité mensuel en CHF envoyé chaque 1er du mois',
+ 'Bilan mensuel envoyé par e-mail chaque 1er du mois',
  ],
  featureLinks: {
  1: '/repondeur-sms-whatsapp',

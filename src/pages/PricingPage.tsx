@@ -4,7 +4,6 @@ import {
   ArrowRight,
   Check,
   ChevronDown,
-  Gift,
   MessageSquare,
   Minus,
   ShieldCheck,
@@ -173,17 +172,6 @@ export function PricingPage() {
                     )}
                   </div>
 
-                  {/* Bonus Starter Pack Highlight */}
-                  <div className="rounded-xl border border-emerald-200 bg-emerald-50/90 p-4 space-y-1">
-                    <div className="flex items-start gap-2 text-xs sm:text-sm font-bold text-[#047857]">
-                      <Gift className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" aria-hidden="true" />
-                      <span>{plan.bonusTitle}</span>
-                    </div>
-                    <p className="text-xs text-slate-700 leading-relaxed pl-6">
-                      {plan.bonusDetail}
-                    </p>
-                  </div>
-
                   <ul className="space-y-3.5 text-sm sm:text-base text-slate-700">
                     {plan.features.map((feat, idx) => {
                       const targetPath = plan.featureLinks?.[idx];
@@ -277,7 +265,32 @@ export function PricingPage() {
               </h2>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white overflow-x-auto shadow-[0_12px_32px_-24px_rgba(30,41,59,0.2)]">
+            {/* Téléphone : une carte par ligne, les deux formules visibles ensemble. */}
+            <ul data-testid="comparison-mobile" className="sm:hidden divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
+              {comparisonRows.map((row) => (
+                <li key={row.id} className="p-4 space-y-2 text-base">
+                  <p className="font-bold text-[#1E293B]">{row.label}</p>
+                  <dl className="grid grid-cols-2 gap-3">
+                    {([[copy.comparisonEssentielCol, row.essentiel], [copy.comparisonPremiumCol, row.premium]] as const).map(
+                      ([name, value]) => (
+                        <div key={name}>
+                          <dt className="text-[15px] font-semibold text-slate-600">{name}</dt>
+                          <dd className="text-[#1E293B]">
+                            {typeof value === 'string'
+                              ? value
+                              : value
+                                ? copy.comparisonIncluded
+                                : copy.comparisonNotIncluded}
+                          </dd>
+                        </div>
+                      )
+                    )}
+                  </dl>
+                </li>
+              ))}
+            </ul>
+
+            <div className="hidden sm:block rounded-2xl border border-slate-200 bg-white overflow-x-auto shadow-[0_12px_32px_-24px_rgba(30,41,59,0.2)]">
               <table className="w-full text-left border-collapse min-w-[540px]">
                 <thead>
                   <tr className="border-b border-slate-200 bg-[#F8FAFC]">

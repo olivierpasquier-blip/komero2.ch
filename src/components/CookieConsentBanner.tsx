@@ -29,7 +29,7 @@ const COOKIE_BANNER_COPY: Record<Language, CookieBannerCopy> = {
   fr: {
     regionAria: 'Gestion des cookies',
     title: 'Vos préférences de cookies',
-    body: 'Nous utilisons Google Tag Manager pour mesurer l’audience du site uniquement avec votre accord. Tant que vous n’avez pas accepté, aucun cookie non essentiel n’est déposé.',
+    body: 'Avec votre accord seulement : des cookies de mesure d’audience et de marketing.',
     privacyLinkLabel: 'Politique de confidentialité',
     rejectAll: 'Tout refuser',
     acceptAll: 'Tout accepter',
@@ -51,7 +51,7 @@ const COOKIE_BANNER_COPY: Record<Language, CookieBannerCopy> = {
   de: {
     regionAria: 'Cookie-Einstellungen',
     title: 'Ihre Cookie-Einstellungen',
-    body: 'Wir nutzen Google Tag Manager zur Reichweitenmessung nur mit Ihrer Zustimmung. Solange Sie nicht zustimmen, wird kein nicht notwendiges Cookie gesetzt.',
+    body: 'Nur mit Ihrer Zustimmung: Cookies für Reichweitenmessung und Marketing.',
     privacyLinkLabel: 'Datenschutzerklärung',
     rejectAll: 'Alle ablehnen',
     acceptAll: 'Alle akzeptieren',
@@ -74,7 +74,7 @@ const COOKIE_BANNER_COPY: Record<Language, CookieBannerCopy> = {
   en: {
     regionAria: 'Cookie preferences',
     title: 'Your cookie preferences',
-    body: 'We use Google Tag Manager to measure site audience only with your consent. Until you accept, Google Tag Manager is not loaded and no non-essential cookies are set.',
+    body: 'Only with your consent: audience measurement and marketing cookies.',
     privacyLinkLabel: 'Privacy Policy',
     rejectAll: 'Reject all',
     acceptAll: 'Accept all',
@@ -137,14 +137,14 @@ export function CookieConsentBanner() {
       data-testid="cookie-consent-banner"
       className="fixed bottom-0 inset-x-0 lg:left-auto lg:right-4 lg:bottom-4 lg:w-[520px] lg:rounded-2xl lg:border-2 z-50 bg-white border-t-2 border-slate-200 shadow-[0_-16px_40px_-16px_rgba(15,23,42,0.22)] max-h-[85vh] overflow-y-auto print:hidden pb-[env(safe-area-inset-bottom)]"
     >
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-5 py-3 sm:py-5 space-y-3 sm:space-y-4">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-5 py-2.5 sm:py-5 space-y-2 sm:space-y-4">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-start gap-3 min-w-0">
             <span className="hidden sm:flex w-9 h-9 rounded-xl bg-slate-100 border border-slate-200 text-[#1E293B] items-center justify-center shrink-0 mt-0.5">
               <Cookie className="w-4 h-4" aria-hidden="true" />
             </span>
             <div className="space-y-1 min-w-0">
-              <h2 className="text-sm sm:text-base font-extrabold text-[#1E293B] leading-snug">
+              <h2 className="max-sm:sr-only text-sm sm:text-base font-extrabold text-[#1E293B] leading-snug">
                 {copy.title}
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">

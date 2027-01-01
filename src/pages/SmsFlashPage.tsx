@@ -5,7 +5,6 @@ import { TRANSLATIONS } from '../i18n/translations';
 import { ResilientImage } from '../components/DeviceFrames';
 import { FeaturePageTemplate } from '../components/FeaturePageTemplate';
 import { SmsFlashHeroVisual } from '../components/mockups/FeatureHeroMockups';
-import { SmsFlashMockup } from '../components/mockups/SmsFlashMockup';
 
 const BULLET_ICONS = [Zap, Clock, ShieldCheck] as const;
 
@@ -26,7 +25,6 @@ export function SmsFlashPage() {
       solutionTitle={copy.solutionTitle}
       solutionPoints={copy.solutionPoints}
       heroVisual={<SmsFlashHeroVisual />}
-      mockup={<SmsFlashMockup />}
     >
       <section className="bg-white py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

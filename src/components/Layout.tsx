@@ -151,7 +151,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           },
           fr: {
             text: 'Votre note Google face à vos voisins\u00a0?',
-            cta: 'Bilan gratuit sous 24 h',
+            cta: 'Radar Quartier gratuit sous 24 h',
           },
         }[language],
       };
@@ -872,7 +872,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <div className="mt-12 pt-6 border-t border-slate-700/70 space-y-3 text-xs text-slate-400">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <p>
-                © 2026 {SITE_CONFIG.brandName} — {t.footer.copyrightSuffix}
+                © {new Date().getFullYear()} {SITE_CONFIG.brandName} — {t.footer.copyrightSuffix}
               </p>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                 <a

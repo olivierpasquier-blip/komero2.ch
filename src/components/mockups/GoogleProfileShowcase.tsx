@@ -833,7 +833,7 @@ export function GoogleProfileShowcase() {
                         <Star key={i} className="w-3 h-3 fill-current" />
                       ))}
                     </div>
-                    <span className="text-[11px] text-slate-500 tabular-nums">(184)</span>
+                    <span className="text-[11px] text-slate-500 tabular-nums">(214)</span>
                   </div>
                   <p className="text-[11px] text-slate-500">{c.countryLabel}</p>
                 </div>

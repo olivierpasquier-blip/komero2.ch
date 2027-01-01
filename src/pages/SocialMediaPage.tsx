@@ -4,7 +4,6 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { TRANSLATIONS } from '../i18n/translations';
 import { FeaturePageTemplate } from '../components/FeaturePageTemplate';
 import { SocialMediaHeroVisual } from '../components/mockups/FeatureHeroMockups';
-import { SocialMediaMockup } from '../components/mockups/SocialMediaMockup';
 
 const STEP_ICONS = [Camera, Calendar, Share2] as const;
 
@@ -27,7 +26,6 @@ export function SocialMediaPage() {
       solutionTitle={copy.solutionTitle}
       solutionPoints={copy.solutionPoints}
       heroVisual={<SocialMediaHeroVisual />}
-      mockup={<SocialMediaMockup />}
     >
       <section className="bg-white py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">

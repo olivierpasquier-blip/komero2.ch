@@ -31,7 +31,7 @@ const HOME_COPY: Record<Language, LocalCopy> = {
       'Soyez trouvé quand un habitant cherche près de chez lui',
       'Montrez vos nouveautés, et faites revenir vos habitués',
       'Ne laissez plus un appel manqué sans réponse (formule Premium)',
-      'Voyez ce que vos concurrents font mieux que vous',
+      'Voyez où vous en êtes face à 3 voisins',
     ],
     origin:
       'Créé près de Lyon par un commerçant passé par Genève et un ingénieur logiciel. Dès 24\u00a0CHF par mois, sans engagement.',
@@ -53,41 +53,6 @@ const HOME_COPY: Record<Language, LocalCopy> = {
         text: 'Pour les 5 premiers commerces suisses, sans carte bancaire. L’essai s’arrête tout seul.',
       },
     ],
-    dayTitle: 'Un samedi en boutique, avec Komero',
-    dayText:
-      'La caisse, les paquets cadeaux, une livraison qui tombe mal. Le reste attend toujours le soir. Voici ce qui n’attend plus.',
-    dayImageAlt: 'Commerçante au comptoir de sa boutique',
-    review: {
-      title: '9\u00a0h\u00a012. Un avis arrive avant l’ouverture',
-      text: 'La réponse est prête, avec les mots de votre client. Vous relisez, vous validez.',
-      reply:
-        'Merci Julie\u00a0! Toute l’équipe est ravie que le cadeau ait plu à votre maman. À bientôt à la boutique.',
-      approve: 'Valider la réponse',
-      approved: 'Réponse validée. Cela vous a pris un geste.',
-      link: { label: 'Les réponses aux avis Google', href: '/avis-google-ia' },
-    },
-    post: {
-      title: '11\u00a0h\u00a040. Le carton que vous attendiez est là',
-      text: 'Une exclusivité, en petite quantité. Vous prenez une photo, Komero écrit le post Instagram, vous validez. Vos clients le savent avant midi.',
-      account: 'laboutiquedeclaire',
-      imageAlt: 'Image d’exemple\u00a0: tasses en grès émaillé sur une table en bois',
-      caption:
-        'Tout juste déballées\u00a0! Nos tasses en grès, une exclusivité de la boutique. Il y en a douze, pas une de plus.',
-      hashtags:
-        '#nouveauté #exclusivité #grèsartisanal #commercelocal #boutiquelausanne #nomdevotreboutique',
-      link: { label: 'Les posts Instagram et Facebook', href: '/reseaux-sociaux' },
-    },
-    call: {
-      title: '16\u00a0h\u00a005. Le téléphone sonne, vous encaissez',
-      text: 'Un SMS part tout de suite, avec votre texte. Vous gardez votre numéro.',
-      premium: 'Formule Premium',
-      sms: "Bonjour, ici La Boutique de Claire. Je suis avec un client, je n'ai pas pu décrocher. Écrivez-moi ici, je vous réponds dès que possible.",
-      link: { label: 'Le SMS d’appel manqué', href: '/repondeur-sms-whatsapp' },
-    },
-    closing: {
-      title: '18\u00a0h. Vous fermez, c’est fini',
-      text: 'Les avis ont leur réponse, le post est en ligne, les clients qui ont appelé ont eu un message. Rien ne vous attend à la maison.',
-    },
     listingTitle: 'Une fiche Google bien tenue favorise votre référencement',
     listingLead:
       'Google le dit lui-même\u00a0: une fiche complète et exacte a plus de chances d’apparaître quand un client cherche près de chez lui.',
@@ -108,7 +73,7 @@ const HOME_COPY: Record<Language, LocalCopy> = {
     },
     teamTitle: 'L’un a tenu la boutique. L’autre a construit l’outil.',
     teamIntro:
-      'Komero est né de la rencontre de deux métiers. Il fallait les deux pour créer un outil pertinent, qui devient vite indispensable.',
+      'Komero est né de la rencontre de deux métiers. Il fallait les deux pour faire un outil simple, utile dès le premier jour.',
     team: [
       {
         title: 'Olivier, le commerce',
@@ -167,7 +132,7 @@ const HOME_COPY: Record<Language, LocalCopy> = {
       'Werden Sie gefunden, wenn jemand in der Nähe sucht',
       'Zeigen Sie Neuheiten, und holen Sie Stammkunden zurück',
       'Lassen Sie keinen verpassten Anruf mehr unbeantwortet (Paket Premium)',
-      'Sehen Sie, was Ihre Konkurrenz besser macht',
+      'Sehen Sie, wo Sie neben 3 Nachbarn stehen',
     ],
     origin:
       'Entwickelt bei Lyon von einem Detailhändler mit Genfer Erfahrung und einem Softwareingenieur. Ab 24 CHF pro Monat, ohne Vertragsbindung.',
@@ -189,40 +154,6 @@ const HOME_COPY: Record<Language, LocalCopy> = {
         text: 'Für die ersten 5 Schweizer Geschäfte, ohne Kreditkarte. Der Test endet von selbst.',
       },
     ],
-    dayTitle: 'Ein Samstag im Laden, mit Komero',
-    dayText:
-      'Die Kasse, die Geschenkpakete, eine Lieferung im falschen Moment. Alles andere wartet sonst bis zum Abend. Das hier wartet nicht mehr.',
-    dayImageAlt: 'Ladenbesitzerin an der Theke ihres Geschäfts',
-    review: {
-      title: '9.12 Uhr. Eine Bewertung kommt vor der Öffnung',
-      text: 'Die Antwort liegt bereit und greift die Worte Ihrer Kundin auf. Sie lesen, Sie geben frei.',
-      reply:
-        'Danke, Julia! Das ganze Team freut sich, dass Ihrer Mutter das Geschenk gefallen hat. Bis bald im Laden.',
-      approve: 'Antwort freigeben',
-      approved: 'Antwort freigegeben. Ein Klick hat genügt.',
-      link: { label: 'Antworten auf Google-Bewertungen', href: '/avis-google-ia' },
-    },
-    post: {
-      title: '11.40 Uhr. Die erwartete Lieferung ist da',
-      text: 'Exklusiv und in kleiner Menge. Sie machen ein Foto, Komero schreibt den Instagram-Beitrag, Sie geben frei. Ihre Kundschaft weiss es noch vor dem Mittag.',
-      account: 'claireslaedeli',
-      imageAlt: 'Beispielbild: glasierte Steinguttassen auf einem Holztisch',
-      caption:
-        'Frisch ausgepackt! Unsere Steinguttassen gibt es nur bei uns im Laden. Zwölf Stück, keine mehr.',
-      hashtags: '#neuheit #exklusiv #keramik #handwerk #quartierladen #ihrgeschäft',
-      link: { label: 'Beiträge für Instagram und Facebook', href: '/reseaux-sociaux' },
-    },
-    call: {
-      title: '16.05 Uhr. Das Telefon klingelt, Sie stehen an der Kasse',
-      text: 'Sofort geht eine SMS mit Ihrem Text raus. Sie behalten Ihre Nummer.',
-      premium: 'Paket Premium',
-      sms: 'Guten Tag, hier ist Claires Lädeli. Ich bin gerade bei einem Kunden und konnte nicht abnehmen. Schreiben Sie mir hier, ich antworte Ihnen so bald wie möglich.',
-      link: { label: 'Die SMS bei verpasstem Anruf', href: '/repondeur-sms-whatsapp' },
-    },
-    closing: {
-      title: '18 Uhr. Sie schliessen, und es ist erledigt',
-      text: 'Die Bewertungen sind beantwortet, der Beitrag ist online, wer angerufen hat, hat eine Nachricht erhalten. Zu Hause wartet nichts mehr auf Sie.',
-    },
     listingTitle: 'Ein gepflegtes Google-Profil stärkt Ihre Sichtbarkeit',
     listingLead:
       'Google sagt es selbst: Ein vollständiges und korrektes Profil erscheint eher, wenn jemand in der Nähe sucht.',
@@ -302,7 +233,7 @@ const HOME_COPY: Record<Language, LocalCopy> = {
       'Be found when someone searches nearby',
       'Show what is new, and bring your regulars back',
       'Never leave a missed call unanswered again (Premium plan)',
-      'See what your competitors do better than you',
+      'See where you stand next to 3 neighbors',
     ],
     origin:
       'Created near Lyon by a retailer who has worked in Geneva and a software engineer. From 24 CHF per month, no commitment.',
@@ -324,40 +255,6 @@ const HOME_COPY: Record<Language, LocalCopy> = {
         text: 'For the first 5 Swiss shops, no credit card. The trial stops by itself.',
       },
     ],
-    dayTitle: 'A Saturday in the shop, with Komero',
-    dayText:
-      'The till, the gift wrapping, a delivery at the wrong moment. Everything else usually waits until the evening. Here is what no longer waits.',
-    dayImageAlt: 'Shop owner at the counter of her shop',
-    review: {
-      title: '9:12. A review comes in before opening',
-      text: 'The reply is ready and picks up your customer’s own words. You read it, you approve it.',
-      reply:
-        'Thank you, Julie! The whole team is delighted your mother liked the gift. See you soon in the shop.',
-      approve: 'Approve reply',
-      approved: 'Reply approved. It took one tap.',
-      link: { label: 'Replies to Google reviews', href: '/avis-google-ia' },
-    },
-    post: {
-      title: '11:40. The box you were waiting for is here',
-      text: 'An exclusive, in small quantity. You take a photo, Komero writes the Instagram post, you approve. Your customers know before noon.',
-      account: 'clairesboutique',
-      imageAlt: 'Example image: glazed stoneware cups on a wooden table',
-      caption:
-        'Just unpacked! Our stoneware cups, only available in our shop. There are twelve of them, not one more.',
-      hashtags: '#newin #exclusive #stoneware #shoplocal #lausanne #yourshopname',
-      link: { label: 'Instagram and Facebook posts', href: '/reseaux-sociaux' },
-    },
-    call: {
-      title: '16:05. The phone rings while you are at the till',
-      text: 'An SMS goes out right away, with your text. You keep your number.',
-      premium: 'Premium plan',
-      sms: "Hello, this is Claire's Boutique. I am with a customer and could not answer. Write to me here, I will reply as soon as possible.",
-      link: { label: 'The missed-call SMS', href: '/repondeur-sms-whatsapp' },
-    },
-    closing: {
-      title: '18:00. You close, and it is done',
-      text: 'The reviews have their replies, the post is online, the customers who called got a message. Nothing is waiting for you at home.',
-    },
     listingTitle: 'A well-kept Google profile helps your ranking',
     listingLead:
       'Google says so itself: a complete and accurate profile is more likely to show up when a customer searches nearby.',
@@ -505,7 +402,7 @@ const PLAN_COPY: Record<
       name: 'Essentiel',
       tagline: 'Pour être visible et répondre à vos avis.',
       features: [
-        'Réponses à vos avis Google',
+        'Jusqu’à 100 réponses aux avis Google par mois',
         'Fiche Google tenue à jour',
         'Jusqu’à 30 posts Instagram et Facebook par mois, à partir d’une photo',
         'Vos meilleurs avis transformés en posts',
@@ -521,7 +418,7 @@ const PLAN_COPY: Record<
         'SMS automatique après un appel manqué',
         'Promotions par SMS à vos clients inscrits',
         '150 SMS par mois inclus, sans dépassement facturé',
-        'Suivi de votre visibilité locale et de votre quartier',
+        'Votre place face à 3 voisins, chaque mois',
         'Bilan de votre activité chaque mois',
       ],
       cta: 'Essayer Premium 30 jours',
@@ -535,7 +432,7 @@ const PLAN_COPY: Record<
       name: 'Basis',
       tagline: 'Sichtbar sein und auf Ihre Bewertungen antworten.',
       features: [
-        'Antworten auf Ihre Google-Bewertungen',
+        'Bis zu 100 Antworten auf Google-Bewertungen pro Monat',
         'Immer aktuelles Google-Profil',
         'Bis zu 30 Instagram- und Facebook-Beiträge pro Monat, aus einem Foto',
         'Ihre besten Bewertungen als Beiträge',
@@ -551,7 +448,7 @@ const PLAN_COPY: Record<
         'Automatische SMS nach einem verpassten Anruf',
         'SMS-Aktionen an Ihre angemeldeten Kunden',
         '150 SMS pro Monat inklusive, ohne Zusatzkosten',
-        'Beobachtung Ihrer lokalen Sichtbarkeit und Ihres Quartiers',
+        'Ihr Platz neben 3 Nachbarn, jeden Monat',
         'Monatlicher Bericht über Ihre Aktivität',
       ],
       cta: 'Premium 30 Tage testen',
@@ -565,7 +462,7 @@ const PLAN_COPY: Record<
       name: 'Essential',
       tagline: 'Be visible and reply to your reviews.',
       features: [
-        'Replies to your Google reviews',
+        'Up to 100 replies to Google reviews a month',
         'Google profile kept up to date',
         'Up to 30 Instagram and Facebook posts a month, from a photo',
         'Your best reviews turned into posts',
@@ -581,7 +478,7 @@ const PLAN_COPY: Record<
         'Automatic SMS after a missed call',
         'SMS promotions to your subscribed customers',
         '150 SMS per month included, no overage billed',
-        'Tracking of your local visibility and neighborhood',
+        'Your place next to 3 neighbors, every month',
         'Monthly report on your activity',
       ],
       cta: 'Try Premium for 30 days',

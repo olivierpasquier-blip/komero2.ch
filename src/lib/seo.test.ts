@@ -647,11 +647,6 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
       'Vous validez en 30 secondes, vous retournez à vos clients.'
     )
   );
-  assert.ok(
-    homeFrDecoded.includes(
-      "Bonjour, ici La Boutique de Claire. Je suis avec un client, je n'ai pas pu décrocher. Écrivez-moi ici, je vous réponds dès que possible."
-    )
-  );
   assert.ok(homeFrDecoded.includes('Puis, si vous voulez\u00a0: 15 minutes au téléphone'));
   assert.ok(
     homeHtmlFr.includes(
@@ -664,7 +659,7 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
   assert.ok(homeHtmlFr.includes('Recevoir mon Radar Quartier gratuit'));
   assert.ok(homeHtmlFr.includes('href="/#audit-gratuit"'));
   assert.ok(homeHtmlFr.includes('Essayer Essentiel 30 jours'));
-  assert.ok(homeHtmlFr.includes('data-testid="home-demo"'));
+  assert.ok(homeHtmlFr.includes('id="essayer"'));
   assert.ok(homeHtmlFr.includes('Exemple'));
   assert.ok(!homeHtmlFr.includes('Vue PC'));
   assert.ok(!homeHtmlFr.includes('+148'));
@@ -678,7 +673,7 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
   assert.ok(!bannerMatch[0].includes('href="/lancement"'));
 
   // Short non-clipping header CTA in all 3 languages + mobile sticky bar
-  assert.equal(TRANSLATIONS.fr.nav.primaryCta, 'Mon bilan gratuit');
+  assert.equal(TRANSLATIONS.fr.nav.primaryCta, 'Mon Radar gratuit');
   assert.equal(TRANSLATIONS.de.nav.primaryCta, 'Mein Gratis-Check');
   assert.equal(TRANSLATIONS.en.nav.primaryCta, 'My free report');
   const stickyBarMatch = homeHtmlFr.match(
@@ -696,7 +691,6 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
     'try',
     'trades',
     'steps',
-    'day',
     'listing',
     'team',
     'proof',
@@ -1425,7 +1419,6 @@ test('copy consistency: SMS FAQ + JSON-LD, bilan Google naming, 15 min demo, zer
     /en 10 minutes|10 Minuten|10-minute|10-minütigen/i,
     /calibr[ée]|calibrated/i,
     /ChatGPT/i,
-    /Radar Quartier/i,
   ];
   const allIndustryPaths = [
     '/metiers/salon-coiffure-beaute',
@@ -1608,19 +1601,19 @@ test('CGV Articles 2 & 3 and /campagnes-sms-flash copy meet trilingual accuracy 
     }
 
     if (lang === 'fr') {
-      assert.ok(visibleText.includes('150 SMS par mois inclus, sans dépassement facturé'));
-      assert.ok(visibleText.includes('mention STOP comprise'));
-      assert.ok(visibleText.includes('120 clients inscrits'));
+      assert.ok(visibleText.includes('150 SMS par mois inclus dans Premium, sans dépassement facturé'));
+      assert.ok(visibleText.includes('STOP'));
+      assert.ok(visibleText.includes('sans dépassement'));
       assert.ok(visibleText.includes('Exemple'));
     } else if (lang === 'de') {
-      assert.ok(visibleText.includes('150 SMS pro Monat inklusive, ohne Zusatzkosten'));
-      assert.ok(visibleText.includes('STOP-Hinweis inbegriffen'));
-      assert.ok(visibleText.includes('120 angemeldete Kunden'));
+      assert.ok(visibleText.includes('150 SMS pro Monat in Premium enthalten, ohne Zusatzkosten'));
+      assert.ok(visibleText.includes('STOP'));
+      assert.ok(visibleText.includes('ohne Zusatzkosten'));
       assert.ok(visibleText.includes('Beispiel'));
     } else {
-      assert.ok(visibleText.includes('150 SMS per month included, no extra charges'));
-      assert.ok(visibleText.includes('STOP notice included'));
-      assert.ok(visibleText.includes('120 subscribed customers'));
+      assert.ok(visibleText.includes('150 SMS a month included in Premium, no overage billed'));
+      assert.ok(visibleText.includes('STOP'));
+      assert.ok(visibleText.includes('no overage billed'));
       assert.ok(visibleText.includes('Example'));
     }
   }

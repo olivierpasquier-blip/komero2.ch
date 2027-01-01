@@ -1,3 +1,4 @@
+import type { MonthlyReportCopy } from '../components/MonthlyReportPreview';
 import type { BeforeAfterCopy, TradesCopy } from '../components/home/HomeExamples';
 import type { Language } from '../config/siteConfig';
 
@@ -243,5 +244,66 @@ export const RADAR_HOME: Record<Language, RadarHomeCopy> = {
         },
       ],
     },
+  },
+};
+
+/** Aperçu du bilan mensuel Premium. */
+export const MONTHLY_REPORT: Record<Language, MonthlyReportCopy> = {
+  fr: {
+    label: 'Exemple fictif',
+    title: 'Votre bilan de mars',
+    subtitle: 'Reçu par e-mail le 1er du mois (formule Premium)',
+    rankingTitle: 'Vos avis Google face à 3 voisins',
+    ranking: [
+      { name: 'Voisin A', rating: '4,6', reviews: 140 },
+      { name: 'Votre commerce', rating: '4,5', reviews: 96, you: true },
+      { name: 'Voisin B', rating: '4,4', reviews: 71 },
+      { name: 'Voisin C', rating: '4,2', reviews: 53 },
+    ],
+    reviewsWord: 'avis',
+    activityTitle: 'Ce que Komero a fait',
+    activity: '8 avis avec une réponse prête, 6 posts publiés, 12 SMS après un appel manqué.',
+    aiTitle: 'Recommandé par l’IA de Google\u00a0?',
+    ai: 'Cité pour 2 questions de clients sur 4.',
+    planTitle: 'À faire en avril',
+    plan: ['Confirmer vos horaires de Pâques.', 'Demander un avis à vos habitués, avec le QR code.', 'Montrer votre nouveauté du mois en photo.'],
+  },
+  de: {
+    label: 'Erfundenes Beispiel',
+    title: 'Ihr Bericht für März',
+    subtitle: 'Per E-Mail am 1. des Monats (Paket Premium)',
+    rankingTitle: 'Ihre Google-Bewertungen neben 3 Nachbarn',
+    ranking: [
+      { name: 'Nachbar A', rating: '4,6', reviews: 140 },
+      { name: 'Ihr Geschäft', rating: '4,5', reviews: 96, you: true },
+      { name: 'Nachbar B', rating: '4,4', reviews: 71 },
+      { name: 'Nachbar C', rating: '4,2', reviews: 53 },
+    ],
+    reviewsWord: 'Bewertungen',
+    activityTitle: 'Das hat Komero gemacht',
+    activity: '8 Bewertungen mit fertiger Antwort, 6 Beiträge, 12 SMS nach einem verpassten Anruf.',
+    aiTitle: 'Von der KI von Google empfohlen?',
+    ai: 'Bei 2 von 4 Kundenfragen genannt.',
+    planTitle: 'Zu tun im April',
+    plan: ['Öffnungszeiten über Ostern bestätigen.', 'Stammkunden um eine Bewertung bitten, mit dem QR-Code.', 'Die Neuheit des Monats im Foto zeigen.'],
+  },
+  en: {
+    label: 'Made-up example',
+    title: 'Your report for March',
+    subtitle: 'By email on the 1st of the month (Premium plan)',
+    rankingTitle: 'Your Google reviews next to 3 neighbors',
+    ranking: [
+      { name: 'Neighbor A', rating: '4.6', reviews: 140 },
+      { name: 'Your shop', rating: '4.5', reviews: 96, you: true },
+      { name: 'Neighbor B', rating: '4.4', reviews: 71 },
+      { name: 'Neighbor C', rating: '4.2', reviews: 53 },
+    ],
+    reviewsWord: 'reviews',
+    activityTitle: 'What Komero did',
+    activity: '8 reviews with a reply ready, 6 posts published, 12 SMS after a missed call.',
+    aiTitle: 'Recommended by Google’s AI?',
+    ai: 'Named for 2 customer questions out of 4.',
+    planTitle: 'To do in April',
+    plan: ['Confirm your Easter hours.', 'Ask your regulars for a review, with the QR code.', 'Show this month’s new item in a photo.'],
   },
 };
