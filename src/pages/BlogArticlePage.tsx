@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { Fragment, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import {
   formatIsoDateToFrNumeric,
@@ -7,7 +7,7 @@ import {
   type BlogArticlePath,
   type OptionalStorefrontImage,
 } from '../data/blogArticles';
-import { trackReserveSpotClick } from '../lib/analytics';
+import { trackReportClick, trackReserveSpotClick } from '../lib/analytics';
 import { Link } from '../components/Router';
 
 function renderInlineLinks(text: string): React.ReactNode {
@@ -77,7 +77,6 @@ function OptionalStorefrontFigure({ image }: { image?: OptionalStorefrontImage }
 export function BlogArticlePage({ path }: { path: BlogArticlePath }) {
   const article = getBlogArticle(path);
   const relatedArticles = getRelatedBlogArticles(path);
-  const spotsLabel = 'Offre réservée aux 5 premiers commerces suisses';
 
   return (
     <div className="bg-white">
@@ -207,9 +206,38 @@ export function BlogArticlePage({ path }: { path: BlogArticlePath }) {
 
             {/* Sections */}
             <div className="mt-10 space-y-10">
-              {article.sections.map((section) => (
+              {article.sections.map((section, sectionIndex) => (
+                <Fragment key={section.id}>
+                {article.sections.length >= 3 && sectionIndex === Math.floor(article.sections.length / 2) && (
+                  <aside
+                    data-testid="article-mid-cta"
+                    aria-label="Votre commerce face à ses voisins"
+                    className="rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] p-5 sm:p-6 space-y-3"
+                  >
+                    <p className="text-xl font-bold text-[#1E293B] leading-snug">
+                      Et votre commerce, où en est-il face à ses voisins&nbsp;?
+                    </p>
+                    <p className="text-base text-slate-700 leading-relaxed">
+                      Votre note, vos avis et le premier point à corriger, par e-mail sous 24&nbsp;h.
+                    </p>
+                    <Link
+                      to="/#audit-gratuit"
+                      onClick={() => trackReportClick(`blog_milieu_${article.slug}`)}
+                      className="inline-flex items-center justify-center text-center min-h-[48px] px-5 py-3 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-base font-semibold transition-colors"
+                    >
+                      Recevoir mon Radar Quartier gratuit
+                    </Link>
+                    <p>
+                      <Link
+                        to="/veille-concurrence"
+                        className="inline-flex items-center min-h-[44px] font-semibold text-[#1D4ED8] underline underline-offset-4"
+                      >
+                        Voir où vous en êtes face à vos voisins
+                      </Link>
+                    </p>
+                  </aside>
+                )}
                 <section
-                  key={section.id}
                   id={section.id}
                   className="scroll-mt-24 space-y-4"
                 >
@@ -338,6 +366,7 @@ export function BlogArticlePage({ path }: { path: BlogArticlePath }) {
 
                   <OptionalStorefrontFigure image={section.optionalStorefrontImage} />
                 </section>
+                </Fragment>
               ))}
 
               {article.faq && article.faq.length > 0 && (
@@ -364,36 +393,36 @@ export function BlogArticlePage({ path }: { path: BlogArticlePath }) {
               )}
             </div>
 
-            {/* Unified End-of-Article CTA (identical across all 3 articles) */}
+            {/* Encadré de fin d’article, identique partout */}
             <aside
-              aria-label="Offre de lancement Komero Suisse"
+              aria-label="Radar Quartier gratuit"
               className="mt-12 rounded-2xl bg-[#11223E] text-white p-6 sm:p-8"
             >
-              <p className="text-xs sm:text-sm font-medium text-emerald-300 tabular-nums">
-                {spotsLabel}
+              <p className="text-xl sm:text-2xl font-bold text-white leading-snug [text-wrap:balance]">
+                Et votre commerce, où en est-il face à ses voisins&nbsp;?
               </p>
-              <p className="mt-2 text-xl sm:text-2xl font-bold text-white leading-snug [text-wrap:balance]">
-                30 jours offerts aux 5 premiers commerces suisses, sans carte bancaire
+              <p className="mt-2.5 text-base text-slate-300 leading-relaxed">
+                Votre Radar Quartier compare votre note et vos avis Google à ceux de 3 concurrents
+                proches, avec une réponse prête à copier et le premier point à corriger sur votre
+                fiche.
               </p>
-              <p className="mt-2.5 text-sm sm:text-base text-slate-300 leading-relaxed">
-                Arrêt automatique à la fin des 30 jours. Mise en route accompagnée en 10 minutes.
-              </p>
-              <div className="mt-6 flex flex-wrap items-center gap-3">
+              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+                <Link
+                  to="/#audit-gratuit"
+                  onClick={() => trackReportClick(`blog_fin_${article.slug}`)}
+                  className="inline-flex items-center justify-center text-center min-h-[48px] px-5 py-3 rounded-lg bg-[#10B981] hover:bg-[#34D399] text-[#06281D] text-base font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                >
+                  Recevoir mon Radar Quartier gratuit
+                </Link>
                 <Link
                   to="/lancement"
                   onClick={() => trackReserveSpotClick(`blog_${article.slug}`)}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#10B981] hover:bg-[#059669] text-white text-sm font-semibold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#11223E] focus-visible:ring-white"
+                  className="inline-flex items-center min-h-[44px] font-semibold text-white underline underline-offset-4"
                 >
-                  <span>Essayer 30 jours gratuitement</span>
-                  <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-                </Link>
-                <Link
-                  to="/tarifs"
-                  className="inline-flex items-center justify-center px-5 py-3 rounded-lg border border-slate-500 hover:border-slate-300 text-white text-sm font-semibold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#11223E] focus-visible:ring-white"
-                >
-                  Découvrir les tarifs
+                  Essayer 30 jours gratuitement
                 </Link>
               </div>
+              <p className="mt-3 text-sm text-slate-300">30 jours offerts aux 5 premiers commerces suisses, sans carte bancaire</p>
             </aside>
           </div>
         </div>

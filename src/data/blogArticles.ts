@@ -131,7 +131,7 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
     topCallout: {
       title: 'Vous tenez un commerce dans le canton de Vaud\u00a0?',
       text: 'Vos clients vérifient vos horaires sur Google avant de se déplacer. Demandez un bilan gratuit de votre fiche : vous le recevez par e-mail sous 24 h, sans engagement.',
-      ctaLabel: 'Recevoir mon bilan Google gratuit',
+      ctaLabel: 'Recevoir mon Radar Quartier gratuit',
     },
     intro:
       'Oui, le samedi 2 janvier 2027 est férié dans le canton de Vaud, comme le vendredi 1er : à Lausanne, la plupart des magasins sont fermés ces deux jours. Le jeudi 31 décembre 2026, lui, n’est pas férié et les magasins ouvrent. Voici la réponse date par date, les neuf jours fériés de 2027 et comment mettre votre fiche Google à jour.',
@@ -385,7 +385,7 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
     topCallout: {
       title: 'Vous tenez un commerce en Valais\u00a0?',
       text: 'Recevez gratuitement votre note et votre nombre d’avis Google, comparés à ceux des commerces proches. Le bilan arrive par e-mail sous 24 h, sans engagement.',
-      ctaLabel: 'Recevoir mon bilan Google gratuit',
+      ctaLabel: 'Recevoir mon Radar Quartier gratuit',
     },
     intro:
       'Le Valais est un canton bilingue, et vos clients, locaux comme touristes, écrivent leurs avis dans la langue qui leur vient. Répondre dans la bonne langue montre du respect et rassure les prochains visiteurs. Voici comment faire sans y passer des heures.',
@@ -646,7 +646,7 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
     topCallout: {
       title: 'Vous tenez un commerce à Genève\u00a0?',
       text: 'Vos clients vérifient vos horaires sur Google avant de se déplacer. Demandez un bilan gratuit de votre fiche : vous le recevez par e-mail sous 24 h, sans engagement.',
-      ctaLabel: 'Recevoir mon bilan Google gratuit',
+      ctaLabel: 'Recevoir mon Radar Quartier gratuit',
     },
     intro:
       'Oui, le jeudi 31 décembre 2026 est un jour férié officiel dans le canton de Genève : on y célèbre la Restauration de la République. Les magasins ont tout de même le droit d’ouvrir ce jour-là, jusqu’à 17 h. Pour un commerçant, le piège est ailleurs : un client qui se déplace pour trouver une porte fermée alors que Google annonçait « ouvert » ne revient pas toujours. À Genève, le risque est plus grand qu’ailleurs en Suisse : le canton a deux jours fériés qu’on ne trouve pas chez ses voisins, le Jeûne genevois et le 31 décembre. Cet article fait le tour des jours fériés qui comptent pour un commerce genevois et d’une méthode simple pour que votre fiche Google ne vous trahisse pas.',
@@ -807,7 +807,7 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
     topCallout: {
       title: 'Vous tenez un commerce à Lausanne\u00a0?',
       text: 'Recevez gratuitement votre note et votre nombre d’avis Google, comparés à ceux des commerces proches. Le bilan arrive par e-mail sous 24 h, sans engagement.',
-      ctaLabel: 'Recevoir mon bilan Google gratuit',
+      ctaLabel: 'Recevoir mon Radar Quartier gratuit',
     },
     intro:
       'Entre Saint-François, le Flon et Ouchy, un avis Google arrive souvent en plein service, quand personne n’a le temps d’y répondre. Le soir, l’énergie manque, et trois jours plus tard la réponse paraît tardive. Gérer ses avis Google à Lausanne demande surtout une habitude : un créneau fixe, une méthode courte et quelques modèles. Voici les trois.',

@@ -531,8 +531,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <LanguageSwitcher />
             </div>
 
-            {/* Compact Flag Switcher on smallest mobile screens */}
-            <div className="flex sm:hidden items-center">
+            {/* Drapeaux compacts ; sous 370 px ils débordent, la langue reste dans le menu. */}
+            <div className="hidden min-[370px]:max-sm:flex items-center">
               <LanguageSwitcher compact />
             </div>
 

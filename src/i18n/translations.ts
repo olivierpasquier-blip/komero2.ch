@@ -436,18 +436,18 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  },
  home: {
  heroBadge: "✨ L'assistant IA clé en main des commerces de proximité",
- h1: 'L’assistant IA qui aide votre commerce à être trouvé et choisi sur Google',
- baseline: 'Vous avez un commerce à faire tourner, pas du marketing à gérer le soir. Un avis, un appel manqué, une photo : Komero prépare la réponse, vous validez. Seul le SMS d’appel manqué part tout seul, avec votre texte (formule Premium).',
+ h1: 'Avis Google, posts, appels manqués : ne laissez plus vos clients partir en face.',
+ baseline: 'On prépare vos réponses aux avis Google, vos posts du quartier et vos SMS d’appels manqués. Vous validez en 30 secondes, vous retournez à vos clients.',
  heroHighlights: ['30 jours offerts (sans carte)', 'Arrêt automatique', 'Conforme nLPD & RGPD'],
- primaryCta: 'Recevoir mon bilan Google gratuit',
- secondaryCta: 'Recevoir mon bilan Google gratuit',
+ primaryCta: 'Recevoir mon Radar Quartier gratuit',
+ secondaryCta: 'Recevoir mon Radar Quartier gratuit',
  trialCta: 'Essayer 30 jours gratuitement',
  heroTrialLink: 'ou essayer 30 jours gratuitement',
  heroOfferLine:
  "SMS d'appel manqué inclus dans Premium, 59 CHF/mois, sans engagement.",
  heroFounderLine: 'Pensé pour le comptoir, pas pour le bureau. Vous validez entre deux clients.',
  radarFormCallbackNote:
- 'Vous recevez votre bilan par e-mail sous 24 h. Gratuit et sans engagement.',
+ 'Votre Radar Quartier arrive par e-mail sous 24 h. Gratuit et sans engagement.',
  sectorsLine:
  'Boulangers · Coiffeurs · Restaurateurs · Cavistes · Boutiques · Artisans de quartier en Suisse',
  reassuranceAria: 'Engagements Komero Suisse',
@@ -630,7 +630,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  finalCtaKicker: 'La première étape',
  finalCtaH2: 'Commencez par voir où en est votre commerce sur Google',
  finalCtaBody: 'Vous recevez sous 24 h votre note, vos avis et votre place face à vos voisins. C’est gratuit, et utile même si vous ne prenez pas Komero.',
- finalCtaPricing: 'Recevoir mon bilan gratuit',
+ finalCtaPricing: 'Recevoir mon Radar Quartier gratuit',
  finalCtaDemo: 'Demander une démo',
  },
  featurePages: {
@@ -815,8 +815,8 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  moduleNumber: '05',
  tierLabel: 'Premium',
  tierNote: 'Votre quartier et votre mois',
- headline: 'Ce qui bouge dans votre quartier, et ce que vous avez fait ce mois-ci',
- subtitle: 'Chaque semaine, une idée tirée de la vie du quartier. Chaque 1er du mois, un bilan d’une page : appels suivis, avis répondus, posts publiés.',
+ headline: 'Voyez où vous en êtes face à vos voisins',
+ subtitle: 'Commencez par votre Radar Quartier gratuit : votre note, vos avis et votre fiche face à 3 commerces proches. Ensuite, avec Premium : une idée de post chaque semaine, un bilan d’une page chaque 1er du mois.',
  problemTitle: 'Le nez dans la boutique, on ne voit pas la rue',
  problemPoints: [
  'Vous n’avez pas le temps de regarder ce que font les commerces voisins.',
@@ -953,7 +953,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  cgvAccepted: 'CGV acceptées : vous pouvez accéder au paiement sécurisé.',
  trialBadge: '30 jours offerts',
  trialCardCta: 'Essayer 30 jours gratuitement',
- trialCardNote: 'Sans carte bancaire.',
+ trialCardNote: 'Sans carte bancaire. Pendant 30 jours, vous testez toutes les fonctions Premium.',
  directCheckoutTitle: 'Déjà décidé ? Souscrire directement',
  directCheckoutSubtitle:
  'Démarrez votre abonnement mensuel en CHF avec 14 jours d’essai gratuit. Carte bancaire demandée, premier prélèvement à la fin des 14 jours, sauf résiliation avant. Cochez les CGV ci-dessous :',
@@ -1106,7 +1106,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  badge: 'Incluse dès la formule Essentiel (24 CHF / mois) · Suisse',
  h1: 'Votre fiche Google à jour, jours fériés suisses compris',
  subtitle: 'Quand un habitant cherche un commerce près de chez lui, il regarde vos horaires, vos photos et vos avis avant de se déplacer. Vous tenez tout cela à jour depuis votre téléphone.',
- primaryCta: 'Recevoir mon bilan gratuit',
+ primaryCta: 'Recevoir mon Radar Quartier gratuit',
  secondaryCta: 'Être rappelé',
  trustLine:
  '30 jours offerts aux 5 premiers commerces suisses, sans carte bancaire, arrêt automatique · Puis 24 ou 59 CHF/mois',
@@ -1221,8 +1221,8 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  },
  home: {
  heroBadge: '✨ Der schlüsselfertige KI-Assistent für lokale Geschäfte',
- h1: 'Der KI-Assistent, mit dem Ihr Geschäft auf Google gefunden und gewählt wird',
- baseline: 'Sie führen ein Geschäft und möchten abends kein Marketing mehr machen. Eine Bewertung, ein verpasster Anruf, ein Foto: Komero bereitet die Antwort vor, Sie geben sie frei. Nur die SMS bei verpasstem Anruf geht automatisch raus, mit Ihrem Text (Paket Premium).',
+ h1: 'Google-Bewertungen, Beiträge, verpasste Anrufe: Verlieren Sie keine Kunden mehr an die Konkurrenz.',
+ baseline: 'Wir bereiten Ihre Antworten auf Google-Bewertungen, Ihre Beiträge und Ihre SMS bei verpassten Anrufen vor. Sie geben in 30 Sekunden frei und sind wieder bei Ihrer Kundschaft.',
  heroHighlights: ['30 Tage gratis (ohne Karte)', 'Automatischer Stopp', 'revDSG- & DSGVO-konform'],
  primaryCta: 'Kostenlosen Google-Check erhalten',
  secondaryCta: 'Kostenlosen Google-Check erhalten',
@@ -1600,8 +1600,8 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  moduleNumber: '05',
  tierLabel: 'Premium',
  tierNote: 'Ihr Quartier und Ihr Monat',
- headline: 'Was in Ihrem Quartier läuft, und was Sie diesen Monat geschafft haben',
- subtitle: 'Jede Woche eine Idee aus dem Leben im Quartier. Am 1. des Monats ein Bericht auf einer Seite: Anrufe, Bewertungen, Beiträge.',
+ headline: 'Sehen Sie, wo Sie im Vergleich zu Ihren Nachbarn stehen',
+ subtitle: 'Starten Sie mit Ihrem kostenlosen Google-Check: Note, Bewertungen und Profil im Vergleich zu 3 Geschäften in der Nähe. Danach mit Premium: jede Woche eine Idee für einen Beitrag, am 1. des Monats ein Bericht auf einer Seite.',
  problemTitle: 'Wer im Laden steht, sieht die Strasse nicht',
  problemPoints: [
  'Ihnen fehlt die Zeit, zu schauen, was die Geschäfte nebenan machen.',
@@ -1738,7 +1738,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  cgvAccepted: 'AGB akzeptiert: Sie können jetzt zur sicheren Zahlung fortfahren.',
  trialBadge: '30 Tage gratis',
  trialCardCta: '30 Tage kostenlos testen',
- trialCardNote: 'Ohne Kreditkarte.',
+ trialCardNote: 'Ohne Kreditkarte. 30 Tage lang testen Sie alle Premium-Funktionen.',
  directCheckoutTitle: 'Bereits entschieden? Direkt abonnieren',
  directCheckoutSubtitle:
  'Starten Sie Ihr Monatsabo in CHF mit 14 Tagen gratis Testphase. Kreditkarte erforderlich, erste Abbuchung nach Ablauf der 14 Tage, sofern Sie nicht vorher kündigen. Bitte bestätigen Sie zuerst die AGB:',
@@ -2005,8 +2005,8 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  },
  home: {
  heroBadge: '✨ The turnkey AI assistant for local independent shops',
- h1: 'The AI assistant that helps your shop get found and chosen on Google',
- baseline: 'You have a shop to run, not marketing to do in the evening. A review, a missed call, a photo: Komero prepares the reply, you approve it. Only the missed-call SMS goes out by itself, with your text (Premium plan).',
+ h1: 'Google reviews, posts, missed calls: stop losing customers to the shop across the street.',
+ baseline: 'We prepare your replies to Google reviews, your local posts and your missed-call SMS. You approve in 30 seconds and get back to your customers.',
  heroHighlights: ['30 days free (no card)', 'Automatic stop', 'FADP & GDPR compliant'],
  primaryCta: 'Get my free Google report',
  secondaryCta: 'Get my free Google report',
@@ -2384,8 +2384,8 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  moduleNumber: '05',
  tierLabel: 'Premium',
  tierNote: 'Your neighborhood and your month',
- headline: 'What is moving in your neighborhood, and what you did this month',
- subtitle: 'Every week, an idea from life around you. On the 1st of the month, a one-page report: calls followed up, reviews answered, posts published.',
+ headline: 'See where you stand compared to your neighbors',
+ subtitle: 'Start with your free Google report: your rating, reviews and profile next to 3 nearby shops. Then, with Premium: a post idea every week and a one-page report on the 1st of the month.',
  problemTitle: 'From inside the shop, you cannot see the street',
  problemPoints: [
  'You have no time to look at what neighboring shops are doing.',
@@ -2522,7 +2522,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
  cgvAccepted: 'Terms accepted: you can now proceed to secure checkout.',
  trialBadge: '30 days free',
  trialCardCta: 'Try 30 days free',
- trialCardNote: 'No credit card.',
+ trialCardNote: 'No credit card. For 30 days, you try every Premium feature.',
  directCheckoutTitle: 'Already decided? Subscribe directly',
  directCheckoutSubtitle:
  'Start your monthly CHF subscription with a 14-day free trial. Card required, first payment when the 14 days end unless you cancel before. Check the Terms of Sale below:',

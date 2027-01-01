@@ -24,9 +24,9 @@ import {
 import { Link } from './Router';
 
 const EMAIL_COPY = {
-  fr: { label: 'Votre e-mail', done: 'Votre demande est partie.' },
-  de: { label: 'Ihre E-Mail', done: 'Ihre Anfrage ist unterwegs.' },
-  en: { label: 'Your email', done: 'Your request has been sent.' },
+  fr: { label: 'Votre e-mail', done: 'C’est noté\u00a0!', tel: 'Votre téléphone', optional: 'facultatif', urgent: 'Une urgence\u00a0?' },
+  de: { label: 'Ihre E-Mail', done: 'Notiert!', tel: 'Ihre Telefonnummer', optional: 'freiwillig', urgent: 'Dringend?' },
+  en: { label: 'Your email', done: 'All set!', tel: 'Your phone', optional: 'optional', urgent: 'Urgent?' },
 } as const;
 
 export function RadarInlineForm() {
@@ -126,6 +126,15 @@ export function RadarInlineForm() {
             </h3>
             <p className="text-sm text-slate-700 leading-relaxed">
               {homeCopy.radarFormCallbackNote}
+            </p>
+            <p className="text-sm text-slate-700">
+              {emailCopy.urgent}{' '}
+              <a
+                href={`tel:${SITE_CONFIG.contactPhoneE164}`}
+                className="font-bold text-[#1D4ED8] underline whitespace-nowrap"
+              >
+                {SITE_CONFIG.contactPhoneDisplay}
+              </a>
             </p>
           </div>
         </div>
@@ -233,6 +242,32 @@ export function RadarInlineForm() {
             </p>
           )}
         </div>
+      </div>
+
+      <div className="space-y-1.5">
+        <label htmlFor="radar-tel" className="block text-sm font-semibold text-[#1E293B]">
+          {emailCopy.tel} <span className="font-normal text-slate-600">({emailCopy.optional})</span>
+        </label>
+        <input
+          id="radar-tel"
+          name="tel"
+          type="tel"
+          inputMode="tel"
+          autoComplete="tel"
+          placeholder={contactCopy.labels.telPlaceholder}
+          value={formState.tel}
+          onChange={(e) => handleFieldChange('tel', e.target.value)}
+          aria-invalid={Boolean(errors.tel)}
+          aria-describedby={errors.tel ? 'radar-error-tel' : undefined}
+          className={`w-full rounded-xl border bg-white px-4 py-3 text-base sm:text-sm text-[#1E293B] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2563EB] ${
+            errors.tel ? 'border-red-500' : 'border-slate-300'
+          }`}
+        />
+        {errors.tel && (
+          <p id="radar-error-tel" role="alert" className="text-xs font-medium text-red-600">
+            {errors.tel}
+          </p>
+        )}
       </div>
 
       <div className="space-y-1.5">

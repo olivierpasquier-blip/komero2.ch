@@ -1,5 +1,6 @@
 import { HomeView, type HomeCopy, type HomeFaqView, type HomePlanView } from '../components/home/HomeView';
 import { RadarInlineForm } from '../components/RadarInlineForm';
+import { RADAR_HOME } from '../data/radarCopy';
 import { SITE_CONFIG, type Language } from '../config/siteConfig';
 import { getFeaturedLatestBlogArticles } from '../data/blogArticles';
 import { getPricingFaq, getPricingPlans } from '../data/komeroContent';
@@ -20,9 +21,10 @@ const PHONE = {
 
 const HOME_COPY: Record<Language, LocalCopy> = {
   fr: {
-    h1Start: 'L’assistant IA qui aide votre commerce',
-    h1End: 'à être trouvé et choisi sur Google',
-    tryCta: 'Essayer en 30 secondes',
+    h1Start: 'Avis Google, posts, appels manqués\u00a0:',
+    h1End: 'ne laissez plus vos clients partir en face.',
+    ...RADAR_HOME.fr,
+    tryCta: 'Essayer la démo',
     tryTitle: 'Essayez Komero en trente secondes',
     tryText: 'D’un côté, votre téléphone. De l’autre, ce que voit votre client. Appuyez, et regardez ce qui change.',
     benefits: [
@@ -121,7 +123,7 @@ const HOME_COPY: Record<Language, LocalCopy> = {
         end: '\u00a0: une assistance IA pas à pas, sans connaissance particulière.',
       },
     ],
-    questionText: 'Une question\u00a0? Vous parlez directement à l’équipe\u00a0:',
+    questionText: 'Une question\u00a0? Appelez-nous entre deux rushs\u00a0:',
     ...PHONE,
     aboutLink: 'Qui sommes-nous',
     proofTitle: 'Komero démarre. Jugez sur pièces.',
@@ -155,9 +157,10 @@ const HOME_COPY: Record<Language, LocalCopy> = {
     finalTitle: 'Commencez par savoir où vous en êtes dans votre quartier.',
   },
   de: {
-    h1Start: 'Der KI-Assistent, mit dem Ihr Geschäft',
-    h1End: 'auf Google gefunden und gewählt wird',
-    tryCta: 'In 30 Sekunden ausprobieren',
+    h1Start: 'Google-Bewertungen, Beiträge, verpasste Anrufe:',
+    h1End: 'Verlieren Sie keine Kunden mehr an die Konkurrenz.',
+    ...RADAR_HOME.de,
+    tryCta: 'Demo ausprobieren',
     tryTitle: 'Probieren Sie Komero in dreissig Sekunden aus',
     tryText: 'Auf der einen Seite Ihr Handy, auf der anderen das, was Ihr Kunde sieht. Tippen Sie, und schauen Sie, was sich ändert.',
     benefits: [
@@ -289,9 +292,10 @@ const HOME_COPY: Record<Language, LocalCopy> = {
     finalTitle: 'Finden Sie zuerst heraus, wo Sie in Ihrem Quartier stehen.',
   },
   en: {
-    h1Start: 'The AI assistant that helps your shop',
-    h1End: 'get found and chosen on Google',
-    tryCta: 'Try it in 30 seconds',
+    h1Start: 'Google reviews, posts, missed calls:',
+    h1End: 'stop losing customers to the shop across the street.',
+    ...RADAR_HOME.en,
+    tryCta: 'Try the demo',
     tryTitle: 'Try Komero in thirty seconds',
     tryText: 'On one side, your phone. On the other, what your customer sees. Tap, and watch what changes.',
     benefits: [
@@ -503,7 +507,7 @@ const PLAN_COPY: Record<
       features: [
         'Réponses à vos avis Google',
         'Fiche Google tenue à jour',
-        'Posts Instagram et Facebook à partir d’une photo',
+        'Jusqu’à 30 posts Instagram et Facebook par mois, à partir d’une photo',
         'Vos meilleurs avis transformés en posts',
         'QR code à poser au comptoir pour récolter des avis, offert',
       ],
@@ -533,7 +537,7 @@ const PLAN_COPY: Record<
       features: [
         'Antworten auf Ihre Google-Bewertungen',
         'Immer aktuelles Google-Profil',
-        'Instagram- und Facebook-Beiträge aus einem Foto',
+        'Bis zu 30 Instagram- und Facebook-Beiträge pro Monat, aus einem Foto',
         'Ihre besten Bewertungen als Beiträge',
         'QR-Code für die Theke, um Bewertungen zu sammeln, gratis',
       ],
@@ -563,7 +567,7 @@ const PLAN_COPY: Record<
       features: [
         'Replies to your Google reviews',
         'Google profile kept up to date',
-        'Instagram and Facebook posts from a photo',
+        'Up to 30 Instagram and Facebook posts a month, from a photo',
         'Your best reviews turned into posts',
         'Free counter QR code to collect reviews',
       ],

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { MessageCircle } from 'lucide-react';
 import { localizeHref } from '../../lib/seo';
 import { Link, useRouter } from '../Router';
+import { BeforeAfter, TradeTabs, type BeforeAfterCopy, type TradesCopy } from './HomeExamples';
 import { TryDemo } from './TryDemo';
 
 /**
@@ -44,6 +45,11 @@ export interface HomeCopy {
   h1Start: string;
   h1End: string;
   tryCta: string;
+  introNote: string;
+  reassurance: string;
+  pricesLink: string;
+  beforeAfter: BeforeAfterCopy;
+  trades: TradesCopy;
   tryTitle: string;
   tryText: string;
   intro: string;
@@ -184,6 +190,7 @@ export function HomeView({
               {copy.h1Start} <span className="block text-emerald-300">{copy.h1End}</span>
             </h1>
             <p className="text-lg sm:text-xl text-[#DCE5F2] max-w-[32em]">{copy.intro}</p>
+            <p className="text-base text-[#B8C6DA] max-w-[34em]">{copy.introNote}</p>
             <a
               href={localizeHref(`/#${reportId}`, language)}
               onClick={goToReport('hero')}
@@ -191,12 +198,21 @@ export function HomeView({
             >
               {copy.primaryCta}
             </a>
-            <a
-              href="#essayer"
-              className="w-full sm:w-auto inline-flex items-center justify-center min-h-[54px] px-6 rounded-xl border-2 border-white/70 hover:bg-white/10 text-white text-lg font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-            >
-              {copy.tryCta}
-            </a>
+            <p className="text-base text-[#DCE5F2] max-lg:text-center">{copy.reassurance}</p>
+            <p className="flex flex-wrap gap-x-6 max-lg:justify-center">
+              <Link
+                to="/tarifs"
+                className="inline-flex items-center min-h-[44px] font-semibold text-white underline underline-offset-4"
+              >
+                {copy.pricesLink}
+              </Link>
+              <a
+                href="#essayer"
+                className="inline-flex items-center min-h-[44px] font-semibold text-white underline underline-offset-4"
+              >
+                {copy.tryCta}
+              </a>
+            </p>
             <ul className="space-y-2.5 text-[17px] sm:text-lg font-semibold">
               {copy.benefits.map((benefit) => (
                 <li key={benefit} className="flex gap-3">
@@ -239,6 +255,8 @@ export function HomeView({
         </div>
       </section>
 
+      <BeforeAfter copy={copy.beforeAfter} />
+
       {/* Démonstration à essayer */}
       <section id="essayer" data-home-section="try" className="scroll-mt-20 bg-[#F6F8FB]">
         <div className={`${WRAP} py-12 lg:py-20 space-y-7`}>
@@ -249,6 +267,8 @@ export function HomeView({
           <TryDemo onTry={onDemoTry} />
         </div>
       </section>
+
+      <TradeTabs copy={copy.trades} />
 
       {/* 2. Ce qui se passe après la demande */}
       <section data-home-section="steps" className="bg-[#EEF4FF]">

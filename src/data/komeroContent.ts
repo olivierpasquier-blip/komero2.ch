@@ -863,9 +863,24 @@ const PRICING_FAQ_BY_LANG: Record<Language, FaqEntry[]> = {
  fr: [
  {
  id: 'publie-a-ma-place',
- question: 'Est-ce que Komero publie à ma place ?',
+ question: 'Un message peut-il partir sans mon accord ?',
  answer:
- 'Non. Vous validez chaque réponse aux avis Google, chaque post et chaque campagne SMS avant publication ou envoi. Seul le SMS d’appel manqué part automatiquement, avec le texte que vous avez choisi.',
+ 'Vos réponses aux avis, vos posts et vos campagnes SMS, jamais : vous validez avant publication ou envoi. Seul le SMS d’appel manqué part automatiquement (formule Premium), avec le texte que vous avez choisi.',
+ },
+ {
+ id: 'carte-bancaire',
+ question: 'Faut-il une carte bancaire pour tester ?',
+ answer: 'Non. Vous testez 30 jours sans carte bancaire, et l’essai s’arrête tout seul.',
+ },
+ {
+ id: 'temps-demarrer',
+ question: 'Combien de temps ça me prend ?',
+ answer: 'Environ 10 minutes pour connecter vos comptes. Ensuite, comptez 30 secondes par texte à valider.',
+ },
+ {
+ id: 'arreter',
+ question: 'Puis-je arrêter quand je veux ?',
+ answer: 'Oui. L’abonnement est mensuel et sans engagement : vous arrêtez quand vous voulez.',
  },
  {
  id: 'combien-coute',
@@ -878,11 +893,6 @@ const PRICING_FAQ_BY_LANG: Record<Language, FaqEntry[]> = {
  question: 'Que se passe-t-il à la fin de l’essai ?',
  answer:
  'L’essai s’arrête automatiquement : aucun prélèvement, aucune carte demandée. Vous choisissez ensuite si vous continuez.',
- },
- {
- id: 'temps-demarrer',
- question: 'Combien de temps pour démarrer ?',
- answer: 'Environ 10 minutes pour connecter vos comptes.',
  },
  {
  id: 'sms-appel-manque',
@@ -912,9 +922,24 @@ const PRICING_FAQ_BY_LANG: Record<Language, FaqEntry[]> = {
  de: [
  {
  id: 'publie-a-ma-place',
- question: 'Veröffentlicht Komero Inhalte ohne mein Einverständnis?',
+ question: 'Kann eine Nachricht ohne mein Einverständnis rausgehen?',
  answer:
- 'Nein. Sie geben jede Antwort auf Google-Bewertungen, jeden Beitrag und jede Flash-SMS-Aktion vor Veröffentlichung oder Versand frei. Nur die SMS bei verpasstem Anruf wird automatisch versendet, mit dem von Ihnen gewählten Text.',
+ 'Antworten auf Bewertungen, Beiträge und SMS-Aktionen nie: Sie geben alles vor Veröffentlichung oder Versand frei. Nur die SMS bei verpasstem Anruf geht automatisch raus (Paket Premium), mit dem von Ihnen gewählten Text.',
+ },
+ {
+ id: 'carte-bancaire',
+ question: 'Brauche ich zum Testen eine Kreditkarte?',
+ answer: 'Nein. Sie testen 30 Tage ohne Kreditkarte, und der Test endet von selbst.',
+ },
+ {
+ id: 'temps-demarrer',
+ question: 'Wie viel Zeit kostet mich das?',
+ answer: 'Etwa 10 Minuten, um Ihre Konten zu verbinden. Danach rund 30 Sekunden pro Text, den Sie freigeben.',
+ },
+ {
+ id: 'arreter',
+ question: 'Kann ich jederzeit aufhören?',
+ answer: 'Ja. Das Abo läuft monatlich und ohne Vertragsbindung: Sie hören auf, wann Sie möchten.',
  },
  {
  id: 'combien-coute',
@@ -927,11 +952,6 @@ const PRICING_FAQ_BY_LANG: Record<Language, FaqEntry[]> = {
  question: 'Was passiert am Ende der Testphase?',
  answer:
  'Der Test endet automatisch: keine Abbuchung, keine Kreditkarte verlangt. Sie entscheiden danach frei, ob Sie weitermachen möchten.',
- },
- {
- id: 'temps-demarrer',
- question: 'Wie lange dauert die Einrichtung?',
- answer: 'Etwa 10 Minuten, um Ihre Konten zu verbinden.',
  },
  {
  id: 'sms-appel-manque',
@@ -961,9 +981,24 @@ const PRICING_FAQ_BY_LANG: Record<Language, FaqEntry[]> = {
  en: [
  {
  id: 'publie-a-ma-place',
- question: 'Does Komero publish on my behalf without asking?',
+ question: 'Can a message go out without my approval?',
  answer:
- 'No. You approve every Google review reply, social post, and Flash SMS campaign before publication or sending. Only the missed-call SMS is sent automatically, with the text you chose.',
+ 'Review replies, posts and SMS campaigns, never: you approve them before they are published or sent. Only the missed-call SMS goes out automatically (Premium plan), with the text you chose.',
+ },
+ {
+ id: 'carte-bancaire',
+ question: 'Do I need a credit card to try it?',
+ answer: 'No. You try it for 30 days without a credit card, and the trial stops by itself.',
+ },
+ {
+ id: 'temps-demarrer',
+ question: 'How much of my time does it take?',
+ answer: 'About 10 minutes to connect your accounts. After that, count 30 seconds for each text to approve.',
+ },
+ {
+ id: 'arreter',
+ question: 'Can I stop whenever I like?',
+ answer: 'Yes. The subscription is monthly with no commitment: you stop whenever you like.',
  },
  {
  id: 'combien-coute',
@@ -976,11 +1011,6 @@ const PRICING_FAQ_BY_LANG: Record<Language, FaqEntry[]> = {
  question: 'What happens at the end of the trial?',
  answer:
  'The trial stops automatically: no charge, no credit card requested. You then choose freely whether to continue.',
- },
- {
- id: 'temps-demarrer',
- question: 'How long does it take to get started?',
- answer: 'About 10 minutes to connect your accounts.',
  },
  {
  id: 'sms-appel-manque',

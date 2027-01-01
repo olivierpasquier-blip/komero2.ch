@@ -70,7 +70,7 @@ export function FeaturePageTemplate({
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link
                   to="/#audit-gratuit"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm sm:text-base font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#2563EB]"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm sm:text-base font-semibold transition-colors text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#2563EB]"
                 >
                   {t.finalCtaPricing}
                   <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -247,7 +247,7 @@ export function FeaturePageTemplate({
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <Link
                 to="/#audit-gratuit"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-semibold transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-semibold transition-colors text-center"
               >
                 {t.finalCtaPricing}
                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />

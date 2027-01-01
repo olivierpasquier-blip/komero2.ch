@@ -602,15 +602,15 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
   // Key H1 assertions (CRO homepage H1 across FR/DE/EN + Swiss-differentiated pages)
   assert.equal(
     TRANSLATIONS.fr.home.h1,
-    'L’assistant IA qui aide votre commerce à être trouvé et choisi sur Google'
+    'Avis Google, posts, appels manqués : ne laissez plus vos clients partir en face.'
   );
   assert.equal(
     TRANSLATIONS.de.home.h1,
-    'Der KI-Assistent, mit dem Ihr Geschäft auf Google gefunden und gewählt wird'
+    'Google-Bewertungen, Beiträge, verpasste Anrufe: Verlieren Sie keine Kunden mehr an die Konkurrenz.'
   );
   assert.equal(
     TRANSLATIONS.en.home.h1,
-    'The AI assistant that helps your shop get found and chosen on Google'
+    'Google reviews, posts, missed calls: stop losing customers to the shop across the street.'
   );
   assert.equal(
     TRANSLATIONS.fr.googleProfile.h1,
@@ -644,7 +644,7 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
   const homeFrDecoded = normalizeEntities(homeHtmlFr);
   assert.ok(
     homeFrDecoded.includes(
-      'Un avis, un appel manqué, une photo\u00a0: Komero prépare la réponse, vous validez.'
+      'Vous validez en 30 secondes, vous retournez à vos clients.'
     )
   );
   assert.ok(
@@ -661,7 +661,7 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
         "SMS d'appel manqué inclus dans Premium, 59 CHF/mois, sans engagement."
       )
   );
-  assert.ok(homeHtmlFr.includes('Recevoir mon bilan Google gratuit'));
+  assert.ok(homeHtmlFr.includes('Recevoir mon Radar Quartier gratuit'));
   assert.ok(homeHtmlFr.includes('href="/#audit-gratuit"'));
   assert.ok(homeHtmlFr.includes('Essayer Essentiel 30 jours'));
   assert.ok(homeHtmlFr.includes('data-testid="home-demo"'));
@@ -692,6 +692,9 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
   // Exact section order on HomePage
   const expectedHomeSectionOrder = [
     'hero',
+    'before-after',
+    'try',
+    'trades',
     'steps',
     'day',
     'listing',
@@ -722,11 +725,11 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
   assert.ok(homeHtmlFr.includes('id="radar-commerce"'));
   assert.ok(homeHtmlFr.includes('id="radar-code-postal"'));
   assert.ok(homeHtmlFr.includes('id="radar-email"'));
-  assert.ok(!homeHtmlFr.includes('id="radar-tel"'));
+  assert.ok(homeHtmlFr.includes('id="radar-tel"'));
   assert.ok(homeHtmlFr.includes('id="radar-consent"'));
   assert.ok(
     homeHtmlFr.includes(
-      'Vous recevez votre bilan par e-mail sous 24 h. Gratuit et sans engagement.'
+      'Votre Radar Quartier arrive par e-mail sous 24 h. Gratuit et sans engagement.'
     )
   );
   assert.ok(homeHtmlFr.includes('data-testid="footer-manage-cookies"'));
@@ -785,7 +788,7 @@ test('commercial translations, mockups, and SEO metadata satisfy all wording, ba
   assert.ok(homeHtmlEn.includes('Manage cookies'));
 
   // GoogleProfileShowcase moved off HomePage onto /gestion-fiche-google
-  assert.ok(!homeHtmlFr.includes('role="tablist"'));
+  assert.ok(homeHtmlFr.includes('data-home-section="trades"'));
   const gbpHtmlFr = renderToString(
     React.createElement(App, { initialPath: '/gestion-fiche-google', initialLanguage: 'fr' })
   );
@@ -881,19 +884,19 @@ test('every prerendered route renders exactly one H1 across FR, DE, and EN, and 
       if (lang === 'fr' && entry.routePath === '/') {
         assert.equal(
           plainH1,
-          'L’assistant IA qui aide votre commerce à être trouvé et choisi sur Google'
+          'Avis Google, posts, appels manqués : ne laissez plus vos clients partir en face.'
         );
       }
       if (lang === 'de' && entry.routePath === '/') {
         assert.equal(
           plainH1,
-          'Der KI-Assistent, mit dem Ihr Geschäft auf Google gefunden und gewählt wird'
+          'Google-Bewertungen, Beiträge, verpasste Anrufe: Verlieren Sie keine Kunden mehr an die Konkurrenz.'
         );
       }
       if (lang === 'en' && entry.routePath === '/') {
         assert.equal(
           plainH1,
-          'The AI assistant that helps your shop get found and chosen on Google'
+          'Google reviews, posts, missed calls: stop losing customers to the shop across the street.'
         );
       }
       if (lang === 'fr' && entry.routePath === '/gestion-fiche-google') {
@@ -1383,7 +1386,8 @@ test('copy consistency: SMS FAQ + JSON-LD, bilan Google naming, 15 min demo, zer
         React.createElement(App, { initialPath: '/contact', initialLanguage: lang })
       )
     );
-    assert.ok(!/Radar Quartier/i.test(contactHtml), `Unexpected Radar Quartier on [${lang}] /contact`);
+    // « Radar Quartier » est le nom français du bilan gratuit, pas celui du DE ni de l’EN.
+    assert.equal(/Radar Quartier/i.test(contactHtml), lang === 'fr', `Radar Quartier naming on [${lang}] /contact`);
     assert.ok(!/\b5\s*min\b|\b5\s*minutes\b|\b5\s*Minuten\b/i.test(contactHtml));
     assert.ok(/15\s*(min|minutes|Minuten|Min\.)/i.test(contactHtml));
   }
@@ -1403,7 +1407,7 @@ test('copy consistency: SMS FAQ + JSON-LD, bilan Google naming, 15 min demo, zer
     const html = decode(
       renderToString(React.createElement(App, { initialPath: article.path, initialLanguage: 'fr' }))
     );
-    assert.ok(html.includes('Offre réservée aux 5 premiers commerces suisses'));
+    assert.ok(html.includes('30 jours offerts aux 5 premiers commerces suisses'));
     assert.ok(!/Il reste \d+ place/i.test(html));
   }
 
