@@ -83,11 +83,11 @@ interface GoogleProfileCopy {
 const COPY_BY_LANG: Record<Language, GoogleProfileCopy> = {
   fr: {
     kicker: 'Exemple · Gestion complète de votre Fiche Google',
-    title: 'Horaires exceptionnels, jours fériés et fiche optimisée par l’IA',
+    title: 'Vos horaires, vos jours fériés, votre présentation',
     subtitle:
       'Google favorise les commerces dont la fiche est régulièrement mise à jour. Testez la synchronisation en direct entre Komero PC et Google Maps Mobile.',
     tabHours: 'Horaires & Jours fériés',
-    tabAudit: 'Optimisation IA & Audit',
+    tabAudit: 'Ce qu’il manque',
     navDashboard: 'Tableau de bord',
     navReviews: 'Avis Google',
     navSocial: 'Réseaux Sociaux',
@@ -140,16 +140,16 @@ const COPY_BY_LANG: Record<Language, GoogleProfileCopy> = {
     phoneCall: 'Appeler',
     phoneSave: 'Enregistrer',
     phoneWebsite: 'Site web',
-    auditHeader: 'Ma Fiche Google · Optimisation IA & Audit',
-    scoreLabelPrefix: 'Fiche optimisée à',
+    auditHeader: 'Ma Fiche Google · Ce qu’il manque',
+    scoreLabelPrefix: 'Fiche remplie à',
     strengthsTitle: 'Points forts',
     strengths: [
-      'Description optimisée IA',
+      'Présentation proposée',
       'Horaires & jours fériés à jour',
       'Photos récentes de la boutique',
       'Mots-clés locaux intégrés',
     ],
-    aiDescTitle: 'Description optimisée par l’IA',
+    aiDescTitle: 'Présentation proposée',
     aiDescHeadline: 'Boulangerie artisanale au cœur de Lausanne...',
     aiDescSegments: [
       { text: 'Boulangerie ' },
@@ -164,16 +164,16 @@ const COPY_BY_LANG: Record<Language, GoogleProfileCopy> = {
     ],
     applyDescBtn: 'Appliquer sur ma fiche Google',
     appliedDescBtn: 'Fiche Google mise à jour',
-    phoneOnlineBadge: 'En ligne & optimisé',
+    phoneOnlineBadge: 'En ligne',
     charsSuffix: 'caractères',
   },
   de: {
     kicker: 'Beispiel · Pflege Ihres Google-Unternehmensprofils',
-    title: 'Sonderöffnungszeiten, Feiertage & KI-Optimierung',
+    title: 'Ihre Öffnungszeiten, Feiertage und Ihre Beschreibung',
     subtitle:
       'Google bevorzugt Geschäfte mit aktuell gepflegtem Profil. Testen Sie die Live-Synchronisierung zwischen Komero PC und Google Maps am Smartphone.',
     tabHours: 'Zeiten & Feiertage',
-    tabAudit: 'KI-Optimierung & Check',
+    tabAudit: 'Was noch fehlt',
     navDashboard: 'Übersicht',
     navReviews: 'Google-Bewertungen',
     navSocial: 'Social Media',
@@ -226,16 +226,16 @@ const COPY_BY_LANG: Record<Language, GoogleProfileCopy> = {
     phoneCall: 'Anrufen',
     phoneSave: 'Speichern',
     phoneWebsite: 'Website',
-    auditHeader: 'Mein Google-Profil · KI-Optimierung & Check',
-    scoreLabelPrefix: 'Profil optimiert zu',
+    auditHeader: 'Mein Google-Profil · Was noch fehlt',
+    scoreLabelPrefix: 'Profil ausgefüllt zu',
     strengthsTitle: 'Stärken',
     strengths: [
-      'KI-optimierte Beschreibung',
+      'Vorgeschlagene Beschreibung',
       'Öffnungszeiten & Feiertage aktuell',
       'Aktuelle Fotos vom Geschäft',
       'Lokale Suchbegriffe integriert',
     ],
-    aiDescTitle: 'Von der KI optimierte Beschreibung',
+    aiDescTitle: 'Vorgeschlagene Beschreibung',
     aiDescHeadline: 'Handwerksbäckerei im Herzen von Zürich...',
     aiDescSegments: [
       { text: 'Ihre ' },
@@ -250,16 +250,16 @@ const COPY_BY_LANG: Record<Language, GoogleProfileCopy> = {
     ],
     applyDescBtn: 'Auf Google-Profil anwenden',
     appliedDescBtn: 'Google-Profil aktualisiert',
-    phoneOnlineBadge: 'Online & optimiert',
+    phoneOnlineBadge: 'Online',
     charsSuffix: 'Zeichen',
   },
   en: {
     kicker: 'Example · Complete Google Business Profile management',
-    title: 'Special holiday hours & AI profile optimization',
+    title: 'Your hours, public holidays and description',
     subtitle:
       'Google ranks shops higher when their profile stays fresh and accurate. Test live sync between Komero Desktop and Google Maps Mobile.',
     tabHours: 'Hours & Holidays',
-    tabAudit: 'AI Audit & Description',
+    tabAudit: 'What is missing',
     navDashboard: 'Dashboard',
     navReviews: 'Google Reviews',
     navSocial: 'Social Media',
@@ -312,16 +312,16 @@ const COPY_BY_LANG: Record<Language, GoogleProfileCopy> = {
     phoneCall: 'Call',
     phoneSave: 'Save',
     phoneWebsite: 'Website',
-    auditHeader: 'My Google Profile · AI Audit & Optimization',
-    scoreLabelPrefix: 'Profile optimized to',
+    auditHeader: 'My Google Profile · What is missing',
+    scoreLabelPrefix: 'Profile filled in:',
     strengthsTitle: 'Highlights',
     strengths: [
-      'AI-optimized description',
+      'Suggested description',
       'Hours & holidays up to date',
       'Recent storefront photos',
       'Local neighborhood keywords',
     ],
-    aiDescTitle: 'AI-optimized description',
+    aiDescTitle: 'Suggested description',
     aiDescHeadline: 'Artisan bakery in the heart of Geneva...',
     aiDescSegments: [
       { text: 'Independent ' },
@@ -336,7 +336,7 @@ const COPY_BY_LANG: Record<Language, GoogleProfileCopy> = {
     ],
     applyDescBtn: 'Apply to my Google profile',
     appliedDescBtn: 'Google profile updated',
-    phoneOnlineBadge: 'Live & optimized',
+    phoneOnlineBadge: 'Live',
     charsSuffix: 'characters',
   },
 };
@@ -475,7 +475,7 @@ export function GoogleProfileShowcase() {
             <div className="flex-1 max-w-sm mx-auto px-3 py-1 rounded-md bg-white border border-slate-200 text-[11px] font-medium text-slate-500 truncate text-center">
               {activeTab === 'hours'
                 ? 'app.komero.ch/fiche-google/horaires'
-                : 'app.komero.ch/fiche-google/optimisation-ia'}
+                : 'app.komero.ch/fiche-google/a-completer'}
             </div>
             <span className="text-[11px] font-semibold text-[#047857] hidden sm:inline shrink-0">
               PC

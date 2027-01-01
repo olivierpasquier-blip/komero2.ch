@@ -1,11 +1,17 @@
 import React from 'react';
 import { ArrowRight, CheckCircle2, Gift, XCircle } from 'lucide-react';
 import { getAdjacentFeatures } from '../data/komeroContent';
+import { Link } from './Router';
 import { useLanguage } from '../i18n/LanguageContext';
 import { TRANSLATIONS } from '../i18n/translations';
 import type { FeatureRoutePath } from '../lib/seo';
 import { trackReserveSpotClick } from '../lib/analytics';
-import { Link } from './Router';
+
+const DECIDED = {
+  fr: ['Déjà décidé\u00a0?', 'Essayez 30 jours, sans carte bancaire'],
+  de: ['Schon entschieden?', '30 Tage testen, ohne Kreditkarte'],
+  en: ['Already decided?', 'Try 30 days, no credit card'],
+} as const;
 
 export interface FeaturePageTemplateProps {
   currentPath: FeatureRoutePath;
@@ -27,7 +33,6 @@ export interface FeaturePageTemplateProps {
 
 export function FeaturePageTemplate({
   currentPath,
-  moduleNumber,
   tierLabel,
   tierNote,
   headline,
@@ -43,7 +48,6 @@ export function FeaturePageTemplate({
 }: FeaturePageTemplateProps) {
   const { language } = useLanguage();
   const t = TRANSLATIONS[language].featureTemplate;
-  const homeCopy = TRANSLATIONS[language].home;
   const { previous, next } = getAdjacentFeatures(currentPath, language);
 
   return (
@@ -56,7 +60,7 @@ export function FeaturePageTemplate({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-6 space-y-5">
               <p className="text-sm font-semibold text-[#047857]">
-                {t.modulePrefix} {moduleNumber} · {t.formulaPrefix} {tierLabel} · {tierNote}
+                {t.formulaPrefix} {tierLabel} · {tierNote}
               </p>
               <h1 className="text-[clamp(1.95rem,3.1vw,2.9rem)] font-extrabold tracking-tight text-[#1E293B] leading-[1.1] text-balance">
                 {headline}
@@ -65,11 +69,10 @@ export function FeaturePageTemplate({
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link
-                  to="/lancement"
-                  onClick={() => trackReserveSpotClick(`feature_hero_${currentPath}`)}
+                  to="/#audit-gratuit"
                   className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm sm:text-base font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#2563EB]"
                 >
-                  {homeCopy.primaryCta}
+                  {t.finalCtaPricing}
                   <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                 </Link>
                 <Link
@@ -79,6 +82,16 @@ export function FeaturePageTemplate({
                   {t.finalCtaDemo}
                 </Link>
               </div>
+              <p className="text-base text-slate-600">
+                {DECIDED[language][0]}{' '}
+                <Link
+                  to="/lancement"
+                  onClick={() => trackReserveSpotClick(`feature_hero_${currentPath}`)}
+                  className="font-semibold text-[#1D4ED8] underline underline-offset-4"
+                >
+                  {DECIDED[language][1]}
+                </Link>
+              </p>
             </div>
 
             <div className="lg:col-span-6">{heroVisual}</div>
@@ -164,7 +177,7 @@ export function FeaturePageTemplate({
             <article className="rounded-2xl border border-slate-200 hover:border-[#2563EB] bg-[#F8FAFC] p-5 flex flex-col justify-between gap-4 transition-colors">
               <div className="space-y-1.5">
                 <p className="text-xs font-medium text-slate-500">
-                  {t.moduleLabel} {previous.number} · {t.formulaPrefix} {previous.tierLabel}
+                  {t.formulaPrefix} {previous.tierLabel}
                 </p>
                 <h3 className="text-base font-bold text-[#1E293B]">{previous.title}</h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{previous.hook}</p>
@@ -183,7 +196,7 @@ export function FeaturePageTemplate({
             <article className="rounded-2xl border border-slate-200 hover:border-[#2563EB] bg-[#F8FAFC] p-5 flex flex-col justify-between gap-4 transition-colors">
               <div className="space-y-1.5">
                 <p className="text-xs font-medium text-slate-500">
-                  {t.moduleLabel} {next.number} · {t.formulaPrefix} {next.tierLabel}
+                  {t.formulaPrefix} {next.tierLabel}
                 </p>
                 <h3 className="text-base font-bold text-[#1E293B]">{next.title}</h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{next.hook}</p>
@@ -233,8 +246,7 @@ export function FeaturePageTemplate({
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <Link
-                to="/lancement"
-                onClick={() => trackReserveSpotClick(`feature_bottom_${currentPath}`)}
+                to="/#audit-gratuit"
                 className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-semibold transition-colors whitespace-nowrap"
               >
                 {t.finalCtaPricing}

@@ -8,6 +8,7 @@ import { TeamAvatar } from '../components/TeamAvatar';
 interface TeamCopy {
   kicker: string;
   h1: string;
+  intro: string;
   olivierName: string;
   olivierRole: string;
   olivierAlt: string;
@@ -25,17 +26,18 @@ interface TeamCopy {
 const TEAM_COPY: Record<Language, TeamCopy> = {
   fr: {
     kicker: 'Qui sommes-nous',
-    h1: 'Fait par des gens du terrain, pour les commerçants',
+    h1: 'Né derrière un comptoir, construit par un ingénieur',
+    intro: 'Un commerçant doit pouvoir donner son énergie à ses clients, pas ses soirées à sa communication. Komero est né de cette conviction.',
     olivierName: 'Olivier Pasquier',
     olivierRole: 'Fondateur',
     olivierAlt: 'Olivier Pasquier, fondateur de Komero',
     olivierBio:
-      'J’ai 15 ans d’expérience dans le retail spécialisé, en France et en Suisse. J’ai dirigé des magasins, puis encadré des commerces à Genève et à Vésenaz : je connais le quotidien des commerçants romands, l’exigence d’accueil et de qualité de la clientèle suisse. J’y ai appris qu’un client revient quand on l’a bien accueilli, et qu’il oublie vite quand personne ne lui répond. Seulement, en magasin, on n’a pas le temps de répondre à chaque avis Google, de poster sur Instagram ou de rappeler chaque appel manqué. J’ai créé Komero pour ça. Ma passion reste la relation client : émerveiller chaque client à chaque visite. Je suis basé à Lyon.',
+      'J’ai passé 15 ans dans le commerce spécialisé, en France et en Suisse : directeur de magasin, puis responsable de commerces à Genève et à Vésenaz. J’y ai appris une chose : un client revient quand on l’a bien accueilli, et il oublie vite quand personne ne lui répond. Les avis, les photos, les rappels, je les gardais pour après la fermeture. Et après la fermeture, on est fatigué. J’ai créé Komero pour que cela ne passe plus à la trappe. Ma passion reste la relation client : émerveiller chaque client, à chaque visite. Je suis basé à Lyon.',
     mathieuName: 'Mathieu Guillemot',
     mathieuRole: 'Directeur technique',
     mathieuAlt: 'Mathieu Guillemot, directeur technique de Komero',
     mathieuBio:
-      'Ingénieur chef de projet, Mathieu est spécialisé dans la création de logiciels pour les entreprises : concevoir des outils fiables, simples à prendre en main et pensés pour le quotidien des équipes. Chez Komero, il pilote toute la partie technique — de l’architecture de l’assistant à la sécurité de vos données, en passant par la fiabilité des envois et la qualité des réponses préparées pour vos clients. Son exigence : un outil fluide qui fonctionne sans accroc, pour que vous n’ayez jamais à vous soucier de la technique. Formé à l’École supérieure de Chimie Physique Électronique de Lyon (CPE Lyon), il est basé à Lyon.',
+      'Ingénieur chef de projet, Mathieu crée des logiciels pour les entreprises. Chez Komero, il s’occupe de tout ce que vous ne voyez pas : relier Google, Instagram, Facebook et vos SMS, vérifier que chaque envoi part bien, protéger vos données. Son exigence : que vous n’ayez jamais à penser à la technique. Formé à l’École supérieure de Chimie Physique Électronique de Lyon (CPE Lyon), il est basé à Lyon.',
     conclusion:
       'Un expert du retail, un spécialiste du logiciel : un outil pensé pour votre magasin.',
     landmarks: [
@@ -49,17 +51,18 @@ const TEAM_COPY: Record<Language, TeamCopy> = {
   },
   de: {
     kicker: 'Über uns',
-    h1: 'Von Menschen aus der Praxis, für Ladeninhaber gemacht',
+    h1: 'Hinter der Theke entstanden, von einem Ingenieur gebaut',
+    intro: 'Wer einen Laden führt, soll seine Energie den Kunden schenken, und nicht die Abende dem Marketing. Aus dieser Überzeugung ist Komero entstanden.',
     olivierName: 'Olivier Pasquier',
     olivierRole: 'Gründer',
     olivierAlt: 'Olivier Pasquier, Gründer von Komero',
     olivierBio:
-      'Ich habe 15 Jahre Erfahrung im Fachhandel in Frankreich und der Schweiz. Ich habe Geschäfte geleitet und später Läden in Genf und Vésenaz begleitet: Ich kenne den Alltag der Geschäfte in der Schweiz sowie die hohen Ansprüche der Schweizer Kundschaft an Empfang und Qualität. Dabei habe ich gelernt, dass Kundinnen und Kunden wiederkommen, wenn man sie herzlich empfängt — und schnell vergessen, wenn niemand antwortet. Nur fehlt im Laden die Zeit, jede Google-Bewertung zu beantworten, auf Instagram zu posten oder jeden verpassten Anruf zurückzurufen. Genau dafür habe ich Komero gegründet. Meine Leidenschaft bleibt die Kundenbeziehung: jeden Besuch zu einem besonderen Moment machen. Ich bin in Lyon ansässig.',
+      'Ich war 15 Jahre im Fachhandel tätig, in Frankreich und in der Schweiz: zuerst als Filialleiter, danach verantwortlich für Geschäfte in Genf und Vésenaz. Dabei habe ich eines gelernt: Kunden kommen wieder, wenn man sie gut empfängt, und sie vergessen schnell, wenn niemand antwortet. Bewertungen, Fotos, Rückrufe habe ich auf den Feierabend verschoben. Und am Feierabend ist man müde. Ich habe Komero gegründet, damit das nicht mehr liegen bleibt. Meine Leidenschaft bleibt die Beziehung zum Kunden: jeden Besuch zu einem schönen Moment machen. Ich lebe in Lyon.',
     mathieuName: 'Mathieu Guillemot',
     mathieuRole: 'Technischer Leiter',
     mathieuAlt: 'Mathieu Guillemot, technischer Leiter von Komero',
     mathieuBio:
-      'Als Projektingenieur ist Mathieu auf die Entwicklung von Unternehmenssoftware spezialisiert: zuverlässige, einfach zu bedienende Tools, die für den Arbeitsalltag von Teams konzipiert sind. Bei Komero leitet er den gesamten technischen Bereich — von der Architektur des Assistenten über die Sicherheit Ihrer Daten bis hin zur Zuverlässigkeit der Sendungen und der Qualität der für Ihre Kundschaft vorbereiteten Antworten. Sein Anspruch: ein reibungsloses Werkzeug, das verlässlich funktioniert, damit Sie sich nie um die Technik kümmern müssen. Ausgebildet an der École supérieure de Chimie Physique Électronique de Lyon (CPE Lyon), ist er in Lyon ansässig.',
+      'Der Projektingenieur Mathieu entwickelt Software für Unternehmen. Bei Komero kümmert er sich um alles, was Sie nicht sehen: Google, Instagram, Facebook und Ihre SMS verbinden, prüfen, dass jede Nachricht ankommt, Ihre Daten schützen. Sein Anspruch: Sie sollen nie an die Technik denken müssen. Ausgebildet an der École supérieure de Chimie Physique Électronique de Lyon (CPE Lyon), lebt er in Lyon.',
     conclusion:
       'Ein Retail-Experte, ein Software-Spezialist: ein Werkzeug, gemacht für Ihr Geschäft.',
     landmarks: [
@@ -73,17 +76,18 @@ const TEAM_COPY: Record<Language, TeamCopy> = {
   },
   en: {
     kicker: 'About us',
-    h1: 'Built by field practitioners, for independent shopkeepers',
+    h1: 'Born behind a counter, built by an engineer',
+    intro: 'Shopkeepers should give their energy to their customers, not their evenings to marketing. Komero was born from that conviction.',
     olivierName: 'Olivier Pasquier',
     olivierRole: 'Founder',
     olivierAlt: 'Olivier Pasquier, founder of Komero',
     olivierBio:
-      'I have 15 years of experience in specialty retail across France and Switzerland. I managed stores and then oversaw shops in Geneva and Vésenaz: I know the daily reality of Swiss shopkeepers and the high standards of welcome and quality expected by Swiss customers. I learned that a customer comes back when warmly welcomed, and quickly moves on when no one replies. Yet in a busy shop, there is no time to answer every Google review, post on Instagram, or return every missed call. That is why I created Komero. My passion remains customer care: delighting every customer on every visit. I am based in Lyon.',
+      'I spent 15 years in specialty retail, in France and Switzerland: store manager, then in charge of shops in Geneva and Vésenaz. It taught me one thing: customers come back when they are well received, and forget quickly when nobody replies. Reviews, photos, callbacks, I used to leave them until after closing. And after closing, you are tired. I created Komero so that they no longer fall through the cracks. My passion is still customer care: delighting every customer, on every visit. I am based in Lyon.',
     mathieuName: 'Mathieu Guillemot',
     mathieuRole: 'Chief Technology Officer',
     mathieuAlt: 'Mathieu Guillemot, Chief Technology Officer of Komero',
     mathieuBio:
-      'A project engineer, Mathieu specializes in building business software: designing reliable, easy-to-use tools crafted for teams’ everyday work. At Komero, he oversees the entire technical side — from the assistant’s architecture and the security of your data to delivery reliability and the quality of the replies prepared for your customers. His standard: a smooth tool that works without a hitch, so you never have to worry about technology. Trained at the École supérieure de Chimie Physique Électronique de Lyon (CPE Lyon), he is based in Lyon.',
+      'A project engineer, Mathieu builds software for businesses. At Komero, he takes care of everything you do not see: connecting Google, Instagram, Facebook and your SMS, checking that every message goes out, protecting your data. His standard: you should never have to think about the technology. Trained at the École supérieure de Chimie Physique Électronique de Lyon (CPE Lyon), he is based in Lyon.',
     conclusion:
       'A retail expert and a software specialist: a tool designed for your shop.',
     landmarks: [
@@ -112,6 +116,7 @@ export function TeamPage() {
             <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight text-[#1E293B] leading-[1.12] text-balance">
               {copy.h1}
             </h1>
+            <p className="text-lg text-slate-700 leading-relaxed">{copy.intro}</p>
           </header>
 
           {/* 2 blocs côte à côte sur desktop, empilés sur mobile */}

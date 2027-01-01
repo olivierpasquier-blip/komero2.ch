@@ -209,16 +209,16 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
  mobileCaption: 'Exemple : un appel manqué déclenche aussitôt votre SMS.',
  },
  googleReviews: {
- intro: 'Testez la génération de réponse IA selon le type d’avis reçu :',
+ intro: 'Un autre exemple, côté boulangerie. Choisissez un avis :',
  tablistAria: "Scénarios d'avis Google",
  pcUrl: 'app.komero.ch/avis-google',
- pcSlot: 'Interface PC Komero — Génération de réponse Avis Google IA',
+ pcSlot: 'Interface PC Komero — Réponse à un avis Google',
  pcCaption: 'Exemple d’interface PC Komero : validation avant publication avec anonymisation nLPD & RGPD',
  shopSubline: 'Exemple · Boulangerie du Lac · Lausanne · Anonymisation nLPD active',
- heading: 'Réponse IA prête à valider',
+ heading: 'Réponse prête à valider',
  currentRating: 'Exemple · Note : 4,8 / 5 (214 avis)',
  ratingAria: (r) => `Note ${r} sur 5`,
- aiProposalBadge: 'Proposition Komero IA · Ton chaleureux',
+ aiProposalBadge: 'Réponse proposée · Ton chaleureux',
  keywordsLabel: 'Éléments repris :',
  qrActiveNote: 'Exemple · QR code à imprimer et à poser au comptoir',
  publishedBtn: 'Publié sur Google Maps',
@@ -247,7 +247,7 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
  detectedKeywords: ['tresse au beurre', 'accueil', 'Lausanne'],
  aiReply:
  'Merci beaucoup Camille pour ce superbe retour ! Toute l’équipe de la Boulangerie du Lac est ravie que notre tresse au beurre maison vous régale chaque matin à Lausanne. À très vite au comptoir !',
- seoBenefit: 'Mots-clés locaux intégrés : boulangerie artisanale, tresse au beurre, Lausanne',
+ seoBenefit: 'La réponse reprend les mots du client, pas une liste de mots-clés',
  },
  {
  id: 'lukas',
@@ -260,7 +260,7 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
  detectedKeywords: ['pain au levain', 'service rapide', 'pause de midi'],
  aiReply:
  'Un grand merci Lukas pour vos 5 étoiles ! Nos boulangers pétrissent ce pain au levain chaque matin pour vous offrir une croûte parfaite. Au plaisir de vous revoir bientôt !',
- seoBenefit: 'Mots-clés locaux intégrés : pain au levain naturel, boulangerie de quartier',
+ seoBenefit: 'La réponse reprend les mots du client, pas une liste de mots-clés',
  },
  {
  id: 'elena',
@@ -273,12 +273,12 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
  detectedKeywords: ['tartelettes aux fruits', 'fruits de saison', 'quartier'],
  aiReply:
  'Merci infiniment Elena pour ce beau message ! Nous sélectionnons des fruits de saison chaque semaine pour nos tartelettes maison. À très bientôt en boutique !',
- seoBenefit: 'Fidélisation locale & anonymisation nLPD / RGPD active avant validation',
+ seoBenefit: 'La réponse reprend les mots du client, pas une liste de mots-clés',
  },
  ],
  },
  socialMedia: {
- intro: 'Découvrez deux exemples concrets de posts générés en 15 secondes :',
+ intro: 'Deux exemples, à partir d’une photo :',
  tablistAria: 'Choisir un exemple de visuel réseaux sociaux',
  footerTag: 'PC & Mobile · Komero',
  presets: [
@@ -288,7 +288,7 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
  imageAlt:
  'Aperçu Komero Post Express mobile et calendrier éditorial PC pour une boulangerie avec photo de brioche tressée maison',
  caption:
- 'Exemple Boulangerie : photo prise au comptoir → post Instagram & Facebook prêt en 15 s et calendrier éditorial PC',
+ 'Exemple Boulangerie : photo prise au comptoir → post Instagram & Facebook prêt à relire et calendrier éditorial PC',
  },
  {
  id: 'vin',
@@ -296,14 +296,14 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
  imageAlt:
  'Aperçu Komero Post Express mobile et calendrier éditorial PC pour un caviste avec photo de bouteille de vin rouge',
  caption:
- 'Exemple Caviste : photo prise au comptoir → post Instagram & Facebook prêt en 15 s et calendrier éditorial PC',
+ 'Exemple Caviste : photo prise au comptoir → post Instagram & Facebook prêt à relire et calendrier éditorial PC',
  },
  ],
  },
  smsResponder: {
  intro:
- 'Simulez un appel manqué pendant le coup de feu pour voir le SMS instantané et la boîte de réception IA :',
- btnSimulated: 'SMS automatique envoyé (réponse IA prête)',
+ 'Laissez sonner, et regardez ce qui se passe :',
+ btnSimulated: 'SMS automatique envoyé (réponse à relire)',
  btnSimulate: 'Simuler un appel manqué maintenant',
  mobileSlot: 'Exemple · Smartphone client — SMS reçu après appel manqué',
  mobileCaption: 'Exemple : SMS d’accueil envoyé automatiquement sur le téléphone du client',
@@ -312,9 +312,9 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
  todayPrefix: 'Aujourd’hui ·',
  autoSmsTitle: 'SMS automatique (texte choisi par vous)',
  autoSmsBody:
- 'Bonjour ! Nous avons les mains occupées au comptoir. Envoyez-nous votre demande par SMS ici (horaires, stocks, réservation), nous vous répondons tout de suite !',
+ 'Bonjour ! Nous avons les mains occupées au comptoir. Envoyez-nous votre demande par SMS ici (horaires, stocks, réservation), nous vous répondons dès que possible.',
  validatedLabel: 'Réponse validée depuis Komero',
- pendingNote: 'Réponse IA prête dans votre boîte de réception Komero →',
+ pendingNote: 'Réponse proposée dans Komero, à valider →',
  pcUrl: 'app.komero.ch/repondeur-sms',
  pcSlot: 'Exemple · Interface PC Komero — Boîte de réception SMS et appels manqués',
  pcCaption: 'Exemple : boîte de réception SMS Komero avec réponses préparées à valider',
@@ -322,8 +322,8 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
  inboxTitle: 'Boîte de réception SMS & appels manqués',
  recoveredCount: (n) => `Exemple · ${n} échanges SMS`,
  statusSent: 'SMS envoyé',
- statusReady: 'Réponse IA prête',
- aiSuggestionPrefix: 'Suggestion IA :',
+ statusReady: 'À valider',
+ aiSuggestionPrefix: 'Réponse proposée :',
  validateAndSend: 'Valider & envoyer',
  simulatedThread: {
  time: 'À l’instant',
@@ -451,7 +451,7 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
  competitorInsight:
  'Vos 2 voisins directs n’ont pas publié depuis 11 jours : créneau idéal pour capter les recherches gourmandes du week-end.',
  seasonalTrend:
- 'Forte hausse (+38 %) des recherches « tresse au beurre artisanale » et « boulangerie ouverte dimanche » dans votre quartier.',
+ 'Exemple : plus de recherches « tresse au beurre artisanale » et « boulangerie ouverte dimanche » dans votre quartier.',
  topLocalSearches: ['tresse artisanale Lausanne', 'croissants pur beurre', 'boulangerie ouverte dimanche'],
  postIdeaTitle: 'Focus quartier : Fournée artisanale & vitrine du week-end',
  postIdeaCaption:
@@ -513,16 +513,16 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
  mobileCaption: 'Beispiel: Ein verpasster Anruf löst sofort Ihre SMS aus.',
  },
  googleReviews: {
- intro: 'Testen Sie die KI-Antwort je nach Art der erhaltenen Bewertung:',
+ intro: 'Ein weiteres Beispiel aus der Bäckerei. Wählen Sie eine Bewertung:',
  tablistAria: 'Google-Bewertungsbeispiele',
  pcUrl: 'app.komero.ch/bewertungen',
- pcSlot: 'Komero PC-Oberfläche — KI-Antwort auf Google-Bewertungen',
+ pcSlot: 'Komero PC-Oberfläche — Antwort auf Google-Bewertungen',
  pcCaption: 'Beispiel Komero PC-Ansicht: Persönliche Freigabe, revDSG- & DSGVO-konform',
  shopSubline: 'Beispiel · Bäckerei Sonnenschein · Zürich · revDSG-Anonymisierung aktiv',
- heading: 'KI-Antwort bereit zur Freigabe',
+ heading: 'Antwort bereit zur Freigabe',
  currentRating: 'Beispiel · Note: 4,8 / 5 (214 Bewertungen)',
  ratingAria: (r) => `Bewertung ${r} von 5`,
- aiProposalBadge: 'Komero KI-Vorschlag · Herzlicher Ton',
+ aiProposalBadge: 'Vorgeschlagene Antwort · Herzlicher Ton',
  keywordsLabel: 'Erkannte Begriffe:',
  qrActiveNote: 'Beispiel · QR-Code zum Ausdrucken und Aufstellen an der Theke',
  publishedBtn: 'Auf Google Maps veröffentlicht',
@@ -551,7 +551,7 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
  detectedKeywords: ['Butterzopf', 'Quartier', 'ofenwarm'],
  aiReply:
  'Herzlichen Dank, Camille, für Ihre tolle Rückmeldung! Das ganze Team der Bäckerei Sonnenschein freut sich sehr, dass Ihnen unser hausgemachter Butterzopf in Zürich so gut schmeckt. Bis bald an der Theke!',
- seoBenefit: 'Lokale Suchbegriffe integriert: Handwerksbäckerei, Butterzopf, Zürich',
+ seoBenefit: 'Die Antwort greift die Worte des Kunden auf, keine Liste von Suchbegriffen',
  },
  {
  id: 'lukas',
@@ -564,7 +564,7 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
  detectedKeywords: ['Sauerteigbrot', 'schnelle Bedienung', 'Mittag'],
  aiReply:
  'Vielen Dank, Lukas, für Ihre 5 Sterne! Wir backen unser Natur-Sauerteigbrot jeden Morgen frisch und freuen uns, Sie bald wieder im Quartier begrüssen zu dürfen.',
- seoBenefit: 'Lokale Suchbegriffe integriert: Sauerteigbrot, Quartierbäckerei',
+ seoBenefit: 'Die Antwort greift die Worte des Kunden auf, keine Liste von Suchbegriffen',
  },
  {
  id: 'elena',
@@ -577,12 +577,12 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
  detectedKeywords: ['Früchtetörtchen', 'saisonal', 'Theke'],
  aiReply:
  'Herzlichen Dank, Elena, für das schöne Kompliment! Unsere Konditorei verwendet täglich frische Saisonfrüchte. Schön, dass Sie so gerne bei uns vorbeischauen!',
- seoBenefit: 'Kundenbindung & revDSG- / DSGVO-Anonymisierung vor Freigabe aktiv',
+ seoBenefit: 'Die Antwort greift die Worte des Kunden auf, keine Liste von Suchbegriffen',
  },
  ],
  },
  socialMedia: {
- intro: 'Zwei konkrete Beispiele für Beiträge, die in 15 Sekunden erstellt wurden:',
+ intro: 'Zwei Beispiele, ausgehend von einem Foto:',
  tablistAria: 'Social-Media-Beispiel wählen',
  footerTag: 'PC & Mobil · Komero',
  presets: [
@@ -592,7 +592,7 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
  imageAlt:
  'Komero Social-Media-Vorschau auf Smartphone und PC-Planer für eine Bäckerei mit frischem Butterzopf',
  caption:
- 'Beispiel Bäckerei: Foto an der Theke → fertiger Instagram- & Facebook-Post in 15 Sek. plus PC-Kalender',
+ 'Beispiel Bäckerei: Foto an der Theke → Instagram- & Facebook-Beitrag zum Prüfen plus PC-Kalender',
  },
  {
  id: 'vin',
@@ -600,14 +600,14 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
  imageAlt:
  'Komero Social-Media-Vorschau auf Smartphone und PC-Planer für eine Weinhandlung mit Rotweinflasche',
  caption:
- 'Beispiel Weinhandlung: Foto im Laden → fertiger Instagram- & Facebook-Post in 15 Sek. plus PC-Kalender',
+ 'Beispiel Weinhandlung: Foto im Laden → Instagram- & Facebook-Beitrag zum Prüfen plus PC-Kalender',
  },
  ],
  },
  smsResponder: {
  intro:
- 'Simulieren Sie einen verpassten Anruf während der Stosszeit und sehen Sie die sofortige SMS sowie den KI-Posteingang:',
- btnSimulated: 'Automatische SMS gesendet (KI-Antwort bereit)',
+ 'Lassen Sie es klingeln, und schauen Sie, was passiert:',
+ btnSimulated: 'Automatische SMS gesendet (Antwort zum Prüfen bereit)',
  btnSimulate: 'Verpassten Anruf jetzt simulieren',
  mobileSlot: 'Beispiel · Kunden-Smartphone — SMS nach verpasstem Anruf',
  mobileCaption: 'Beispiel: Begrüssungs-SMS automatisch auf dem Handy des Kunden',
@@ -616,9 +616,9 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
  todayPrefix: 'Heute ·',
  autoSmsTitle: 'Automatische SMS (Ihr gewählter Text)',
  autoSmsBody:
- 'Grüezi! Wir bedienen gerade im Geschäft. Schreiben Sie uns Ihr Anliegen kurz hier per SMS (Öffnungszeiten, Reservation, Vorrat) — wir antworten sofort!',
+ 'Grüezi! Wir bedienen gerade im Geschäft. Schreiben Sie uns Ihr Anliegen kurz hier per SMS (Öffnungszeiten, Reservation, Vorrat) — wir antworten so bald wie möglich.',
  validatedLabel: 'Antwort über Komero freigegeben',
- pendingNote: 'KI-Antwort bereit in Ihrem Komero-Posteingang →',
+ pendingNote: 'Antwortvorschlag in Komero, zur Freigabe →',
  pcUrl: 'app.komero.ch/sms-antwort',
  pcSlot: 'Beispiel · Komero PC-Oberfläche — SMS-Posteingang & verpasste Anrufe',
  pcCaption: 'Beispiel: Komero SMS-Posteingang mit vorbereiteten Antworten zur Freigabe',
@@ -626,8 +626,8 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
  inboxTitle: 'SMS-Posteingang & verpasste Anrufe',
  recoveredCount: (n) => `Beispiel · ${n} SMS-Gespräche`,
  statusSent: 'SMS gesendet',
- statusReady: 'KI-Antwort bereit',
- aiSuggestionPrefix: 'KI-Vorschlag:',
+ statusReady: 'Zur Freigabe',
+ aiSuggestionPrefix: 'Vorgeschlagene Antwort:',
  validateAndSend: 'Prüfen & senden',
  simulatedThread: {
  time: 'Gerade eben',
@@ -680,7 +680,7 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
  intro:
  'Schreiben Sie Ihre Nachricht oder testen Sie ein Beispiel (max. 145 Zeichen, STOP-Hinweis inbegriffen):',
  pcUrl: 'app.komero.ch/sms-aktionen',
- pcSlot: 'Beispiel — Editor für Flash-SMS-Aktionen (max. 145 Zeichen)',
+ pcSlot: 'Beispiel — Editor für SMS-Angebote (max. 145 Zeichen)',
  pcCaption: 'Beispiel auf Computer oder Smartphone: 145-Zeichen-Zähler und STOP-Hinweis inbegriffen',
  moduleSubtitle: 'Beispiel · Freiwillig an der Theke angemeldete Kunden',
  heading: 'Neue SMS-Aktion',
@@ -755,7 +755,7 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
  competitorInsight:
  'Ihre 2 direkten Nachbarn haben seit 11 Tagen nichts gepostet: idealer Moment für Ihre Wochenend-Spezialitäten.',
  seasonalTrend:
- 'Starker Anstieg (+38 %) bei Suchen nach «hausgemachter Butterzopf» und «Bäckerei Sonntag offen» im Quartier.',
+ 'Beispiel: mehr Suchen nach «hausgemachter Butterzopf» und «Bäckerei Sonntag offen» im Quartier.',
  topLocalSearches: ['Butterzopf Zürich', 'frische Gipfeli Quartier', 'Bäckerei Sonntag offen'],
  postIdeaTitle: 'Quartier-Fokus: Frischer Sonntagszopf & Schaufenster',
  postIdeaCaption:
@@ -817,16 +817,16 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
  mobileCaption: 'Example: a missed call triggers your SMS right away.',
  },
  googleReviews: {
- intro: 'Try AI reply generation for different types of Google reviews:',
+ intro: 'Another example, from a bakery. Pick a review:',
  tablistAria: 'Google review scenarios',
  pcUrl: 'app.komero.ch/google-reviews',
- pcSlot: 'Komero Desktop Interface — AI Google review reply',
+ pcSlot: 'Komero Desktop Interface — Google review reply',
  pcCaption: 'Example Komero desktop view: human approval with FADP & GDPR anonymization',
  shopSubline: 'Example · Lakeview Bakery · Geneva · FADP anonymization active',
- heading: 'AI reply ready to approve',
+ heading: 'Reply ready to approve',
  currentRating: 'Example · Rating: 4.8 / 5 (214 reviews)',
  ratingAria: (r) => `Rating ${r} out of 5`,
- aiProposalBadge: 'Komero AI draft · Warm local tone',
+ aiProposalBadge: 'Suggested reply · Warm tone',
  keywordsLabel: 'Picked up:',
  qrActiveNote: 'Example · Printable QR code to place on your counter',
  publishedBtn: 'Published on Google Maps',
@@ -855,7 +855,7 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
  detectedKeywords: ['butter brioche', 'warm loaves', 'Geneva'],
  aiReply:
  'Thank you so much, Camille, for this wonderful review! Our whole team at Lakeview Bakery is thrilled you enjoy our homemade butter brioche in Geneva. See you soon at the counter!',
- seoBenefit: 'Local keywords woven in: artisan bakery, butter brioche, Geneva',
+ seoBenefit: 'The reply picks up the customer’s words, not a list of keywords',
  },
  {
  id: 'lukas',
@@ -868,7 +868,7 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
  detectedKeywords: ['sourdough', 'quick service', 'lunch'],
  aiReply:
  'Many thanks for the 5 stars, Lukas! Our bakers prepare our natural sourdough fresh every morning. We look forward to welcoming you again soon!',
- seoBenefit: 'Local keywords woven in: natural sourdough, neighborhood bakery',
+ seoBenefit: 'The reply picks up the customer’s words, not a list of keywords',
  },
  {
  id: 'elena',
@@ -881,12 +881,12 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
  detectedKeywords: ['fruit tarts', 'seasonal', 'neighborhood'],
  aiReply:
  'Thank you so much, Elena, for your lovely note! Our pastry chefs use fresh seasonal fruit every week. Always a joy to see you in the shop!',
- seoBenefit: 'Local loyalty & FADP / GDPR anonymization active before publishing',
+ seoBenefit: 'The reply picks up the customer’s words, not a list of keywords',
  },
  ],
  },
  socialMedia: {
- intro: 'Explore two real examples of posts generated in 15 seconds:',
+ intro: 'Two examples, starting from a photo:',
  tablistAria: 'Choose a social media example',
  footerTag: 'Desktop & Mobile · Komero',
  presets: [
@@ -896,7 +896,7 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
  imageAlt:
  'Komero mobile post express and desktop calendar preview for a bakery with a fresh braided brioche photo',
  caption:
- 'Bakery example: counter photo → Instagram & Facebook post ready in 15 sec + desktop schedule',
+ 'Bakery example: counter photo → Instagram & Facebook post ready to check + desktop schedule',
  },
  {
  id: 'vin',
@@ -904,14 +904,14 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
  imageAlt:
  'Komero mobile post express and desktop calendar preview for a wine shop with a red wine bottle photo',
  caption:
- 'Wine shop example: counter photo → Instagram & Facebook post ready in 15 sec + desktop schedule',
+ 'Wine shop example: counter photo → Instagram & Facebook post ready to check + desktop schedule',
  },
  ],
  },
  smsResponder: {
  intro:
- 'Simulate a missed call during peak hours to see the instant SMS and AI inbox in action:',
- btnSimulated: 'Automatic SMS sent (AI reply ready)',
+ 'Let it ring, and see what happens:',
+ btnSimulated: 'Automatic SMS sent (reply ready to check)',
  btnSimulate: 'Simulate a missed call now',
  mobileSlot: 'Example · Customer smartphone — SMS after a missed call',
  mobileCaption: 'Example: welcome SMS sent automatically to the caller’s phone',
@@ -920,9 +920,9 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
  todayPrefix: 'Today ·',
  autoSmsTitle: 'Automatic SMS (your chosen text)',
  autoSmsBody:
- 'Hello! Our hands are full at the counter right now. Text us your request here (hours, stock, booking) and we will reply right away!',
+ 'Hello! Our hands are full at the counter right now. Text us your request here (hours, stock, booking) and we will reply as soon as we can.',
  validatedLabel: 'Reply approved via Komero',
- pendingNote: 'AI reply ready in your Komero inbox →',
+ pendingNote: 'Suggested reply in Komero, to approve →',
  pcUrl: 'app.komero.ch/sms-inbox',
  pcSlot: 'Example · Komero Desktop Interface — SMS inbox & missed calls',
  pcCaption: 'Example: Komero SMS inbox with drafted replies ready to approve',
@@ -930,8 +930,8 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
  inboxTitle: 'SMS Inbox & Missed Calls',
  recoveredCount: (n) => `Example · ${n} SMS conversations`,
  statusSent: 'SMS sent',
- statusReady: 'AI reply ready',
- aiSuggestionPrefix: 'AI suggestion:',
+ statusReady: 'To approve',
+ aiSuggestionPrefix: 'Suggested reply:',
  validateAndSend: 'Approve & send',
  simulatedThread: {
  time: 'Just now',
@@ -1059,7 +1059,7 @@ export const MOCKUP_TRANSLATIONS: Record<Language, MockupTranslations> = {
  competitorInsight:
  'Your 2 closest neighbors have not posted in 11 days—great window to capture weekend bakery searches.',
  seasonalTrend:
- 'Strong rise (+38%) in searches for “artisan butter brioche” and “bakery open Sunday” in your neighborhood.',
+ 'Example: more searches for “artisan butter brioche” and “bakery open Sunday” in your neighborhood.',
  topLocalSearches: ['artisan brioche Geneva', 'butter croissants', 'bakery open Sunday'],
  postIdeaTitle: 'Neighborhood spotlight: Fresh weekend bake',
  postIdeaCaption:

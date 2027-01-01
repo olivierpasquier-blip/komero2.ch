@@ -5,12 +5,12 @@ import { getFeaturedLatestBlogArticles } from '../data/blogArticles';
 import { getPricingFaq, getPricingPlans } from '../data/komeroContent';
 import { useLanguage } from '../i18n/LanguageContext';
 import { TRANSLATIONS } from '../i18n/translations';
-import { trackReserveSpotClick } from '../lib/analytics';
+import { trackDemo, trackReserveSpotClick } from '../lib/analytics';
 import { WHATSAPP_COPY, getWhatsAppUrl } from '../lib/whatsapp';
 
 type LocalCopy = Omit<
   HomeCopy,
-  'h1Start' | 'h1End' | 'intro' | 'premiumLine' | 'primaryCta' | 'whatsappUrl' | 'whatsappLabel'
+  'intro' | 'premiumLine' | 'primaryCta' | 'whatsappUrl' | 'whatsappLabel'
 >;
 
 const PHONE = {
@@ -20,10 +20,15 @@ const PHONE = {
 
 const HOME_COPY: Record<Language, LocalCopy> = {
   fr: {
+    h1Start: 'L’assistant IA qui aide votre commerce',
+    h1End: 'à être trouvé et choisi sur Google',
+    tryCta: 'Essayer en 30 secondes',
+    tryTitle: 'Essayez Komero en trente secondes',
+    tryText: 'D’un côté, votre téléphone. De l’autre, ce que voit votre client. Appuyez, et regardez ce qui change.',
     benefits: [
-      'Améliorez votre visibilité locale',
-      'Gagnez du temps sur votre communication',
-      'Ne laissez plus un appel manqué sans réponse',
+      'Soyez trouvé quand un habitant cherche près de chez lui',
+      'Montrez vos nouveautés, et faites revenir vos habitués',
+      'Ne laissez plus un appel manqué sans réponse (formule Premium)',
       'Voyez ce que vos concurrents font mieux que vous',
     ],
     origin:
@@ -150,10 +155,15 @@ const HOME_COPY: Record<Language, LocalCopy> = {
     finalTitle: 'Commencez par savoir où vous en êtes dans votre quartier.',
   },
   de: {
+    h1Start: 'Der KI-Assistent, mit dem Ihr Geschäft',
+    h1End: 'auf Google gefunden und gewählt wird',
+    tryCta: 'In 30 Sekunden ausprobieren',
+    tryTitle: 'Probieren Sie Komero in dreissig Sekunden aus',
+    tryText: 'Auf der einen Seite Ihr Handy, auf der anderen das, was Ihr Kunde sieht. Tippen Sie, und schauen Sie, was sich ändert.',
     benefits: [
-      'Verbessern Sie Ihre lokale Sichtbarkeit',
-      'Gewinnen Sie Zeit bei Ihrer Kommunikation',
-      'Lassen Sie keinen verpassten Anruf mehr unbeantwortet',
+      'Werden Sie gefunden, wenn jemand in der Nähe sucht',
+      'Zeigen Sie Neuheiten, und holen Sie Stammkunden zurück',
+      'Lassen Sie keinen verpassten Anruf mehr unbeantwortet (Paket Premium)',
       'Sehen Sie, was Ihre Konkurrenz besser macht',
     ],
     origin:
@@ -279,10 +289,15 @@ const HOME_COPY: Record<Language, LocalCopy> = {
     finalTitle: 'Finden Sie zuerst heraus, wo Sie in Ihrem Quartier stehen.',
   },
   en: {
+    h1Start: 'The AI assistant that helps your shop',
+    h1End: 'get found and chosen on Google',
+    tryCta: 'Try it in 30 seconds',
+    tryTitle: 'Try Komero in thirty seconds',
+    tryText: 'On one side, your phone. On the other, what your customer sees. Tap, and watch what changes.',
     benefits: [
-      'Improve your local visibility',
-      'Save time on your communication',
-      'Never leave a missed call unanswered again',
+      'Be found when someone searches nearby',
+      'Show what is new, and bring your regulars back',
+      'Never leave a missed call unanswered again (Premium plan)',
       'See what your competitors do better than you',
     ],
     origin:
@@ -412,6 +427,12 @@ const HOME_COPY: Record<Language, LocalCopy> = {
 const HOME_ONLY_FAQ: Record<Language, readonly HomeFaqView[]> = {
   fr: [
     {
+      id: 'et-chatgpt',
+      question: 'Pourquoi ne pas utiliser ChatGPT, gratuitement\u00a0?',
+      answer:
+        'Si vous aimez écrire vos réponses avec ChatGPT et les recopier sur Google, continuez. Komero vous évite le reste\u00a0: il voit l’avis arriver, prépare la réponse et la publie après votre accord. Il fait de même pour vos posts, vos horaires et vos appels manqués. Et vous pouvez nous appeler.',
+    },
+    {
       id: 'ton-des-reponses',
       question: 'Les réponses vont-elles sonner «\u00a0robot\u00a0»\u00a0?',
       answer:
@@ -426,6 +447,12 @@ const HOME_ONLY_FAQ: Record<Language, readonly HomeFaqView[]> = {
   ],
   de: [
     {
+      id: 'et-chatgpt',
+      question: 'Warum nicht einfach ChatGPT, gratis?',
+      answer:
+        'Wenn Sie Ihre Antworten gern mit ChatGPT schreiben und auf Google einfügen, bleiben Sie dabei. Komero nimmt Ihnen den Rest ab: Es sieht die Bewertung, bereitet die Antwort vor und veröffentlicht sie nach Ihrer Freigabe. Ebenso bei Beiträgen, Öffnungszeiten und verpassten Anrufen. Und Sie können uns anrufen.',
+    },
+    {
       id: 'ton-des-reponses',
       question: 'Klingen die Antworten nach Roboter?',
       answer:
@@ -439,6 +466,12 @@ const HOME_ONLY_FAQ: Record<Language, readonly HomeFaqView[]> = {
     },
   ],
   en: [
+    {
+      id: 'et-chatgpt',
+      question: 'Why not just use ChatGPT for free?',
+      answer:
+        'If you enjoy writing your replies with ChatGPT and pasting them into Google, carry on. Komero saves you the rest: it sees the review come in, drafts the reply and publishes it once you approve. It does the same for your posts, your hours and your missed calls. And you can call us.',
+    },
     {
       id: 'ton-des-reponses',
       question: 'Will the replies sound like a robot?',
@@ -557,6 +590,7 @@ const HOME_FAQ_IDS = [
   'changer-numero',
   'ton-des-reponses',
   'premier-sur-google',
+  'et-chatgpt',
   'fin-essai',
   'hebergement-donnees',
 ] as const;
@@ -566,13 +600,8 @@ export function HomePage() {
   const home = TRANSLATIONS[language].home;
   const planCopy = PLAN_COPY[language];
 
-  // Le titre tient en deux phrases : la seconde passe à la ligne, en vert.
-  const [h1Start, h1End] = home.h1.split(/(?<=\.) /);
-
   const copy: HomeCopy = {
     ...HOME_COPY[language],
-    h1Start,
-    h1End,
     intro: home.baseline,
     premiumLine: home.heroOfferLine,
     primaryCta: home.primaryCta,
@@ -606,6 +635,7 @@ export function HomePage() {
         href: article.path,
         title: article.h1,
       }))}
+      onDemoTry={() => trackDemo()}
       onTrialClick={(location) => trackReserveSpotClick(location)}
     />
   );

@@ -7,7 +7,14 @@ import { FeaturePageTemplate } from '../components/FeaturePageTemplate';
 import { GoogleReviewsHeroVisual } from '../components/mockups/FeatureHeroMockups';
 import { GoogleReviewsMockup } from '../components/mockups/GoogleReviewsMockup';
 import { ReviewGuides } from '../components/ReviewGuides';
-import { ReviewToPostShowcase } from '../components/ReviewToPostShowcase';
+import { TryDemo } from '../components/home/TryDemo';
+import { trackDemo } from '../lib/analytics';
+
+const DEMO_INTRO = {
+  fr: ['Un avis arrive. Et après\u00a0?', 'Choisissez un avis et répondez. S’il a 5 étoiles, faites-en un post Instagram et Facebook.'],
+  de: ['Eine Bewertung kommt. Und dann?', 'Wählen Sie eine Bewertung und antworten Sie. Hat sie 5 Sterne, machen Sie daraus einen Beitrag für Instagram und Facebook.'],
+  en: ['A review comes in. Then what?', 'Pick a review and reply. If it has 5 stars, turn it into an Instagram and Facebook post.'],
+} as const;
 
 const BULLET_ICONS = [MapPin, QrCode, Star, ShieldCheck] as const;
 
@@ -29,7 +36,17 @@ export function GoogleReviewsPage() {
       solutionPoints={copy.solutionPoints}
       heroVisual={<GoogleReviewsHeroVisual />}
       mockup={<GoogleReviewsMockup />}
-      beforeHero={<ReviewToPostShowcase className="bg-[#F8FAFC] py-16 lg:py-20 border-y border-slate-200/80" />}
+      beforeHero={
+        <section id="avis-en-post" className="scroll-mt-20 border-y border-slate-200/80 bg-[#F6F8FB] py-12 lg:py-16">
+          <div className="mx-auto max-w-[1100px] space-y-7 px-5">
+            <div className="max-w-[44em] space-y-3">
+              <h2 className="text-3xl font-extrabold leading-[1.14] tracking-tight text-[#11223E] sm:text-4xl">{DEMO_INTRO[language][0]}</h2>
+              <p className="text-lg text-[#475569]">{DEMO_INTRO[language][1]}</p>
+            </div>
+            <TryDemo key={language} reviewsOnly onTry={() => trackDemo()} />
+          </div>
+        </section>
+      }
     >
       <section className="bg-white py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
